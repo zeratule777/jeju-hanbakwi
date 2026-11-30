@@ -1,0 +1,74 @@
+"use client";
+
+// 화면 폭 가득 큰 사진을 깔고 그 위에 제목을 얹는 첫머리(비짓제주의 배치를 참고, 사진·문구는 우리 것).
+// 사진은 부드럽게 바뀌고, 아래 막대에서 이전·멈춤·다음으로 직접 넘길 수 있습니다.
+// 제목·소개 글은 page.tsx 가 children 으로 넘겨줍니다(문구는 brand.ts 에 있음).
+import Image from "next/image";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { useCarousel } from "@/hooks/useCarousel";
+import { HERO_SLIDES, slideCounter } from "@/lib/heroSlides";
+
+const roundButton = "flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-white/10 text-white backdrop-blur hover:bg-white/25";
+
+export function HeroCarousel({ children }: { children: React.ReactNode }) {
+  const carousel = useCarousel(HERO_SLIDES.length);
+  const slide = HERO_SLIDES[carousel.index];
+
+  return (
+    // 본문 폭(max-w-6xl) 밖으로 꺼내 화면 가로 전체를 덮습니다. 머리글 아래 여백(-mt-6)도 없앱니다.
+    <section
+      aria-roledescription="carousel"
+      aria-label="제주 풍경 사진"
+      className="relative left-1/2 -mt-6 h-[72vh] max-h-[760px] min-h-[480px] w-screen -translate-x-1/2 overflow-hidden bg-ink"
+    >
+      {HERO_SLIDES.map((item, i) => (
+        <Image
+          key={item.src}
+          src={item.src}
+          alt={`${item.ko} (${item.en}) 풍경`}
+          fill
+          sizes="100vw"
+          priority={i === 0}
+          aria-hidden={i !== carousel.index}
+          className={`object-cover transition-opacity duration-1000 ${i === carousel.index ? "opacity-100" : "opacity-0"}`}
+        />
+      ))}
+      {/* 글자가 어떤 사진 위에서도 읽히도록 위·아래를 어둡게 */}
+      <div className="absolute inset-0 bg-linear-to-t from-ink/85 via-ink/25 to-ink/40" aria-hidden="true" />
+
+      <div className="absolute inset-0 mx-auto flex max-w-6xl flex-col justify-end px-4 pb-28 text-white md:pb-32">{children}</div>
+
+      {/* 아래 막대: 지금 사진 설명 · 넘기기 · 사진 출처 */}
+      <div className="absolute inset-x-0 bottom-0 mx-auto flex max-w-6xl items-end justify-between gap-4 px-4 pb-5 text-white">
+        <div className="min-w-0" aria-live="polite">
+          <p className="line-clamp-2 break-keep text-sm font-semibold leading-snug md:text-base">{slide.line}</p>
+          <p className="truncate text-xs text-white/75">
+            {slide.ko} · {slide.en}
+          </p>
+        </div>
+        <div className="flex shrink-0 items-center gap-2">
+          <button type="button" onClick={carousel.prev} aria-label="이전 사진" className={roundButton}>
+            <ChevronLeft size={18} />
+          </button>
+          <span className="w-12 text-center text-sm tabular-nums">{slideCounter(carousel.index, HERO_SLIDES.length)}</span>
+          {carousel.canPlay && (
+            <button type="button" onClick={carousel.togglePause} aria-label={carousel.playing ? "자동 넘기기 멈춤" : "자동 넘기기 다시 시작"} className={roundButton}>
+              {carousel.playing ? <Pause size={16} /> : <Play size={16} />}
+            </button>
+          )}
+          <button type="button" onClick={carousel.next} aria-label="다음 사진" className={roundButton}>
+            <ChevronRight size={18} />
+          </button>
+        </div>
+      </div>
+      <a
+        href={slide.sourceUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="absolute right-3 top-3 max-w-[70%] truncate rounded-pill bg-ink/50 px-2.5 py-1 text-[11px] text-white/85 hover:text-white"
+      >
+        사진: {slide.credit}
+      </a>
+    </section>
+  );
+}

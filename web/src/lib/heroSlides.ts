@@ -1,0 +1,57 @@
+// 외국인 아이디어 화면 첫머리의 큰 사진들과, 넘기기 계산.
+// 사진은 위키미디어 공용의 CC 라이선스 사진입니다(docs/photo-credits.md). 라이선스 조건대로 화면에 저작자를 꼭 표시합니다.
+
+export type HeroSlide = {
+  src: string; // web/public 기준 주소
+  ko: string;
+  en: string;
+  line: string; // 사진 위에 얹는 한 줄
+  credit: string; // 저작자 · 라이선스
+  sourceUrl: string;
+};
+
+export const HERO_SLIDES: HeroSlide[] = [
+  {
+    src: "/hero/S019.jpg",
+    ko: "동문재래시장",
+    en: "Dongmun Market",
+    line: "한글 간판이 가득한 시장에서도",
+    credit: "thddbwnd · CC BY 3.0",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Jeju_dongmun_market_4.JPG",
+  },
+  {
+    src: "/hero/S004.jpg",
+    ko: "협재해수욕장",
+    en: "Hyeopjae Beach",
+    line: "버스로 한참 가는 서쪽 바다까지",
+    credit: "Lcarrion88 · CC BY-SA 4.0",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Hyeopjae_Beach_Scenery.jpg",
+  },
+  {
+    src: "/hero/S001.jpg",
+    ko: "성산일출봉",
+    en: "Sunrise Peak",
+    line: "해 뜨는 동쪽 끝 봉우리까지",
+    credit: "Korea.net / Korean Culture and Information Service · CC BY-SA 2.0",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_from_the_air.jpg",
+  },
+  {
+    src: "/hero/S016.jpg",
+    ko: "새별오름",
+    en: "Saebyeol Oreum",
+    line: "이름도 낯선 '오름' 길까지",
+    credit: "Grapesurgeon · CC BY-SA 4.0",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Saebyeol_Oreum_03.jpg",
+  },
+];
+
+/** 다음(+1)·이전(-1) 사진 번호. 끝에서 넘기면 처음으로, 처음에서 뒤로 가면 끝으로 돌아갑니다. */
+export function stepIndex(index: number, count: number, step: number): number {
+  if (count <= 0) return 0;
+  return (((index + step) % count) + count) % count;
+}
+
+/** 화면에 보일 "1 / 4" 표시 */
+export function slideCounter(index: number, count: number): string {
+  return count <= 0 ? "0 / 0" : `${index + 1} / ${count}`;
+}
