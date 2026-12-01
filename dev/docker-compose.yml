@@ -5,6 +5,8 @@
 # 서버(api/.env)에는 이렇게 넣습니다.
 #   SUPABASE_URL=http://localhost:54321
 #   SUPABASE_SERVICE_ROLE_KEY=local.dev.key
+# 이미 만든 DB 에 새 SQL 을 넣을 때(처음 만들 때만 자동 실행되므로):
+#   docker compose -f dev/docker-compose.yml exec -T db psql -U postgres < supabase/seed_foreigner_spots.sql
 # 로그인(구글)은 로컬 DB 로는 확인할 수 없습니다. 진짜 Supabase 프로젝트가 필요합니다.
 name: jeju-hanbakwi-dev
 
@@ -20,6 +22,9 @@ services:
       - ./00_supabase_stub.sql:/docker-entrypoint-initdb.d/00_supabase_stub.sql:ro
       - ../supabase/migrations/001_init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
       - ../supabase/migrations/002_image_credit.sql:/docker-entrypoint-initdb.d/02_image_credit.sql:ro
+      # 내 주제: 외국인 여행자용 명소 테이블과 샘플 20곳 (DB 를 처음 만들 때만 자동 실행)
+      - ../supabase/migrations/003_foreigner_spots.sql:/docker-entrypoint-initdb.d/03_foreigner_spots.sql:ro
+      - ../supabase/seed_foreigner_spots.sql:/docker-entrypoint-initdb.d/04_seed_foreigner_spots.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 2s

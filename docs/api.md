@@ -53,6 +53,40 @@
 - `time`: 오전 · 점심 · 오후 · 저녁
 - `date`, `weather` 는 `null` 일 수 있습니다.
 
+### ForeignerSpot (외국인 여행자용 명소 — 내 주제)
+
+```json
+{
+  "id": 1,
+  "slug": "seongsan",
+  "ko": "성산일출봉",
+  "roman": "Seongsan Ilchulbong",
+  "en": "Seongsan Sunrise Peak",
+  "area": "동부",
+  "kind": "오름·산",
+  "address": "서귀포시 성산읍 성산리",
+  "lat": 33.4581,
+  "lng": 126.9426,
+  "map_query": "성산일출봉",
+  "blurb_en": "A volcanic crater rising from the sea. About 30 minutes of stairs to the top.",
+  "tip_ko": "해 뜨기 한 시간 전에 출발하세요. 정상까지 계단이 이어져요.",
+  "free": false,
+  "indoor": false,
+  "stay_minutes": 90,
+  "english_sign": true,
+  "image_url": "/foreigner-spots/seongsan.jpg",
+  "image_credit": "Bernard Gagnon · CC0",
+  "image_source_url": "https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_01.jpg"
+}
+```
+
+- 이름 세 가지: `ko`(기사님께 보여 줄 한글) · `roman`(소리 나는 대로) · `en`(영어).
+- `area`: 제주시 · 서귀포시 · 동부 · 서부 (`/meta` 의 `areas` 와 같음)
+- `kind`: 바다 · 오름·산 · 폭포 · 숲 · 시장 · 역사 · 문화 · 걷기
+- `image_url` 은 **웹(`web/public`)에 있는 사진의 경로**입니다. 웹은 그대로 쓰고, 앱은 웹 주소를 앞에 붙여 씁니다. 사진은 모두 CC0 · 퍼블릭 도메인입니다.
+- `free` · `indoor` · `stay_minutes` · `english_sign` 은 수업용 샘플 값이라 실제와 다를 수 있습니다.
+- 데이터는 샘플 20곳입니다(`supabase/seed_foreigner_spots.sql`). 한국관광공사 영문 관광정보 서비스 키가 생기면 그 데이터로 바꿉니다.
+
 ## 주소 목록
 
 | 방법 | 주소 | 로그인 | 설명 |
@@ -62,6 +96,8 @@
 | GET | `/meta` | - | 화면에서 쓰는 선택지 |
 | GET | `/spots` | - | 관광지 목록 |
 | GET | `/spots/{id}` | - | 관광지 한 곳 (없으면 404) |
+| GET | `/foreigner-spots` | - | 외국인 여행자용 명소 목록 |
+| GET | `/foreigner-spots/{slug}` | - | 외국인 여행자용 명소 한 곳 (없으면 404) |
 | GET | `/weather` | - | 제주시·서귀포시 오늘부터 4일 날씨 |
 | POST | `/agent/plan` | - | AI 일정 짜기 |
 | GET | `/me` | 필요 | 로그인한 사용자 |
@@ -115,6 +151,26 @@
 ```json
 { "items": [ Spot, ... ], "total": 42, "page": 1, "size": 20 }
 ```
+
+
+### GET /foreigner-spots
+
+쿼리(모두 선택):
+
+| 이름 | 예 | 뜻 |
+|---|---|---|
+| `area` | `동부` | 권역(제주시 · 서귀포시 · 동부 · 서부). 다른 값이면 `422` |
+| `indoor` | `true` / `false` | 실내 / 실외 (비 오는 날 고르기) |
+
+응답(이름 순이 아니라 `id` 순):
+
+```json
+{ "items": [ ForeignerSpot, ... ], "total": 20 }
+```
+
+### GET /foreigner-spots/{slug}
+
+`slug` 는 `seongsan` 처럼 영문 소문자 이름입니다. 없으면 `404`.
 
 ### GET /weather
 

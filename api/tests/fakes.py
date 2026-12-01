@@ -38,9 +38,45 @@ SPOTS = [
 ]
 
 
+def make_foreigner_spot(spot_id: int, slug: str, ko: str, area: str, indoor: bool) -> dict:
+    """필드는 schemas.ForeignerSpot 과 같습니다."""
+    return {
+        "id": spot_id,
+        "slug": slug,
+        "ko": ko,
+        "roman": slug.title(),
+        "en": f"{slug.title()} (en)",
+        "area": area,
+        "kind": "바다",
+        "address": f"제주특별자치도 {ko}",
+        "lat": 33.4,
+        "lng": 126.5,
+        "map_query": ko,
+        "blurb_en": f"About {slug}.",
+        "tip_ko": f"{ko} 한마디입니다.",
+        "free": False,
+        "indoor": indoor,
+        "stay_minutes": 60,
+        "english_sign": True,
+        "image_url": f"/foreigner-spots/{slug}.jpg",
+        "image_credit": "홍길동 · CC0",
+        "image_source_url": None,
+    }
+
+
+# 외국인 여행자용 명소 4건 (권역마다 하나, 실내는 하나)
+FOREIGNER_SPOTS = [
+    make_foreigner_spot(1, "seongsan", "성산일출봉", "동부", False),
+    make_foreigner_spot(2, "dongmun", "동문재래시장", "제주시", True),
+    make_foreigner_spot(3, "gwakji", "곽지해수욕장", "서부", False),
+    make_foreigner_spot(4, "jeongbang", "정방폭포", "서귀포시", False),
+]
+
+
 class FakeRepo:
     def __init__(self):
         self.spots = [dict(spot) for spot in SPOTS]
+        self.foreigner_spots = [dict(spot) for spot in FOREIGNER_SPOTS]
 
     def list_spots(self, page=1, size=20):
         start = (page - 1) * size
@@ -48,3 +84,12 @@ class FakeRepo:
 
     def get_spot(self, spot_id):
         return next((s for s in self.spots if s["id"] == spot_id), None)
+
+    def list_foreigner_spots(self, area=None, indoor=None):
+        return [
+            s for s in self.foreigner_spots
+            if (area is None or s["area"] == area) and (indoor is None or s["indoor"] == indoor)
+        ]
+
+    def get_foreigner_spot(self, slug):
+        return next((s for s in self.foreigner_spots if s["slug"] == slug), None)

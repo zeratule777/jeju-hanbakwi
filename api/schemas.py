@@ -31,3 +31,33 @@ class Meta(BaseModel):
     themes: list[str]
     areas: list[str]
     categories: list[str]
+
+
+class ForeignerSpot(BaseModel):
+    """외국인 여행자용 명소 (내 주제). 이름을 한글 · 소리 · 영어 세 가지로 갖습니다."""
+
+    id: int
+    slug: str
+    ko: str
+    roman: str
+    en: str
+    area: str
+    kind: str
+    address: str = ""
+    lat: float | None = None
+    lng: float | None = None
+    map_query: str = ""
+    blurb_en: str = ""
+    tip_ko: str = ""
+    free: bool = False
+    indoor: bool = False
+    stay_minutes: int = 60
+    english_sign: bool = False
+    image_url: str | None = None          # 웹(web/public) 기준 사진 경로
+    image_credit: str | None = None
+    image_source_url: str | None = None
+
+
+class ForeignerSpotList(BaseModel):
+    items: list[ForeignerSpot]
+    total: int

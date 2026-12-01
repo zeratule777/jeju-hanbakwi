@@ -6,6 +6,8 @@
 다른 파일이 기대하는 함수는 아래가 전부입니다. 가짜 DB 도 이 이름과 모양만 맞추면 됩니다.
   list_spots(page, size) → (목록, 전체 개수)
   get_spot(spot_id) → 한 곳 또는 None
+  list_foreigner_spots(area, indoor) → 목록 (id 순)
+  get_foreigner_spot(slug) → 한 곳 또는 None
 """
 
 from functools import lru_cache
@@ -37,6 +39,25 @@ class SupabaseRepo:
 
     def get_spot(self, spot_id: int):
         result = self.db.table("spots").select("*").eq("id", spot_id).limit(1).execute()
+        return result.data[0] if result.data else None
+
+    # ---------- 외국인 여행자용 명소 (내 주제) ----------
+    _FOREIGNER_COLUMNS = (
+        "id,slug,ko,roman,en,area,kind,address,lat,lng,map_query,blurb_en,tip_ko,"
+        "free,indoor,stay_minutes,english_sign,image_url,image_credit,image_source_url"
+    )
+
+    def list_foreigner_spots(self, area: str | None = None, indoor: bool | None = None):
+        """권역 · 실내 여부로 거른 명소 목록. 둘 다 None 이면 전부. (20곳뿐이라 쪽을 나누지 않음)"""
+        query = self.db.table("foreigner_spots").select(self._FOREIGNER_COLUMNS)
+        if area is not None:
+            query = query.eq("area", area)
+        if indoor is not None:
+            query = query.eq("indoor", indoor)
+        return query.order("id").execute().data
+
+    def get_foreigner_spot(self, slug: str):
+        result = self.db.table("foreigner_spots").select(self._FOREIGNER_COLUMNS).eq("slug", slug).limit(1).execute()
         return result.data[0] if result.data else None
 
 
