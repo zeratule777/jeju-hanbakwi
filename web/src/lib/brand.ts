@@ -18,6 +18,7 @@ export const FOREIGNER = {
   painsTitle: "외국인 여행자가 겪는 불편",
   ideasTitle: "개선 아이디어",
   ideasEmpty: "이 분류에는 아직 아이디어가 없어요.",
+  ideasLead: "불편의 갈래를 고른 뒤, 카드를 옆으로 넘겨 보세요.",
   demoTitle: "직접 체험해 보기",
   demoLead: "택시나 버스에서 휴대폰 화면을 보여 주기만 하면 되도록 만든 카드예요. 목적지를 고르면 지도도 함께 나와요. '크게 보기'를 눌러 보세요.",
   timeTitle: "낮과 밤, 시간별로 즐기기",
