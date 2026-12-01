@@ -21,6 +21,7 @@
 2. SQL Editor 에서 [`supabase/migrations/`](../supabase/migrations) 의 파일을 **번호 순서대로** 붙여 넣고 실행합니다 (001 → 002 → 003).
    - 한 번에 하려면 [`supabase/cloud_setup.sql`](../supabase/cloud_setup.sql) (테이블 + 관광지 68곳 + 외국인 명소 20곳)을 붙여 넣습니다.
    - Vercel 의 Storage → Query 화면은 명령을 하나만 받으므로 [`supabase/cloud_setup_one_statement.sql`](../supabase/cloud_setup_one_statement.sql) 을 씁니다.
+   - 이미 만든 DB 에 언어 칸(004~006)만 더할 때: Supabase SQL Editor 는 [`supabase/cloud_update_lang.sql`](../supabase/cloud_update_lang.sql), Vercel Query 화면은 `cloud_update_lang_one_statement.sql`.
    - Vercel 의 Storage 에서 Supabase 를 만들면 `SUPABASE_URL` · `SUPABASE_SERVICE_ROLE_KEY` 가 연결한 프로젝트 환경변수에 자동으로 들어갑니다.
 3. Project Settings 의 API 화면에서 세 값을 적어 둡니다.
 
