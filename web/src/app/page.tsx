@@ -1,7 +1,7 @@
 // 홈: 안내 언어 고르기(English · 简体中文 · 繁體中文 · 日本語) → 외국인 여행자가 겪는 불편 → 개선 아이디어 → 다음 단계 (아래 셋은 한국어)
 // 불편 · 아이디어 · 다음 단계는 서비스를 만드는 사람(심사 · 수업)에게 하는 말이라 여행자 화면이 아니라 여기에 둡니다.
 // 언어 카드를 누르면 그 언어로 된 외국인 여행자 화면(/foreigner/en · zh · zht · ja)으로 갑니다.
-// 예전 홈의 검색 · 테마 찾기는 '탐색'(/explore) 메뉴에 그대로 있습니다.
+// 예전 홈의 검색 · 테마 찾기는 '탐색'(/explore) 메뉴에 그대로 있습니다. 바탕은 감귤 무늬(.home-backdrop).
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Languages, Map } from "lucide-react";
@@ -17,7 +17,9 @@ const PAIN_GROUPS: { category: IdeaCategory; icon: typeof Languages; tone: strin
 
 export default function HomePage() {
   return (
-    <div className="space-y-12">
+    <div className="home-page space-y-12">
+      {/* 홈 전체에 깔리는 감귤 무늬 바탕 (globals.css 의 .home-backdrop) */}
+      <div className="home-backdrop" aria-hidden="true" />
       <section aria-labelledby="langs-title" className="space-y-5 pt-2">
         <div className="space-y-2">
           <span className="inline-flex rounded-pill bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">{HOME_HUB.kicker}</span>

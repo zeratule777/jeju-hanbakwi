@@ -119,3 +119,22 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Cg fill='%23f7f4ec' stroke='%231e3a6e' stroke-opacity='.12' stroke-width='1.2'%3E%3Ccircle cx='0' cy='12' r='12'/%3E%3Ccircle cx='48' cy='12' r='12'/%3E%3Ccircle cx='0' cy='12' r='7'/%3E%3Ccircle cx='48' cy='12' r='7'/%3E%3Ccircle cx='24' cy='24' r='12'/%3E%3Ccircle cx='24' cy='24' r='7'/%3E%3Ccircle cx='24' cy='24' r='2.5'/%3E%3Ccircle cx='0' cy='12' r='2.5'/%3E%3Ccircle cx='48' cy='12' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 48px 24px;
 }
+
+/*
+  홈(/) 바탕 — 감귤 무늬. 브랜드색(감귤 오렌지)과 같은 귤을 동그라미 + 잎 하나로 직접 그렸습니다.
+  귤 이모지는 기기마다 모양이 달라 쓰지 않습니다. 글 · 카드를 가리지 않게 투명도를 낮췄습니다.
+*/
+.home-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--color-sand);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg opacity='.16'%3E%3Ccircle cx='28' cy='34' r='11' fill='%23f26b1d'/%3E%3Cpath d='M28 23c2-6 8-7 12-6-2 5-7 7-12 6z' fill='%230f766e'/%3E%3Ccircle cx='26' cy='31' r='2.2' fill='%23ffffff' fill-opacity='.7'/%3E%3Ccircle cx='88' cy='90' r='9' fill='%23f26b1d'/%3E%3Cpath d='M88 81c2-5 7-6 10-5-2 4-6 6-10 5z' fill='%230f766e'/%3E%3Ccircle cx='86' cy='88' r='1.8' fill='%23ffffff' fill-opacity='.7'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 120px 120px;
+}
+
+/* 홈은 회색 보조 글자가 귤 위에 겹칠 수 있어, 겹친 자리에서도 대비 4.5:1 이상이 되게 조금 진하게 */
+.home-page {
+  --color-muted: #5f6673;
+}

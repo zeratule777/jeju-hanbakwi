@@ -55,6 +55,19 @@ describe("언어별 바탕 · 강조색", () => {
     }
   });
 
+  it("홈은 감귤 무늬 바탕이 있고, 귤 위에 겹친 보조 글자도 읽기 쉽다", () => {
+    expect(css).toMatch(/\.home-backdrop \{[^}]*background-image:[^}]*f26b1d/);
+    // 귤(#f26b1d)을 투명도 opacity 로 바탕(#faf7f2) 위에 칠한 색 = 글자가 겹칠 수 있는 가장 진한 자리
+    const opacity = Number(css.match(/\.home-backdrop \{[^}]*?opacity='([.\d]+)'/)?.[1]);
+    expect(opacity).toBeGreaterThan(0);
+    const mix = (a: number, b: number) => Math.round(a * (1 - opacity) + b * opacity);
+    const [sand, orange] = [[0xfa, 0xf7, 0xf2], [0xf2, 0x6b, 0x1d]];
+    const blended = "#" + sand.map((c, i) => mix(c, orange[i]).toString(16).padStart(2, "0")).join("");
+    const muted = css.match(/\.home-page \{[^}]*--color-muted:\s*(#[0-9a-f]{6})/i)?.[1] ?? "";
+    expect(contrast(muted, blended), `보조 글자 ${muted} 대 귤 자리 ${blended}`).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(INK, blended), "본문").toBeGreaterThanOrEqual(4.5);
+  });
+
   it("언어마다 첫 사진이 다르고, 모두 있는 사진이다", () => {
     const firsts = FOREIGN_LANGS.map((lang) => LANG_META[lang].heroFirst);
     expect(new Set(firsts).size).toBe(FOREIGN_LANGS.length);
