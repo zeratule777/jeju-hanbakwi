@@ -2,7 +2,7 @@
 // 홈과 같은 토큰(감귤 오렌지 · 바다 틸 · 16px 카드 · 알약 칩)으로 조립만 합니다.
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Languages, Map } from "lucide-react";
+import { ArrowRight, Languages, Map } from "lucide-react";
 import { HeroCarousel } from "@/components/foreigner/HeroCarousel";
 import { IdeaBoard } from "@/components/foreigner/IdeaBoard";
 import { ShowCardDemo } from "@/components/foreigner/ShowCardDemo";
@@ -123,9 +123,9 @@ export default function ForeignerPage() {
             </li>
           ))}
         </ol>
-        <Link href="/" className="inline-flex items-center gap-1.5 rounded-pill bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-dark">
-          <ArrowLeft size={16} aria-hidden="true" />
+        <Link href="/explore" className="inline-flex items-center gap-1.5 rounded-pill bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-dark">
           {FOREIGNER.backHome}
+          <ArrowRight size={16} aria-hidden="true" />
         </Link>
       </section>
     </div>
