@@ -69,7 +69,7 @@ export function ZoneMap() {
                   {zone.name}
                 </text>
                 <text x={zone.label.x} y={zone.label.y + 18} textAnchor="middle" fontSize="11" fill="var(--color-muted)">
-                  {zone.en}
+                  {zone.en} · {zone.zh}
                 </text>
               </g>
             ))}
@@ -139,7 +139,7 @@ function ZoneSpotList({ zone }: { zone: Zone | null }) {
     <section aria-live="polite" aria-label={`${zone.name} 추천 명소`} className="space-y-3">
       <div>
         <p className="text-xs font-semibold" style={{ color: zone.color }}>
-          {zone.en}
+          {zone.en} · <span lang="zh-Hans">{zone.zh}</span>
         </p>
         <h3 className="text-lg font-bold">{zone.name} 추천 명소</h3>
         <p className="break-keep text-sm text-muted">{zone.lead}</p>
@@ -161,6 +161,9 @@ function ZoneSpotList({ zone }: { zone: Zone | null }) {
               </div>
               <p lang="en" className="text-sm text-muted">
                 {spot.en}
+              </p>
+              <p lang="zh-Hans" className="text-sm text-muted">
+                {spot.zh}
               </p>
               <p className="mt-1 break-keep text-sm">{spot.tip}</p>
               <a

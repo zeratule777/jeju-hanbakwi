@@ -1,13 +1,13 @@
 "use client";
 
-// 장소 이름으로 구글 지도를 띄우는 칸. 지도 글자를 영어 ↔ 한국어로 바꿀 수 있습니다.
+// 장소 이름으로 구글 지도를 띄우는 칸. 지도 글자를 영어 · 중국어 · 한국어로 바꿀 수 있습니다.
 // 지도가 막히거나 인터넷이 느려도 화면이 비지 않도록, 뒤에 안내 글을 깔고 '지도에서 열기' 링크를 항상 둡니다.
 import { useState } from "react";
 import { ExternalLink } from "lucide-react";
 import { chip } from "@/components/ui";
 import { googleMapEmbedUrl, googleMapLinkUrl, type MapLang } from "@/lib/googleMap";
 
-const LANG_LABEL: Record<MapLang, string> = { en: "English", ko: "한국어" };
+const LANG_LABEL: Record<MapLang, string> = { en: "English", "zh-CN": "中文", ko: "한국어" };
 
 export function GoogleMapFrame({ query, label }: { query: string; label: string }) {
   const [lang, setLang] = useState<MapLang>("en");

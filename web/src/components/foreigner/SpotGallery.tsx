@@ -1,7 +1,7 @@
 "use client";
 
 // 외국인 여행자용 명소 20곳을 사진 카드로 보여 줍니다. 위의 칩으로 권역을 고릅니다.
-// 카드에는 기사님께 보여 줄 한글 이름을 크게, 영어 이름과 소리 나는 대로를 작게 둡니다.
+// 카드에는 기사님께 보여 줄 한글 이름을 크게, 영어 · 중국어 이름과 소리 나는 대로를 작게 둡니다.
 // 계산(거르기 · 개수 · 시간 표시)은 lib/foreignerSpots.ts, 불러오기는 hooks/useForeignerSpots.ts 에 있습니다.
 import { useState } from "react";
 import { BadgeCheck, Clock, CloudRain, Languages, Ticket } from "lucide-react";
@@ -40,7 +40,13 @@ function SpotPhotoCard({ spot }: { spot: ForeignerSpotDto }) {
       <div className="flex flex-1 flex-col gap-2 p-4 pt-2">
         <div>
           <h3 className="break-keep text-lg font-bold leading-snug">{spot.ko}</h3>
-          <p className="text-sm font-medium text-secondary">{spot.en}</p>
+          <p lang="en" className="text-sm font-medium text-secondary">{spot.en}</p>
+          {/* 번역이 아직 없는 줄(빈 문자열)은 줄을 그리지 않습니다 */}
+          {spot.zh && (
+            <p lang="zh-Hans" className="text-sm text-secondary">
+              {spot.zh}
+            </p>
+          )}
           <p className="text-xs text-muted">{spot.roman}</p>
         </div>
         <p className="line-clamp-2 break-keep text-sm text-muted">{spot.tip_ko}</p>

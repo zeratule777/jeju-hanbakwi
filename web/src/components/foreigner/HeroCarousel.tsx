@@ -43,7 +43,7 @@ export function HeroCarousel({ children }: { children: React.ReactNode }) {
         <div className="min-w-0" aria-live="polite">
           <p className="line-clamp-2 break-keep text-sm font-semibold leading-snug md:text-base">{slide.line}</p>
           <p className="truncate text-xs text-white/75">
-            {slide.ko} · {slide.en}
+            {slide.ko} · {slide.en} · <span lang="zh-Hans">{slide.zh}</span>
           </p>
         </div>
         <div className="flex shrink-0 items-center gap-2">

@@ -1,6 +1,6 @@
 "use client";
 
-// 한마디 카드 아래의 '듣기' 줄: 듣기/멈추기 · 천천히 · Google 번역에서 열기 + 음성 상태 안내.
+// 한마디 카드 아래의 '듣기' 줄: 듣기/멈추기 · 천천히 · Google 번역(영어 · 중국어)에서 열기 + 음성 상태 안내.
 // 소리 내는 일은 useSpeech 훅이 하고, 이 파일은 버튼만 그립니다.
 import { ExternalLink, Square, Volume2 } from "lucide-react";
 import { chip } from "@/components/ui";
@@ -56,6 +56,15 @@ export function SpeakControls({
           className={`inline-flex items-center gap-1 font-semibold text-secondary hover:underline ${large ? "text-base" : "text-xs"}`}
         >
           Google 번역에서 열기
+          <ExternalLink size={13} aria-hidden="true" />
+        </a>
+        <a
+          href={googleTranslateUrl(text, "ko", "zh-CN")}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`inline-flex items-center gap-1 font-semibold text-secondary hover:underline ${large ? "text-base" : "text-xs"}`}
+        >
+          중국어로 번역 (中文)
           <ExternalLink size={13} aria-hidden="true" />
         </a>
       </div>

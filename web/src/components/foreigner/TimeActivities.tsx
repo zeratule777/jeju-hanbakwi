@@ -82,6 +82,9 @@ export function TimeActivities() {
                     <p lang="en" className="text-sm text-muted">
                       {activity.en}
                     </p>
+                    <p lang="zh-Hans" className="text-sm text-muted">
+                      {activity.zh}
+                    </p>
                     <span className="mt-2 inline-flex rounded-pill bg-secondary/10 px-2.5 py-0.5 text-xs font-medium text-secondary">
                       {activity.zone}
                     </span>

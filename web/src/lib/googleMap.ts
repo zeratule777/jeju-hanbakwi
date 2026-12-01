@@ -4,8 +4,8 @@
 
 const BASE = "https://www.google.com/maps";
 
-/** 지도 글자 언어: 외국인용이라 기본은 영어, 기사님께 보여 줄 때는 한국어 */
-export type MapLang = "en" | "ko";
+/** 지도 글자 언어: 외국인용이라 기본은 영어, 중국어권 여행자는 중국어(간체), 기사님께 보여 줄 때는 한국어 */
+export type MapLang = "en" | "zh-CN" | "ko";
 
 /** iframe 에 넣을 지도 주소. query 는 장소 이름(한글 그대로 넣어도 됩니다). */
 export function googleMapEmbedUrl(query: string, lang: MapLang = "en", zoom = 14): string {

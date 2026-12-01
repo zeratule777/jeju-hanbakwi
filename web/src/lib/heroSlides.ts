@@ -5,6 +5,7 @@ export type HeroSlide = {
   src: string; // web/public 기준 주소
   ko: string;
   en: string;
+  zh: string; // 중국어(간체)
   line: string; // 사진 위에 얹는 한 줄
   credit: string; // 저작자 · 라이선스
   sourceUrl: string;
@@ -14,7 +15,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     src: "/hero/S019.jpg",
     ko: "동문재래시장",
-    en: "Dongmun Market",
+    en: "Dongmun Market", zh: "东门市场",
     line: "한글 간판이 가득한 시장에서도",
     credit: "thddbwnd · CC BY 3.0",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Jeju_dongmun_market_4.JPG",
@@ -22,7 +23,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     src: "/hero/S004.jpg",
     ko: "협재해수욕장",
-    en: "Hyeopjae Beach",
+    en: "Hyeopjae Beach", zh: "挟才海水浴场",
     line: "버스로 한참 가는 서쪽 바다까지",
     credit: "Lcarrion88 · CC BY-SA 4.0",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Hyeopjae_Beach_Scenery.jpg",
@@ -30,7 +31,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     src: "/hero/S001.jpg",
     ko: "성산일출봉",
-    en: "Sunrise Peak",
+    en: "Sunrise Peak", zh: "城山日出峰",
     line: "해 뜨는 동쪽 끝 봉우리까지",
     credit: "Korea.net / Korean Culture and Information Service · CC BY-SA 2.0",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_from_the_air.jpg",
@@ -38,7 +39,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     src: "/hero/S016.jpg",
     ko: "새별오름",
-    en: "Saebyeol Oreum",
+    en: "Saebyeol Oreum", zh: "晓星岳",
     line: "이름도 낯선 '오름' 길까지",
     credit: "Grapesurgeon · CC BY-SA 4.0",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Saebyeol_Oreum_03.jpg",

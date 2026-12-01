@@ -3,7 +3,7 @@
 // '기사님께 보여주기' 체험. 목적지나 한마디를 고르고 '크게 보기'를 누르면 화면 가득 한글이 뜹니다.
 // 목적지를 고르면 아래에 구글 지도가 함께 나와, 기사님과 위치를 눈으로도 맞출 수 있습니다.
 // '소리로 듣기'를 누르면 한국어로 읽어 주고(크롬은 구글 음성), 'Google 번역에서 열기'로 번역 화면도 엽니다.
-// 외국인은 읽지 못해도 휴대폰을 내밀기만 하면 되므로, 한글을 가장 크게 · 영어 뜻은 작게 둡니다.
+// 외국인은 읽지 못해도 휴대폰을 내밀기만 하면 되므로, 한글을 가장 크게 · 영어 · 중국어 뜻은 작게 둡니다.
 import { useEffect, useState } from "react";
 import { Maximize2, X } from "lucide-react";
 import { chip } from "@/components/ui";
@@ -75,7 +75,8 @@ export function ShowCardDemo() {
                 }`}
               >
                 <span className="font-semibold">{item.ko}</span>
-                <span className="ml-2 text-muted">{item.en}</span>
+                <span lang="en" className="ml-2 text-muted">{item.en}</span>
+                <span lang="zh-Hans" className="ml-2 text-muted">{item.zh}</span>
               </button>
             </li>
           ))}
@@ -126,7 +127,7 @@ export function ShowCardDemo() {
   );
 }
 
-/** 보여 줄 카드의 얼굴: 한글(가장 크게) → 소리 나는 대로 → 영어 뜻 */
+/** 보여 줄 카드의 얼굴: 한글(가장 크게) → 소리 나는 대로 → 영어 뜻 → 중국어 뜻 */
 function ShowFace({ item, withDriverLine, size }: { item: ShowItem; withDriverLine: boolean; size: "small" | "large" }) {
   const large = size === "large";
   return (
@@ -138,6 +139,9 @@ function ShowFace({ item, withDriverLine, size }: { item: ShowItem; withDriverLi
       <p className={`text-muted ${large ? "text-xl" : "text-sm"}`}>{item.roman}</p>
       <p lang="en" className={`font-medium ${large ? "text-2xl" : "text-base"}`}>
         {item.en}
+      </p>
+      <p lang="zh-Hans" className={`font-medium ${large ? "text-2xl" : "text-base"}`}>
+        {item.zh}
       </p>
     </div>
   );

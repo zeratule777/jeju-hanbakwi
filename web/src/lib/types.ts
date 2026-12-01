@@ -24,6 +24,7 @@ export type ForeignerSpotDto = {
   ko: string;
   roman: string;
   en: string;
+  zh: string; // 중국어(간체) 이름
   area: string; // 제주시 · 서귀포시 · 동부 · 서부
   kind: string;
   address: string;
@@ -31,6 +32,7 @@ export type ForeignerSpotDto = {
   lng: number | null;
   map_query: string;
   blurb_en: string;
+  blurb_zh: string; // 중국어(간체) 한 줄 소개
   tip_ko: string;
   free: boolean;
   indoor: boolean;
