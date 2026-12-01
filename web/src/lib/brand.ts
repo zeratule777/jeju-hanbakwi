@@ -29,3 +29,9 @@ export const FOREIGNER = {
   nextTitle: "제주 한 바퀴에 이렇게 담아요",
   backHome: "홈으로",
 };
+
+// 상단 메뉴·하단 탭에서 함께 쓰는 메뉴 목록
+export const NAV_ITEMS = [
+  { href: "/", label: "홈", icon: "home" },
+  { href: "/explore", label: "탐색", icon: "compass" },
+] as const;

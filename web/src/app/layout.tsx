@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import Link from "next/link";
 import "./globals.css";
+import { Header } from "@/components/Header";
 import { BRAND } from "@/lib/brand";
 
 export const metadata: Metadata = {
@@ -22,15 +22,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       {/* overflow-x-clip: 화면 폭 가득한 사진(w-screen)이 세로 스크롤바 폭만큼 옆으로 넘치지 않게 */}
       <body className="min-h-screen overflow-x-clip antialiased">
-        <header className="border-b border-line bg-surface">
-          <div className="mx-auto flex h-14 max-w-6xl items-center px-4">
-            {/* 다른 화면에서도 서비스 이름을 누르면 홈으로 돌아오게 합니다. */}
-            <Link href="/" className="text-lg font-extrabold text-primary">
-              {BRAND.name}
-            </Link>
-          </div>
-        </header>
-        <main className="mx-auto w-full max-w-6xl px-4 pb-12 pt-6">{children}</main>
+        <Header />
+        {/* 아래 pb-24 는 좁은 화면에서 하단 탭에 내용이 가리지 않게 하는 여백 */}
+        <main className="mx-auto w-full max-w-6xl px-4 pb-24 pt-6 md:pb-12">{children}</main>
       </body>
     </html>
   );
