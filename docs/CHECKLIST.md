@@ -92,7 +92,10 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | 빈 DB 에서 docker-compose 가 새 SQL 을 자동 실행 | ⏳ | 기존 데이터를 지우게 되어(`down -v`) 해 보지 않음. `config` 문법 검사만 통과 |
 | 웹 `/foreigner` 명소 사진 카드 20장이 `/foreigner-spots` 를 불러 씀 | ✅ | 넓은 화면 4열 · 폭 375 1열, 권역 칩(전체 20 · 제주시 5 · 서귀포시 5 · 동부 7 · 서부 3), 가로 넘침 없음 |
 | 서버를 끈 채 `/foreigner` 열기 | ✅ | 화면이 죽지 않고 내장 샘플 20장 + "서버에 연결하지 못해…" 안내. 콘솔에는 연결 거부 오류만 |
-| 배포(Vercel)에서 명소 카드 | ⏳ | 배포 환경에는 서버가 없어 내장 샘플로 나올 것으로 예상, 열어 보지 않음 |
+| 클라우드 DB — Vercel Storage 로 만든 Supabase(서울)에 `cloud_setup_one_statement.sql` 실행 | ✅ | spots 68 · foreigner_spots 20. 같은 SQL 을 빈 postgres:15 에 두 번 실행해 미리 확인 |
+| 서버 배포 `jeju-hanbakwi-api-xi.vercel.app` (Vercel, icn1) | ✅ | `/health` · `/foreigner-spots` 20 · 동부 7 · 실내 3 · 한 곳 · 404 · 422 · `/spots` 68, 웹 주소에 CORS 허용 |
+| 웹 배포 `jeju-hanbakwi-bay.vercel.app/foreigner` 가 배포 서버를 부름 | ✅ | 서버 응답 200, 샘플 안내 없이 카드 20장, 서부 칩 → 3곳. ⏳ 웹은 my-jeju 를 CLI 로 올린 것이라 `main` 에 푸시하면 덮어써질 수 있음 |
+| 구글 로그인(배포) | ⏳ | 이 단계(step-2)에는 로그인 화면이 없어 하지 않음 |
 
 ## 앱 화면 (Flutter)
 

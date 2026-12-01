@@ -18,7 +18,10 @@
 ## 1. DB — Supabase
 
 1. 새 프로젝트를 만듭니다. **지역은 Northeast Asia (Seoul)** 을 고릅니다.
-2. SQL Editor 에서 [`supabase/migrations/`](../supabase/migrations) 의 파일을 **번호 순서대로** 붙여 넣고 실행합니다 (001 → 002).
+2. SQL Editor 에서 [`supabase/migrations/`](../supabase/migrations) 의 파일을 **번호 순서대로** 붙여 넣고 실행합니다 (001 → 002 → 003).
+   - 한 번에 하려면 [`supabase/cloud_setup.sql`](../supabase/cloud_setup.sql) (테이블 + 관광지 68곳 + 외국인 명소 20곳)을 붙여 넣습니다.
+   - Vercel 의 Storage → Query 화면은 명령을 하나만 받으므로 [`supabase/cloud_setup_one_statement.sql`](../supabase/cloud_setup_one_statement.sql) 을 씁니다.
+   - Vercel 의 Storage 에서 Supabase 를 만들면 `SUPABASE_URL` · `SUPABASE_SERVICE_ROLE_KEY` 가 연결한 프로젝트 환경변수에 자동으로 들어갑니다.
 3. Project Settings 의 API 화면에서 세 값을 적어 둡니다.
 
 | 값 | 어디에 쓰나 | 공개해도 되나 |

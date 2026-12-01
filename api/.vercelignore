@@ -1,0 +1,8 @@
+# Vercel CLI 로 이 폴더를 올릴 때 빼는 것 — 비밀 값(.env)과 내 PC 전용 폴더
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+tests/

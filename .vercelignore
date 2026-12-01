@@ -1,0 +1,10 @@
+# Vercel CLI 로 저장소 루트에서 웹을 올릴 때 빼는 것 — 비밀 값과 무거운 폴더
+**/.env
+**/.env.*
+!**/.env.example
+**/env.json
+**/node_modules
+**/.next
+**/.venv
+**/__pycache__
+/app/
