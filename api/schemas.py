@@ -42,6 +42,8 @@ class ForeignerSpot(BaseModel):
     roman: str
     en: str
     zh: str = ""                          # 중국어(간체) 이름
+    ja: str = ""                          # 일본어 이름
+    zht: str = ""                         # 중국어(번체) 이름 — 대만 · 홍콩
     area: str
     kind: str
     address: str = ""
@@ -50,6 +52,8 @@ class ForeignerSpot(BaseModel):
     map_query: str = ""
     blurb_en: str = ""
     blurb_zh: str = ""                    # 중국어(간체) 한 줄 소개
+    blurb_ja: str = ""                    # 일본어 한 줄 소개
+    blurb_zht: str = ""                   # 중국어(번체) 한 줄 소개
     tip_ko: str = ""
     free: bool = False
     indoor: bool = False

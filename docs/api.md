@@ -63,6 +63,8 @@
   "roman": "Seongsan Ilchulbong",
   "en": "Seongsan Sunrise Peak",
   "zh": "城山日出峰",
+  "ja": "城山日出峰",
+  "zht": "城山日出峰",
   "area": "동부",
   "kind": "오름·산",
   "address": "서귀포시 성산읍 성산리",
@@ -71,6 +73,8 @@
   "map_query": "성산일출봉",
   "blurb_en": "A volcanic crater rising from the sea. About 30 minutes of stairs to the top.",
   "blurb_zh": "从海上升起的火山口，登顶要爬约30分钟的台阶。",
+  "blurb_ja": "海からそびえる火山の噴火口。頂上までは階段で約30分です。",
+  "blurb_zht": "從海上升起的火山口，登頂要爬約30分鐘的階梯。",
   "tip_ko": "해 뜨기 한 시간 전에 출발하세요. 정상까지 계단이 이어져요.",
   "free": false,
   "indoor": false,
@@ -82,8 +86,8 @@
 }
 ```
 
-- 이름 네 가지: `ko`(기사님께 보여 줄 한글) · `roman`(소리 나는 대로) · `en`(영어) · `zh`(중국어 간체).
-- 한 줄 소개: `blurb_en`(영어) · `blurb_zh`(중국어 간체). 번역이 아직 없으면 빈 문자열 `""` 입니다.
+- 이름 여섯 가지: `ko`(기사님께 보여 줄 한글) · `roman`(소리 나는 대로) · `en`(영어) · `zh`(중국어 간체) · `ja`(일본어) · `zht`(중국어 번체 — 대만 · 홍콩).
+- 한 줄 소개: `blurb_en` · `blurb_zh` · `blurb_ja` · `blurb_zht`. 웹의 언어별 화면이 이 중 하나를 고릅니다. 번역이 아직 없으면 빈 문자열 `""` 입니다.
 - `area`: 제주시 · 서귀포시 · 동부 · 서부 (`/meta` 의 `areas` 와 같음)
 - `kind`: 바다 · 오름·산 · 폭포 · 숲 · 시장 · 역사 · 문화 · 걷기
 - `image_url` 은 **웹(`web/public`)에 있는 사진의 경로**입니다. 웹은 그대로 쓰고, 앱은 웹 주소를 앞에 붙여 씁니다. 사진은 모두 CC0 · 퍼블릭 도메인입니다.

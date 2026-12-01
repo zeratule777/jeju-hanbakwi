@@ -43,7 +43,7 @@ class SupabaseRepo:
 
     # ---------- 외국인 여행자용 명소 (내 주제) ----------
     _FOREIGNER_COLUMNS = (
-        "id,slug,ko,roman,en,zh,area,kind,address,lat,lng,map_query,blurb_en,blurb_zh,tip_ko,"
+        "id,slug,ko,roman,en,zh,ja,zht,area,kind,address,lat,lng,map_query,blurb_en,blurb_zh,blurb_ja,blurb_zht,tip_ko,"
         "free,indoor,stay_minutes,english_sign,image_url,image_credit,image_source_url"
     )
 
