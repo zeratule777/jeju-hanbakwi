@@ -96,6 +96,7 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | 서버 배포 `jeju-hanbakwi-api-xi.vercel.app` (Vercel, icn1) | ✅ | `/health` · `/foreigner-spots` 20 · 동부 7 · 실내 3 · 한 곳 · 404 · 422 · `/spots` 68, 웹 주소에 CORS 허용 |
 | 웹 배포 `jeju-hanbakwi-bay.vercel.app/foreigner` 가 배포 서버를 부름 | ✅ | 서버 응답 200, 샘플 안내 없이 카드 20장, 서부 칩 → 3곳. ⏳ 웹은 my-jeju 를 CLI 로 올린 것이라 `main` 에 푸시하면 덮어써질 수 있음 |
 | 첫 화면(/) → `/foreigner` 임시 이동(307), 아래 버튼은 `/explore` 로 (2026-12-01) | ✅ | 로컬 307 · Location `/foreigner`, 배포 주소도 확인. 기존 홈 화면은 첫 화면에서 볼 수 없음(되돌리려면 `next.config.ts` 의 `redirects` 삭제) |
+| 중국어(간체) — `foreigner_spots` 에 `zh` · `blurb_zh` (004), 서버 응답에 포함 (2026-12-01) | ✅ | pytest 12건(새 2건: 중국어 값 · 번역 없는 줄은 빈 문자열), 로컬 DB 20곳 모두 번역, 로컬 서버 응답 확인. 업데이트 SQL 을 기존 DB 에 두 번 실행해도 20·68 그대로 |
 | 구글 로그인(배포) | ⏳ | 이 단계(step-2)에는 로그인 화면이 없어 하지 않음 |
 
 ## 앱 화면 (Flutter)

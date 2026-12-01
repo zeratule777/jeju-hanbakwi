@@ -41,6 +41,7 @@ class ForeignerSpot(BaseModel):
     ko: str
     roman: str
     en: str
+    zh: str = ""                          # 중국어(간체) 이름
     area: str
     kind: str
     address: str = ""
@@ -48,6 +49,7 @@ class ForeignerSpot(BaseModel):
     lng: float | None = None
     map_query: str = ""
     blurb_en: str = ""
+    blurb_zh: str = ""                    # 중국어(간체) 한 줄 소개
     tip_ko: str = ""
     free: bool = False
     indoor: bool = False
