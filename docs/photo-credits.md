@@ -66,3 +66,34 @@
 | `S065.jpg` | 성산일출축제 | Sukkim1996 | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Sunrise_with_Seongsan_Ilchulbong.jpg) |
 | `S066.jpg` | 서귀포유채꽃축제 | Joycekim77 | CC BY-SA 3.0 | [보기](https://commons.wikimedia.org/wiki/File:Canola_Flowers_Jeju_Island-_%EC%A0%9C%EC%A3%BC%EB%8F%84_%EC%9C%A0%EC%B1%84%EA%BD%83.jpg) |
 | `S067.jpg` | 제주레일바이크 | ProjectManhattan | CC BY-SA 3.0 | [보기](https://commons.wikimedia.org/wiki/File:Jeju_Rail_Bike.jpg) |
+
+## 외국인 명소 샘플 20곳 (`web/public/foreigner-spots/`)
+
+`web/src/lib/foreignerSpots.ts` 의 사진입니다. 위의 사진과 달리 **CC0 · 퍼블릭 도메인 사진만** 골랐습니다. 저작권 걱정 없이 쓸 수 있고 출처 표시 의무도 없지만, 고마움의 뜻으로 저작자를 적어 둡니다.
+
+- 위키미디어 공용에서 검색한 뒤, 라이선스가 CC0 이거나 퍼블릭 도메인인 사진만 남기고 눈으로 장소를 확인했습니다. 가로 960px 축소본입니다.
+- 해녀박물관은 박물관의 CC0 사진을 찾지 못해 **제주시의 해녀상 사진**을 대신 씁니다.
+- 데이터 내용(요금 · 머무는 시간 · 외국인 편의 표시)은 수업용 더미 값입니다. TourAPI 키가 생기면 한국관광공사 영문 관광정보 서비스(EngService2)로 바꿉니다.
+
+| 파일 | 관광지 | 저작자 | 라이선스 | 원본 |
+|---|---|---|---|---|
+| `seongsan.jpg` | 성산일출봉 | Bernard Gagnon | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_01.jpg) |
+| `hallasan.jpg` | 한라산 | 작자 미상 | Public domain | [보기](https://commons.wikimedia.org/wiki/File:Hallasan_2.jpg) |
+| `udo.jpg` | 우도 | Abasaa | Public domain | [보기](https://commons.wikimedia.org/wiki/File:Udo_Island_01.JPG) |
+| `hamdeok.jpg` | 함덕해수욕장 | Hong Da Hyeon | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Hamdeok_Beach.jpg) |
+| `cheonjiyeon.jpg` | 천지연폭포 | Abasaa | Public domain | [보기](https://commons.wikimedia.org/wiki/File:Cheonjiyeon_Waterfall.JPG) |
+| `jeongbang.jpg` | 정방폭포 | Abasaa | Public domain | [보기](https://commons.wikimedia.org/wiki/File:Jeongbang_Waterfall_01.JPG) |
+| `jusangjeolli.jpg` | 대포 주상절리대 | Bernard Gagnon | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Daepo_Jusangjeolli_Cliff_02.jpg) |
+| `sanbangsan.jpg` | 산방산 | Bernard Gagnon | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Sanbangsan_Mountain_01.jpg) |
+| `yongduam.jpg` | 용두암 | Jeong seolah | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Yongduam_in_jeju.jpg) |
+| `bijarim.jpg` | 비자림 | lumoplank | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Bijarim_Forest,_Jeju_-_Bijarim2495.jpg) |
+| `dongmun.jpg` | 동문재래시장 | Abasaa | Public domain | [보기](https://commons.wikimedia.org/wiki/File:Dongmun_Market_01.JPG) |
+| `stonepark.jpg` | 제주돌문화공원 | Bernard Gagnon | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Dol_Hareubangs_in_Jeju_Stone_Park_01.jpg) |
+| `cheonjeyeon.jpg` | 천제연폭포 | lumoplank | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Cheonjeyeon_Waterfall,_Jeju_-_Cheonjeyeon2548.jpg) |
+| `gwakji.jpg` | 곽지해수욕장 | Jeong seolah | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Gwakji_Beach_in_Jeju_Island,_2022.jpg) |
+| `samseonghyeol.jpg` | 삼성혈 | Abasaa | Public domain | [보기](https://commons.wikimedia.org/wiki/File:Samseonghyeol_01.JPG) |
+| `gwandeokjeong.jpg` | 관덕정 | Abasaa | Public domain | [보기](https://commons.wikimedia.org/wiki/File:Gwandeokjeong_01.JPG) |
+| `yongmeori.jpg` | 용머리해안 | Bernard Gagnon | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Yongmeori_Coast.jpg) |
+| `olle.jpg` | 제주올레 18코스 | Teddy0408 | Public domain | [보기](https://commons.wikimedia.org/wiki/File:Jeju_olle_road.JPG) |
+| `geomunoreum.jpg` | 거문오름 | 강동희 | Public domain | [보기](https://commons.wikimedia.org/wiki/File:Geomunoreum.jpg) |
+| `haenyeo.jpg` | 제주해녀박물관 (해녀상 사진) | Bernard Gagnon | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Statue_of_Haenyeo.jpg) |

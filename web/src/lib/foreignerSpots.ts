@@ -1,0 +1,222 @@
+// 외국인 여행자용 제주 명소 샘플 데이터 20곳.
+//
+// 왜 샘플인가: 주제에 맞는 공공데이터는 한국관광공사 '영문 관광정보 서비스(EngService2)'인데,
+// 아직 TOUR_API_KEY 가 없어 받아 오지 못했습니다. 그래서 그 응답 모양(영문 이름 · 주소 · 좌표 · 대표 사진)을
+// 본떠 직접 만들었습니다. 키가 생기면 api/ 서버가 EngService2 를 불러 같은 모양으로 돌려주게 바꿉니다.
+//
+// - 이름 · 권역 · 좌표는 실제 장소 기준의 대략값입니다(지도에서 찾을 때는 mapQuery 를 씁니다).
+// - 요금 · 머무는 시간 · 외국인 편의 표시는 수업용 '더미' 값입니다. 실제와 다를 수 있습니다.
+// - 사진은 모두 위키미디어 공용의 CC0 · 퍼블릭 도메인 사진입니다(저작권 걱정 없이 쓸 수 있음).
+//   의무는 아니지만 고마움의 뜻으로 저작자와 원본 주소를 함께 둡니다(docs/photo-credits.md).
+import type { ZoneId } from "./jejuZones";
+
+export type SpotKind = "바다" | "오름·산" | "폭포" | "숲" | "시장" | "역사" | "문화" | "걷기";
+
+export type SpotPhoto = {
+  src: string; // web/public 기준 주소
+  author: string;
+  license: "CC0" | "Public domain";
+  sourceUrl: string;
+};
+
+export type ForeignerSpot = {
+  id: string;
+  ko: string; // 한글 이름(기사님께 보여 줄 이름)
+  roman: string; // 소리 나는 대로
+  en: string; // 영어 이름
+  zone: ZoneId;
+  kind: SpotKind;
+  addressKo: string;
+  lat: number;
+  lng: number;
+  mapQuery: string;
+  blurbEn: string; // 외국인에게 보여 줄 한 줄 소개
+  tipKo: string; // 외국인 여행자에게 주는 한마디
+  // 아래는 수업용 더미 값
+  free: boolean; // 입장료 없음
+  indoor: boolean; // 비 오는 날에도 좋음
+  stayMinutes: number; // 둘러보는 데 드는 대략 시간
+  englishSign: boolean; // 영어 안내판이 있음
+  photo: SpotPhoto;
+};
+
+const WIKI = "https://commons.wikimedia.org/wiki/File:";
+
+export const FOREIGNER_SPOTS: ForeignerSpot[] = [
+  {
+    id: "seongsan", ko: "성산일출봉", roman: "Seongsan Ilchulbong", en: "Seongsan Sunrise Peak",
+    zone: "east", kind: "오름·산", addressKo: "서귀포시 성산읍 성산리", lat: 33.4581, lng: 126.9426, mapQuery: "성산일출봉",
+    blurbEn: "A volcanic crater rising from the sea. About 30 minutes of stairs to the top.",
+    tipKo: "해 뜨기 한 시간 전에 출발하세요. 정상까지 계단이 이어져요.",
+    free: false, indoor: false, stayMinutes: 90, englishSign: true,
+    photo: { src: "/foreigner-spots/seongsan.jpg", author: "Bernard Gagnon", license: "CC0", sourceUrl: `${WIKI}Seongsan_Ilchulbong_01.jpg` },
+  },
+  {
+    id: "hallasan", ko: "한라산", roman: "Hallasan", en: "Hallasan Mountain",
+    zone: "seogwipo", kind: "오름·산", addressKo: "제주시 · 서귀포시 경계", lat: 33.3617, lng: 126.5292, mapQuery: "한라산국립공원",
+    blurbEn: "South Korea's highest peak. Some trails need an online reservation.",
+    tipKo: "정상 코스는 미리 예약해야 해요. 겨울에는 아이젠을 챙기세요.",
+    free: true, indoor: false, stayMinutes: 480, englishSign: true,
+    photo: { src: "/foreigner-spots/hallasan.jpg", author: "작자 미상", license: "Public domain", sourceUrl: `${WIKI}Hallasan_2.jpg` },
+  },
+  {
+    id: "udo", ko: "우도", roman: "Udo", en: "Udo Island",
+    zone: "east", kind: "바다", addressKo: "제주시 우도면", lat: 33.5064, lng: 126.9536, mapQuery: "우도",
+    blurbEn: "A small island 15 minutes by ferry. Rent an e-bike and ride around the coast.",
+    tipKo: "성산항에서 배를 타요. 바람이 세면 배가 쉬는 날이 있어요.",
+    free: false, indoor: false, stayMinutes: 240, englishSign: false,
+    photo: { src: "/foreigner-spots/udo.jpg", author: "Abasaa", license: "Public domain", sourceUrl: `${WIKI}Udo_Island_01.JPG` },
+  },
+  {
+    id: "hamdeok", ko: "함덕해수욕장", roman: "Hamdeok Haesuyokjang", en: "Hamdeok Beach",
+    zone: "east", kind: "바다", addressKo: "제주시 조천읍 함덕리", lat: 33.5432, lng: 126.6697, mapQuery: "함덕해수욕장",
+    blurbEn: "Shallow emerald water close to Jeju City. Easy to reach by bus.",
+    tipKo: "공항에서 버스로 40분쯤이에요. 해변 옆 서우봉에 오르면 바다가 한눈에 보여요.",
+    free: true, indoor: false, stayMinutes: 90, englishSign: false,
+    photo: { src: "/foreigner-spots/hamdeok.jpg", author: "Hong Da Hyeon", license: "CC0", sourceUrl: `${WIKI}Hamdeok_Beach.jpg` },
+  },
+  {
+    id: "cheonjiyeon", ko: "천지연폭포", roman: "Cheonjiyeon Pokpo", en: "Cheonjiyeon Waterfall",
+    zone: "seogwipo", kind: "폭포", addressKo: "서귀포시 천지동", lat: 33.2470, lng: 126.5544, mapQuery: "천지연폭포",
+    blurbEn: "A flat, easy walk to a waterfall. Lit up in the evening.",
+    tipKo: "주차장에서 평평한 길로 걸어갈 수 있어요. 저녁에는 불이 켜져요.",
+    free: false, indoor: false, stayMinutes: 40, englishSign: true,
+    photo: { src: "/foreigner-spots/cheonjiyeon.jpg", author: "Abasaa", license: "Public domain", sourceUrl: `${WIKI}Cheonjiyeon_Waterfall.JPG` },
+  },
+  {
+    id: "jeongbang", ko: "정방폭포", roman: "Jeongbang Pokpo", en: "Jeongbang Waterfall",
+    zone: "seogwipo", kind: "폭포", addressKo: "서귀포시 동홍동", lat: 33.2448, lng: 126.5715, mapQuery: "정방폭포",
+    blurbEn: "A waterfall that drops straight into the sea.",
+    tipKo: "바다로 바로 떨어지는 폭포예요. 바위가 미끄러우니 운동화를 신으세요.",
+    free: false, indoor: false, stayMinutes: 30, englishSign: true,
+    photo: { src: "/foreigner-spots/jeongbang.jpg", author: "Abasaa", license: "Public domain", sourceUrl: `${WIKI}Jeongbang_Waterfall_01.JPG` },
+  },
+  {
+    id: "jusangjeolli", ko: "대포 주상절리대", roman: "Daepo Jusangjeolli", en: "Jusangjeolli Cliff",
+    zone: "seogwipo", kind: "바다", addressKo: "서귀포시 중문동", lat: 33.2379, lng: 126.4254, mapQuery: "대포주상절리",
+    blurbEn: "Hexagonal lava columns along the coast, like giant stone pencils.",
+    tipKo: "중문 관광단지 바로 옆이에요. 파도가 센 날 더 멋있어요.",
+    free: false, indoor: false, stayMinutes: 30, englishSign: true,
+    photo: { src: "/foreigner-spots/jusangjeolli.jpg", author: "Bernard Gagnon", license: "CC0", sourceUrl: `${WIKI}Daepo_Jusangjeolli_Cliff_02.jpg` },
+  },
+  {
+    id: "sanbangsan", ko: "산방산", roman: "Sanbangsan", en: "Sanbangsan Mountain",
+    zone: "west", kind: "오름·산", addressKo: "서귀포시 안덕면 사계리", lat: 33.2384, lng: 126.3133, mapQuery: "산방산",
+    blurbEn: "A bell-shaped mountain with a small cave temple halfway up.",
+    tipKo: "용머리해안과 붙어 있어 함께 돌기 좋아요. 봄에는 유채꽃이 피어요.",
+    free: false, indoor: false, stayMinutes: 60, englishSign: false,
+    photo: { src: "/foreigner-spots/sanbangsan.jpg", author: "Bernard Gagnon", license: "CC0", sourceUrl: `${WIKI}Sanbangsan_Mountain_01.jpg` },
+  },
+  {
+    id: "yongduam", ko: "용두암", roman: "Yongduam", en: "Dragon Head Rock",
+    zone: "jeju", kind: "바다", addressKo: "제주시 용담이동", lat: 33.5162, lng: 126.5120, mapQuery: "용두암",
+    blurbEn: "A lava rock shaped like a dragon's head, 10 minutes from the airport.",
+    tipKo: "공항에서 가까워 첫날이나 마지막 날 잠깐 들르기 좋아요.",
+    free: true, indoor: false, stayMinutes: 20, englishSign: true,
+    photo: { src: "/foreigner-spots/yongduam.jpg", author: "Jeong seolah", license: "CC0", sourceUrl: `${WIKI}Yongduam_in_jeju.jpg` },
+  },
+  {
+    id: "bijarim", ko: "비자림", roman: "Bijarim", en: "Bijarim Nutmeg Forest",
+    zone: "east", kind: "숲", addressKo: "제주시 구좌읍 평대리", lat: 33.4908, lng: 126.8104, mapQuery: "비자림",
+    blurbEn: "A quiet forest of old nutmeg trees with a soft red-gravel path.",
+    tipKo: "그늘이 많아 한여름에도 걷기 좋아요. 한 바퀴 한 시간쯤 걸려요.",
+    free: false, indoor: false, stayMinutes: 60, englishSign: false,
+    photo: { src: "/foreigner-spots/bijarim.jpg", author: "lumoplank", license: "CC0", sourceUrl: `${WIKI}Bijarim_Forest,_Jeju_-_Bijarim2495.jpg` },
+  },
+  {
+    id: "dongmun", ko: "동문재래시장", roman: "Dongmun Jaerae Sijang", en: "Dongmun Traditional Market",
+    zone: "jeju", kind: "시장", addressKo: "제주시 이도1동", lat: 33.5124, lng: 126.5281, mapQuery: "제주 동문재래시장",
+    blurbEn: "Tangerines, street food and a night market under one roof.",
+    tipKo: "감귤과 먹거리가 가득해요. 손으로 가리켜 주문해도 괜찮아요.",
+    free: true, indoor: true, stayMinutes: 60, englishSign: false,
+    photo: { src: "/foreigner-spots/dongmun.jpg", author: "Abasaa", license: "Public domain", sourceUrl: `${WIKI}Dongmun_Market_01.JPG` },
+  },
+  {
+    id: "stonepark", ko: "제주돌문화공원", roman: "Jeju Dolmunhwa Gongwon", en: "Jeju Stone Park",
+    zone: "east", kind: "문화", addressKo: "제주시 조천읍 교래리", lat: 33.4446, lng: 126.6612, mapQuery: "제주돌문화공원",
+    blurbEn: "Hundreds of 'dol hareubang' stone grandfathers and the island's creation myth.",
+    tipKo: "돌하르방이 가득한 넓은 공원이에요. 전시관은 실내라 비 오는 날도 좋아요.",
+    free: false, indoor: true, stayMinutes: 90, englishSign: true,
+    photo: { src: "/foreigner-spots/stonepark.jpg", author: "Bernard Gagnon", license: "CC0", sourceUrl: `${WIKI}Dol_Hareubangs_in_Jeju_Stone_Park_01.jpg` },
+  },
+  {
+    id: "cheonjeyeon", ko: "천제연폭포", roman: "Cheonjeyeon Pokpo", en: "Cheonjeyeon Waterfall",
+    zone: "seogwipo", kind: "폭포", addressKo: "서귀포시 중문동", lat: 33.2524, lng: 126.4185, mapQuery: "천제연폭포",
+    blurbEn: "Three-tier waterfalls and an arched bridge in the Jungmun resort area.",
+    tipKo: "폭포가 세 단으로 이어져요. 계단이 많으니 편한 신발을 신으세요.",
+    free: false, indoor: false, stayMinutes: 50, englishSign: true,
+    photo: { src: "/foreigner-spots/cheonjeyeon.jpg", author: "lumoplank", license: "CC0", sourceUrl: `${WIKI}Cheonjeyeon_Waterfall,_Jeju_-_Cheonjeyeon2548.jpg` },
+  },
+  {
+    id: "gwakji", ko: "곽지해수욕장", roman: "Gwakji Haesuyokjang", en: "Gwakji Beach",
+    zone: "west", kind: "바다", addressKo: "제주시 애월읍 곽지리", lat: 33.4505, lng: 126.3050, mapQuery: "곽지해수욕장",
+    blurbEn: "A wide white-sand beach on the west coast, famous for sunsets.",
+    tipKo: "해 질 녘에 가면 노을이 예뻐요. 근처에 카페가 많아요.",
+    free: true, indoor: false, stayMinutes: 60, englishSign: false,
+    photo: { src: "/foreigner-spots/gwakji.jpg", author: "Jeong seolah", license: "CC0", sourceUrl: `${WIKI}Gwakji_Beach_in_Jeju_Island,_2022.jpg` },
+  },
+  {
+    id: "samseonghyeol", ko: "삼성혈", roman: "Samseonghyeol", en: "Samseonghyeol Shrine",
+    zone: "jeju", kind: "역사", addressKo: "제주시 이도1동", lat: 33.5045, lng: 126.5299, mapQuery: "삼성혈",
+    blurbEn: "Three holes where, legend says, the first people of Jeju came from the ground.",
+    tipKo: "제주 탄생 신화가 깃든 곳이에요. 영어 안내 영상이 있어요.",
+    free: false, indoor: false, stayMinutes: 40, englishSign: true,
+    photo: { src: "/foreigner-spots/samseonghyeol.jpg", author: "Abasaa", license: "Public domain", sourceUrl: `${WIKI}Samseonghyeol_01.JPG` },
+  },
+  {
+    id: "gwandeokjeong", ko: "관덕정", roman: "Gwandeokjeong", en: "Gwandeokjeong Pavilion",
+    zone: "jeju", kind: "역사", addressKo: "제주시 삼도2동", lat: 33.5131, lng: 126.5217, mapQuery: "관덕정",
+    blurbEn: "A 15th-century pavilion next to the old Jeju government office.",
+    tipKo: "제주목 관아와 붙어 있어요. 동문시장에서 걸어서 15분이에요.",
+    free: true, indoor: false, stayMinutes: 30, englishSign: true,
+    photo: { src: "/foreigner-spots/gwandeokjeong.jpg", author: "Abasaa", license: "Public domain", sourceUrl: `${WIKI}Gwandeokjeong_01.JPG` },
+  },
+  {
+    id: "yongmeori", ko: "용머리해안", roman: "Yongmeori Haean", en: "Yongmeori Coast",
+    zone: "west", kind: "바다", addressKo: "서귀포시 안덕면 사계리", lat: 33.2316, lng: 126.3147, mapQuery: "용머리해안",
+    blurbEn: "Layered sandstone cliffs you can walk beside at low tide.",
+    tipKo: "물때와 파도에 따라 문을 닫는 날이 있어요. 가기 전에 꼭 확인하세요.",
+    free: false, indoor: false, stayMinutes: 50, englishSign: false,
+    photo: { src: "/foreigner-spots/yongmeori.jpg", author: "Bernard Gagnon", license: "CC0", sourceUrl: `${WIKI}Yongmeori_Coast.jpg` },
+  },
+  {
+    id: "olle18", ko: "제주올레 18코스", roman: "Jeju Olle 18 Koseu", en: "Jeju Olle Trail Route 18",
+    zone: "jeju", kind: "걷기", addressKo: "제주시 원도심 ~ 조천", lat: 33.5155, lng: 126.5390, mapQuery: "제주올레 18코스",
+    blurbEn: "A coastal walking trail. Follow the blue and orange ribbons.",
+    tipKo: "파랑·주황 리본만 따라가면 길을 잃지 않아요. 일부 구간만 걸어도 좋아요.",
+    free: true, indoor: false, stayMinutes: 180, englishSign: true,
+    photo: { src: "/foreigner-spots/olle.jpg", author: "Teddy0408", license: "Public domain", sourceUrl: `${WIKI}Jeju_olle_road.JPG` },
+  },
+  {
+    id: "geomunoreum", ko: "거문오름", roman: "Geomun Oreum", en: "Geomunoreum Volcanic Cone",
+    zone: "east", kind: "오름·산", addressKo: "제주시 조천읍 선흘리", lat: 33.4547, lng: 126.7192, mapQuery: "거문오름",
+    blurbEn: "A UNESCO volcanic cone visited on guided walks only.",
+    tipKo: "하루 입장 인원이 정해져 있어 미리 예약해야 해요. 안내원과 함께 걸어요.",
+    free: false, indoor: false, stayMinutes: 150, englishSign: false,
+    photo: { src: "/foreigner-spots/geomunoreum.jpg", author: "강동희", license: "Public domain", sourceUrl: `${WIKI}Geomunoreum.jpg` },
+  },
+  {
+    id: "haenyeo", ko: "제주해녀박물관", roman: "Jeju Haenyeo Bangmulgwan", en: "Jeju Haenyeo Museum",
+    zone: "east", kind: "문화", addressKo: "제주시 구좌읍 하도리", lat: 33.5229, lng: 126.8622, mapQuery: "제주해녀박물관",
+    blurbEn: "The story of Jeju's women free-divers, a UNESCO intangible heritage.",
+    tipKo: "숨을 참고 바다에 들어가는 해녀 이야기를 볼 수 있어요. 실내 전시예요.",
+    free: false, indoor: true, stayMinutes: 60, englishSign: true,
+    // 박물관 사진이 아니라 제주시에 있는 해녀상 사진입니다(박물관의 CC0 사진을 찾지 못해 대신 씀).
+    photo: { src: "/foreigner-spots/haenyeo.jpg", author: "Bernard Gagnon", license: "CC0", sourceUrl: `${WIKI}Statue_of_Haenyeo.jpg` },
+  },
+];
+
+/** 권역별로 고르기. 권역 그림(ZoneMap)에서 구역을 눌렀을 때 쓰려고 둡니다. */
+export function spotsInZone(spots: ForeignerSpot[], zone: ZoneId): ForeignerSpot[] {
+  return spots.filter((spot) => spot.zone === zone);
+}
+
+/** 비 오는 날 갈 곳(실내)만. */
+export function rainyDaySpots(spots: ForeignerSpot[]): ForeignerSpot[] {
+  return spots.filter((spot) => spot.indoor);
+}
+
+/** 사진 아래에 붙일 출처 한 줄. 예: "Bernard Gagnon · CC0" */
+export function photoCredit(photo: SpotPhoto): string {
+  return `${photo.author} · ${photo.license}`;
+}
