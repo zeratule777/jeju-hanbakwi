@@ -1,14 +1,21 @@
 "use client";
 
 // 넓은 화면: 위쪽 메뉴 / 768px 미만: 아래쪽 탭 2개
+// 언어별 여행자 화면(/foreigner/en · zh · ja)에서는 서비스 이름과 메뉴를 그 언어로 바꿉니다.
+//   메뉴: 그 언어 화면의 처음(홈) · 언어 고르기(/ 의 언어 카드). 한국어 전용인 '탐색'은 빼 둡니다.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Compass, Home, type LucideIcon } from "lucide-react";
+import { Compass, Home, Languages, type LucideIcon } from "lucide-react";
 import { BRAND, NAV_ITEMS } from "@/lib/brand";
+import { LANG_META, langFromPath } from "@/lib/i18n/lang";
+import { messagesFor } from "@/lib/i18n/messages";
 
-const ICONS: Record<(typeof NAV_ITEMS)[number]["icon"], LucideIcon> = {
+type NavItem = { href: string; label: string; icon: "home" | "compass" | "languages" };
+
+const ICONS: Record<NavItem["icon"], LucideIcon> = {
   home: Home,
   compass: Compass,
+  languages: Languages,
 };
 
 // 지금 주소가 메뉴의 href 에 해당하는지("/" 는 정확히 같을 때만)
@@ -18,17 +25,30 @@ function isActive(pathname: string, href: string) {
 
 export function Header() {
   const pathname = usePathname();
+  const lang = langFromPath(pathname);
+  const t = lang ? messagesFor(lang).header : null;
+
+  const brandHref = lang ? LANG_META[lang].path : "/";
+  const brandName = t ? t.brand : BRAND.name;
+  const items: readonly NavItem[] =
+    lang && t
+      ? [
+          { href: LANG_META[lang].path, label: t.home, icon: "home" },
+          { href: "/", label: t.languages, icon: "languages" },
+        ]
+      : NAV_ITEMS;
+  const htmlLang = lang ? LANG_META[lang].htmlLang : undefined; // 한국어 화면은 <html lang="ko"> 그대로
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-line bg-surface/90 backdrop-blur">
+      <header lang={htmlLang} className="sticky top-0 z-40 border-b border-line bg-surface/90 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
-          <Link href="/" className="text-lg font-extrabold text-primary">
-            {BRAND.name}
+          <Link href={brandHref} className="text-lg font-extrabold text-primary">
+            {brandName}
           </Link>
           {/* 넓은 화면에서만 보이는 상단 메뉴 */}
-          <nav aria-label="주요 메뉴" className="hidden gap-1 md:flex">
-            {NAV_ITEMS.map((item) => {
+          <nav aria-label={t ? t.mainMenu : "주요 메뉴"} className="hidden gap-1 md:flex">
+            {items.map((item) => {
               const active = isActive(pathname, item.href);
               return (
                 <Link
@@ -49,10 +69,11 @@ export function Header() {
 
       {/* 좁은 화면에서만 보이는 하단 탭 */}
       <nav
-        aria-label="하단 메뉴"
+        lang={htmlLang}
+        aria-label={t ? t.bottomMenu : "하단 메뉴"}
         className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 border-t border-line bg-surface md:hidden"
       >
-        {NAV_ITEMS.map((item) => {
+        {items.map((item) => {
           const Icon = ICONS[item.icon];
           const active = isActive(pathname, item.href);
           return (

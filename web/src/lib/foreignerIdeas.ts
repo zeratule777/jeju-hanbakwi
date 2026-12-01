@@ -26,7 +26,7 @@ export type Idea = {
   how: string[];
 };
 
-export type ShowItem = { ko: string; roman: string; en: string; zh: string }; // zh: 중국어(간체)
+export type ShowItem = { ko: string; roman: string; en: string; zh: string; ja: string; zht: string }; // zh: 중국어(간체), ja: 일본어, zht: 중국어(번체)
 
 export const PAINS: Pain[] = [
   {
@@ -126,11 +126,11 @@ export type ShowPlace = ShowItem & { mapQuery: string };
 
 /** 기사님께 보여 줄 목적지 예시 */
 export const SHOW_PLACES: ShowPlace[] = [
-  { ko: "제주국제공항", roman: "Jeju Gukje Gonghang", en: "Jeju International Airport", zh: "济州国际机场", mapQuery: "제주국제공항" },
-  { ko: "성산일출봉", roman: "Seongsan Ilchulbong", en: "Sunrise Peak", zh: "城山日出峰", mapQuery: "성산일출봉" },
-  { ko: "협재해수욕장", roman: "Hyeopjae Haesuyokjang", en: "Hyeopjae Beach", zh: "挟才海水浴场", mapQuery: "협재해수욕장" },
-  { ko: "동문재래시장", roman: "Dongmun Jaerae Sijang", en: "Dongmun Traditional Market", zh: "东门传统市场", mapQuery: "제주 동문재래시장" },
-  { ko: "천지연폭포", roman: "Cheonjiyeon Pokpo", en: "Cheonjiyeon Waterfall", zh: "天地渊瀑布", mapQuery: "천지연폭포" },
+  { ko: "제주국제공항", roman: "Jeju Gukje Gonghang", en: "Jeju International Airport", zh: "济州国际机场", ja: "済州国際空港", zht: "濟州國際機場", mapQuery: "제주국제공항" },
+  { ko: "성산일출봉", roman: "Seongsan Ilchulbong", en: "Sunrise Peak", zh: "城山日出峰", ja: "城山日出峰", zht: "城山日出峰", mapQuery: "성산일출봉" },
+  { ko: "협재해수욕장", roman: "Hyeopjae Haesuyokjang", en: "Hyeopjae Beach", zh: "挟才海水浴场", ja: "挟才海水浴場", zht: "挾才海水浴場", mapQuery: "협재해수욕장" },
+  { ko: "동문재래시장", roman: "Dongmun Jaerae Sijang", en: "Dongmun Traditional Market", zh: "东门传统市场", ja: "東門在来市場", zht: "東門傳統市場", mapQuery: "제주 동문재래시장" },
+  { ko: "천지연폭포", roman: "Cheonjiyeon Pokpo", en: "Cheonjiyeon Waterfall", zh: "天地渊瀑布", ja: "天地淵瀑布", zht: "天地淵瀑布", mapQuery: "천지연폭포" },
 ];
 
 /** 낮(day) · 밤(night) */
@@ -146,6 +146,8 @@ export type TimeActivity = {
   ko: string;
   en: string;
   zh: string; // 중국어(간체)
+  ja: string; // 일본어
+  zht: string; // 중국어(번체)
   zone: string;
   mapQuery: string;
   tip: string; // 외국인 여행자에게 주는 한마디
@@ -155,47 +157,47 @@ export type TimeActivity = {
 export const TIME_ACTIVITIES: TimeActivity[] = [
   {
     id: "sunrise", period: "day", order: 1, slot: "이른 아침", hours: "해 뜰 무렵",
-    ko: "성산일출봉 해돋이", en: "Sunrise at Seongsan Ilchulbong", zh: "城山日出峰看日出", zone: "동부", mapQuery: "성산일출봉",
+    ko: "성산일출봉 해돋이", en: "Sunrise at Seongsan Ilchulbong", zh: "城山日出峰看日出", ja: "城山日出峰で日の出", zht: "城山日出峰看日出", zone: "동부", mapQuery: "성산일출봉",
     tip: "해 뜨기 한 시간 전에 출발하세요. 정상까지 계단이 이어져요.",
   },
   {
     id: "udo", period: "day", order: 2, slot: "오전", hours: "9시 ~ 12시",
-    ko: "우도 자전거 한 바퀴", en: "Cycling around Udo Island", zh: "骑自行车环游牛岛", zone: "동부", mapQuery: "우도",
+    ko: "우도 자전거 한 바퀴", en: "Cycling around Udo Island", zh: "骑自行车环游牛岛", ja: "牛島を自転車で一周", zht: "騎腳踏車環遊牛島", zone: "동부", mapQuery: "우도",
     tip: "성산항에서 배를 타요. 바람이 세면 배가 쉬는 날이 있어요.",
   },
   {
     id: "market-lunch", period: "day", order: 3, slot: "점심", hours: "12시 ~ 14시",
-    ko: "동문재래시장 먹거리", en: "Street food at Dongmun Market", zh: "东门市场小吃", zone: "제주시", mapQuery: "제주 동문재래시장",
+    ko: "동문재래시장 먹거리", en: "Street food at Dongmun Market", zh: "东门市场小吃", ja: "東門市場の屋台グルメ", zht: "東門市場小吃", zone: "제주시", mapQuery: "제주 동문재래시장",
     tip: "말이 안 통하면 손가락으로 가리키고 '이거 주세요'면 충분해요.",
   },
   {
     id: "hyeopjae", period: "day", order: 4, slot: "오후", hours: "14시 ~ 17시",
-    ko: "협재해수욕장 바닷가 산책", en: "Beach walk at Hyeopjae", zh: "挟才海边散步", zone: "서부", mapQuery: "협재해수욕장",
+    ko: "협재해수욕장 바닷가 산책", en: "Beach walk at Hyeopjae", zh: "挟才海边散步", ja: "挟才の海辺を散歩", zht: "挾才海邊散步", zone: "서부", mapQuery: "협재해수욕장",
     tip: "얕은 바다 건너로 비양도 섬이 보여요. 물때에 따라 풍경이 달라요.",
   },
   {
     id: "saebyeol", period: "day", order: 5, slot: "해 질 녘", hours: "해 질 무렵",
-    ko: "새별오름 노을", en: "Sunset at Saebyeol Oreum", zh: "晓星岳看日落", zone: "서부", mapQuery: "새별오름",
+    ko: "새별오름 노을", en: "Sunset at Saebyeol Oreum", zh: "晓星岳看日落", ja: "セビョルオルムの夕日", zht: "曉星岳看夕陽", zone: "서부", mapQuery: "새별오름",
     tip: "'오름'은 작은 화산 언덕이에요. 내려올 때 어두워지니 불빛을 챙기세요.",
   },
   {
     id: "black-pork", period: "night", order: 1, slot: "저녁", hours: "18시 ~ 20시",
-    ko: "흑돼지 거리에서 저녁", en: "Black pork BBQ street", zh: "黑猪肉烧烤一条街", zone: "제주시", mapQuery: "Black Pork Street Jeju", // 한글 '흑돼지거리'로는 구글 지도가 위치를 찾지 못해 영어 이름을 씁니다
+    ko: "흑돼지 거리에서 저녁", en: "Black pork BBQ street", zh: "黑猪肉烧烤一条街", ja: "黒豚焼肉通りで夕食", zht: "黑豬肉燒烤一條街", zone: "제주시", mapQuery: "Black Pork Street Jeju", // 한글 '흑돼지거리'로는 구글 지도가 위치를 찾지 못해 영어 이름을 씁니다
     tip: "돼지고기를 못 먹으면 갈치조림·고등어구이를 찾아보세요.",
   },
   {
     id: "night-market", period: "night", order: 2, slot: "밤", hours: "19시 ~ 22시",
-    ko: "동문시장 야시장", en: "Dongmun Night Market", zh: "东门夜市", zone: "제주시", mapQuery: "동문야시장",
+    ko: "동문시장 야시장", en: "Dongmun Night Market", zh: "东门夜市", ja: "東門夜市", zht: "東門夜市", zone: "제주시", mapQuery: "동문야시장",
     tip: "카드가 되는지 먼저 물어보세요: '카드 돼요?'",
   },
   {
     id: "saeyeon", period: "night", order: 3, slot: "밤", hours: "해 진 뒤",
-    ko: "새연교 야경 산책", en: "Night walk on Saeyeongyo Bridge", zh: "新缘桥夜景散步", zone: "서귀포시", mapQuery: "새연교",
+    ko: "새연교 야경 산책", en: "Night walk on Saeyeongyo Bridge", zh: "新缘桥夜景散步", ja: "セヨン橋の夜景散歩", zht: "新緣橋夜景散步", zone: "서귀포시", mapQuery: "새연교",
     tip: "다리에 불이 켜지면 서귀포 바다와 섬이 함께 보여요.",
   },
   {
     id: "stars", period: "night", order: 4, slot: "늦은 밤", hours: "21시 무렵",
-    ko: "별빛누리공원 별 보기", en: "Stargazing at Byeolbitnuri Park", zh: "星光公园看星星", zone: "제주시", mapQuery: "제주별빛누리공원",
+    ko: "별빛누리공원 별 보기", en: "Stargazing at Byeolbitnuri Park", zh: "星光公园看星星", ja: "星光ヌリ公園で星空観察", zht: "星光公園看星星", zone: "제주시", mapQuery: "제주별빛누리공원",
     tip: "운영 시간과 쉬는 날이 바뀔 수 있어요. 가기 전에 확인하세요.",
   },
 ];
@@ -207,15 +209,15 @@ export function activitiesFor(activities: TimeActivity[], period: DayPeriod): Ti
 
 /** 상황별 한마디 예시 */
 export const SHOW_PHRASES: ShowItem[] = [
-  { ko: "이 버스 여기 가요?", roman: "I beoseu yeogi gayo?", en: "Does this bus go here?", zh: "这辆公交车去这里吗？" },
-  { ko: "돼지고기 빼 주세요.", roman: "Dwaejigogi ppae juseyo.", en: "No pork, please.", zh: "请不要放猪肉。" },
-  { ko: "카드 돼요?", roman: "Kadeu dwaeyo?", en: "Can I pay by card?", zh: "可以刷卡吗？" },
-  { ko: "화장실 어디예요?", roman: "Hwajangsil eodiyeyo?", en: "Where is the restroom?", zh: "洗手间在哪里？" },
-  { ko: "도와주세요.", roman: "Dowa juseyo.", en: "Please help me.", zh: "请帮帮我。" },
+  { ko: "이 버스 여기 가요?", roman: "I beoseu yeogi gayo?", en: "Does this bus go here?", zh: "这辆公交车去这里吗？", ja: "このバスはここに行きますか？", zht: "這班公車有到這裡嗎？" },
+  { ko: "돼지고기 빼 주세요.", roman: "Dwaejigogi ppae juseyo.", en: "No pork, please.", zh: "请不要放猪肉。", ja: "豚肉を抜いてください。", zht: "請不要加豬肉。" },
+  { ko: "카드 돼요?", roman: "Kadeu dwaeyo?", en: "Can I pay by card?", zh: "可以刷卡吗？", ja: "カードは使えますか？", zht: "可以刷卡嗎？" },
+  { ko: "화장실 어디예요?", roman: "Hwajangsil eodiyeyo?", en: "Where is the restroom?", zh: "洗手间在哪里？", ja: "トイレはどこですか？", zht: "洗手間在哪裡？" },
+  { ko: "도와주세요.", roman: "Dowa juseyo.", en: "Please help me.", zh: "请帮帮我。", ja: "助けてください。", zht: "請幫幫我。" },
 ];
 
 /** 기사님께 목적지를 보여 줄 때 함께 띄우는 한마디 */
-export const DRIVER_LINE: ShowItem = { ko: "기사님, 여기로 가 주세요.", roman: "Gisanim, yeogiro ga juseyo.", en: "Please take me here.", zh: "师傅，请带我去这里。" };
+export const DRIVER_LINE: ShowItem = { ko: "기사님, 여기로 가 주세요.", roman: "Gisanim, yeogiro ga juseyo.", en: "Please take me here.", zh: "师傅，请带我去这里。", ja: "運転手さん、ここまでお願いします。", zht: "司機先生，請載我到這裡。" };
 
 /** 이 아이디어를 서비스에 담는 순서 */
 export const NEXT_STEPS = [

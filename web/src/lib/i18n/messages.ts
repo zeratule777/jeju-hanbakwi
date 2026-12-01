@@ -1,0 +1,108 @@
+// 외국인 여행자 화면의 문구 모양과, 언어로 문구를 고르는 함수.
+// 문구는 언어마다 한 파일(ko · en · zh · zht · ja)에 있고, 모두 이 모양(ForeignerMessages)을 따릅니다.
+// '개선 아이디어' · '다음 단계'는 만드는 사람에게 하는 말이라 한국어 홈(/)에만 두고 번역하지 않습니다.
+// 빠진 문구가 있으면 타입 검사와 테스트(i18n.test.ts)가 알려 줍니다.
+import type { DayPeriod } from "../foreignerIdeas";
+import type { AreaFilter, SpotKind } from "../foreignerSpots";
+import type { MapLang } from "../googleMap";
+import type { ZoneId } from "../jejuZones";
+import { EN } from "./en";
+import { JA } from "./ja";
+import { KO } from "./ko";
+import type { PageLang } from "./lang";
+import { ZH } from "./zh";
+import { ZHT } from "./zht";
+
+export type ActivityText = { slot: string; hours: string; tip: string };
+
+export type ForeignerMessages = {
+  // 맨 위 머리글 · 좁은 화면의 하단 탭 (언어별 화면에서만 씀. 한국어 화면은 원래 메뉴 그대로)
+  header: { brand: string; home: string; languages: string; mainMenu: string; bottomMenu: string };
+  page: {
+    metaTitle: string;
+    kicker: string;
+    title: string;
+    lead: string;
+    jumpLabel: string; // '바로 가기' 칩 묶음 이름(화면 읽기 프로그램용)
+    langSwitchLabel: string;
+    demoTitle: string;
+    demoLead: string;
+    timeTitle: string;
+    timeShort: string;
+    timeLead: string;
+    zonesTitle: string;
+    zonesShort: string;
+    zonesLead: string;
+    spotsTitle: string;
+    spotsShort: string;
+    spotsLead: string;
+    backLabel: string;
+    backHref: string;
+  };
+  show: { modesLabel: string; place: string; phrase: string; bigView: string; close: string; noMap: string };
+  speak: {
+    listen: string;
+    stop: string;
+    slow: string;
+    unsupported: string;
+    voice: (name: string) => string;
+    noKoreanVoice: string;
+    translate: { label: string; to: string }[]; // Google 번역 링크 (to: 번역할 언어)
+  };
+  map: { langsLabel: string; open: string; loading: string; frameTitle: (label: string) => string; langLabels: Record<MapLang, string> };
+  time: {
+    periodsLabel: string;
+    periods: Record<DayPeriod, string>;
+    leads: Record<DayPeriod, string>;
+    empty: string;
+    note: string;
+    items: Record<string, ActivityText>; // 활동 id 로 찾음
+  };
+  zones: {
+    pickLabel: string;
+    svgTitle: string;
+    hallasan: string;
+    north: string;
+    caption: string;
+    emptyTitle: string;
+    emptyBody: string;
+    listTitle: (zone: string) => string;
+    areaLabel: (zone: string) => string;
+    openMap: string;
+    names: Record<ZoneId, string>;
+    leads: Record<ZoneId, string>;
+    kinds: Record<string, string>; // 한글 분류(바다 · 오름 …) → 이 언어
+    tips: Record<string, string>; // 명소 한글 이름 → 한마디
+  };
+  hero: {
+    label: string;
+    prev: string;
+    next: string;
+    pause: string;
+    play: string;
+    photo: string;
+    alt: (name: string) => string;
+    lines: Record<string, string>; // 사진 주소 → 사진 위 한 줄
+  };
+  spots: {
+    pickLabel: string;
+    infoLabel: string;
+    photo: string;
+    loading: string;
+    empty: string;
+    offline: string;
+    free: string;
+    paid: string;
+    rainOk: string;
+    englishSign: string;
+    stay: (minutes: number) => string;
+    areas: Record<AreaFilter, string>; // 서버의 한글 권역 이름 → 이 언어
+    kinds: Record<SpotKind, string>;
+  };
+};
+
+const MESSAGES: Record<PageLang, ForeignerMessages> = { ko: KO, en: EN, zh: ZH, zht: ZHT, ja: JA };
+
+export function messagesFor(lang: PageLang): ForeignerMessages {
+  return MESSAGES[lang];
+}

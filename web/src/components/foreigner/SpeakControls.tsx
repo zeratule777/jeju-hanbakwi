@@ -1,10 +1,12 @@
 "use client";
 
-// 한마디 카드 아래의 '듣기' 줄: 듣기/멈추기 · 천천히 · Google 번역(영어 · 중국어)에서 열기 + 음성 상태 안내.
-// 소리 내는 일은 useSpeech 훅이 하고, 이 파일은 버튼만 그립니다.
+// 한마디 카드 아래의 '듣기' 줄: 듣기/멈추기 · 천천히 · Google 번역에서 열기 + 음성 상태 안내.
+// 소리 내는 일은 useSpeech 훅이 하고, 이 파일은 버튼만 그립니다. 읽는 문장은 언제나 한국어(기사님께 들려줄 말)입니다.
 import { ExternalLink, Square, Volume2 } from "lucide-react";
 import { chip } from "@/components/ui";
 import { googleTranslateUrl, type SpeechSpeed } from "@/lib/speech";
+import { messagesFor } from "@/lib/i18n/messages";
+import type { PageLang } from "@/lib/i18n/lang";
 import type { useSpeech } from "@/hooks/useSpeech";
 
 type Speech = ReturnType<typeof useSpeech>;
@@ -14,15 +16,18 @@ export function SpeakControls({
   text,
   speed,
   onSpeedChange,
+  lang,
   large = false,
 }: {
   speech: Speech;
   text: string;
   speed: SpeechSpeed;
   onSpeedChange: (speed: SpeechSpeed) => void;
+  lang: PageLang;
   large?: boolean;
 }) {
   const { supported, hasKoreanVoice, voiceName, speaking, speak, stop } = speech;
+  const t = messagesFor(lang).speak;
 
   return (
     <div className={`space-y-2 ${large ? "flex flex-col items-center" : ""}`}>
@@ -36,7 +41,7 @@ export function SpeakControls({
             }`}
           >
             {speaking ? <Square size={large ? 20 : 16} aria-hidden="true" /> : <Volume2 size={large ? 22 : 16} aria-hidden="true" />}
-            {speaking ? "멈추기" : "소리로 듣기"}
+            {speaking ? t.stop : t.listen}
           </button>
         )}
         {supported && (
@@ -46,34 +51,24 @@ export function SpeakControls({
             onClick={() => onSpeedChange(speed === "slow" ? "normal" : "slow")}
             className={`${chip(speed === "slow")} ${large ? "" : "!px-3 !py-1.5 text-xs"}`}
           >
-            천천히
+            {t.slow}
           </button>
         )}
-        <a
-          href={googleTranslateUrl(text)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`inline-flex items-center gap-1 font-semibold text-secondary hover:underline ${large ? "text-base" : "text-xs"}`}
-        >
-          Google 번역에서 열기
-          <ExternalLink size={13} aria-hidden="true" />
-        </a>
-        <a
-          href={googleTranslateUrl(text, "ko", "zh-CN")}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`inline-flex items-center gap-1 font-semibold text-secondary hover:underline ${large ? "text-base" : "text-xs"}`}
-        >
-          중국어로 번역 (中文)
-          <ExternalLink size={13} aria-hidden="true" />
-        </a>
+        {t.translate.map((link) => (
+          <a
+            key={link.to}
+            href={googleTranslateUrl(text, "ko", link.to)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex items-center gap-1 font-semibold text-secondary hover:underline ${large ? "text-base" : "text-xs"}`}
+          >
+            {link.label}
+            <ExternalLink size={13} aria-hidden="true" />
+          </a>
+        ))}
       </div>
       <p className="text-xs text-muted" aria-live="polite">
-        {!supported
-          ? "이 브라우저는 소리 내어 읽기를 지원하지 않아요. 'Google 번역에서 열기'로 들어 보세요."
-          : hasKoreanVoice
-            ? `음성: ${voiceName}`
-            : "이 기기에서 한국어 음성을 찾지 못해 기본 음성으로 읽어요. 어색하면 Google 번역에서 들어 보세요."}
+        {!supported ? t.unsupported : hasKoreanVoice ? t.voice(voiceName ?? "") : t.noKoreanVoice}
       </p>
     </div>
   );

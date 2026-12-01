@@ -62,7 +62,7 @@ describe("화면 내용 데이터", () => {
 
 describe("activitiesFor", () => {
   const make = (id: string, period: "day" | "night", order: number): TimeActivity => ({
-    id, period, order, slot: "", hours: "", ko: "", en: "", zh: "", zone: "", mapQuery: "", tip: "",
+    id, period, order, slot: "", hours: "", ko: "", en: "", zh: "", ja: "", zht: "", zone: "", mapQuery: "", tip: "",
   });
   const list = [make("밤2", "night", 2), make("낮2", "day", 2), make("밤1", "night", 1), make("낮1", "day", 1)];
 

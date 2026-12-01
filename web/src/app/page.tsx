@@ -1,58 +1,131 @@
-"use client";
-
-// 홈: 인사 + 검색바 → 테마 칩 → "지금 가기 좋은 곳" → 외국인 여행자 아이디어 안내
+// 홈: 안내 언어 고르기(English · 简体中文 · 繁體中文 · 日本語) → 외국인 여행자가 겪는 불편 → 개선 아이디어 → 다음 단계 (아래 셋은 한국어)
+// 불편 · 아이디어 · 다음 단계는 서비스를 만드는 사람(심사 · 수업)에게 하는 말이라 여행자 화면이 아니라 여기에 둡니다.
+// 언어 카드를 누르면 그 언어로 된 외국인 여행자 화면(/foreigner/en · zh · zht · ja)으로 갑니다.
+// 예전 홈의 검색 · 테마 찾기는 '탐색'(/explore) 메뉴에 그대로 있습니다.
+import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { ArrowRight, Languages } from "lucide-react";
-import { SearchBar } from "@/components/SearchBar";
-import { SpotCard } from "@/components/SpotCard";
-import { ThemeChips } from "@/components/ThemeChips";
-import { BRAND, FOREIGNER } from "@/lib/brand";
-import { buildQuery } from "@/lib/format";
-import { findSpots, THEMES } from "@/lib/spots";
+import { ArrowRight, Languages, Map } from "lucide-react";
+import { IdeaBoard } from "@/components/foreigner/IdeaBoard";
+import { CATEGORY_LABEL, IDEAS, NEXT_STEPS, PAINS, type IdeaCategory } from "@/lib/foreignerIdeas";
+import { FOREIGN_LANGS, LANG_META } from "@/lib/i18n/lang";
+import { FOREIGNER, HOME_HUB, LANG_CARDS } from "@/lib/brand";
+
+const PAIN_GROUPS: { category: IdeaCategory; icon: typeof Languages; tone: string }[] = [
+  { category: "language", icon: Languages, tone: "bg-primary/10 text-primary" },
+  { category: "geography", icon: Map, tone: "bg-secondary/10 text-secondary" },
+];
 
 export default function HomePage() {
-  const router = useRouter();
-  // 임시 데이터의 앞쪽 6건 (3일차에 서버에서 받아 옵니다)
-  const recommended = findSpots().slice(0, 6);
-
   return (
-    <div className="space-y-8">
-      <section className="space-y-4 pt-2">
-        <h1 className="text-3xl font-extrabold md:text-4xl">{BRAND.greeting}</h1>
-        <SearchBar onSearch={(q) => router.push(`/explore${buildQuery({ q })}`)} />
+    <div className="space-y-12">
+      <section aria-labelledby="langs-title" className="space-y-5 pt-2">
+        <div className="space-y-2">
+          <span className="inline-flex rounded-pill bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">{HOME_HUB.kicker}</span>
+          <h1 className="break-keep text-3xl font-extrabold md:text-4xl">{HOME_HUB.title}</h1>
+          <p className="max-w-2xl break-keep text-muted">{HOME_HUB.lead}</p>
+        </div>
+
+        <h2 id="langs-title" className="sr-only">
+          {HOME_HUB.langsTitle}
+        </h2>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {FOREIGN_LANGS.map((lang, i) => {
+            const card = LANG_CARDS[lang];
+            const meta = LANG_META[lang];
+            return (
+              <li key={lang}>
+                <Link
+                  href={meta.path}
+                  className="group relative flex h-64 flex-col justify-end overflow-hidden rounded-card bg-ink text-white shadow-sm outline-offset-4 lg:h-80"
+                >
+                  <Image
+                    src={card.photo}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                    priority={i === 0}
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span className="absolute inset-0 bg-linear-to-t from-ink/90 via-ink/40 to-transparent" aria-hidden="true" />
+                  <span className="relative space-y-1.5 p-5">
+                    <span lang={meta.htmlLang} className="block text-3xl font-extrabold">
+                      {meta.native}
+                    </span>
+                    <span lang={meta.htmlLang} className="block text-lg font-semibold text-white/95">
+                      {card.greeting}
+                    </span>
+                    <span className="block break-keep text-sm text-white/80">{card.who}</span>
+                    <span
+                      lang={meta.htmlLang}
+                      className="mt-2 inline-flex items-center gap-1.5 rounded-pill bg-primary px-4 py-2 text-sm font-semibold group-hover:bg-primary-dark"
+                    >
+                      {card.cta}
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+          <p className="max-w-3xl break-keep">{HOME_HUB.statNote}</p>
+          <Link href={LANG_META.ko.path} className="font-semibold text-secondary hover:underline">
+            {HOME_HUB.koreanSample}
+          </Link>
+        </div>
       </section>
 
-      <section aria-label="테마" className="space-y-3">
-        <h2 className="text-lg font-bold">테마로 찾기</h2>
-        <ThemeChips themes={THEMES} onSelect={(theme) => router.push(`/explore${buildQuery({ theme })}`)} />
-      </section>
-
-      <section aria-label="지금 가기 좋은 곳" className="space-y-3">
-        <h2 className="text-lg font-bold">지금 가기 좋은 곳</h2>
-        <div className="no-scrollbar -mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-2">
-          {recommended.map((spot) => (
-            <SpotCard key={spot.id} spot={spot} className="w-64 shrink-0 snap-start" />
+      <section id="pains" aria-labelledby="pains-title" className="scroll-mt-6 space-y-4">
+        <div className="space-y-1">
+          <h2 id="pains-title" className="text-xl font-bold">
+            {FOREIGNER.painsTitle}
+          </h2>
+          <p className="break-keep text-sm text-muted">{HOME_HUB.painsLead}</p>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          {PAIN_GROUPS.map(({ category, icon: Icon, tone }) => (
+            <div key={category} className="rounded-card border border-line bg-surface p-5 shadow-sm">
+              <h3 className="flex items-center gap-2 font-bold">
+                <span className={`flex h-9 w-9 items-center justify-center rounded-full ${tone}`}>
+                  <Icon size={20} aria-hidden="true" />
+                </span>
+                {CATEGORY_LABEL[category]}
+              </h3>
+              <ul className="mt-4 divide-y divide-line">
+                {PAINS.filter((pain) => pain.category === category).map((pain) => (
+                  <li key={pain.title} className="py-3">
+                    <p className="font-semibold">{pain.title}</p>
+                    <p className="mt-1 break-keep text-sm text-muted">{pain.situation}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
         </div>
       </section>
 
-      {/* 외국인 여행자 아이디어 화면으로 가는 안내 카드 */}
-      <section className="flex flex-col gap-4 rounded-card bg-secondary/10 p-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-1">
-          <h2 className="flex items-center gap-2 font-bold">
-            <Languages size={20} className="text-secondary" aria-hidden="true" />
-            {FOREIGNER.homeCardTitle}
-          </h2>
-          <p className="break-keep text-sm text-muted">{FOREIGNER.homeCardBody}</p>
-        </div>
-        <Link
-          href="/foreigner"
-          className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-pill bg-secondary px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90 sm:self-auto"
-        >
-          {FOREIGNER.homeCardButton}
-          <ArrowRight size={16} aria-hidden="true" />
-        </Link>
+      <section id="ideas" aria-labelledby="ideas-title" className="scroll-mt-6 space-y-4">
+        <h2 id="ideas-title" className="text-xl font-bold">
+          {FOREIGNER.ideasTitle}
+        </h2>
+        <IdeaBoard ideas={IDEAS} />
+      </section>
+
+      {/* 다음 단계: 주황 바탕 안내 카드 */}
+      <section aria-labelledby="next-title" className="space-y-4 rounded-card bg-primary/10 p-5 md:p-8">
+        <h2 id="next-title" className="text-xl font-bold">
+          {FOREIGNER.nextTitle}
+        </h2>
+        <ol className="grid gap-3 md:grid-cols-3">
+          {NEXT_STEPS.map((item) => (
+            <li key={item.step} className="rounded-card bg-surface p-4">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">{item.step}</span>
+              <p className="mt-3 font-semibold">{item.title}</p>
+              <p className="mt-1 break-keep text-sm text-muted">{item.body}</p>
+            </li>
+          ))}
+        </ol>
       </section>
     </div>
   );
