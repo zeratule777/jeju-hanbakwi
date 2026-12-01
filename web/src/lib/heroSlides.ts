@@ -49,6 +49,15 @@ export const HERO_SLIDES: HeroSlide[] = [
 ];
 
 /** 다음(+1)·이전(-1) 사진 번호. 끝에서 넘기면 처음으로, 처음에서 뒤로 가면 끝으로 돌아갑니다. */
+/**
+ * 고른 사진이 맨 앞에 오도록 순서를 돌립니다(나머지 순서는 그대로). 그 사진이 없으면 원래 순서.
+ * 언어별 화면마다 첫 사진을 다르게 보여 줄 때 씁니다. 원본 배열은 바꾸지 않습니다.
+ */
+export function slidesStartingAt<T extends { src: string }>(slides: T[], firstSrc: string): T[] {
+  const at = slides.findIndex((slide) => slide.src === firstSrc);
+  return at <= 0 ? slides : [...slides.slice(at), ...slides.slice(0, at)];
+}
+
 export function stepIndex(index: number, count: number, step: number): number {
   if (count <= 0) return 0;
   return (((index + step) % count) + count) % count;

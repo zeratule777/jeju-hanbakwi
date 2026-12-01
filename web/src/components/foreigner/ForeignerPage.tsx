@@ -23,7 +23,9 @@ export function ForeignerPage({ lang }: { lang: PageLang }) {
 
   return (
     // lang 을 감싸는 곳에 붙여, 이 아래 글자를 브라우저가 그 언어로 읽게 합니다(한글 이름에는 따로 lang="ko").
-    <div lang={LANG_META[lang].htmlLang} className="space-y-12">
+    // data-theme 은 언어별 바탕 · 강조색(globals.css). 한국어 견본은 기본 디자인 그대로라 붙이지 않습니다.
+    <div lang={LANG_META[lang].htmlLang} data-theme={lang === "ko" ? undefined : lang} className="space-y-12">
+      {lang !== "ko" && <div className="lang-backdrop" aria-hidden="true" />}
       {/* 소개: 화면 가득 큰 사진 위에 언어 바꾸기 + 제목 + 한 줄 소개 + 바로 가기 칩 */}
       <HeroCarousel lang={lang}>
         <div className="space-y-4">

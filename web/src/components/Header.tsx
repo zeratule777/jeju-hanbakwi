@@ -1,8 +1,9 @@
 "use client";
 
 // 넓은 화면: 위쪽 메뉴 / 768px 미만: 아래쪽 탭 2개
-// 언어별 여행자 화면(/foreigner/en · zh · ja)에서는 서비스 이름과 메뉴를 그 언어로 바꿉니다.
+// 언어별 여행자 화면(/foreigner/en · zh · zht · ja)에서는 서비스 이름과 메뉴를 그 언어로 바꿉니다.
 //   메뉴: 그 언어 화면의 처음(홈) · 언어 고르기(/ 의 언어 카드). 한국어 전용인 '탐색'은 빼 둡니다.
+//   색도 그 언어 화면과 같게(data-theme, globals.css) 맞춥니다.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Compass, Home, Languages, type LucideIcon } from "lucide-react";
@@ -41,7 +42,7 @@ export function Header() {
 
   return (
     <>
-      <header lang={htmlLang} className="sticky top-0 z-40 border-b border-line bg-surface/90 backdrop-blur">
+      <header lang={htmlLang} data-theme={lang ?? undefined} className="sticky top-0 z-40 border-b border-line bg-surface/90 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
           <Link href={brandHref} className="text-lg font-extrabold text-primary">
             {brandName}
@@ -70,6 +71,7 @@ export function Header() {
       {/* 좁은 화면에서만 보이는 하단 탭 */}
       <nav
         lang={htmlLang}
+        data-theme={lang ?? undefined}
         aria-label={t ? t.bottomMenu : "하단 메뉴"}
         className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 border-t border-line bg-surface md:hidden"
       >

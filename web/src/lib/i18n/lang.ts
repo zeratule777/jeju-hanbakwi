@@ -19,16 +19,17 @@ type LangMeta = {
   path: string; // 이 언어 화면의 주소
   shows: ForeignLang[]; // 한글 옆에 함께 보여 줄 뜻(번역)
   mapLangs: MapLang[]; // 지도 글자 언어 버튼 (첫째가 기본)
+  heroFirst: string; // 첫머리 큰 사진 가운데 처음 보여 줄 사진(web/public 주소) — 화면마다 첫인상을 다르게
 };
 
 export const LANG_META: Record<PageLang, LangMeta> = {
   // 한국어 화면은 모든 언어를 보여 주는 '견본'이라 뜻도 모두 둡니다.
-  ko: { native: "한국어", htmlLang: "ko", path: "/foreigner", shows: ["en", "zh", "zht", "ja"], mapLangs: ["en", "zh-CN", "zh-TW", "ja", "ko"] },
+  ko: { native: "한국어", htmlLang: "ko", path: "/foreigner", shows: ["en", "zh", "zht", "ja"], mapLangs: ["en", "zh-CN", "zh-TW", "ja", "ko"], heroFirst: "/hero/S019.jpg" },
   // 외국어 화면은 그 언어 하나 + 기사님께 보여 줄 한국어만 둡니다(글이 너무 많지 않게).
-  en: { native: "English", htmlLang: "en", path: "/foreigner/en", shows: ["en"], mapLangs: ["en", "ko"] },
-  zh: { native: "简体中文", htmlLang: "zh-Hans", path: "/foreigner/zh", shows: ["zh"], mapLangs: ["zh-CN", "ko"] },
-  zht: { native: "繁體中文", htmlLang: "zh-Hant", path: "/foreigner/zht", shows: ["zht"], mapLangs: ["zh-TW", "ko"] },
-  ja: { native: "日本語", htmlLang: "ja", path: "/foreigner/ja", shows: ["ja"], mapLangs: ["ja", "ko"] },
+  en: { native: "English", htmlLang: "en", path: "/foreigner/en", shows: ["en"], mapLangs: ["en", "ko"], heroFirst: "/hero/S004.jpg" },
+  zh: { native: "简体中文", htmlLang: "zh-Hans", path: "/foreigner/zh", shows: ["zh"], mapLangs: ["zh-CN", "ko"], heroFirst: "/hero/S019.jpg" },
+  zht: { native: "繁體中文", htmlLang: "zh-Hant", path: "/foreigner/zht", shows: ["zht"], mapLangs: ["zh-TW", "ko"], heroFirst: "/hero/S016.jpg" },
+  ja: { native: "日本語", htmlLang: "ja", path: "/foreigner/ja", shows: ["ja"], mapLangs: ["ja", "ko"], heroFirst: "/hero/S001.jpg" },
 };
 
 /** 주소의 [lang] 값이 우리가 만든 언어인지. 아니면 404 로 보냅니다. */

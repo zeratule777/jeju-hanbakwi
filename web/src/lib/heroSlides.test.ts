@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { HERO_SLIDES, slideCounter, stepIndex } from "./heroSlides";
+import { HERO_SLIDES, slideCounter, slidesStartingAt, stepIndex } from "./heroSlides";
 
 describe("stepIndex", () => {
   it("다음으로 넘긴다", () => {
@@ -33,5 +33,20 @@ describe("HERO_SLIDES", () => {
       expect(slide.sourceUrl.startsWith("https://commons.wikimedia.org/")).toBe(true);
       expect(slide.src.startsWith("/hero/")).toBe(true);
     }
+  });
+});
+
+describe("slidesStartingAt", () => {
+  const slides = [{ src: "a" }, { src: "b" }, { src: "c" }];
+
+  it("고른 사진을 맨 앞으로, 나머지 순서는 그대로", () => {
+    expect(slidesStartingAt(slides, "b").map((s) => s.src)).toEqual(["b", "c", "a"]);
+    expect(slidesStartingAt(slides, "a")).toBe(slides);
+  });
+
+  it("없는 사진이면 원래 순서, 원본은 바꾸지 않음", () => {
+    expect(slidesStartingAt(slides, "zzz")).toBe(slides);
+    slidesStartingAt(slides, "c");
+    expect(slides.map((s) => s.src)).toEqual(["a", "b", "c"]);
   });
 });

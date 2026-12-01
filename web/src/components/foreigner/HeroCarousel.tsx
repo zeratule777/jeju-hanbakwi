@@ -6,17 +6,19 @@
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { useCarousel } from "@/hooks/useCarousel";
-import { HERO_SLIDES, slideCounter } from "@/lib/heroSlides";
+import { HERO_SLIDES, slideCounter, slidesStartingAt } from "@/lib/heroSlides";
 import { LocalNames } from "./LocalNames";
-import type { PageLang } from "@/lib/i18n/lang";
+import { LANG_META, type PageLang } from "@/lib/i18n/lang";
 import { messagesFor } from "@/lib/i18n/messages";
 
 const roundButton = "flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-white/10 text-white backdrop-blur hover:bg-white/25";
 
 export function HeroCarousel({ children, lang }: { children: React.ReactNode; lang: PageLang }) {
   const t = messagesFor(lang).hero;
-  const carousel = useCarousel(HERO_SLIDES.length);
-  const slide = HERO_SLIDES[carousel.index];
+  // 언어마다 첫 사진을 다르게(English 는 서쪽 바다, 日本語 는 성산일출봉 …)
+  const slides = slidesStartingAt(HERO_SLIDES, LANG_META[lang].heroFirst);
+  const carousel = useCarousel(slides.length);
+  const slide = slides[carousel.index];
 
   return (
     // 본문 폭(max-w-6xl) 밖으로 꺼내 화면 가로 전체를 덮습니다. 머리글 아래 여백(-mt-6)도 없앱니다.
@@ -25,7 +27,7 @@ export function HeroCarousel({ children, lang }: { children: React.ReactNode; la
       aria-label={t.label}
       className="relative left-1/2 -mt-6 h-[72vh] max-h-[760px] min-h-[480px] w-screen -translate-x-1/2 overflow-hidden bg-ink"
     >
-      {HERO_SLIDES.map((item, i) => (
+      {slides.map((item, i) => (
         <Image
           key={item.src}
           src={item.src}
@@ -55,7 +57,7 @@ export function HeroCarousel({ children, lang }: { children: React.ReactNode; la
           <button type="button" onClick={carousel.prev} aria-label={t.prev} className={roundButton}>
             <ChevronLeft size={18} />
           </button>
-          <span className="w-12 text-center text-sm tabular-nums">{slideCounter(carousel.index, HERO_SLIDES.length)}</span>
+          <span className="w-12 text-center text-sm tabular-nums">{slideCounter(carousel.index, slides.length)}</span>
           {carousel.canPlay && (
             <button type="button" onClick={carousel.togglePause} aria-label={carousel.playing ? t.pause : t.play} className={roundButton}>
               {carousel.playing ? <Pause size={16} /> : <Play size={16} />}
