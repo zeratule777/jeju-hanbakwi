@@ -9,6 +9,7 @@
 // - 사진은 모두 위키미디어 공용의 CC0 · 퍼블릭 도메인 사진입니다(저작권 걱정 없이 쓸 수 있음).
 //   의무는 아니지만 고마움의 뜻으로 저작자와 원본 주소를 함께 둡니다(docs/photo-credits.md).
 import type { ZoneId } from "./jejuZones";
+import type { ForeignerSpotDto } from "./types";
 
 export type SpotKind = "바다" | "오름·산" | "폭포" | "숲" | "시장" | "역사" | "문화" | "걷기";
 
@@ -219,4 +220,65 @@ export function rainyDaySpots(spots: ForeignerSpot[]): ForeignerSpot[] {
 /** 사진 아래에 붙일 출처 한 줄. 예: "Bernard Gagnon · CC0" */
 export function photoCredit(photo: SpotPhoto): string {
   return `${photo.author} · ${photo.license}`;
+}
+
+// ---------- 화면(사진 카드)에서 쓰는 계산 ----------
+
+/** 권역 id → 서버가 쓰는 한글 권역 이름(/meta 의 areas 와 같음) */
+export const ZONE_AREA: Record<ZoneId, string> = { jeju: "제주시", seogwipo: "서귀포시", east: "동부", west: "서부" };
+
+/** 사진 카드 위 칩. "전체" 다음은 서버의 권역 이름 그대로. */
+export const AREA_FILTERS = ["전체", "제주시", "서귀포시", "동부", "서부"] as const;
+export type AreaFilter = (typeof AREA_FILTERS)[number];
+
+/**
+ * 서버에 닿지 못했을 때 보여 줄 내장 샘플. 이 파일의 20곳을 서버 응답 모양으로 바꿉니다.
+ * (서버의 seed_foreigner_spots.sql 도 이 파일에서 만들어서 내용이 같습니다)
+ */
+export function sampleAsDto(spots: ForeignerSpot[]): ForeignerSpotDto[] {
+  return spots.map((spot, index) => ({
+    id: index + 1,
+    slug: spot.id,
+    ko: spot.ko,
+    roman: spot.roman,
+    en: spot.en,
+    area: ZONE_AREA[spot.zone],
+    kind: spot.kind,
+    address: spot.addressKo,
+    lat: spot.lat,
+    lng: spot.lng,
+    map_query: spot.mapQuery,
+    blurb_en: spot.blurbEn,
+    tip_ko: spot.tipKo,
+    free: spot.free,
+    indoor: spot.indoor,
+    stay_minutes: spot.stayMinutes,
+    english_sign: spot.englishSign,
+    image_url: spot.photo.src,
+    image_credit: photoCredit(spot.photo),
+    image_source_url: spot.photo.sourceUrl,
+  }));
+}
+
+/** 칩으로 고른 권역만 남깁니다. "전체"면 모두. */
+export function filterByArea(spots: ForeignerSpotDto[], area: AreaFilter): ForeignerSpotDto[] {
+  return area === "전체" ? spots : spots.filter((spot) => spot.area === area);
+}
+
+/** 칩 옆 개수 */
+export function countByArea(spots: ForeignerSpotDto[]): Record<AreaFilter, number> {
+  const counts = Object.fromEntries(AREA_FILTERS.map((area) => [area, 0])) as Record<AreaFilter, number>;
+  counts["전체"] = spots.length;
+  for (const spot of spots) {
+    if (spot.area in counts) counts[spot.area as AreaFilter] += 1;
+  }
+  return counts;
+}
+
+/** 머무는 시간 표시. 90 → "약 1시간 30분", 40 → "약 40분", 120 → "약 2시간" */
+export function stayLabel(minutes: number): string {
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  if (hours === 0) return `약 ${rest}분`;
+  return rest === 0 ? `약 ${hours}시간` : `약 ${hours}시간 ${rest}분`;
 }

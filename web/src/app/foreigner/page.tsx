@@ -1,4 +1,4 @@
-// 외국인 여행자 불편 개선 아이디어 화면: 큰 사진 소개 → 불편 → 아이디어 → 체험(지도) → 낮·밤 활동(지도) → 권역 그림 → 다음 단계
+// 외국인 여행자 불편 개선 아이디어 화면: 큰 사진 소개 → 불편 → 아이디어 → 체험(지도) → 낮·밤 활동(지도) → 권역 그림 → 명소 사진 카드 → 다음 단계
 // 홈과 같은 토큰(감귤 오렌지 · 바다 틸 · 16px 카드 · 알약 칩)으로 조립만 합니다.
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -6,6 +6,7 @@ import { ArrowLeft, Languages, Map } from "lucide-react";
 import { HeroCarousel } from "@/components/foreigner/HeroCarousel";
 import { IdeaBoard } from "@/components/foreigner/IdeaBoard";
 import { ShowCardDemo } from "@/components/foreigner/ShowCardDemo";
+import { SpotGallery } from "@/components/foreigner/SpotGallery";
 import { TimeActivities } from "@/components/foreigner/TimeActivities";
 import { ZoneMap } from "@/components/foreigner/ZoneMap";
 import { CATEGORY_LABEL, IDEAS, NEXT_STEPS, PAINS, type IdeaCategory } from "@/lib/foreignerIdeas";
@@ -35,6 +36,7 @@ export default function ForeignerPage() {
               ["#demo", FOREIGNER.demoTitle],
               ["#time", FOREIGNER.timeShort],
               ["#zones", FOREIGNER.zonesShort],
+              ["#spots", FOREIGNER.spotsShort],
             ].map(([href, label]) => (
               <a
                 key={href}
@@ -99,6 +101,14 @@ export default function ForeignerPage() {
           <p className="break-keep text-sm text-muted">{FOREIGNER.zonesLead}</p>
         </div>
         <ZoneMap />
+      </section>
+
+      <section id="spots" aria-labelledby="spots-title" className="scroll-mt-6 space-y-4">
+        <div className="space-y-1">
+          <h2 id="spots-title" className="text-xl font-bold">{FOREIGNER.spotsTitle}</h2>
+          <p className="break-keep text-sm text-muted">{FOREIGNER.spotsLead}</p>
+        </div>
+        <SpotGallery />
       </section>
 
       {/* 다음 단계: 홈의 'AI에게 일정 맡기기' 안내 카드와 같은 주황 바탕 */}

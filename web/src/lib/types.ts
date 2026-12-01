@@ -16,3 +16,27 @@ export type Spot = {
   theme_tags: string[];
   indoor: boolean;
 };
+
+/** 외국인 여행자용 명소 (내 주제). docs/api.md 의 ForeignerSpot 과 같습니다. */
+export type ForeignerSpotDto = {
+  id: number;
+  slug: string;
+  ko: string;
+  roman: string;
+  en: string;
+  area: string; // 제주시 · 서귀포시 · 동부 · 서부
+  kind: string;
+  address: string;
+  lat: number | null;
+  lng: number | null;
+  map_query: string;
+  blurb_en: string;
+  tip_ko: string;
+  free: boolean;
+  indoor: boolean;
+  stay_minutes: number;
+  english_sign: boolean;
+  image_url: string | null; // 웹(web/public) 기준 사진 경로
+  image_credit: string | null;
+  image_source_url: string | null;
+};

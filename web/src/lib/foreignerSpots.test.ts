@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { FOREIGNER_SPOTS, photoCredit, rainyDaySpots, spotsInZone } from "./foreignerSpots";
+import { FOREIGNER_SPOTS, countByArea, filterByArea, photoCredit, rainyDaySpots, sampleAsDto, spotsInZone, stayLabel } from "./foreignerSpots";
 
 describe("FOREIGNER_SPOTS 샘플 데이터", () => {
   it("약 20곳이 있다", () => {
@@ -56,5 +56,32 @@ describe("고르기 함수", () => {
 
   it("photoCredit 은 '저작자 · 라이선스' 한 줄", () => {
     expect(photoCredit({ src: "/a.jpg", author: "홍길동", license: "CC0", sourceUrl: "" })).toBe("홍길동 · CC0");
+  });
+});
+
+describe("사진 카드 계산", () => {
+  const dtos = sampleAsDto(FOREIGNER_SPOTS);
+
+  it("sampleAsDto 는 20곳을 서버 응답 모양(한글 권역 · 사진 출처)으로 바꾼다", () => {
+    expect(dtos).toHaveLength(20);
+    expect(dtos[0]).toMatchObject({ id: 1, slug: "seongsan", area: "동부", image_url: "/foreigner-spots/seongsan.jpg", image_credit: "Bernard Gagnon · CC0" });
+  });
+
+  it("filterByArea 는 고른 권역만, '전체'는 모두", () => {
+    expect(filterByArea(dtos, "전체")).toHaveLength(20);
+    expect(filterByArea(dtos, "서부").every((spot) => spot.area === "서부")).toBe(true);
+  });
+
+  it("countByArea 는 권역 개수를 더하면 전체와 같다", () => {
+    const counts = countByArea(dtos);
+    expect(counts["전체"]).toBe(20);
+    expect(counts["제주시"] + counts["서귀포시"] + counts["동부"] + counts["서부"]).toBe(20);
+    expect(countByArea([])).toEqual({ 전체: 0, 제주시: 0, 서귀포시: 0, 동부: 0, 서부: 0 });
+  });
+
+  it("stayLabel 은 시간·분으로 읽기 쉽게", () => {
+    expect(stayLabel(40)).toBe("약 40분");
+    expect(stayLabel(90)).toBe("약 1시간 30분");
+    expect(stayLabel(120)).toBe("약 2시간");
   });
 });
