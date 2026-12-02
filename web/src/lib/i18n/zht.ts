@@ -144,7 +144,7 @@ export const ZHT: ForeignerMessages = {
   foods: {
     title: "濟州鄉土美食",
     short: "鄉土美食",
-    lead: "菜名沒有意譯，而是照韓語發音寫的。在餐廳把韓文名稱拿給店員看就可以。點照片可以看主要食材。",
+    lead: "菜名沒有意譯，而是依照韓語發音寫成。在餐廳把韓文名稱拿給店員看就可以。點照片可以看主要食材。",
     listLabel: "濟州鄉土美食列表",
     tapHint: "點照片看食材",
     ingredients: "主要食材",

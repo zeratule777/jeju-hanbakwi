@@ -47,7 +47,7 @@ export const JEJU_FOODS: JejuFood[] = [
   },
   {
     id: "gogi-guksu", ko: "고기국수", kind: "국수",
-    sounds: { en: "Gogi-guksu", zh: "高基古克苏", zht: "高基古克蘇", ja: "コギククス" },
+    sounds: { en: "Gogi-guksu", zh: "高基古克苏", zht: "高基古克蘇", ja: "コギグクス" },
     ingredients: {
       ko: ["삶은 돼지고기", "돼지 뼈 국물", "밀국수(중면)", "파"],
       en: ["Sliced boiled pork", "Pork bone broth", "Wheat noodles", "Green onion"],
@@ -130,7 +130,7 @@ export const JEJU_FOODS: JejuFood[] = [
       ko: ["한치(오징어, 날것)", "고추장 · 된장", "채소", "찬 국물"],
       en: ["Mitre squid (hanchi), raw", "Chili paste (gochujang)", "Vegetables", "Cold broth"],
       zh: ["剑尖枪乌贼（鱿鱼，生的）", "辣椒酱", "蔬菜", "冰汤"],
-      zht: ["劍尖槍烏賊（魷魚，生的）", "辣椒醬", "蔬菜", "冰湯"],
+      zht: ["透抽（劍尖槍鎖管，生的）", "辣椒醬", "蔬菜", "冰湯"],
       ja: ["ケンサキイカ（生）", "コチュジャン", "野菜", "冷たいスープ"],
     },
     photo: {
@@ -159,9 +159,9 @@ export const JEJU_FOODS: JejuFood[] = [
     ingredients: {
       ko: ["차조(찰기 있는 좁쌀)", "쑥", "팥고물"],
       en: ["Sticky millet", "Mugwort", "Red bean coating"],
-      zh: ["黏小米", "艾草", "红豆沙"],
-      zht: ["黏小米", "艾草", "紅豆沙"],
-      ja: ["もちあわ", "ヨモギ", "あずき"],
+      zh: ["黏小米", "艾草", "红豆粉（裹在外面）"],
+      zht: ["黏小米", "艾草", "紅豆粉（裹在外面）"],
+      ja: ["もちあわ", "ヨモギ", "あずき（外側にまぶす）"],
     },
     photo: {
       src: "/foreigner-foods/omegi-tteok.jpg", author: "3hrAgency", license: "CC BY-SA 4.0",
