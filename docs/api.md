@@ -90,7 +90,7 @@
 - 한 줄 소개: `blurb_en` · `blurb_zh` · `blurb_ja` · `blurb_zht`. 웹의 언어별 화면이 이 중 하나를 고릅니다. 번역이 아직 없으면 빈 문자열 `""` 입니다.
 - `area`: 제주시 · 서귀포시 · 동부 · 서부 (`/meta` 의 `areas` 와 같음)
 - `kind`: 바다 · 오름·산 · 폭포 · 숲 · 시장 · 역사 · 문화 · 걷기
-- `image_url` 은 **웹(`web/public`)에 있는 사진의 경로**입니다. 웹은 그대로 쓰고, 앱은 웹 주소를 앞에 붙여 씁니다. 사진은 모두 CC0 · 퍼블릭 도메인입니다.
+- `image_url` 은 **웹(`web/public`)에 있는 사진의 경로**입니다. 웹은 그대로 쓰고, 앱은 같은 사진을 앱 안(`app/assets/foreigner/spots/`)에 넣어 두고 **파일 이름**으로 찾습니다(서버가 꺼져도 사진이 보이게). 사진은 모두 CC0 · 퍼블릭 도메인입니다.
 - `free` · `indoor` · `stay_minutes` · `english_sign` 은 수업용 샘플 값이라 실제와 다를 수 있습니다.
 - 데이터는 샘플 20곳입니다(`supabase/seed_foreigner_spots.sql`). 한국관광공사 영문 관광정보 서비스 키가 생기면 그 데이터로 바꿉니다.
 

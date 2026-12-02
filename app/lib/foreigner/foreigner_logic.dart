@@ -1,0 +1,77 @@
+// 외국인 여행자 화면의 계산. 화면 없이 테스트할 수 있게 순수 함수로 모았습니다(웹 lib/ 의 함수와 같은 일).
+import '../models/foreigner_spot.dart';
+import 'foreigner_content.dart';
+
+/// 권역 칩: 서버의 한글 권역 이름. '전체'는 거르지 않음.
+const List<String> areaFilters = ['전체', '제주시', '서귀포시', '동부', '서부'];
+
+/// 문구의 빈칸 {name} 을 채웁니다. fill('Voice: {name}', {'name': 'Google'}) → 'Voice: Google'
+String fill(String template, Map<String, Object> values) {
+  var text = template;
+  values.forEach((key, value) => text = text.replaceAll('{$key}', '$value'));
+  return text;
+}
+
+/// 머무는 시간 표시. 언어마다 글이 다르므로 빈칸 글 세 개(minutes · hours · hoursMinutes)를 받습니다.
+/// 90 → "About 1 h 30 min", 40 → "About 40 min", 120 → "About 2 h"
+String stayText(Map<String, String> templates, int minutes) {
+  final hours = minutes ~/ 60;
+  final rest = minutes % 60;
+  if (hours == 0) return fill(templates['minutes']!, {'m': rest});
+  if (rest == 0) return fill(templates['hours']!, {'h': hours});
+  return fill(templates['hoursMinutes']!, {'h': hours, 'm': rest});
+}
+
+/// 고른 사진이 맨 앞에 오도록 순서를 돌립니다. 그 사진이 없으면 원래 순서.
+List<HeroSlide> slidesStartingAt(List<HeroSlide> slides, String firstSrc) {
+  final at = slides.indexWhere((slide) => slide.src == firstSrc);
+  if (at <= 0) return slides;
+  return [...slides.sublist(at), ...slides.sublist(0, at)];
+}
+
+/// 다음(+1) · 이전(-1) 번호. 끝에서 넘기면 처음으로, 처음에서 뒤로 가면 끝으로.
+int stepIndex(int index, int count, int step) {
+  if (count <= 0) return 0;
+  return ((index + step) % count + count) % count;
+}
+
+/// 낮 또는 밤의 활동만 이른 순서대로. 원본은 바꾸지 않습니다.
+List<TimeActivity> activitiesFor(List<TimeActivity> activities, String period) =>
+    activities.where((a) => a.period == period).toList()..sort((a, b) => a.order.compareTo(b.order));
+
+/// 칩으로 고른 권역만 남깁니다. '전체'면 모두.
+List<ForeignerSpot> filterByArea(List<ForeignerSpot> spots, String area) =>
+    area == '전체' ? spots : spots.where((spot) => spot.area == area).toList();
+
+/// 칩 옆 개수
+Map<String, int> countByArea(List<ForeignerSpot> spots) {
+  final counts = {for (final area in areaFilters) area: 0};
+  counts['전체'] = spots.length;
+  for (final spot in spots) {
+    if (counts.containsKey(spot.area) && spot.area != '전체') counts[spot.area] = counts[spot.area]! + 1;
+  }
+  return counts;
+}
+
+/// 카드의 소개 글. 한국어 견본은 한국어 한마디, 외국어 화면은 그 언어 소개.
+/// 그 언어 소개가 비어 있으면 영어 소개 → 한국어 한마디 순으로 대신합니다.
+String spotBlurb(ForeignerSpot spot, String lang) {
+  if (lang == 'ko') return spot.tipKo;
+  final byLang = switch (lang) { 'zh' => spot.blurbZh, 'ja' => spot.blurbJa, 'zht' => spot.blurbZht, _ => spot.blurbEn };
+  if (byLang.isNotEmpty) return byLang;
+  return spot.blurbEn.isNotEmpty ? spot.blurbEn : spot.tipKo;
+}
+
+/// 아이디어 분류 거르기. 'all' 이면 모두.
+List<Idea> filterIdeas(List<Idea> ideas, String filter) =>
+    filter == 'all' ? ideas : ideas.where((idea) => idea.category == filter).toList();
+
+/// 구글 지도 앱(또는 웹)에서 여는 주소. 키가 필요 없는 공개 주소 형식(api=1)입니다.
+Uri googleMapUri(String query) => Uri.https('www.google.com', '/maps/search/', {'api': '1', 'query': query});
+
+/// 구글 번역에서 한국어 문장을 여는 주소. 그 화면의 스피커 버튼으로 소리를 들을 수 있습니다.
+Uri googleTranslateUri(String text, {String to = 'en'}) =>
+    Uri.https('translate.google.com', '/', {'sl': 'ko', 'tl': to, 'text': text, 'op': 'translate'});
+
+/// 목적지를 기사님께 들려줄 때 읽는 문장.
+String placeRequestLine(String placeName) => '기사님, $placeName 가 주세요.';

@@ -1,0 +1,58 @@
+import 'package:flutter/material.dart';
+
+import 'api/api_client.dart';
+import 'foreigner/foreigner_content.dart';
+
+/// 탐색 탭에 "이 조건으로 검색해 줘" 하고 전달하는 요청.
+/// 같은 조건을 두 번 보내도 새 요청으로 보이도록 객체 자체를 비교합니다.
+class ExploreRequest {
+  final String? q;
+  final String? theme;
+  final bool? indoor;
+  const ExploreRequest({this.q, this.theme, this.indoor});
+}
+
+/// 탭 이동과 탭 사이 전달을 맡는 작은 컨트롤러. (탭: 0 홈 · 1 탐색)
+class ShellController extends ChangeNotifier {
+  int tab = 0;
+  ExploreRequest? exploreRequest;
+
+  void goTab(int index) {
+    tab = index;
+    notifyListeners();
+  }
+
+  void goExplore({String? q, String? theme, bool? indoor}) {
+    exploreRequest = ExploreRequest(q: q, theme: theme, indoor: indoor);
+    tab = 1;
+    notifyListeners();
+  }
+}
+
+/// 화면 어디서든 api · 탭 컨트롤러 · 외국인 화면 문구를 꺼내 쓰게 해 주는 통로.
+/// (provider 같은 패키지 없이 Flutter 기본 InheritedWidget 만 씁니다.)
+class AppScope extends InheritedWidget {
+  const AppScope({
+    super.key,
+    required this.api,
+    required this.shell,
+    required this.content,
+    required super.child,
+  });
+
+  final ApiClient api;
+  final ShellController shell;
+
+  /// 웹에서 만든 문구 · 데이터 (assets/foreigner/foreigner.json)
+  final ForeignerContent content;
+
+  static AppScope of(BuildContext context) {
+    final scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
+    assert(scope != null, 'AppScope 가 위젯 트리에 없어요.');
+    return scope!;
+  }
+
+  // 안에 든 객체들은 바뀌지 않으므로 다시 그릴 필요가 없습니다.
+  @override
+  bool updateShouldNotify(AppScope oldWidget) => false;
+}

@@ -1,0 +1,2694 @@
+{
+  "note": "web/src/lib/appData.ts 가 만든 파일입니다. 직접 고치지 말고 웹의 원본을 고친 뒤 다시 만드세요.",
+  "langs": {
+    "ko": {
+      "native": "한국어",
+      "shows": [
+        "en",
+        "zh",
+        "zht",
+        "ja"
+      ],
+      "heroFirst": "assets/foreigner/hero/S019.jpg"
+    },
+    "en": {
+      "native": "English",
+      "shows": [
+        "en"
+      ],
+      "heroFirst": "assets/foreigner/hero/S004.jpg"
+    },
+    "zh": {
+      "native": "简体中文",
+      "shows": [
+        "zh"
+      ],
+      "heroFirst": "assets/foreigner/hero/S019.jpg"
+    },
+    "zht": {
+      "native": "繁體中文",
+      "shows": [
+        "zht"
+      ],
+      "heroFirst": "assets/foreigner/hero/S016.jpg"
+    },
+    "ja": {
+      "native": "日本語",
+      "shows": [
+        "ja"
+      ],
+      "heroFirst": "assets/foreigner/hero/S001.jpg"
+    }
+  },
+  "foreignLangs": [
+    "en",
+    "zh",
+    "zht",
+    "ja"
+  ],
+  "messages": {
+    "ko": {
+      "header": {
+        "brand": "제주 한 바퀴",
+        "home": "홈",
+        "languages": "언어",
+        "mainMenu": "주요 메뉴",
+        "bottomMenu": "하단 메뉴"
+      },
+      "page": {
+        "metaTitle": "외국인 여행자를 위한 아이디어",
+        "kicker": "아이디어 제안",
+        "title": "말이 안 통하고 길이 낯선 제주, 더 쉽게",
+        "lead": "한글을 모르는 외국인 여행자가 제주에서 겪는 두 가지 불편, 언어 장벽과 낯선 지리를 줄이는 방법을 모았어요.",
+        "jumpLabel": "바로 가기",
+        "langSwitchLabel": "화면 언어",
+        "demoTitle": "직접 체험해 보기",
+        "demoLead": "택시나 버스에서 휴대폰 화면을 보여 주기만 하면 되도록 만든 카드예요. 목적지를 고르면 지도도 함께 나와요. '크게 보기'를 눌러 보세요.",
+        "timeTitle": "낮과 밤, 시간별로 즐기기",
+        "timeShort": "낮·밤 즐길 거리",
+        "timeLead": "낮과 밤을 골라 시간 순서대로 둘러보세요. 활동을 누르면 지도가 그곳으로 바뀌어요.",
+        "zonesTitle": "낯선 지리, 네 권역으로 한눈에",
+        "zonesShort": "네 권역 그림",
+        "zonesLead": "한라산을 가운데 두고 바다를 따라 한 바퀴. 구역을 누르면 그곳의 추천 명소가 나와요. 하루에 한 권역씩 돌면 이동이 줄어요.",
+        "spotsTitle": "외국인에게 쉬운 제주 명소 20",
+        "spotsShort": "명소 사진 카드",
+        "spotsLead": "한글 이름은 크게, 영어 이름과 소리 나는 대로는 작게 담았어요. 권역을 골라 보세요. 요금·시간 같은 이용 정보는 수업용 샘플 값이에요.",
+        "backLabel": "제주 명소 더 둘러보기",
+        "backHref": "/explore"
+      },
+      "show": {
+        "modesLabel": "보여주기 종류",
+        "place": "목적지 보여주기",
+        "phrase": "한마디 보여주기",
+        "bigView": "크게 보기",
+        "close": "닫기",
+        "noMap": "한마디에는 지도가 없어요. ‘목적지 보여주기’에서 장소를 고르면 지도가 함께 나와요."
+      },
+      "speak": {
+        "listen": "소리로 듣기",
+        "stop": "멈추기",
+        "slow": "천천히",
+        "unsupported": "이 브라우저는 소리 내어 읽기를 지원하지 않아요. 'Google 번역에서 열기'로 들어 보세요.",
+        "voice": "음성: {name}",
+        "noKoreanVoice": "이 기기에서 한국어 음성을 찾지 못해 기본 음성으로 읽어요. 어색하면 Google 번역에서 들어 보세요.",
+        "translate": [
+          {
+            "label": "Google 번역에서 열기",
+            "to": "en"
+          },
+          {
+            "label": "중국어(간체)로 번역 (简体)",
+            "to": "zh-CN"
+          },
+          {
+            "label": "중국어(번체)로 번역 (繁體)",
+            "to": "zh-TW"
+          },
+          {
+            "label": "일본어로 번역 (日本語)",
+            "to": "ja"
+          }
+        ]
+      },
+      "map": {
+        "langsLabel": "지도 글자 언어",
+        "open": "Google 지도에서 열기",
+        "langLabels": {
+          "en": "English",
+          "zh-CN": "简体中文",
+          "zh-TW": "繁體中文",
+          "ja": "日本語",
+          "ko": "한국어"
+        }
+      },
+      "time": {
+        "periodsLabel": "낮과 밤",
+        "periods": {
+          "day": "낮",
+          "night": "밤"
+        },
+        "leads": {
+          "day": "해돋이부터 노을까지, 밝을 때 돌아보기 좋은 곳",
+          "night": "해가 진 뒤에도 즐길 수 있는 먹거리와 야경"
+        },
+        "empty": "이 시간대에는 아직 활동이 없어요.",
+        "note": "시각은 계절과 날씨에 따라 달라지는 대략값이에요.",
+        "items": {
+          "sunrise": {
+            "slot": "이른 아침",
+            "hours": "해 뜰 무렵",
+            "tip": "해 뜨기 한 시간 전에 출발하세요. 정상까지 계단이 이어져요."
+          },
+          "udo": {
+            "slot": "오전",
+            "hours": "9시 ~ 12시",
+            "tip": "성산항에서 배를 타요. 바람이 세면 배가 쉬는 날이 있어요."
+          },
+          "market-lunch": {
+            "slot": "점심",
+            "hours": "12시 ~ 14시",
+            "tip": "말이 안 통하면 손가락으로 가리키고 '이거 주세요'면 충분해요."
+          },
+          "hyeopjae": {
+            "slot": "오후",
+            "hours": "14시 ~ 17시",
+            "tip": "얕은 바다 건너로 비양도 섬이 보여요. 물때에 따라 풍경이 달라요."
+          },
+          "saebyeol": {
+            "slot": "해 질 녘",
+            "hours": "해 질 무렵",
+            "tip": "'오름'은 작은 화산 언덕이에요. 내려올 때 어두워지니 불빛을 챙기세요."
+          },
+          "black-pork": {
+            "slot": "저녁",
+            "hours": "18시 ~ 20시",
+            "tip": "돼지고기를 못 먹으면 갈치조림·고등어구이를 찾아보세요."
+          },
+          "night-market": {
+            "slot": "밤",
+            "hours": "19시 ~ 22시",
+            "tip": "카드가 되는지 먼저 물어보세요: '카드 돼요?'"
+          },
+          "saeyeon": {
+            "slot": "밤",
+            "hours": "해 진 뒤",
+            "tip": "다리에 불이 켜지면 서귀포 바다와 섬이 함께 보여요."
+          },
+          "stars": {
+            "slot": "늦은 밤",
+            "hours": "21시 무렵",
+            "tip": "운영 시간과 쉬는 날이 바뀔 수 있어요. 가기 전에 확인하세요."
+          }
+        }
+      },
+      "zones": {
+        "pickLabel": "권역 고르기",
+        "svgTitle": "한라산을 가운데 둔 제주 네 권역 그림. 구역을 누르면 추천 명소가 나와요.",
+        "hallasan": "한라산 Hallasan",
+        "north": "↑ 북 N",
+        "caption": "위치는 대략적인 그림이에요. 실제 거리와 모양은 다릅니다.",
+        "emptyTitle": "그림에서 구역을 눌러 보세요",
+        "emptyBody": "제주시 · 서귀포시 · 동부 · 서부 가운데 하나를 고르면 그곳의 추천 명소가 나와요.",
+        "listTitle": "{zone} 추천 명소",
+        "areaLabel": "{zone} 명소 보기",
+        "openMap": "Google 지도에서 열기",
+        "names": {
+          "jeju": "제주시",
+          "seogwipo": "서귀포시",
+          "east": "동부",
+          "west": "서부"
+        },
+        "leads": {
+          "jeju": "공항이 있는 북쪽 도시. 첫날과 마지막 날에 둘러보기 좋아요.",
+          "seogwipo": "따뜻한 남쪽 바다. 폭포와 해안 산책길이 모여 있어요.",
+          "east": "해돋이와 섬 여행의 동쪽. 이른 아침에 출발하면 좋아요.",
+          "west": "에메랄드빛 바다와 노을의 서쪽. 오후에 가면 좋아요."
+        },
+        "kinds": {
+          "시장": "시장",
+          "바위 해안": "바위 해안",
+          "바다": "바다",
+          "박물관": "박물관",
+          "폭포": "폭포",
+          "오름": "오름",
+          "섬": "섬",
+          "동굴": "동굴",
+          "공원": "공원",
+          "차밭": "차밭"
+        },
+        "tips": {
+          "동문재래시장": "감귤과 먹거리가 가득해요. 손으로 가리켜 주문해도 괜찮아요.",
+          "용두암": "용 머리를 닮은 바위예요. 공항에서 가까워 잠깐 들르기 좋아요.",
+          "이호테우해변": "말 모양 등대 두 개가 있는 해변이에요. 노을 무렵이 예뻐요.",
+          "국립제주박물관": "제주의 역사와 문화를 한 번에 볼 수 있어요. 비 오는 날 추천.",
+          "천지연폭포": "주차장에서 평평한 길로 걸어갈 수 있어요. 저녁에는 불이 켜져요.",
+          "정방폭포": "바다로 바로 떨어지는 폭포예요. 계단을 내려가야 해요.",
+          "외돌개": "바다 위에 홀로 선 바위예요. 올레길 7코스가 이어져요.",
+          "서귀포매일올레시장": "지붕이 있는 시장이라 비 오는 날에도 둘러보기 좋아요.",
+          "성산일출봉": "해 뜨기 한 시간 전에 출발하세요. 정상까지 계단이 이어져요.",
+          "우도": "성산항에서 배를 타요. 바람이 세면 배가 쉬는 날이 있어요.",
+          "섭지코지": "바다를 끼고 걷는 평평한 산책길이에요. 성산일출봉이 함께 보여요.",
+          "만장굴": "용암이 흘러 만든 동굴이에요. 안은 서늘하니 겉옷을 챙기세요.",
+          "협재해수욕장": "얕은 바다 건너로 비양도 섬이 보여요.",
+          "한림공원": "정원과 용암 동굴을 함께 볼 수 있어요. 협재 바로 앞이에요.",
+          "새별오름": "'오름'은 작은 화산 언덕이에요. 해 질 녘 풍경이 유명해요.",
+          "오설록 티뮤지엄": "넓은 녹차밭과 녹차 디저트가 있어요. 실내라 비 오는 날도 좋아요."
+        }
+      },
+      "hero": {
+        "label": "제주 풍경 사진",
+        "prev": "이전 사진",
+        "next": "다음 사진",
+        "pause": "자동 넘기기 멈춤",
+        "play": "자동 넘기기 다시 시작",
+        "photo": "사진",
+        "alt": "{name} 풍경",
+        "lines": {
+          "/hero/S019.jpg": "한글 간판이 가득한 시장에서도",
+          "/hero/S004.jpg": "버스로 한참 가는 서쪽 바다까지",
+          "/hero/S001.jpg": "해 뜨는 동쪽 끝 봉우리까지",
+          "/hero/S016.jpg": "이름도 낯선 '오름' 길까지"
+        }
+      },
+      "spots": {
+        "pickLabel": "권역 고르기",
+        "infoLabel": "이용 정보",
+        "photo": "사진",
+        "loading": "명소를 불러오는 중이에요...",
+        "empty": "이 권역에는 아직 명소가 없어요.",
+        "offline": "서버에 연결하지 못해, 화면에 넣어 둔 같은 내용의 샘플을 보여 드리고 있어요.",
+        "free": "무료",
+        "paid": "유료",
+        "rainOk": "비 와도 OK",
+        "englishSign": "영어 안내",
+        "stay": {
+          "minutes": "약 {m}분",
+          "hours": "약 {h}시간",
+          "hoursMinutes": "약 {h}시간 {m}분"
+        },
+        "areas": {
+          "전체": "전체",
+          "제주시": "제주시",
+          "서귀포시": "서귀포시",
+          "동부": "동부",
+          "서부": "서부"
+        },
+        "kinds": {
+          "바다": "바다",
+          "오름·산": "오름·산",
+          "폭포": "폭포",
+          "숲": "숲",
+          "시장": "시장",
+          "역사": "역사",
+          "문화": "문화",
+          "걷기": "걷기"
+        }
+      }
+    },
+    "en": {
+      "header": {
+        "brand": "Jeju Hanbakwi",
+        "home": "Home",
+        "languages": "Language",
+        "mainMenu": "Main menu",
+        "bottomMenu": "Bottom menu"
+      },
+      "page": {
+        "metaTitle": "Jeju for travelers — no Korean needed",
+        "kicker": "For international travelers",
+        "title": "Jeju made easy, even without Korean",
+        "lead": "Can't read Hangul? Not sure which way to go? Show a card to your driver, see the island in four zones, and find spots that are easy to visit.",
+        "jumpLabel": "Jump to",
+        "langSwitchLabel": "Language",
+        "demoTitle": "Try it yourself",
+        "demoLead": "Cards made for showing your phone to a taxi or bus driver. Pick a destination and a map appears too. Tap 'Show large'.",
+        "timeTitle": "Day and night in Jeju",
+        "timeShort": "Day & night",
+        "timeLead": "Choose day or night and follow the timeline. Tap an activity to move the map there.",
+        "zonesTitle": "Four zones to find your way",
+        "zonesShort": "Four zones",
+        "zonesLead": "Hallasan in the middle, the sea all around. Tap a zone to see its top spots. Visiting one zone a day saves travel time.",
+        "spotsTitle": "20 easy spots in Jeju",
+        "spotsShort": "Spot photos",
+        "spotsLead": "The Korean name is shown large so you can show it to your driver. Pick a zone. Prices and times are sample values from a class project.",
+        "backLabel": "Choose another language",
+        "backHref": "/"
+      },
+      "show": {
+        "modesLabel": "What to show",
+        "place": "Show a destination",
+        "phrase": "Show a phrase",
+        "bigView": "Show large",
+        "close": "Close",
+        "noMap": "Phrases don't have a map. Pick a place in 'Show a destination' to see it on the map."
+      },
+      "speak": {
+        "listen": "Play in Korean",
+        "stop": "Stop",
+        "slow": "Slowly",
+        "unsupported": "This browser can't read text aloud. Try 'Open in Google Translate'.",
+        "voice": "Voice: {name}",
+        "noKoreanVoice": "No Korean voice was found on this device, so the default voice is used. If it sounds odd, listen in Google Translate.",
+        "translate": [
+          {
+            "label": "Open in Google Translate",
+            "to": "en"
+          }
+        ]
+      },
+      "map": {
+        "langsLabel": "Map language",
+        "open": "Open in Google Maps",
+        "langLabels": {
+          "en": "English",
+          "zh-CN": "简体中文",
+          "zh-TW": "繁體中文",
+          "ja": "日本語",
+          "ko": "한국어 (for drivers)"
+        }
+      },
+      "time": {
+        "periodsLabel": "Day and night",
+        "periods": {
+          "day": "Day",
+          "night": "Night"
+        },
+        "leads": {
+          "day": "From sunrise to sunset — best while it's light",
+          "night": "Food and night views after dark"
+        },
+        "empty": "No activities for this time yet.",
+        "note": "Times are rough and change with the season and weather.",
+        "items": {
+          "sunrise": {
+            "slot": "Early morning",
+            "hours": "Around sunrise",
+            "tip": "Leave an hour before sunrise. Stairs go all the way to the top."
+          },
+          "udo": {
+            "slot": "Morning",
+            "hours": "9:00 – 12:00",
+            "tip": "Take the ferry from Seongsan Port. Ferries stop on very windy days."
+          },
+          "market-lunch": {
+            "slot": "Lunch",
+            "hours": "12:00 – 14:00",
+            "tip": "If words don't work, point and say 'Igeo juseyo' (this one, please)."
+          },
+          "hyeopjae": {
+            "slot": "Afternoon",
+            "hours": "14:00 – 17:00",
+            "tip": "You can see Biyangdo Island across the shallow water. The view changes with the tide."
+          },
+          "saebyeol": {
+            "slot": "Sunset",
+            "hours": "Around sunset",
+            "tip": "An 'oreum' is a small volcanic hill. It gets dark on the way down, so bring a light."
+          },
+          "black-pork": {
+            "slot": "Dinner",
+            "hours": "18:00 – 20:00",
+            "tip": "If you don't eat pork, look for braised hairtail or grilled mackerel."
+          },
+          "night-market": {
+            "slot": "Night",
+            "hours": "19:00 – 22:00",
+            "tip": "Ask first if cards are OK: 'Kadeu dwaeyo?'"
+          },
+          "saeyeon": {
+            "slot": "Night",
+            "hours": "After dark",
+            "tip": "When the bridge lights up, you can see Seogwipo's sea and islands together."
+          },
+          "stars": {
+            "slot": "Late night",
+            "hours": "Around 21:00",
+            "tip": "Opening hours and closed days can change. Check before you go."
+          }
+        }
+      },
+      "zones": {
+        "pickLabel": "Choose a zone",
+        "svgTitle": "Jeju's four zones with Hallasan in the middle. Tap a zone to see its top spots.",
+        "hallasan": "Hallasan 한라산",
+        "north": "↑ N",
+        "caption": "A rough drawing. Real distances and shapes differ.",
+        "emptyTitle": "Tap a zone on the drawing",
+        "emptyBody": "Choose Jeju City, Seogwipo, East or West to see the top spots there.",
+        "listTitle": "Top spots in {zone}",
+        "areaLabel": "See spots in {zone}",
+        "openMap": "Open in Google Maps",
+        "names": {
+          "jeju": "Jeju City",
+          "seogwipo": "Seogwipo",
+          "east": "East",
+          "west": "West"
+        },
+        "leads": {
+          "jeju": "The northern city with the airport. Good for your first and last day.",
+          "seogwipo": "The warm southern sea, with waterfalls and coastal walks close together.",
+          "east": "Sunrises and island trips. Best if you start early in the morning.",
+          "west": "Emerald water and sunsets. Best in the afternoon."
+        },
+        "kinds": {
+          "시장": "Market",
+          "바위 해안": "Rocky coast",
+          "바다": "Beach",
+          "박물관": "Museum",
+          "폭포": "Waterfall",
+          "오름": "Volcanic hill",
+          "섬": "Island",
+          "동굴": "Cave",
+          "공원": "Park",
+          "차밭": "Tea field"
+        },
+        "tips": {
+          "동문재래시장": "Full of tangerines and snacks. Pointing to order is fine.",
+          "용두암": "A rock shaped like a dragon's head. Close to the airport for a quick stop.",
+          "이호테우해변": "A beach with two horse-shaped lighthouses. Lovely at sunset.",
+          "국립제주박물관": "Jeju's history and culture in one place. Good on rainy days.",
+          "천지연폭포": "A flat path from the parking lot. Lit up in the evening.",
+          "정방폭포": "A waterfall that falls straight into the sea. You walk down stairs to reach it.",
+          "외돌개": "A lone rock standing in the sea. Olle Trail Route 7 passes by.",
+          "서귀포매일올레시장": "A covered market, so it's good even when it rains.",
+          "성산일출봉": "Leave an hour before sunrise. Stairs go all the way to the top.",
+          "우도": "Take the ferry from Seongsan Port. Ferries stop on very windy days.",
+          "섭지코지": "A flat walking path along the sea, with a view of Sunrise Peak.",
+          "만장굴": "A cave made by flowing lava. It's cool inside, so bring a jacket.",
+          "협재해수욕장": "You can see Biyangdo Island across the shallow sea.",
+          "한림공원": "Gardens and lava caves together, right in front of Hyeopjae.",
+          "새별오름": "An 'oreum' is a small volcanic hill. Famous for its sunset views.",
+          "오설록 티뮤지엄": "Wide green tea fields and tea desserts. Indoors, so good on rainy days."
+        }
+      },
+      "hero": {
+        "label": "Photos of Jeju",
+        "prev": "Previous photo",
+        "next": "Next photo",
+        "pause": "Pause slideshow",
+        "play": "Play slideshow",
+        "photo": "Photo",
+        "alt": "View of {name}",
+        "lines": {
+          "/hero/S019.jpg": "Even in markets full of Korean-only signs",
+          "/hero/S004.jpg": "All the way to the western sea by bus",
+          "/hero/S001.jpg": "Up to the peak at the island's eastern tip",
+          "/hero/S016.jpg": "Along trails with unfamiliar names like 'oreum'"
+        }
+      },
+      "spots": {
+        "pickLabel": "Choose a zone",
+        "infoLabel": "Visitor info",
+        "photo": "Photo",
+        "loading": "Loading spots…",
+        "empty": "No spots in this zone yet.",
+        "offline": "We couldn't reach the server, so we're showing the same spots saved in this page.",
+        "free": "Free",
+        "paid": "Paid",
+        "rainOk": "OK in rain",
+        "englishSign": "English signs",
+        "stay": {
+          "minutes": "About {m} min",
+          "hours": "About {h} h",
+          "hoursMinutes": "About {h} h {m} min"
+        },
+        "areas": {
+          "전체": "All",
+          "제주시": "Jeju City",
+          "서귀포시": "Seogwipo",
+          "동부": "East",
+          "서부": "West"
+        },
+        "kinds": {
+          "바다": "Sea",
+          "오름·산": "Mountain",
+          "폭포": "Waterfall",
+          "숲": "Forest",
+          "시장": "Market",
+          "역사": "History",
+          "문화": "Culture",
+          "걷기": "Walking"
+        }
+      }
+    },
+    "zh": {
+      "header": {
+        "brand": "济州一圈",
+        "home": "首页",
+        "languages": "语言",
+        "mainMenu": "主菜单",
+        "bottomMenu": "底部菜单"
+      },
+      "page": {
+        "metaTitle": "济州旅行 — 不会韩语也没关系",
+        "kicker": "写给外国游客",
+        "title": "不会韩语，也能轻松玩济州",
+        "lead": "看不懂韩文？不知道该往哪儿走？把卡片给司机看，用四个区域了解全岛，再找一找容易去的景点。",
+        "jumpLabel": "快速跳转",
+        "langSwitchLabel": "语言",
+        "demoTitle": "亲自试一试",
+        "demoLead": "坐出租车或公交车时，只要把手机屏幕给司机看就行。选好目的地，地图也会一起出现。试试“放大显示”。",
+        "timeTitle": "济州的白天与夜晚",
+        "timeShort": "白天和夜晚",
+        "timeLead": "选择白天或夜晚，按时间顺序看看。点一下活动，地图就会移到那里。",
+        "zonesTitle": "用四个区域认识济州",
+        "zonesShort": "四个区域",
+        "zonesLead": "汉拏山在中间，大海环绕四周。点一下区域就能看到推荐景点。一天玩一个区域，可以少走很多路。",
+        "spotsTitle": "济州轻松游 20 个景点",
+        "spotsShort": "景点照片",
+        "spotsLead": "韩文名字放大显示，方便给司机看。请选择区域。价格和时间是课堂项目的示例数据。",
+        "backLabel": "选择其他语言",
+        "backHref": "/"
+      },
+      "show": {
+        "modesLabel": "出示类型",
+        "place": "出示目的地",
+        "phrase": "出示一句话",
+        "bigView": "放大显示",
+        "close": "关闭",
+        "noMap": "短句没有地图。在“出示目的地”里选择地点，就会一起显示地图。"
+      },
+      "speak": {
+        "listen": "用韩语播放",
+        "stop": "停止",
+        "slow": "慢速",
+        "unsupported": "这个浏览器不支持朗读。请试试“在谷歌翻译中打开”。",
+        "voice": "语音：{name}",
+        "noKoreanVoice": "这台设备上没有找到韩语语音，所以用默认语音朗读。听起来奇怪的话，请在谷歌翻译里听。",
+        "translate": [
+          {
+            "label": "在谷歌翻译中打开",
+            "to": "zh-CN"
+          }
+        ]
+      },
+      "map": {
+        "langsLabel": "地图语言",
+        "open": "在谷歌地图中打开",
+        "langLabels": {
+          "en": "English",
+          "zh-CN": "简体中文",
+          "zh-TW": "繁體中文",
+          "ja": "日本語",
+          "ko": "한국어（给司机看）"
+        }
+      },
+      "time": {
+        "periodsLabel": "白天和夜晚",
+        "periods": {
+          "day": "白天",
+          "night": "夜晚"
+        },
+        "leads": {
+          "day": "从日出到日落，适合白天游览的地方",
+          "night": "天黑以后也能享受的美食和夜景"
+        },
+        "empty": "这个时间段还没有活动。",
+        "note": "时间是大概的，会随季节和天气变化。",
+        "items": {
+          "sunrise": {
+            "slot": "清晨",
+            "hours": "日出前后",
+            "tip": "请在日出前一小时出发。到山顶一路都是台阶。"
+          },
+          "udo": {
+            "slot": "上午",
+            "hours": "9:00 – 12:00",
+            "tip": "从城山港坐渡轮。风大的日子渡轮会停航。"
+          },
+          "market-lunch": {
+            "slot": "午餐",
+            "hours": "12:00 – 14:00",
+            "tip": "语言不通的话，用手指一下，说“이거 주세요（要这个）”就够了。"
+          },
+          "hyeopjae": {
+            "slot": "下午",
+            "hours": "14:00 – 17:00",
+            "tip": "隔着浅浅的海水能看到飞扬岛。景色会随潮水变化。"
+          },
+          "saebyeol": {
+            "slot": "傍晚",
+            "hours": "日落前后",
+            "tip": "“岳（오름）”是小火山丘。下山时天会变黑，请带上照明。"
+          },
+          "black-pork": {
+            "slot": "晚餐",
+            "hours": "18:00 – 20:00",
+            "tip": "不吃猪肉的话，可以找炖带鱼或烤青花鱼。"
+          },
+          "night-market": {
+            "slot": "夜晚",
+            "hours": "19:00 – 22:00",
+            "tip": "先问一下能不能刷卡：“카드 돼요?”"
+          },
+          "saeyeon": {
+            "slot": "夜晚",
+            "hours": "天黑以后",
+            "tip": "桥上亮灯时，可以同时看到西归浦的大海和小岛。"
+          },
+          "stars": {
+            "slot": "深夜",
+            "hours": "21:00 左右",
+            "tip": "开放时间和休息日可能会变，出发前请确认。"
+          }
+        }
+      },
+      "zones": {
+        "pickLabel": "选择区域",
+        "svgTitle": "以汉拏山为中心的济州四个区域图。点一下区域就能看到推荐景点。",
+        "hallasan": "汉拏山 한라산",
+        "north": "↑ 北",
+        "caption": "这是大概的示意图，实际距离和形状不同。",
+        "emptyTitle": "请在图上点一个区域",
+        "emptyBody": "选择济州市、西归浦市、东部或西部，就能看到那里的推荐景点。",
+        "listTitle": "{zone}推荐景点",
+        "areaLabel": "查看{zone}的景点",
+        "openMap": "在谷歌地图中打开",
+        "names": {
+          "jeju": "济州市",
+          "seogwipo": "西归浦市",
+          "east": "东部",
+          "west": "西部"
+        },
+        "leads": {
+          "jeju": "有机场的北部城市，适合第一天和最后一天游览。",
+          "seogwipo": "温暖的南部海边，瀑布和海岸步道都集中在这里。",
+          "east": "看日出、去小岛的东部。早上早点出发最好。",
+          "west": "翡翠色大海和日落的西部。下午去最好。"
+        },
+        "kinds": {
+          "시장": "市场",
+          "바위 해안": "岩石海岸",
+          "바다": "海滩",
+          "박물관": "博物馆",
+          "폭포": "瀑布",
+          "오름": "火山丘",
+          "섬": "岛屿",
+          "동굴": "洞窟",
+          "공원": "公园",
+          "차밭": "茶园"
+        },
+        "tips": {
+          "동문재래시장": "到处是橘子和小吃。用手指着点餐也没问题。",
+          "용두암": "像龙头一样的岩石。离机场很近，适合顺路去看看。",
+          "이호테우해변": "有两座马形灯塔的海滩。日落时分很美。",
+          "국립제주박물관": "一次看懂济州的历史和文化。下雨天推荐。",
+          "천지연폭포": "从停车场沿平坦的路就能走到。晚上会亮灯。",
+          "정방폭포": "直接落入大海的瀑布。要走台阶下去。",
+          "외돌개": "独自立在海上的岩石。偶来小路7路线经过这里。",
+          "서귀포매일올레시장": "有屋顶的市场，下雨天也适合逛。",
+          "성산일출봉": "请在日出前一小时出发。到山顶一路都是台阶。",
+          "우도": "从城山港坐渡轮。风大的日子渡轮会停航。",
+          "섭지코지": "沿着海边的平坦步道，还能看到城山日出峰。",
+          "만장굴": "熔岩流动形成的洞窟。里面很凉，请带外套。",
+          "협재해수욕장": "隔着浅浅的海水能看到飞扬岛。",
+          "한림공원": "花园和熔岩洞窟一起看，就在挟才海滩对面。",
+          "새별오름": "“岳（오름）”是小火山丘。日落风景很有名。",
+          "오설록 티뮤지엄": "有大片绿茶田和绿茶甜点。室内场馆，下雨天也适合。"
+        }
+      },
+      "hero": {
+        "label": "济州风景照片",
+        "prev": "上一张照片",
+        "next": "下一张照片",
+        "pause": "暂停自动播放",
+        "play": "继续自动播放",
+        "photo": "照片",
+        "alt": "{name}的风景",
+        "lines": {
+          "/hero/S019.jpg": "即使在满是韩文招牌的市场里",
+          "/hero/S004.jpg": "坐很久的公交车，到西边的大海",
+          "/hero/S001.jpg": "一直到东边看日出的山峰",
+          "/hero/S016.jpg": "走上名字陌生的“岳（오름）”小路"
+        }
+      },
+      "spots": {
+        "pickLabel": "选择区域",
+        "infoLabel": "游览信息",
+        "photo": "照片",
+        "loading": "正在加载景点…",
+        "empty": "这个区域还没有景点。",
+        "offline": "无法连接服务器，现在显示的是页面里保存的相同内容。",
+        "free": "免费",
+        "paid": "收费",
+        "rainOk": "下雨也可以",
+        "englishSign": "有英文指示",
+        "stay": {
+          "minutes": "约{m}分钟",
+          "hours": "约{h}小时",
+          "hoursMinutes": "约{h}小时{m}分钟"
+        },
+        "areas": {
+          "전체": "全部",
+          "제주시": "济州市",
+          "서귀포시": "西归浦市",
+          "동부": "东部",
+          "서부": "西部"
+        },
+        "kinds": {
+          "바다": "大海",
+          "오름·산": "山",
+          "폭포": "瀑布",
+          "숲": "森林",
+          "시장": "市场",
+          "역사": "历史",
+          "문화": "文化",
+          "걷기": "步行"
+        }
+      }
+    },
+    "zht": {
+      "header": {
+        "brand": "濟州一圈",
+        "home": "首頁",
+        "languages": "語言",
+        "mainMenu": "主選單",
+        "bottomMenu": "底部選單"
+      },
+      "page": {
+        "metaTitle": "濟州旅行 — 不會韓文也沒關係",
+        "kicker": "寫給外國旅客",
+        "title": "不會韓文，也能輕鬆玩濟州",
+        "lead": "看不懂韓文？不知道該往哪裡走？把卡片拿給司機看，用四個區域認識全島，再找找容易去的景點。",
+        "jumpLabel": "快速前往",
+        "langSwitchLabel": "語言",
+        "demoTitle": "親自試試看",
+        "demoLead": "搭計程車或公車時，只要把手機畫面拿給司機看就好。選好目的地，地圖也會一起出現。試試「放大顯示」。",
+        "timeTitle": "濟州的白天與夜晚",
+        "timeShort": "白天和夜晚",
+        "timeLead": "選擇白天或夜晚，依照時間順序看看。點一下活動，地圖就會移到那裡。",
+        "zonesTitle": "用四個區域認識濟州",
+        "zonesShort": "四個區域",
+        "zonesLead": "漢拏山在中間，大海環繞四周。點一下區域就能看到推薦景點。一天玩一個區域，可以少走很多路。",
+        "spotsTitle": "濟州輕鬆遊 20 個景點",
+        "spotsShort": "景點照片",
+        "spotsLead": "韓文名稱放大顯示，方便拿給司機看。請選擇區域。價格和時間是課堂專題的範例資料。",
+        "backLabel": "選擇其他語言",
+        "backHref": "/"
+      },
+      "show": {
+        "modesLabel": "出示類型",
+        "place": "出示目的地",
+        "phrase": "出示一句話",
+        "bigView": "放大顯示",
+        "close": "關閉",
+        "noMap": "短句沒有地圖。在「出示目的地」裡選擇地點，就會一起顯示地圖。"
+      },
+      "speak": {
+        "listen": "用韓語播放",
+        "stop": "停止",
+        "slow": "慢速",
+        "unsupported": "這個瀏覽器不支援朗讀。請試試「在 Google 翻譯中開啟」。",
+        "voice": "語音：{name}",
+        "noKoreanVoice": "這台裝置上找不到韓語語音，所以用預設語音朗讀。聽起來奇怪的話，請到 Google 翻譯裡聽。",
+        "translate": [
+          {
+            "label": "在 Google 翻譯中開啟",
+            "to": "zh-TW"
+          }
+        ]
+      },
+      "map": {
+        "langsLabel": "地圖語言",
+        "open": "在 Google 地圖中開啟",
+        "langLabels": {
+          "en": "English",
+          "zh-CN": "简体中文",
+          "zh-TW": "繁體中文",
+          "ja": "日本語",
+          "ko": "한국어（給司機看）"
+        }
+      },
+      "time": {
+        "periodsLabel": "白天和夜晚",
+        "periods": {
+          "day": "白天",
+          "night": "夜晚"
+        },
+        "leads": {
+          "day": "從日出到日落，適合白天遊覽的地方",
+          "night": "天黑以後也能享受的美食和夜景"
+        },
+        "empty": "這個時段還沒有活動。",
+        "note": "時間是大概的，會隨季節和天氣改變。",
+        "items": {
+          "sunrise": {
+            "slot": "清晨",
+            "hours": "日出前後",
+            "tip": "請在日出前一小時出發。到山頂一路都是階梯。"
+          },
+          "udo": {
+            "slot": "上午",
+            "hours": "9:00 – 12:00",
+            "tip": "從城山港搭渡輪。風大的日子渡輪會停駛。"
+          },
+          "market-lunch": {
+            "slot": "午餐",
+            "hours": "12:00 – 14:00",
+            "tip": "語言不通的話，用手指一下，說「이거 주세요（我要這個）」就夠了。"
+          },
+          "hyeopjae": {
+            "slot": "下午",
+            "hours": "14:00 – 17:00",
+            "tip": "隔著淺淺的海水能看到飛揚島。景色會隨潮水變化。"
+          },
+          "saebyeol": {
+            "slot": "傍晚",
+            "hours": "日落前後",
+            "tip": "「岳（오름）」是小火山丘。下山時天會變暗，請帶照明。"
+          },
+          "black-pork": {
+            "slot": "晚餐",
+            "hours": "18:00 – 20:00",
+            "tip": "不吃豬肉的話，可以找燉白帶魚或烤鯖魚。"
+          },
+          "night-market": {
+            "slot": "夜晚",
+            "hours": "19:00 – 22:00",
+            "tip": "先問一下能不能刷卡：「카드 돼요?」"
+          },
+          "saeyeon": {
+            "slot": "夜晚",
+            "hours": "天黑以後",
+            "tip": "橋上亮燈時，可以同時看到西歸浦的大海和小島。"
+          },
+          "stars": {
+            "slot": "深夜",
+            "hours": "21:00 左右",
+            "tip": "開放時間和公休日可能會變，出發前請確認。"
+          }
+        }
+      },
+      "zones": {
+        "pickLabel": "選擇區域",
+        "svgTitle": "以漢拏山為中心的濟州四個區域圖。點一下區域就能看到推薦景點。",
+        "hallasan": "漢拏山 한라산",
+        "north": "↑ 北",
+        "caption": "這是大概的示意圖，實際距離和形狀不同。",
+        "emptyTitle": "請在圖上點一個區域",
+        "emptyBody": "選擇濟州市、西歸浦市、東部或西部，就能看到那裡的推薦景點。",
+        "listTitle": "{zone}推薦景點",
+        "areaLabel": "查看{zone}的景點",
+        "openMap": "在 Google 地圖中開啟",
+        "names": {
+          "jeju": "濟州市",
+          "seogwipo": "西歸浦市",
+          "east": "東部",
+          "west": "西部"
+        },
+        "leads": {
+          "jeju": "有機場的北部城市，適合第一天和最後一天遊覽。",
+          "seogwipo": "溫暖的南部海邊，瀑布和海岸步道都集中在這裡。",
+          "east": "看日出、去小島的東部。早上早點出發最好。",
+          "west": "翡翠色大海和夕陽的西部。下午去最好。"
+        },
+        "kinds": {
+          "시장": "市場",
+          "바위 해안": "岩石海岸",
+          "바다": "海灘",
+          "박물관": "博物館",
+          "폭포": "瀑布",
+          "오름": "火山丘",
+          "섬": "島嶼",
+          "동굴": "洞窟",
+          "공원": "公園",
+          "차밭": "茶園"
+        },
+        "tips": {
+          "동문재래시장": "到處是橘子和小吃。用手指著點餐也沒問題。",
+          "용두암": "像龍頭一樣的岩石。離機場很近，適合順路去看看。",
+          "이호테우해변": "有兩座馬造型燈塔的海灘。夕陽時分很美。",
+          "국립제주박물관": "一次看懂濟州的歷史和文化。下雨天推薦。",
+          "천지연폭포": "從停車場沿著平坦的路就能走到。晚上會點燈。",
+          "정방폭포": "直接落入大海的瀑布。要走階梯下去。",
+          "외돌개": "獨自立在海上的岩石。偶來小路7路線經過這裡。",
+          "서귀포매일올레시장": "有屋頂的市場，下雨天也適合逛。",
+          "성산일출봉": "請在日出前一小時出發。到山頂一路都是階梯。",
+          "우도": "從城山港搭渡輪。風大的日子渡輪會停駛。",
+          "섭지코지": "沿著海邊的平坦步道，還能看到城山日出峰。",
+          "만장굴": "熔岩流動形成的洞窟。裡面很涼，請帶外套。",
+          "협재해수욕장": "隔著淺淺的海水能看到飛揚島。",
+          "한림공원": "花園和熔岩洞窟一次看，就在挾才海灘對面。",
+          "새별오름": "「岳（오름）」是小火山丘。夕陽風景很有名。",
+          "오설록 티뮤지엄": "有大片綠茶田和綠茶甜點。室內場館，下雨天也適合。"
+        }
+      },
+      "hero": {
+        "label": "濟州風景照片",
+        "prev": "上一張照片",
+        "next": "下一張照片",
+        "pause": "暫停自動播放",
+        "play": "繼續自動播放",
+        "photo": "照片",
+        "alt": "{name}的風景",
+        "lines": {
+          "/hero/S019.jpg": "即使在滿是韓文招牌的市場裡",
+          "/hero/S004.jpg": "搭很久的公車，到西邊的大海",
+          "/hero/S001.jpg": "一直到東邊看日出的山峰",
+          "/hero/S016.jpg": "走上名字陌生的「岳（오름）」小路"
+        }
+      },
+      "spots": {
+        "pickLabel": "選擇區域",
+        "infoLabel": "遊覽資訊",
+        "photo": "照片",
+        "loading": "正在載入景點…",
+        "empty": "這個區域還沒有景點。",
+        "offline": "無法連線到伺服器，現在顯示的是頁面裡儲存的相同內容。",
+        "free": "免費",
+        "paid": "收費",
+        "rainOk": "下雨也可以",
+        "englishSign": "有英文標示",
+        "stay": {
+          "minutes": "約{m}分鐘",
+          "hours": "約{h}小時",
+          "hoursMinutes": "約{h}小時{m}分鐘"
+        },
+        "areas": {
+          "전체": "全部",
+          "제주시": "濟州市",
+          "서귀포시": "西歸浦市",
+          "동부": "東部",
+          "서부": "西部"
+        },
+        "kinds": {
+          "바다": "大海",
+          "오름·산": "山",
+          "폭포": "瀑布",
+          "숲": "森林",
+          "시장": "市場",
+          "역사": "歷史",
+          "문화": "文化",
+          "걷기": "步行"
+        }
+      }
+    },
+    "ja": {
+      "header": {
+        "brand": "済州ひとめぐり",
+        "home": "ホーム",
+        "languages": "言語",
+        "mainMenu": "メインメニュー",
+        "bottomMenu": "下部メニュー"
+      },
+      "page": {
+        "metaTitle": "済州旅行 — 韓国語ができなくても大丈夫",
+        "kicker": "海外からの旅行者へ",
+        "title": "韓国語ができなくても、済州をもっと気軽に",
+        "lead": "ハングルが読めない、どっちへ行けばいいかわからない。そんなときは運転手さんにカードを見せて、島を四つのエリアでつかみ、行きやすいスポットを探しましょう。",
+        "jumpLabel": "ページ内リンク",
+        "langSwitchLabel": "言語",
+        "demoTitle": "試してみる",
+        "demoLead": "タクシーやバスで、スマホの画面を見せるだけで伝わるカードです。目的地を選ぶと地図も表示されます。「大きく表示」を押してみてください。",
+        "timeTitle": "済州の昼と夜",
+        "timeShort": "昼と夜",
+        "timeLead": "昼か夜を選んで、時間の流れに沿って見てみましょう。アクティビティを押すと地図がそこへ移動します。",
+        "zonesTitle": "四つのエリアで済州をつかむ",
+        "zonesShort": "四つのエリア",
+        "zonesLead": "真ん中に漢拏山、まわりは海。エリアを押すとおすすめスポットが出てきます。1日1エリアずつ回れば移動が少なくて済みます。",
+        "spotsTitle": "気軽に行ける済州スポット 20",
+        "spotsShort": "スポット写真",
+        "spotsLead": "運転手さんに見せられるよう、韓国語の名前を大きく表示しています。エリアを選んでください。料金や時間は授業用のサンプル値です。",
+        "backLabel": "ほかの言語を選ぶ",
+        "backHref": "/"
+      },
+      "show": {
+        "modesLabel": "見せる内容",
+        "place": "行き先を見せる",
+        "phrase": "ひとことを見せる",
+        "bigView": "大きく表示",
+        "close": "閉じる",
+        "noMap": "ひとことには地図がありません。「行き先を見せる」で場所を選ぶと地図も表示されます。"
+      },
+      "speak": {
+        "listen": "韓国語で再生",
+        "stop": "停止",
+        "slow": "ゆっくり",
+        "unsupported": "このブラウザは読み上げに対応していません。「Google 翻訳で開く」で聞いてみてください。",
+        "voice": "音声：{name}",
+        "noKoreanVoice": "この端末に韓国語の音声が見つからないため、標準の音声で読み上げます。不自然な場合は Google 翻訳で聞いてください。",
+        "translate": [
+          {
+            "label": "Google 翻訳で開く",
+            "to": "ja"
+          }
+        ]
+      },
+      "map": {
+        "langsLabel": "地図の言語",
+        "open": "Google マップで開く",
+        "langLabels": {
+          "en": "English",
+          "zh-CN": "简体中文",
+          "zh-TW": "繁體中文",
+          "ja": "日本語",
+          "ko": "한국어（運転手さん用）"
+        }
+      },
+      "time": {
+        "periodsLabel": "昼と夜",
+        "periods": {
+          "day": "昼",
+          "night": "夜"
+        },
+        "leads": {
+          "day": "日の出から夕焼けまで、明るいうちに回りたい場所",
+          "night": "日が暮れてからも楽しめるグルメと夜景"
+        },
+        "empty": "この時間帯にはまだアクティビティがありません。",
+        "note": "時刻は季節や天気によって変わるおおよその目安です。",
+        "items": {
+          "sunrise": {
+            "slot": "早朝",
+            "hours": "日の出ごろ",
+            "tip": "日の出の1時間前に出発しましょう。頂上まで階段が続きます。"
+          },
+          "udo": {
+            "slot": "午前",
+            "hours": "9:00 – 12:00",
+            "tip": "城山港から船に乗ります。風が強い日は運休することがあります。"
+          },
+          "market-lunch": {
+            "slot": "昼食",
+            "hours": "12:00 – 14:00",
+            "tip": "言葉が通じなければ、指をさして「이거 주세요（これください）」で十分です。"
+          },
+          "hyeopjae": {
+            "slot": "午後",
+            "hours": "14:00 – 17:00",
+            "tip": "浅い海の向こうに飛揚島が見えます。潮の満ち引きで景色が変わります。"
+          },
+          "saebyeol": {
+            "slot": "夕方",
+            "hours": "日の入りごろ",
+            "tip": "「オルム」は小さな火山の丘です。下りるころには暗くなるので、明かりを持っていきましょう。"
+          },
+          "black-pork": {
+            "slot": "夕食",
+            "hours": "18:00 – 20:00",
+            "tip": "豚肉が食べられないなら、太刀魚の煮付けやサバの塩焼きを探してみてください。"
+          },
+          "night-market": {
+            "slot": "夜",
+            "hours": "19:00 – 22:00",
+            "tip": "カードが使えるか先に聞きましょう：「카드 돼요?」"
+          },
+          "saeyeon": {
+            "slot": "夜",
+            "hours": "日が暮れてから",
+            "tip": "橋に明かりがつくと、西帰浦の海と島が一緒に見えます。"
+          },
+          "stars": {
+            "slot": "深夜",
+            "hours": "21時ごろ",
+            "tip": "営業時間や休みの日は変わることがあります。行く前に確認してください。"
+          }
+        }
+      },
+      "zones": {
+        "pickLabel": "エリアを選ぶ",
+        "svgTitle": "漢拏山を中心にした済州の四つのエリアの図。エリアを押すとおすすめスポットが出てきます。",
+        "hallasan": "漢拏山 한라산",
+        "north": "↑ 北",
+        "caption": "おおよその図です。実際の距離や形とは異なります。",
+        "emptyTitle": "図のエリアを押してみてください",
+        "emptyBody": "済州市・西帰浦市・東部・西部のどれかを選ぶと、そこのおすすめスポットが出てきます。",
+        "listTitle": "{zone}のおすすめスポット",
+        "areaLabel": "{zone}のスポットを見る",
+        "openMap": "Google マップで開く",
+        "names": {
+          "jeju": "済州市",
+          "seogwipo": "西帰浦市",
+          "east": "東部",
+          "west": "西部"
+        },
+        "leads": {
+          "jeju": "空港のある北の街。初日と最終日に回るのがおすすめです。",
+          "seogwipo": "暖かい南の海。滝と海沿いの散歩道が集まっています。",
+          "east": "日の出と島めぐりの東部。朝早く出発するのがおすすめです。",
+          "west": "エメラルド色の海と夕焼けの西部。午後に行くのがおすすめです。"
+        },
+        "kinds": {
+          "시장": "市場",
+          "바위 해안": "岩の海岸",
+          "바다": "ビーチ",
+          "박물관": "博物館",
+          "폭포": "滝",
+          "오름": "オルム（火山の丘）",
+          "섬": "島",
+          "동굴": "洞窟",
+          "공원": "公園",
+          "차밭": "茶畑"
+        },
+        "tips": {
+          "동문재래시장": "みかんや食べ物がいっぱい。指をさして注文しても大丈夫です。",
+          "용두암": "竜の頭に似た岩。空港から近く、ちょっと立ち寄るのにぴったりです。",
+          "이호테우해변": "馬の形の灯台が二つあるビーチ。夕暮れどきがきれいです。",
+          "국립제주박물관": "済州の歴史と文化を一度に見られます。雨の日におすすめ。",
+          "천지연폭포": "駐車場から平らな道で歩いて行けます。夜はライトアップされます。",
+          "정방폭포": "海へ直接落ちる滝。階段を下りて行きます。",
+          "외돌개": "海の上にぽつんと立つ岩。オルレ7コースが続いています。",
+          "서귀포매일올레시장": "屋根のある市場なので、雨の日でも見て回れます。",
+          "성산일출봉": "日の出の1時間前に出発しましょう。頂上まで階段が続きます。",
+          "우도": "城山港から船に乗ります。風が強い日は運休することがあります。",
+          "섭지코지": "海沿いを歩く平らな散歩道。城山日出峰も一緒に見えます。",
+          "만장굴": "溶岩が流れてできた洞窟。中は涼しいので上着を持っていきましょう。",
+          "협재해수욕장": "浅い海の向こうに飛揚島が見えます。",
+          "한림공원": "庭園と溶岩洞窟を一緒に見られます。挟才のすぐ前です。",
+          "새별오름": "「オルム」は小さな火山の丘です。夕暮れの景色が有名です。",
+          "오설록 티뮤지엄": "広い緑茶畑と緑茶のデザートがあります。屋内なので雨の日も大丈夫。"
+        }
+      },
+      "hero": {
+        "label": "済州の風景写真",
+        "prev": "前の写真",
+        "next": "次の写真",
+        "pause": "自動再生を止める",
+        "play": "自動再生を再開",
+        "photo": "写真",
+        "alt": "{name}の風景",
+        "lines": {
+          "/hero/S019.jpg": "ハングルの看板ばかりの市場でも",
+          "/hero/S004.jpg": "バスで長く走る西の海まで",
+          "/hero/S001.jpg": "日が昇る東の端の峰まで",
+          "/hero/S016.jpg": "聞き慣れない「オルム」の道まで"
+        }
+      },
+      "spots": {
+        "pickLabel": "エリアを選ぶ",
+        "infoLabel": "利用情報",
+        "photo": "写真",
+        "loading": "スポットを読み込んでいます…",
+        "empty": "このエリアにはまだスポットがありません。",
+        "offline": "サーバーに接続できないため、ページに保存してある同じ内容を表示しています。",
+        "free": "無料",
+        "paid": "有料",
+        "rainOk": "雨でもOK",
+        "englishSign": "英語の案内あり",
+        "stay": {
+          "minutes": "約{m}分",
+          "hours": "約{h}時間",
+          "hoursMinutes": "約{h}時間{m}分"
+        },
+        "areas": {
+          "전체": "すべて",
+          "제주시": "済州市",
+          "서귀포시": "西帰浦市",
+          "동부": "東部",
+          "서부": "西部"
+        },
+        "kinds": {
+          "바다": "海",
+          "오름·산": "山",
+          "폭포": "滝",
+          "숲": "森",
+          "시장": "市場",
+          "역사": "歴史",
+          "문화": "文化",
+          "걷기": "散策"
+        }
+      }
+    }
+  },
+  "home": {
+    "hub": {
+      "kicker": "외국인 여행자 안내",
+      "title": "어느 언어로 제주를 안내할까요?",
+      "lead": "언어를 고르면 그 언어로 된 여행자 화면으로 이동해요. 기사님께 보여 줄 한글 이름은 어느 언어 화면에서나 함께 나와요.",
+      "langsTitle": "안내 언어 고르기",
+      "statNote": "2025년 제주를 찾은 외국인은 중국 70.2% · 대만 10.4% · 일본 3.7% 순이에요(제주도관광협회 집계를 인용한 보도). 같은 중국어라도 중국 본토는 간체, 대만 · 홍콩은 번체를 써서 나눠 두었어요.",
+      "koreanSample": "한국어 견본 화면 보기",
+      "painsLead": "한글을 모르는 외국인 여행자가 제주에서 겪는 불편을 두 갈래, 언어 장벽과 낯선 지리로 나눠 봤어요."
+    },
+    "langCards": {
+      "en": {
+        "greeting": "Welcome to Jeju",
+        "who": "영어 · 여러 나라 여행자가 함께 읽어요",
+        "cta": "Start in English",
+        "photo": "assets/foreigner/hero/S001.jpg"
+      },
+      "zh": {
+        "greeting": "欢迎来到济州",
+        "who": "중국어 간체 · 중국 본토, 제주 외국인 관광객의 70.2%",
+        "cta": "用简体中文开始",
+        "photo": "assets/foreigner/hero/S019.jpg"
+      },
+      "zht": {
+        "greeting": "歡迎來到濟州",
+        "who": "중국어 번체 · 대만(10.4%) · 홍콩",
+        "cta": "用繁體中文開始",
+        "photo": "assets/foreigner/hero/S016.jpg"
+      },
+      "ja": {
+        "greeting": "済州へようこそ",
+        "who": "일본어 · 제주 외국인 관광객 3위(3.7%)",
+        "cta": "日本語で始める",
+        "photo": "assets/foreigner/hero/S004.jpg"
+      }
+    },
+    "foreigner": {
+      "title": "말이 안 통하고 길이 낯선 제주, 더 쉽게",
+      "kicker": "아이디어 제안",
+      "lead": "한글을 모르는 외국인 여행자가 제주에서 겪는 두 가지 불편, 언어 장벽과 낯선 지리를 줄이는 방법을 모았어요.",
+      "homeCardTitle": "외국인 여행자를 위한 아이디어",
+      "homeCardBody": "한글을 몰라도, 길을 몰라도 제주를 한 바퀴 돌 수 있게 하는 방법을 소개해요.",
+      "homeCardButton": "아이디어 보기",
+      "painsTitle": "외국인 여행자가 겪는 불편",
+      "ideasTitle": "개선 아이디어",
+      "ideasEmpty": "이 분류에는 아직 아이디어가 없어요.",
+      "ideasLead": "불편의 갈래를 고른 뒤, 카드를 옆으로 넘겨 보세요.",
+      "demoTitle": "직접 체험해 보기",
+      "demoLead": "택시나 버스에서 휴대폰 화면을 보여 주기만 하면 되도록 만든 카드예요. 목적지를 고르면 지도도 함께 나와요. '크게 보기'를 눌러 보세요.",
+      "timeTitle": "낮과 밤, 시간별로 즐기기",
+      "timeShort": "낮·밤 즐길 거리",
+      "timeLead": "낮과 밤을 골라 시간 순서대로 둘러보세요. 활동을 누르면 지도가 그곳으로 바뀌어요.",
+      "zonesTitle": "낯선 지리, 네 권역으로 한눈에",
+      "zonesShort": "네 권역 그림",
+      "zonesLead": "한라산을 가운데 두고 바다를 따라 한 바퀴. 구역을 누르면 그곳의 추천 명소가 나와요. 하루에 한 권역씩 돌면 이동이 줄어요.",
+      "spotsTitle": "외국인에게 쉬운 제주 명소 20",
+      "spotsShort": "명소 사진 카드",
+      "spotsLead": "한글 이름은 크게, 영어 이름과 소리 나는 대로는 작게 담았어요. 권역을 골라 보세요. 요금·시간 같은 이용 정보는 수업용 샘플 값이에요.",
+      "spotsLoading": "명소를 불러오는 중이에요...",
+      "spotsEmpty": "이 권역에는 아직 명소가 없어요.",
+      "spotsOffline": "서버에 연결하지 못해, 화면에 넣어 둔 같은 내용의 샘플을 보여 드리고 있어요.",
+      "nextTitle": "제주 한 바퀴에 이렇게 담아요",
+      "backHome": "제주 명소 더 둘러보기"
+    },
+    "categoryLabel": {
+      "all": "전체",
+      "language": "언어 장벽",
+      "geography": "낯선 지리"
+    },
+    "pains": [
+      {
+        "category": "language",
+        "title": "메뉴판이 한글뿐이에요",
+        "situation": "사진 없는 메뉴판이 많고, 몸국·고기국수 같은 향토음식은 번역기도 뜻을 살리지 못해요."
+      },
+      {
+        "category": "language",
+        "title": "목적지를 말로 전하기 어려워요",
+        "situation": "영어 이름과 한글 이름이 달라서, 택시 기사님과 서로 같은 곳을 말하는지 알기 어려워요."
+      },
+      {
+        "category": "language",
+        "title": "안내판과 방송을 읽지 못해요",
+        "situation": "버스 정류장 안내, 탐방로 통제 공지처럼 꼭 알아야 할 정보가 한글 위주예요."
+      },
+      {
+        "category": "geography",
+        "title": "늘 쓰던 지도 앱이 낯설어요",
+        "situation": "해외에서 쓰던 지도 앱은 한국에서 길찾기가 제한적이고, 국내 지도 앱은 한글 검색이 편해요."
+      },
+      {
+        "category": "geography",
+        "title": "섬이 생각보다 커요",
+        "situation": "하루에 다 돌 수 있을 것 같지만, 제주시에서 서귀포시까지만 해도 차로 한 시간 안팎 걸려요."
+      },
+      {
+        "category": "geography",
+        "title": "버스 간격이 길고 날씨가 빨리 바뀌어요",
+        "situation": "시골 노선은 버스를 오래 기다리고, 한라산·오름은 날씨에 따라 들어가지 못하는 날이 있어요."
+      }
+    ],
+    "ideas": [
+      {
+        "id": "show-card",
+        "category": "language",
+        "icon": "show",
+        "title": "기사님께 보여주기 카드",
+        "problem": "발음이 통하지 않아 목적지를 전하지 못해요.",
+        "solution": "목적지의 한글 이름을 화면 가득 크게 띄워, 휴대폰을 보여 주기만 하면 되게 해요.",
+        "how": [
+          "관광지 상세에 '기사님께 보여주기' 버튼",
+          "한글 이름 + 소리 나는 대로 + 영어 뜻 세 줄",
+          "아래에서 직접 체험해 볼 수 있어요"
+        ]
+      },
+      {
+        "id": "food-dictionary",
+        "category": "language",
+        "icon": "menu",
+        "title": "그림으로 보는 향토음식 사전",
+        "problem": "음식 이름을 번역해도 무슨 음식인지 알 수 없어요.",
+        "solution": "음식 사진과 쉬운 영어 설명, 재료 표시(돼지고기·해산물·매운맛)를 한 장에 보여 줘요.",
+        "how": [
+          "메뉴판의 한글 이름으로 찾기",
+          "못 먹는 재료를 고르면 경고 표시",
+          "주문할 때 보여 줄 한마디 함께 제공"
+        ]
+      },
+      {
+        "id": "phrase-card",
+        "category": "language",
+        "icon": "phrase",
+        "title": "상황별 한마디 카드",
+        "problem": "번역기를 켜고 문장을 치기엔 상황이 급해요.",
+        "solution": "버스·식당·결제·도움 요청처럼 자주 겪는 상황의 한마디를 미리 골라 둬요.",
+        "how": [
+          "한국어 문장 + 소리 나는 대로 + 영어 뜻",
+          "누르면 크게 보여 주기",
+          "인터넷이 없어도 열리게 저장"
+        ]
+      },
+      {
+        "id": "four-zones",
+        "category": "geography",
+        "icon": "zones",
+        "title": "네 권역으로 보는 제주",
+        "problem": "섬의 크기와 방향을 몰라 일정을 무리하게 짜요.",
+        "solution": "제주를 제주시(북)·서귀포시(남)·동부·서부 네 덩어리로 나눠, 하루에 한 권역씩 묶어 보여 줘요.",
+        "how": [
+          "관광지 카드에 권역 색 표시",
+          "같은 권역끼리 묶은 하루 일정 추천",
+          "권역 사이 이동 시간 미리 안내"
+        ]
+      },
+      {
+        "id": "landmark-guide",
+        "category": "geography",
+        "icon": "landmark",
+        "title": "랜드마크 길 안내",
+        "problem": "도로명 주소와 낯선 지명만으로는 방향을 잡기 어려워요.",
+        "solution": "'한라산이 가운데, 바다를 따라 한 바퀴'처럼 눈에 보이는 기준으로 위치를 설명해요.",
+        "how": [
+          "'공항에서 동쪽으로 해안도로'처럼 쉬운 길 설명",
+          "다음 장소가 어느 쪽인지 방향 표시",
+          "가까운 큰 랜드마크 함께 표시"
+        ]
+      },
+      {
+        "id": "before-you-go",
+        "category": "geography",
+        "icon": "safety",
+        "title": "출발 전 확인 카드",
+        "problem": "막차·통제·일몰처럼 현지 사람만 아는 정보를 놓쳐요.",
+        "solution": "출발 전에 꼭 볼 것을 한 장에 모아, 외국어로 알려 줘요.",
+        "how": [
+          "막차 시간과 다음 버스까지 남은 시간",
+          "한라산 탐방 통제, 해 지는 시각 알림",
+          "관광통역안내 전화 1330 바로 걸기"
+        ]
+      }
+    ],
+    "nextSteps": [
+      {
+        "step": "1",
+        "title": "관광지마다 세 줄 이름",
+        "body": "한글 이름 · 소리 나는 대로 · 영어 뜻을 함께 저장해요."
+      },
+      {
+        "step": "2",
+        "title": "상세 화면에 보여주기 버튼",
+        "body": "누르면 목적지가 화면 가득 크게 떠요."
+      },
+      {
+        "step": "3",
+        "title": "권역으로 묶는 AI 일정",
+        "body": "하루에 한 권역씩 돌도록 일정을 짜요."
+      }
+    ]
+  },
+  "showPlaces": [
+    {
+      "ko": "제주국제공항",
+      "roman": "Jeju Gukje Gonghang",
+      "en": "Jeju International Airport",
+      "zh": "济州国际机场",
+      "ja": "済州国際空港",
+      "zht": "濟州國際機場",
+      "mapQuery": "제주국제공항"
+    },
+    {
+      "ko": "성산일출봉",
+      "roman": "Seongsan Ilchulbong",
+      "en": "Sunrise Peak",
+      "zh": "城山日出峰",
+      "ja": "城山日出峰",
+      "zht": "城山日出峰",
+      "mapQuery": "성산일출봉"
+    },
+    {
+      "ko": "협재해수욕장",
+      "roman": "Hyeopjae Haesuyokjang",
+      "en": "Hyeopjae Beach",
+      "zh": "挟才海水浴场",
+      "ja": "挟才海水浴場",
+      "zht": "挾才海水浴場",
+      "mapQuery": "협재해수욕장"
+    },
+    {
+      "ko": "동문재래시장",
+      "roman": "Dongmun Jaerae Sijang",
+      "en": "Dongmun Traditional Market",
+      "zh": "东门传统市场",
+      "ja": "東門在来市場",
+      "zht": "東門傳統市場",
+      "mapQuery": "제주 동문재래시장"
+    },
+    {
+      "ko": "천지연폭포",
+      "roman": "Cheonjiyeon Pokpo",
+      "en": "Cheonjiyeon Waterfall",
+      "zh": "天地渊瀑布",
+      "ja": "天地淵瀑布",
+      "zht": "天地淵瀑布",
+      "mapQuery": "천지연폭포"
+    }
+  ],
+  "showPhrases": [
+    {
+      "ko": "이 버스 여기 가요?",
+      "roman": "I beoseu yeogi gayo?",
+      "en": "Does this bus go here?",
+      "zh": "这辆公交车去这里吗？",
+      "ja": "このバスはここに行きますか？",
+      "zht": "這班公車有到這裡嗎？"
+    },
+    {
+      "ko": "돼지고기 빼 주세요.",
+      "roman": "Dwaejigogi ppae juseyo.",
+      "en": "No pork, please.",
+      "zh": "请不要放猪肉。",
+      "ja": "豚肉を抜いてください。",
+      "zht": "請不要加豬肉。"
+    },
+    {
+      "ko": "카드 돼요?",
+      "roman": "Kadeu dwaeyo?",
+      "en": "Can I pay by card?",
+      "zh": "可以刷卡吗？",
+      "ja": "カードは使えますか？",
+      "zht": "可以刷卡嗎？"
+    },
+    {
+      "ko": "화장실 어디예요?",
+      "roman": "Hwajangsil eodiyeyo?",
+      "en": "Where is the restroom?",
+      "zh": "洗手间在哪里？",
+      "ja": "トイレはどこですか？",
+      "zht": "洗手間在哪裡？"
+    },
+    {
+      "ko": "도와주세요.",
+      "roman": "Dowa juseyo.",
+      "en": "Please help me.",
+      "zh": "请帮帮我。",
+      "ja": "助けてください。",
+      "zht": "請幫幫我。"
+    }
+  ],
+  "driverLine": {
+    "ko": "기사님, 여기로 가 주세요.",
+    "roman": "Gisanim, yeogiro ga juseyo.",
+    "en": "Please take me here.",
+    "zh": "师傅，请带我去这里。",
+    "ja": "運転手さん、ここまでお願いします。",
+    "zht": "司機先生，請載我到這裡。"
+  },
+  "timeActivities": [
+    {
+      "id": "sunrise",
+      "period": "day",
+      "order": 1,
+      "slot": "이른 아침",
+      "hours": "해 뜰 무렵",
+      "ko": "성산일출봉 해돋이",
+      "en": "Sunrise at Seongsan Ilchulbong",
+      "zh": "城山日出峰看日出",
+      "ja": "城山日出峰で日の出",
+      "zht": "城山日出峰看日出",
+      "zone": "동부",
+      "mapQuery": "성산일출봉",
+      "tip": "해 뜨기 한 시간 전에 출발하세요. 정상까지 계단이 이어져요."
+    },
+    {
+      "id": "udo",
+      "period": "day",
+      "order": 2,
+      "slot": "오전",
+      "hours": "9시 ~ 12시",
+      "ko": "우도 자전거 한 바퀴",
+      "en": "Cycling around Udo Island",
+      "zh": "骑自行车环游牛岛",
+      "ja": "牛島を自転車で一周",
+      "zht": "騎腳踏車環遊牛島",
+      "zone": "동부",
+      "mapQuery": "우도",
+      "tip": "성산항에서 배를 타요. 바람이 세면 배가 쉬는 날이 있어요."
+    },
+    {
+      "id": "market-lunch",
+      "period": "day",
+      "order": 3,
+      "slot": "점심",
+      "hours": "12시 ~ 14시",
+      "ko": "동문재래시장 먹거리",
+      "en": "Street food at Dongmun Market",
+      "zh": "东门市场小吃",
+      "ja": "東門市場の屋台グルメ",
+      "zht": "東門市場小吃",
+      "zone": "제주시",
+      "mapQuery": "제주 동문재래시장",
+      "tip": "말이 안 통하면 손가락으로 가리키고 '이거 주세요'면 충분해요."
+    },
+    {
+      "id": "hyeopjae",
+      "period": "day",
+      "order": 4,
+      "slot": "오후",
+      "hours": "14시 ~ 17시",
+      "ko": "협재해수욕장 바닷가 산책",
+      "en": "Beach walk at Hyeopjae",
+      "zh": "挟才海边散步",
+      "ja": "挟才の海辺を散歩",
+      "zht": "挾才海邊散步",
+      "zone": "서부",
+      "mapQuery": "협재해수욕장",
+      "tip": "얕은 바다 건너로 비양도 섬이 보여요. 물때에 따라 풍경이 달라요."
+    },
+    {
+      "id": "saebyeol",
+      "period": "day",
+      "order": 5,
+      "slot": "해 질 녘",
+      "hours": "해 질 무렵",
+      "ko": "새별오름 노을",
+      "en": "Sunset at Saebyeol Oreum",
+      "zh": "晓星岳看日落",
+      "ja": "セビョルオルムの夕日",
+      "zht": "曉星岳看夕陽",
+      "zone": "서부",
+      "mapQuery": "새별오름",
+      "tip": "'오름'은 작은 화산 언덕이에요. 내려올 때 어두워지니 불빛을 챙기세요."
+    },
+    {
+      "id": "black-pork",
+      "period": "night",
+      "order": 1,
+      "slot": "저녁",
+      "hours": "18시 ~ 20시",
+      "ko": "흑돼지 거리에서 저녁",
+      "en": "Black pork BBQ street",
+      "zh": "黑猪肉烧烤一条街",
+      "ja": "黒豚焼肉通りで夕食",
+      "zht": "黑豬肉燒烤一條街",
+      "zone": "제주시",
+      "mapQuery": "Black Pork Street Jeju",
+      "tip": "돼지고기를 못 먹으면 갈치조림·고등어구이를 찾아보세요."
+    },
+    {
+      "id": "night-market",
+      "period": "night",
+      "order": 2,
+      "slot": "밤",
+      "hours": "19시 ~ 22시",
+      "ko": "동문시장 야시장",
+      "en": "Dongmun Night Market",
+      "zh": "东门夜市",
+      "ja": "東門夜市",
+      "zht": "東門夜市",
+      "zone": "제주시",
+      "mapQuery": "동문야시장",
+      "tip": "카드가 되는지 먼저 물어보세요: '카드 돼요?'"
+    },
+    {
+      "id": "saeyeon",
+      "period": "night",
+      "order": 3,
+      "slot": "밤",
+      "hours": "해 진 뒤",
+      "ko": "새연교 야경 산책",
+      "en": "Night walk on Saeyeongyo Bridge",
+      "zh": "新缘桥夜景散步",
+      "ja": "セヨン橋の夜景散歩",
+      "zht": "新緣橋夜景散步",
+      "zone": "서귀포시",
+      "mapQuery": "새연교",
+      "tip": "다리에 불이 켜지면 서귀포 바다와 섬이 함께 보여요."
+    },
+    {
+      "id": "stars",
+      "period": "night",
+      "order": 4,
+      "slot": "늦은 밤",
+      "hours": "21시 무렵",
+      "ko": "별빛누리공원 별 보기",
+      "en": "Stargazing at Byeolbitnuri Park",
+      "zh": "星光公园看星星",
+      "ja": "星光ヌリ公園で星空観察",
+      "zht": "星光公園看星星",
+      "zone": "제주시",
+      "mapQuery": "제주별빛누리공원",
+      "tip": "운영 시간과 쉬는 날이 바뀔 수 있어요. 가기 전에 확인하세요."
+    }
+  ],
+  "zones": [
+    {
+      "id": "jeju",
+      "name": "제주시",
+      "en": "Jeju City · North",
+      "zh": "济州市 · 北部",
+      "ja": "済州市 · 北部",
+      "zht": "濟州市 · 北部",
+      "lead": "공항이 있는 북쪽 도시. 첫날과 마지막 날에 둘러보기 좋아요.",
+      "spots": [
+        {
+          "ko": "동문재래시장",
+          "en": "Dongmun Market",
+          "zh": "东门市场",
+          "ja": "東門市場",
+          "zht": "東門市場",
+          "kind": "시장",
+          "tip": "감귤과 먹거리가 가득해요. 손으로 가리켜 주문해도 괜찮아요.",
+          "mapQuery": "제주 동문재래시장"
+        },
+        {
+          "ko": "용두암",
+          "en": "Yongduam Rock",
+          "zh": "龙头岩",
+          "ja": "龍頭岩",
+          "zht": "龍頭岩",
+          "kind": "바위 해안",
+          "tip": "용 머리를 닮은 바위예요. 공항에서 가까워 잠깐 들르기 좋아요.",
+          "mapQuery": "용두암"
+        },
+        {
+          "ko": "이호테우해변",
+          "en": "Iho Tewoo Beach",
+          "zh": "梨湖木马海水浴场",
+          "ja": "梨湖テウ海水浴場",
+          "zht": "梨湖木馬海水浴場",
+          "kind": "바다",
+          "tip": "말 모양 등대 두 개가 있는 해변이에요. 노을 무렵이 예뻐요.",
+          "mapQuery": "이호테우해변"
+        },
+        {
+          "ko": "국립제주박물관",
+          "en": "Jeju National Museum",
+          "zh": "国立济州博物馆",
+          "ja": "国立済州博物館",
+          "zht": "國立濟州博物館",
+          "kind": "박물관",
+          "tip": "제주의 역사와 문화를 한 번에 볼 수 있어요. 비 오는 날 추천.",
+          "mapQuery": "국립제주박물관"
+        }
+      ]
+    },
+    {
+      "id": "seogwipo",
+      "name": "서귀포시",
+      "en": "Seogwipo · South",
+      "zh": "西归浦市 · 南部",
+      "ja": "西帰浦市 · 南部",
+      "zht": "西歸浦市 · 南部",
+      "lead": "따뜻한 남쪽 바다. 폭포와 해안 산책길이 모여 있어요.",
+      "spots": [
+        {
+          "ko": "천지연폭포",
+          "en": "Cheonjiyeon Waterfall",
+          "zh": "天地渊瀑布",
+          "ja": "天地淵瀑布",
+          "zht": "天地淵瀑布",
+          "kind": "폭포",
+          "tip": "주차장에서 평평한 길로 걸어갈 수 있어요. 저녁에는 불이 켜져요.",
+          "mapQuery": "천지연폭포"
+        },
+        {
+          "ko": "정방폭포",
+          "en": "Jeongbang Waterfall",
+          "zh": "正房瀑布",
+          "ja": "正房瀑布",
+          "zht": "正房瀑布",
+          "kind": "폭포",
+          "tip": "바다로 바로 떨어지는 폭포예요. 계단을 내려가야 해요.",
+          "mapQuery": "정방폭포"
+        },
+        {
+          "ko": "외돌개",
+          "en": "Oedolgae Rock",
+          "zh": "外石阁",
+          "ja": "ウェドルゲ",
+          "zht": "外石閣",
+          "kind": "바위 해안",
+          "tip": "바다 위에 홀로 선 바위예요. 올레길 7코스가 이어져요.",
+          "mapQuery": "외돌개"
+        },
+        {
+          "ko": "서귀포매일올레시장",
+          "en": "Seogwipo Olle Market",
+          "zh": "西归浦每日偶来市场",
+          "ja": "西帰浦毎日オルレ市場",
+          "zht": "西歸浦每日偶來市場",
+          "kind": "시장",
+          "tip": "지붕이 있는 시장이라 비 오는 날에도 둘러보기 좋아요.",
+          "mapQuery": "서귀포매일올레시장"
+        }
+      ]
+    },
+    {
+      "id": "east",
+      "name": "동부",
+      "en": "East",
+      "zh": "东部",
+      "ja": "東部",
+      "zht": "東部",
+      "lead": "해돋이와 섬 여행의 동쪽. 이른 아침에 출발하면 좋아요.",
+      "spots": [
+        {
+          "ko": "성산일출봉",
+          "en": "Seongsan Ilchulbong (Sunrise Peak)",
+          "zh": "城山日出峰",
+          "ja": "城山日出峰",
+          "zht": "城山日出峰",
+          "kind": "오름",
+          "tip": "해 뜨기 한 시간 전에 출발하세요. 정상까지 계단이 이어져요.",
+          "mapQuery": "성산일출봉"
+        },
+        {
+          "ko": "우도",
+          "en": "Udo Island",
+          "zh": "牛岛",
+          "ja": "牛島",
+          "zht": "牛島",
+          "kind": "섬",
+          "tip": "성산항에서 배를 타요. 바람이 세면 배가 쉬는 날이 있어요.",
+          "mapQuery": "우도"
+        },
+        {
+          "ko": "섭지코지",
+          "en": "Seopjikoji",
+          "zh": "涉地可支",
+          "ja": "ソプチコジ",
+          "zht": "涉地可支",
+          "kind": "바위 해안",
+          "tip": "바다를 끼고 걷는 평평한 산책길이에요. 성산일출봉이 함께 보여요.",
+          "mapQuery": "섭지코지"
+        },
+        {
+          "ko": "만장굴",
+          "en": "Manjanggul Lava Tube",
+          "zh": "万丈窟",
+          "ja": "万丈窟",
+          "zht": "萬丈窟",
+          "kind": "동굴",
+          "tip": "용암이 흘러 만든 동굴이에요. 안은 서늘하니 겉옷을 챙기세요.",
+          "mapQuery": "만장굴"
+        }
+      ]
+    },
+    {
+      "id": "west",
+      "name": "서부",
+      "en": "West",
+      "zh": "西部",
+      "ja": "西部",
+      "zht": "西部",
+      "lead": "에메랄드빛 바다와 노을의 서쪽. 오후에 가면 좋아요.",
+      "spots": [
+        {
+          "ko": "협재해수욕장",
+          "en": "Hyeopjae Beach",
+          "zh": "挟才海水浴场",
+          "ja": "挟才海水浴場",
+          "zht": "挾才海水浴場",
+          "kind": "바다",
+          "tip": "얕은 바다 건너로 비양도 섬이 보여요.",
+          "mapQuery": "협재해수욕장"
+        },
+        {
+          "ko": "한림공원",
+          "en": "Hallim Park",
+          "zh": "翰林公园",
+          "ja": "翰林公園",
+          "zht": "翰林公園",
+          "kind": "공원",
+          "tip": "정원과 용암 동굴을 함께 볼 수 있어요. 협재 바로 앞이에요.",
+          "mapQuery": "한림공원"
+        },
+        {
+          "ko": "새별오름",
+          "en": "Saebyeol Oreum",
+          "zh": "晓星岳",
+          "ja": "セビョルオルム",
+          "zht": "曉星岳",
+          "kind": "오름",
+          "tip": "'오름'은 작은 화산 언덕이에요. 해 질 녘 풍경이 유명해요.",
+          "mapQuery": "새별오름"
+        },
+        {
+          "ko": "오설록 티뮤지엄",
+          "en": "O'sulloc Tea Museum",
+          "zh": "O'sulloc 茶博物馆",
+          "ja": "オソルロク ティーミュージアム",
+          "zht": "O'sulloc 茶博物館",
+          "kind": "차밭",
+          "tip": "넓은 녹차밭과 녹차 디저트가 있어요. 실내라 비 오는 날도 좋아요.",
+          "mapQuery": "오설록 티뮤지엄"
+        }
+      ]
+    }
+  ],
+  "heroSlides": [
+    {
+      "src": "assets/foreigner/hero/S019.jpg",
+      "ko": "동문재래시장",
+      "en": "Dongmun Market",
+      "zh": "东门市场",
+      "ja": "東門市場",
+      "zht": "東門市場",
+      "line": "한글 간판이 가득한 시장에서도",
+      "credit": "thddbwnd · CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jeju_dongmun_market_4.JPG"
+    },
+    {
+      "src": "assets/foreigner/hero/S004.jpg",
+      "ko": "협재해수욕장",
+      "en": "Hyeopjae Beach",
+      "zh": "挟才海水浴场",
+      "ja": "挟才海水浴場",
+      "zht": "挾才海水浴場",
+      "line": "버스로 한참 가는 서쪽 바다까지",
+      "credit": "Lcarrion88 · CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hyeopjae_Beach_Scenery.jpg"
+    },
+    {
+      "src": "assets/foreigner/hero/S001.jpg",
+      "ko": "성산일출봉",
+      "en": "Sunrise Peak",
+      "zh": "城山日出峰",
+      "ja": "城山日出峰",
+      "zht": "城山日出峰",
+      "line": "해 뜨는 동쪽 끝 봉우리까지",
+      "credit": "Korea.net / Korean Culture and Information Service · CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_from_the_air.jpg"
+    },
+    {
+      "src": "assets/foreigner/hero/S016.jpg",
+      "ko": "새별오름",
+      "en": "Saebyeol Oreum",
+      "zh": "晓星岳",
+      "ja": "セビョルオルム",
+      "zht": "曉星岳",
+      "line": "이름도 낯선 '오름' 길까지",
+      "credit": "Grapesurgeon · CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saebyeol_Oreum_03.jpg"
+    }
+  ],
+  "popular": {
+    "en": {
+      "title": "Popular with English-speaking travelers",
+      "short": "Popular picks",
+      "lead": "Hikers love Jeju. These walks and peaks come up again and again in English travel guides.",
+      "source": "Based on English travel guides and social media mentions, not a visitor ranking.",
+      "kinds": {
+        "place": "Place",
+        "food": "Food",
+        "experience": "Experience"
+      },
+      "picks": [
+        {
+          "id": "en-olle",
+          "kind": "place",
+          "spotId": "olle18",
+          "local": "Jeju Olle Trail",
+          "mapQuery": "제주올레 18코스",
+          "reason": "Jeju's famous coastal walking trail. There are English-guided walks for first-timers.",
+          "tags": [
+            "걷기"
+          ],
+          "ko": "제주올레 18코스",
+          "photo": "assets/foreigner/spots/olle.jpg"
+        },
+        {
+          "id": "en-hallasan",
+          "kind": "place",
+          "spotId": "hallasan",
+          "local": "Hallasan Mountain",
+          "mapQuery": "한라산국립공원",
+          "reason": "South Korea's highest peak — the big hike of the trip. Book the summit trail online.",
+          "tags": [
+            "오름"
+          ],
+          "ko": "한라산",
+          "photo": "assets/foreigner/spots/hallasan.jpg"
+        },
+        {
+          "id": "en-geomun",
+          "kind": "place",
+          "spotId": "geomunoreum",
+          "local": "Geomunoreum",
+          "mapQuery": "거문오름",
+          "reason": "A UNESCO World Heritage volcanic cone, visited on guided walks only.",
+          "tags": [
+            "오름"
+          ],
+          "ko": "거문오름",
+          "photo": "assets/foreigner/spots/geomunoreum.jpg"
+        },
+        {
+          "id": "en-seongsan",
+          "kind": "place",
+          "spotId": "seongsan",
+          "local": "Seongsan Sunrise Peak",
+          "mapQuery": "성산일출봉",
+          "reason": "Another UNESCO site. A short, steep climb with a sunrise view over the crater.",
+          "tags": [
+            "오름"
+          ],
+          "ko": "성산일출봉",
+          "photo": "assets/foreigner/spots/seongsan.jpg"
+        }
+      ]
+    },
+    "zh": {
+      "title": "中国游客喜欢的济州",
+      "short": "人气推荐",
+      "lead": "越来越多中国游客选择自由行：拍美照、逛市场、找当地小店。",
+      "source": "根据新闻报道和社交媒体讨论整理，不是游客人数排名。",
+      "kinds": {
+        "place": "景点",
+        "food": "美食",
+        "experience": "体验"
+      },
+      "picks": [
+        {
+          "id": "zh-seongsan",
+          "kind": "place",
+          "spotId": "seongsan",
+          "local": "城山日出峰",
+          "mapQuery": "성산일출봉",
+          "reason": "济州最有代表性的拍照地，日出时最美。",
+          "tags": [
+            "오름"
+          ],
+          "ko": "성산일출봉",
+          "photo": "assets/foreigner/spots/seongsan.jpg"
+        },
+        {
+          "id": "zh-yongmeori",
+          "kind": "place",
+          "spotId": "yongmeori",
+          "local": "龙头海岸",
+          "mapQuery": "용머리해안",
+          "reason": "层层砂岩悬崖，很出片。涨潮或浪大时会关闭，出发前要确认。",
+          "tags": [
+            "바다"
+          ],
+          "ko": "용머리해안",
+          "photo": "assets/foreigner/spots/yongmeori.jpg"
+        },
+        {
+          "id": "zh-hamdeok",
+          "kind": "place",
+          "spotId": "hamdeok",
+          "local": "咸德海水浴场",
+          "mapQuery": "함덕해수욕장",
+          "reason": "翡翠色的浅海，离济州市近，适合拍照和散步。",
+          "tags": [
+            "바다"
+          ],
+          "ko": "함덕해수욕장",
+          "photo": "assets/foreigner/spots/hamdeok.jpg"
+        },
+        {
+          "id": "zh-dongmun",
+          "kind": "food",
+          "spotId": "dongmun",
+          "local": "东门传统市场",
+          "mapQuery": "제주 동문재래시장",
+          "reason": "橘子、小吃和夜市一次逛完，也适合买伴手礼。",
+          "tags": [
+            "시장"
+          ],
+          "ko": "동문재래시장",
+          "photo": "assets/foreigner/spots/dongmun.jpg"
+        }
+      ]
+    },
+    "zht": {
+      "title": "台灣・香港旅客喜歡的濟州",
+      "short": "人氣推薦",
+      "lead": "韓劇《苦盡柑來遇見你》播出後，海女和濟州的生活風景特別受歡迎。咖啡、蛋糕和橘子也常被提到。",
+      "source": "根據濟州觀光公社的海外社群分析（2023–2025）整理，是社群討論多的內容，不是遊客人數排名。",
+      "kinds": {
+        "place": "景點",
+        "food": "美食",
+        "experience": "體驗"
+      },
+      "picks": [
+        {
+          "id": "zht-haenyeo",
+          "kind": "experience",
+          "spotId": "haenyeo",
+          "local": "濟州海女博物館",
+          "mapQuery": "제주해녀박물관",
+          "reason": "韓劇播出後，「海女體驗」的討論大幅增加。先在這裡認識海女的故事。",
+          "tags": [
+            "바다"
+          ],
+          "ko": "제주해녀박물관",
+          "photo": "assets/foreigner/spots/haenyeo.jpg"
+        },
+        {
+          "id": "zht-cafe",
+          "kind": "food",
+          "ko": "애월 카페거리",
+          "local": "涯月咖啡街",
+          "mapQuery": "애월 카페거리",
+          "reason": "咖啡和蛋糕是台灣旅客最常提到的濟州美食。可以邊看海邊喝咖啡。",
+          "tags": [
+            "바다"
+          ],
+          "photo": null
+        },
+        {
+          "id": "zht-dongmun",
+          "kind": "food",
+          "spotId": "dongmun",
+          "local": "東門傳統市場",
+          "mapQuery": "제주 동문재래시장",
+          "reason": "濟州橘子在「旅行」話題中最常被提到，在市場可以買到新鮮的橘子和橘子甜點。",
+          "tags": [
+            "시장"
+          ],
+          "ko": "동문재래시장",
+          "photo": "assets/foreigner/spots/dongmun.jpg"
+        },
+        {
+          "id": "zht-pork",
+          "kind": "food",
+          "ko": "흑돼지 거리",
+          "local": "黑豬肉一條街",
+          "mapQuery": "Black Pork Street Jeju",
+          "reason": "濟州黑豬肉是各國旅客都愛提的美食。",
+          "tags": [],
+          "photo": null
+        }
+      ]
+    },
+    "ja": {
+      "title": "日本の旅行者に人気の済州",
+      "short": "人気スポット",
+      "lead": "日本のSNSでは乗馬体験が特に話題です。食べ物は芸能人が紹介したお店の影響が大きいようです。",
+      "source": "済州観光公社の海外SNS分析（2023〜2025年）をもとにまとめた、話題の多い内容です。訪問者数のランキングではありません。",
+      "kinds": {
+        "place": "スポット",
+        "food": "グルメ",
+        "experience": "体験"
+      },
+      "picks": [
+        {
+          "id": "ja-horse",
+          "kind": "experience",
+          "ko": "제주 승마체험",
+          "local": "乗馬体験",
+          "mapQuery": "제주 승마체험",
+          "reason": "日本のSNSで最も話題になった済州の体験。済州は昔から馬の島です。",
+          "tags": [
+            "오름"
+          ],
+          "photo": null
+        },
+        {
+          "id": "ja-pork",
+          "kind": "food",
+          "ko": "흑돼지 거리",
+          "local": "黒豚焼肉通り",
+          "mapQuery": "Black Pork Street Jeju",
+          "reason": "済州の黒豚は国を問わず一番人気のグルメ。夕食にどうぞ。",
+          "tags": [],
+          "photo": null
+        },
+        {
+          "id": "ja-geomun",
+          "kind": "place",
+          "spotId": "geomunoreum",
+          "local": "拒文オルム",
+          "mapQuery": "거문오름",
+          "reason": "トレッキングはどの国でも人気。ガイドと歩くユネスコ世界遺産の火山です。",
+          "tags": [
+            "오름"
+          ],
+          "ko": "거문오름",
+          "photo": "assets/foreigner/spots/geomunoreum.jpg"
+        },
+        {
+          "id": "ja-bijarim",
+          "kind": "place",
+          "spotId": "bijarim",
+          "local": "榧子林",
+          "mapQuery": "비자림",
+          "reason": "日陰が多く歩きやすい森。のんびり散策したい人に。",
+          "tags": [
+            "숲"
+          ],
+          "ko": "비자림",
+          "photo": "assets/foreigner/spots/bijarim.jpg"
+        }
+      ]
+    }
+  },
+  "sampleSpots": [
+    {
+      "id": 1,
+      "slug": "seongsan",
+      "ko": "성산일출봉",
+      "roman": "Seongsan Ilchulbong",
+      "en": "Seongsan Sunrise Peak",
+      "zh": "城山日出峰",
+      "ja": "城山日出峰",
+      "zht": "城山日出峰",
+      "area": "동부",
+      "kind": "오름·산",
+      "address": "서귀포시 성산읍 성산리",
+      "lat": 33.4581,
+      "lng": 126.9426,
+      "map_query": "성산일출봉",
+      "blurb_en": "A volcanic crater rising from the sea. About 30 minutes of stairs to the top.",
+      "blurb_zh": "从海上升起的火山口，登顶要爬约30分钟的台阶。",
+      "blurb_ja": "海からそびえる火山の噴火口。頂上までは階段で約30分です。",
+      "blurb_zht": "從海上升起的火山口，登頂要爬約30分鐘的階梯。",
+      "tip_ko": "해 뜨기 한 시간 전에 출발하세요. 정상까지 계단이 이어져요.",
+      "free": false,
+      "indoor": false,
+      "stay_minutes": 90,
+      "english_sign": true,
+      "image_url": "assets/foreigner/spots/seongsan.jpg",
+      "image_credit": "Bernard Gagnon · CC0",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_01.jpg"
+    },
+    {
+      "id": 2,
+      "slug": "hallasan",
+      "ko": "한라산",
+      "roman": "Hallasan",
+      "en": "Hallasan Mountain",
+      "zh": "汉拏山",
+      "ja": "漢拏山",
+      "zht": "漢拏山",
+      "area": "서귀포시",
+      "kind": "오름·산",
+      "address": "제주시 · 서귀포시 경계",
+      "lat": 33.3617,
+      "lng": 126.5292,
+      "map_query": "한라산국립공원",
+      "blurb_en": "South Korea's highest peak. Some trails need an online reservation.",
+      "blurb_zh": "韩国最高峰，部分登山路线需要提前网上预约。",
+      "blurb_ja": "韓国の最高峰。一部の登山コースはオンライン予約が必要です。",
+      "blurb_zht": "韓國最高峰，部分登山路線需要事先上網預約。",
+      "tip_ko": "정상 코스는 미리 예약해야 해요. 겨울에는 아이젠을 챙기세요.",
+      "free": true,
+      "indoor": false,
+      "stay_minutes": 480,
+      "english_sign": true,
+      "image_url": "assets/foreigner/spots/hallasan.jpg",
+      "image_credit": "작자 미상 · Public domain",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Hallasan_2.jpg"
+    },
+    {
+      "id": 3,
+      "slug": "udo",
+      "ko": "우도",
+      "roman": "Udo",
+      "en": "Udo Island",
+      "zh": "牛岛",
+      "ja": "牛島",
+      "zht": "牛島",
+      "area": "동부",
+      "kind": "바다",
+      "address": "제주시 우도면",
+      "lat": 33.5064,
+      "lng": 126.9536,
+      "map_query": "우도",
+      "blurb_en": "A small island 15 minutes by ferry. Rent an e-bike and ride around the coast.",
+      "blurb_zh": "坐渡轮约15分钟的小岛，可以租电动自行车沿海岸环岛。",
+      "blurb_ja": "フェリーで約15分の小さな島。電動自転車を借りて海沿いを一周できます。",
+      "blurb_zht": "搭渡輪約15分鐘的小島，可以租電動自行車沿著海岸環島。",
+      "tip_ko": "성산항에서 배를 타요. 바람이 세면 배가 쉬는 날이 있어요.",
+      "free": false,
+      "indoor": false,
+      "stay_minutes": 240,
+      "english_sign": false,
+      "image_url": "assets/foreigner/spots/udo.jpg",
+      "image_credit": "Abasaa · Public domain",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Udo_Island_01.JPG"
+    },
+    {
+      "id": 4,
+      "slug": "hamdeok",
+      "ko": "함덕해수욕장",
+      "roman": "Hamdeok Haesuyokjang",
+      "en": "Hamdeok Beach",
+      "zh": "咸德海水浴场",
+      "ja": "咸徳海水浴場",
+      "zht": "咸德海水浴場",
+      "area": "동부",
+      "kind": "바다",
+      "address": "제주시 조천읍 함덕리",
+      "lat": 33.5432,
+      "lng": 126.6697,
+      "map_query": "함덕해수욕장",
+      "blurb_en": "Shallow emerald water close to Jeju City. Easy to reach by bus.",
+      "blurb_zh": "离济州市很近的浅水翡翠色海滩，坐公交车就能到。",
+      "blurb_ja": "済州市から近い、遠浅でエメラルド色の海。バスで簡単に行けます。",
+      "blurb_zht": "離濟州市很近的淺水翡翠色海灘，搭公車就能到。",
+      "tip_ko": "공항에서 버스로 40분쯤이에요. 해변 옆 서우봉에 오르면 바다가 한눈에 보여요.",
+      "free": true,
+      "indoor": false,
+      "stay_minutes": 90,
+      "english_sign": false,
+      "image_url": "assets/foreigner/spots/hamdeok.jpg",
+      "image_credit": "Hong Da Hyeon · CC0",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Hamdeok_Beach.jpg"
+    },
+    {
+      "id": 5,
+      "slug": "cheonjiyeon",
+      "ko": "천지연폭포",
+      "roman": "Cheonjiyeon Pokpo",
+      "en": "Cheonjiyeon Waterfall",
+      "zh": "天地渊瀑布",
+      "ja": "天地淵瀑布",
+      "zht": "天地淵瀑布",
+      "area": "서귀포시",
+      "kind": "폭포",
+      "address": "서귀포시 천지동",
+      "lat": 33.247,
+      "lng": 126.5544,
+      "map_query": "천지연폭포",
+      "blurb_en": "A flat, easy walk to a waterfall. Lit up in the evening.",
+      "blurb_zh": "沿平坦好走的小路就能到达的瀑布，晚上有灯光。",
+      "blurb_ja": "平らで歩きやすい道の先にある滝。夜はライトアップされます。",
+      "blurb_zht": "沿著平坦好走的小路就能抵達的瀑布，晚上會點燈。",
+      "tip_ko": "주차장에서 평평한 길로 걸어갈 수 있어요. 저녁에는 불이 켜져요.",
+      "free": false,
+      "indoor": false,
+      "stay_minutes": 40,
+      "english_sign": true,
+      "image_url": "assets/foreigner/spots/cheonjiyeon.jpg",
+      "image_credit": "Abasaa · Public domain",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Cheonjiyeon_Waterfall.JPG"
+    },
+    {
+      "id": 6,
+      "slug": "jeongbang",
+      "ko": "정방폭포",
+      "roman": "Jeongbang Pokpo",
+      "en": "Jeongbang Waterfall",
+      "zh": "正房瀑布",
+      "ja": "正房瀑布",
+      "zht": "正房瀑布",
+      "area": "서귀포시",
+      "kind": "폭포",
+      "address": "서귀포시 동홍동",
+      "lat": 33.2448,
+      "lng": 126.5715,
+      "map_query": "정방폭포",
+      "blurb_en": "A waterfall that drops straight into the sea.",
+      "blurb_zh": "直接落入大海的瀑布。",
+      "blurb_ja": "海へ直接流れ落ちる滝です。",
+      "blurb_zht": "直接落入大海的瀑布。",
+      "tip_ko": "바다로 바로 떨어지는 폭포예요. 바위가 미끄러우니 운동화를 신으세요.",
+      "free": false,
+      "indoor": false,
+      "stay_minutes": 30,
+      "english_sign": true,
+      "image_url": "assets/foreigner/spots/jeongbang.jpg",
+      "image_credit": "Abasaa · Public domain",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Jeongbang_Waterfall_01.JPG"
+    },
+    {
+      "id": 7,
+      "slug": "jusangjeolli",
+      "ko": "대포 주상절리대",
+      "roman": "Daepo Jusangjeolli",
+      "en": "Jusangjeolli Cliff",
+      "zh": "大浦柱状节理带",
+      "ja": "大浦柱状節理帯",
+      "zht": "大浦柱狀節理帶",
+      "area": "서귀포시",
+      "kind": "바다",
+      "address": "서귀포시 중문동",
+      "lat": 33.2379,
+      "lng": 126.4254,
+      "map_query": "대포주상절리",
+      "blurb_en": "Hexagonal lava columns along the coast, like giant stone pencils.",
+      "blurb_zh": "海岸边的六角形熔岩石柱，像一支支巨大的石头铅笔。",
+      "blurb_ja": "海岸に並ぶ六角形の溶岩の柱。巨大な石の鉛筆のようです。",
+      "blurb_zht": "海岸邊的六角形熔岩石柱，像一支支巨大的石頭鉛筆。",
+      "tip_ko": "중문 관광단지 바로 옆이에요. 파도가 센 날 더 멋있어요.",
+      "free": false,
+      "indoor": false,
+      "stay_minutes": 30,
+      "english_sign": true,
+      "image_url": "assets/foreigner/spots/jusangjeolli.jpg",
+      "image_credit": "Bernard Gagnon · CC0",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Daepo_Jusangjeolli_Cliff_02.jpg"
+    },
+    {
+      "id": 8,
+      "slug": "sanbangsan",
+      "ko": "산방산",
+      "roman": "Sanbangsan",
+      "en": "Sanbangsan Mountain",
+      "zh": "山房山",
+      "ja": "山房山",
+      "zht": "山房山",
+      "area": "서부",
+      "kind": "오름·산",
+      "address": "서귀포시 안덕면 사계리",
+      "lat": 33.2384,
+      "lng": 126.3133,
+      "map_query": "산방산",
+      "blurb_en": "A bell-shaped mountain with a small cave temple halfway up.",
+      "blurb_zh": "钟形的山，半山腰有一座小小的石窟寺。",
+      "blurb_ja": "釣り鐘の形をした山。中腹に小さな洞窟のお寺があります。",
+      "blurb_zht": "鐘形的山，半山腰有一座小小的石窟寺。",
+      "tip_ko": "용머리해안과 붙어 있어 함께 돌기 좋아요. 봄에는 유채꽃이 피어요.",
+      "free": false,
+      "indoor": false,
+      "stay_minutes": 60,
+      "english_sign": false,
+      "image_url": "assets/foreigner/spots/sanbangsan.jpg",
+      "image_credit": "Bernard Gagnon · CC0",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Sanbangsan_Mountain_01.jpg"
+    },
+    {
+      "id": 9,
+      "slug": "yongduam",
+      "ko": "용두암",
+      "roman": "Yongduam",
+      "en": "Dragon Head Rock",
+      "zh": "龙头岩",
+      "ja": "龍頭岩",
+      "zht": "龍頭岩",
+      "area": "제주시",
+      "kind": "바다",
+      "address": "제주시 용담이동",
+      "lat": 33.5162,
+      "lng": 126.512,
+      "map_query": "용두암",
+      "blurb_en": "A lava rock shaped like a dragon's head, 10 minutes from the airport.",
+      "blurb_zh": "形状像龙头的熔岩，离机场约10分钟。",
+      "blurb_ja": "竜の頭の形をした溶岩。空港から約10分です。",
+      "blurb_zht": "形狀像龍頭的熔岩，離機場約10分鐘。",
+      "tip_ko": "공항에서 가까워 첫날이나 마지막 날 잠깐 들르기 좋아요.",
+      "free": true,
+      "indoor": false,
+      "stay_minutes": 20,
+      "english_sign": true,
+      "image_url": "assets/foreigner/spots/yongduam.jpg",
+      "image_credit": "Jeong seolah · CC0",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Yongduam_in_jeju.jpg"
+    },
+    {
+      "id": 10,
+      "slug": "bijarim",
+      "ko": "비자림",
+      "roman": "Bijarim",
+      "en": "Bijarim Nutmeg Forest",
+      "zh": "榧子林",
+      "ja": "榧子林",
+      "zht": "榧子林",
+      "area": "동부",
+      "kind": "숲",
+      "address": "제주시 구좌읍 평대리",
+      "lat": 33.4908,
+      "lng": 126.8104,
+      "map_query": "비자림",
+      "blurb_en": "A quiet forest of old nutmeg trees with a soft red-gravel path.",
+      "blurb_zh": "古老榧树组成的安静森林，铺着松软的红色火山石小路。",
+      "blurb_ja": "古いカヤの木が茂る静かな森。赤い火山石のやわらかい小道が続きます。",
+      "blurb_zht": "古老榧樹組成的安靜森林，鋪著鬆軟的紅色火山石小路。",
+      "tip_ko": "그늘이 많아 한여름에도 걷기 좋아요. 한 바퀴 한 시간쯤 걸려요.",
+      "free": false,
+      "indoor": false,
+      "stay_minutes": 60,
+      "english_sign": false,
+      "image_url": "assets/foreigner/spots/bijarim.jpg",
+      "image_credit": "lumoplank · CC0",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Bijarim_Forest,_Jeju_-_Bijarim2495.jpg"
+    },
+    {
+      "id": 11,
+      "slug": "dongmun",
+      "ko": "동문재래시장",
+      "roman": "Dongmun Jaerae Sijang",
+      "en": "Dongmun Traditional Market",
+      "zh": "东门传统市场",
+      "ja": "東門在来市場",
+      "zht": "東門傳統市場",
+      "area": "제주시",
+      "kind": "시장",
+      "address": "제주시 이도1동",
+      "lat": 33.5124,
+      "lng": 126.5281,
+      "map_query": "제주 동문재래시장",
+      "blurb_en": "Tangerines, street food and a night market under one roof.",
+      "blurb_zh": "橘子、小吃和夜市都在同一个屋顶下。",
+      "blurb_ja": "みかん、屋台グルメ、ナイトマーケットがひとつ屋根の下に。",
+      "blurb_zht": "橘子、小吃和夜市都在同一個屋頂下。",
+      "tip_ko": "감귤과 먹거리가 가득해요. 손으로 가리켜 주문해도 괜찮아요.",
+      "free": true,
+      "indoor": true,
+      "stay_minutes": 60,
+      "english_sign": false,
+      "image_url": "assets/foreigner/spots/dongmun.jpg",
+      "image_credit": "Abasaa · Public domain",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Dongmun_Market_01.JPG"
+    },
+    {
+      "id": 12,
+      "slug": "stonepark",
+      "ko": "제주돌문화공원",
+      "roman": "Jeju Dolmunhwa Gongwon",
+      "en": "Jeju Stone Park",
+      "zh": "济州石文化公园",
+      "ja": "済州石文化公園",
+      "zht": "濟州石文化公園",
+      "area": "동부",
+      "kind": "문화",
+      "address": "제주시 조천읍 교래리",
+      "lat": 33.4446,
+      "lng": 126.6612,
+      "map_query": "제주돌문화공원",
+      "blurb_en": "Hundreds of 'dol hareubang' stone grandfathers and the island's creation myth.",
+      "blurb_zh": "数百座“石头爷爷”石像和济州岛的创世神话。",
+      "blurb_ja": "数百体の「トルハルバン（石のおじいさん）」と済州島の創世神話。",
+      "blurb_zht": "數百座「石頭爺爺」石像和濟州島的創世神話。",
+      "tip_ko": "돌하르방이 가득한 넓은 공원이에요. 전시관은 실내라 비 오는 날도 좋아요.",
+      "free": false,
+      "indoor": true,
+      "stay_minutes": 90,
+      "english_sign": true,
+      "image_url": "assets/foreigner/spots/stonepark.jpg",
+      "image_credit": "Bernard Gagnon · CC0",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Dol_Hareubangs_in_Jeju_Stone_Park_01.jpg"
+    },
+    {
+      "id": 13,
+      "slug": "cheonjeyeon",
+      "ko": "천제연폭포",
+      "roman": "Cheonjeyeon Pokpo",
+      "en": "Cheonjeyeon Waterfall",
+      "zh": "天帝渊瀑布",
+      "ja": "天帝淵瀑布",
+      "zht": "天帝淵瀑布",
+      "area": "서귀포시",
+      "kind": "폭포",
+      "address": "서귀포시 중문동",
+      "lat": 33.2524,
+      "lng": 126.4185,
+      "map_query": "천제연폭포",
+      "blurb_en": "Three-tier waterfalls and an arched bridge in the Jungmun resort area.",
+      "blurb_zh": "中文旅游区里的三段瀑布和拱桥。",
+      "blurb_ja": "中文リゾートにある三段の滝とアーチ橋。",
+      "blurb_zht": "中文觀光園區裡的三段瀑布和拱橋。",
+      "tip_ko": "폭포가 세 단으로 이어져요. 계단이 많으니 편한 신발을 신으세요.",
+      "free": false,
+      "indoor": false,
+      "stay_minutes": 50,
+      "english_sign": true,
+      "image_url": "assets/foreigner/spots/cheonjeyeon.jpg",
+      "image_credit": "lumoplank · CC0",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Cheonjeyeon_Waterfall,_Jeju_-_Cheonjeyeon2548.jpg"
+    },
+    {
+      "id": 14,
+      "slug": "gwakji",
+      "ko": "곽지해수욕장",
+      "roman": "Gwakji Haesuyokjang",
+      "en": "Gwakji Beach",
+      "zh": "郭支海水浴场",
+      "ja": "郭支海水浴場",
+      "zht": "郭支海水浴場",
+      "area": "서부",
+      "kind": "바다",
+      "address": "제주시 애월읍 곽지리",
+      "lat": 33.4505,
+      "lng": 126.305,
+      "map_query": "곽지해수욕장",
+      "blurb_en": "A wide white-sand beach on the west coast, famous for sunsets.",
+      "blurb_zh": "西海岸宽阔的白沙海滩，以日落闻名。",
+      "blurb_ja": "西海岸の広い白い砂浜。夕日の美しさで有名です。",
+      "blurb_zht": "西海岸寬闊的白沙海灘，以夕陽聞名。",
+      "tip_ko": "해 질 녘에 가면 노을이 예뻐요. 근처에 카페가 많아요.",
+      "free": true,
+      "indoor": false,
+      "stay_minutes": 60,
+      "english_sign": false,
+      "image_url": "assets/foreigner/spots/gwakji.jpg",
+      "image_credit": "Jeong seolah · CC0",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Gwakji_Beach_in_Jeju_Island,_2022.jpg"
+    },
+    {
+      "id": 15,
+      "slug": "samseonghyeol",
+      "ko": "삼성혈",
+      "roman": "Samseonghyeol",
+      "en": "Samseonghyeol Shrine",
+      "zh": "三姓穴",
+      "ja": "三姓穴",
+      "zht": "三姓穴",
+      "area": "제주시",
+      "kind": "역사",
+      "address": "제주시 이도1동",
+      "lat": 33.5045,
+      "lng": 126.5299,
+      "map_query": "삼성혈",
+      "blurb_en": "Three holes where, legend says, the first people of Jeju came from the ground.",
+      "blurb_zh": "传说中济州最早的人类从这三个洞穴里走出来。",
+      "blurb_ja": "済州の最初の人々が地面から現れたと伝わる三つの穴。",
+      "blurb_zht": "傳說中濟州最早的人類從這三個洞穴裡走出來。",
+      "tip_ko": "제주 탄생 신화가 깃든 곳이에요. 영어 안내 영상이 있어요.",
+      "free": false,
+      "indoor": false,
+      "stay_minutes": 40,
+      "english_sign": true,
+      "image_url": "assets/foreigner/spots/samseonghyeol.jpg",
+      "image_credit": "Abasaa · Public domain",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Samseonghyeol_01.JPG"
+    },
+    {
+      "id": 16,
+      "slug": "gwandeokjeong",
+      "ko": "관덕정",
+      "roman": "Gwandeokjeong",
+      "en": "Gwandeokjeong Pavilion",
+      "zh": "观德亭",
+      "ja": "観徳亭",
+      "zht": "觀德亭",
+      "area": "제주시",
+      "kind": "역사",
+      "address": "제주시 삼도2동",
+      "lat": 33.5131,
+      "lng": 126.5217,
+      "map_query": "관덕정",
+      "blurb_en": "A 15th-century pavilion next to the old Jeju government office.",
+      "blurb_zh": "济州牧官衙旁边一座15世纪的亭子。",
+      "blurb_ja": "昔の済州の役所の隣にある15世紀の楼閣。",
+      "blurb_zht": "濟州牧官衙旁一座15世紀的亭子。",
+      "tip_ko": "제주목 관아와 붙어 있어요. 동문시장에서 걸어서 15분이에요.",
+      "free": true,
+      "indoor": false,
+      "stay_minutes": 30,
+      "english_sign": true,
+      "image_url": "assets/foreigner/spots/gwandeokjeong.jpg",
+      "image_credit": "Abasaa · Public domain",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Gwandeokjeong_01.JPG"
+    },
+    {
+      "id": 17,
+      "slug": "yongmeori",
+      "ko": "용머리해안",
+      "roman": "Yongmeori Haean",
+      "en": "Yongmeori Coast",
+      "zh": "龙头海岸",
+      "ja": "龍頭海岸",
+      "zht": "龍頭海岸",
+      "area": "서부",
+      "kind": "바다",
+      "address": "서귀포시 안덕면 사계리",
+      "lat": 33.2316,
+      "lng": 126.3147,
+      "map_query": "용머리해안",
+      "blurb_en": "Layered sandstone cliffs you can walk beside at low tide.",
+      "blurb_zh": "退潮时可以沿着层层砂岩悬崖散步。",
+      "blurb_ja": "干潮のときに、層になった砂岩の崖に沿って歩けます。",
+      "blurb_zht": "退潮時可以沿著層層砂岩懸崖散步。",
+      "tip_ko": "물때와 파도에 따라 문을 닫는 날이 있어요. 가기 전에 꼭 확인하세요.",
+      "free": false,
+      "indoor": false,
+      "stay_minutes": 50,
+      "english_sign": false,
+      "image_url": "assets/foreigner/spots/yongmeori.jpg",
+      "image_credit": "Bernard Gagnon · CC0",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Yongmeori_Coast.jpg"
+    },
+    {
+      "id": 18,
+      "slug": "olle18",
+      "ko": "제주올레 18코스",
+      "roman": "Jeju Olle 18 Koseu",
+      "en": "Jeju Olle Trail Route 18",
+      "zh": "济州偶来小路18路线",
+      "ja": "済州オルレ18コース",
+      "zht": "濟州偶來小路18路線",
+      "area": "제주시",
+      "kind": "걷기",
+      "address": "제주시 원도심 ~ 조천",
+      "lat": 33.5155,
+      "lng": 126.539,
+      "map_query": "제주올레 18코스",
+      "blurb_en": "A coastal walking trail. Follow the blue and orange ribbons.",
+      "blurb_zh": "沿海步行道，跟着蓝色和橙色丝带走就不会迷路。",
+      "blurb_ja": "海沿いの散策路。青とオレンジのリボンをたどって歩きます。",
+      "blurb_zht": "沿海步道，跟著藍色和橘色緞帶走就不會迷路。",
+      "tip_ko": "파랑·주황 리본만 따라가면 길을 잃지 않아요. 일부 구간만 걸어도 좋아요.",
+      "free": true,
+      "indoor": false,
+      "stay_minutes": 180,
+      "english_sign": true,
+      "image_url": "assets/foreigner/spots/olle.jpg",
+      "image_credit": "Teddy0408 · Public domain",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Jeju_olle_road.JPG"
+    },
+    {
+      "id": 19,
+      "slug": "geomunoreum",
+      "ko": "거문오름",
+      "roman": "Geomun Oreum",
+      "en": "Geomunoreum Volcanic Cone",
+      "zh": "拒文岳",
+      "ja": "拒文オルム",
+      "zht": "拒文岳",
+      "area": "동부",
+      "kind": "오름·산",
+      "address": "제주시 조천읍 선흘리",
+      "lat": 33.4547,
+      "lng": 126.7192,
+      "map_query": "거문오름",
+      "blurb_en": "A UNESCO volcanic cone visited on guided walks only.",
+      "blurb_zh": "联合国教科文组织认定的火山锥，只能跟随讲解员参观。",
+      "blurb_ja": "ユネスコ世界自然遺産の火山。ガイド付きツアーでのみ入れます。",
+      "blurb_zht": "聯合國教科文組織認定的火山錐，只能跟著解說員參觀。",
+      "tip_ko": "하루 입장 인원이 정해져 있어 미리 예약해야 해요. 안내원과 함께 걸어요.",
+      "free": false,
+      "indoor": false,
+      "stay_minutes": 150,
+      "english_sign": false,
+      "image_url": "assets/foreigner/spots/geomunoreum.jpg",
+      "image_credit": "강동희 · Public domain",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Geomunoreum.jpg"
+    },
+    {
+      "id": 20,
+      "slug": "haenyeo",
+      "ko": "제주해녀박물관",
+      "roman": "Jeju Haenyeo Bangmulgwan",
+      "en": "Jeju Haenyeo Museum",
+      "zh": "济州海女博物馆",
+      "ja": "済州海女博物館",
+      "zht": "濟州海女博物館",
+      "area": "동부",
+      "kind": "문화",
+      "address": "제주시 구좌읍 하도리",
+      "lat": 33.5229,
+      "lng": 126.8622,
+      "map_query": "제주해녀박물관",
+      "blurb_en": "The story of Jeju's women free-divers, a UNESCO intangible heritage.",
+      "blurb_zh": "济州女性潜水员“海女”的故事，联合国教科文组织非物质文化遗产。",
+      "blurb_ja": "済州の女性素潜り漁師「海女」の物語。ユネスコ無形文化遺産です。",
+      "blurb_zht": "濟州女性潛水員「海女」的故事，聯合國教科文組織非物質文化遺產。",
+      "tip_ko": "숨을 참고 바다에 들어가는 해녀 이야기를 볼 수 있어요. 실내 전시예요.",
+      "free": false,
+      "indoor": true,
+      "stay_minutes": 60,
+      "english_sign": true,
+      "image_url": "assets/foreigner/spots/haenyeo.jpg",
+      "image_credit": "Bernard Gagnon · CC0",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Statue_of_Haenyeo.jpg"
+    }
+  ]
+}

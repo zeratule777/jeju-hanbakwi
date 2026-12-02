@@ -1,0 +1,90 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:jeju_hanbakwi/foreigner/foreigner_content.dart';
+import 'package:jeju_hanbakwi/foreigner/foreigner_logic.dart';
+import 'package:jeju_hanbakwi/models/foreigner_spot.dart';
+import 'package:jeju_hanbakwi/widgets/foreigner/zone_map.dart';
+
+import 'support.dart';
+
+ForeignerSpot spotIn(String area, {int id = 1}) => ForeignerSpot.fromJson(foreignerSpotJson(id: id, area: area));
+
+void main() {
+  test('fill: 빈칸을 채운다', () {
+    expect(fill('Top spots in {zone}', {'zone': 'East'}), 'Top spots in East');
+    expect(fill('{h} h {m} min', {'h': 1, 'm': 30}), '1 h 30 min');
+  });
+
+  group('stayText (머무는 시간)', () {
+    const t = {'minutes': 'About {m} min', 'hours': 'About {h} h', 'hoursMinutes': 'About {h} h {m} min'};
+    test('한 시간 안쪽은 분만', () => expect(stayText(t, 40), 'About 40 min'));
+    test('딱 떨어지면 시간만', () => expect(stayText(t, 120), 'About 2 h'));
+    test('그 밖에는 시간 + 분', () => expect(stayText(t, 90), 'About 1 h 30 min'));
+  });
+
+  test('stepIndex: 끝에서 다음은 처음, 처음에서 이전은 끝', () {
+    expect(stepIndex(3, 4, 1), 0);
+    expect(stepIndex(0, 4, -1), 3);
+    expect(stepIndex(1, 4, 1), 2);
+    expect(stepIndex(0, 0, 1), 0); // 사진이 없어도 죽지 않음
+  });
+
+  test('slidesStartingAt: 고른 사진이 맨 앞, 없으면 그대로', () {
+    HeroSlide slide(String src) => HeroSlide(src: src, ko: src, names: const {}, credit: '');
+    final slides = [slide('a'), slide('b'), slide('c')];
+    expect(slidesStartingAt(slides, 'b').map((s) => s.src), ['b', 'c', 'a']);
+    expect(slidesStartingAt(slides, 'x').map((s) => s.src), ['a', 'b', 'c']);
+  });
+
+  test('activitiesFor: 낮 · 밤 하나만, 이른 순서로', () {
+    TimeActivity a(String id, String period, int order) =>
+        TimeActivity(id: id, period: period, order: order, ko: id, names: const {}, zone: '동부', mapQuery: id);
+    final list = [a('n2', 'night', 2), a('d2', 'day', 2), a('d1', 'day', 1), a('n1', 'night', 1)];
+    expect(activitiesFor(list, 'day').map((x) => x.id), ['d1', 'd2']);
+    expect(activitiesFor(list, 'night').map((x) => x.id), ['n1', 'n2']);
+    expect(list.first.id, 'n2'); // 원본은 그대로
+  });
+
+  group('권역 거르기', () {
+    final spots = [spotIn('동부', id: 1), spotIn('서부', id: 2), spotIn('동부', id: 3)];
+    test('filterByArea: 전체면 모두, 아니면 그 권역만', () {
+      expect(filterByArea(spots, '전체'), hasLength(3));
+      expect(filterByArea(spots, '동부').map((s) => s.id), [1, 3]);
+      expect(filterByArea(spots, '제주시'), isEmpty);
+    });
+    test('countByArea: 칩 옆 개수', () {
+      expect(countByArea(spots), {'전체': 3, '제주시': 0, '서귀포시': 0, '동부': 2, '서부': 1});
+    });
+  });
+
+  test('spotBlurb: 한국어는 한마디, 외국어는 그 언어 → 영어 → 한국어 순으로 대신', () {
+    final spot = spotIn('동부');
+    expect(spotBlurb(spot, 'ko'), '해 뜨기 한 시간 전에 출발하세요.');
+    expect(spotBlurb(spot, 'ja'), '海からそびえる火山の噴火口。');
+    expect(spotBlurb(spot, 'zh'), 'A volcanic crater rising from the sea.'); // 중국어 소개가 비어 영어로
+  });
+
+  test('filterIdeas: all 이면 모두', () {
+    Idea idea(String id, String c) => Idea(id: id, category: c, icon: '', title: id, problem: '', solution: '', how: const []);
+    final ideas = [idea('a', 'language'), idea('b', 'geography')];
+    expect(filterIdeas(ideas, 'all'), hasLength(2));
+    expect(filterIdeas(ideas, 'geography').single.id, 'b');
+  });
+
+  test('googleMapUri · googleTranslateUri: 한글이 주소 안에 안전하게 담긴다', () {
+    final map = googleMapUri('성산일출봉');
+    expect(map.host, 'www.google.com');
+    expect(map.queryParameters, {'api': '1', 'query': '성산일출봉'});
+    final tr = googleTranslateUri(placeRequestLine('성산일출봉'), to: 'ja');
+    expect(tr.queryParameters['tl'], 'ja');
+    expect(tr.queryParameters['text'], '기사님, 성산일출봉 가 주세요.');
+  });
+
+  test('zoneAt: 그림에서 누른 곳의 권역 (위 제주시 · 아래 서귀포시 · 오른쪽 동부 · 왼쪽 서부)', () {
+    const size = Size(340, 200);
+    expect(zoneAt(const Offset(170, 20), size), 'jeju');
+    expect(zoneAt(const Offset(170, 185), size), 'seogwipo');
+    expect(zoneAt(const Offset(320, 100), size), 'east');
+    expect(zoneAt(const Offset(15, 100), size), 'west');
+  });
+}

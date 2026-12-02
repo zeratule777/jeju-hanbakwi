@@ -1,0 +1,66 @@
+import 'package:flutter_test/flutter_test.dart';
+
+import 'support.dart';
+
+/// 앱 화면이 꺼내 쓰는 문구 경로. 웹에서 JSON 을 다시 만들 때 키가 빠지면 여기서 바로 드러납니다.
+const usedKeys = [
+  'header.brand', 'header.home',
+  'page.kicker', 'page.title', 'page.lead', 'page.jumpLabel', 'page.langSwitchLabel',
+  'page.demoTitle', 'page.demoLead', 'page.timeTitle', 'page.timeShort', 'page.timeLead',
+  'page.zonesTitle', 'page.zonesShort', 'page.zonesLead', 'page.spotsTitle', 'page.spotsShort', 'page.spotsLead',
+  'page.backLabel', 'page.backHref',
+  'show.place', 'show.phrase', 'show.bigView', 'show.close', 'show.noMap',
+  'map.open',
+  'time.empty', 'time.note',
+  'zones.svgTitle', 'zones.hallasan', 'zones.north', 'zones.caption', 'zones.emptyTitle', 'zones.emptyBody',
+  'zones.listTitle', 'zones.openMap',
+  'hero.prev', 'hero.next', 'hero.pause', 'hero.play', 'hero.photo', 'hero.alt',
+  'spots.photo', 'spots.loading', 'spots.empty', 'spots.offline', 'spots.free', 'spots.paid', 'spots.rainOk', 'spots.englishSign',
+];
+
+void main() {
+  final content = loadTestContent();
+  final langs = ['ko', ...content.foreignLangs];
+
+  test('언어 고르기에는 넷(en · zh · zht · ja), 한국어 견본은 따로', () {
+    expect(content.foreignLangs, ['en', 'zh', 'zht', 'ja']);
+  });
+
+  for (final lang in langs) {
+    test('$lang: 화면이 쓰는 문구가 모두 있다', () {
+      final t = content.messages(lang);
+      for (final key in usedKeys) {
+        expect(() => t.t(key), returnsNormally, reason: '$lang 에 $key 가 없어요');
+      }
+      expect(t.map('time.periods').keys, containsAll(['day', 'night']));
+      expect(t.map('spots.stay').keys, containsAll(['minutes', 'hours', 'hoursMinutes']));
+      expect(t.translateLinks(), isNotEmpty);
+      for (final zone in content.zones) {
+        expect(t.map('zones.names')[zone.id], isNotNull);
+        expect(t.map('zones.leads')[zone.id], isNotNull);
+      }
+      for (final a in content.timeActivities) {
+        expect(t.activity(a.id).keys, containsAll(['slot', 'hours', 'tip']), reason: '$lang 에 ${a.id} 문구가 없어요');
+      }
+    });
+  }
+
+  test('외국어 화면에만 인기 추천 4곳이 있고, 한국어 견본에는 없다', () {
+    expect(content.popular('ko'), isNull);
+    for (final lang in content.foreignLangs) {
+      expect(content.popular(lang)!.picks, hasLength(4));
+    }
+  });
+
+  test('홈 문구와 언어 카드', () {
+    expect(content.hub['title'], isNotEmpty);
+    expect(content.pains.map((p) => p.category).toSet(), {'language', 'geography'});
+    for (final lang in content.foreignLangs) {
+      expect(content.langCard(lang).photo, startsWith('assets/foreigner/'));
+    }
+  });
+
+  test('서버가 꺼졌을 때 쓰는 샘플 명소 20곳', () {
+    expect(content.sampleSpots, hasLength(20));
+  });
+}

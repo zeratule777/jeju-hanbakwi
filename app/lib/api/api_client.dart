@@ -1,0 +1,102 @@
+// 서버와 통하는 유일한 문: 화면과 컨트롤러는 http 를 직접 부르지 않고 여기 메서드만 씁니다.
+// 새 서버 주소를 쓰려면 docs/api.md 를 먼저 고치고 이 파일에 메서드를 하나 더하세요.
+
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+
+import '../config.dart';
+import '../models/foreigner_spot.dart';
+import '../models/spot.dart';
+
+/// 서버가 돌려준 오류(또는 서버에 닿지 못한 상황)를 한국어 메시지로 담습니다.
+class ApiException implements Exception {
+  final String message;
+  final int? statusCode; // 서버에 닿지 못했으면 null
+
+  const ApiException(this.message, {this.statusCode});
+
+  @override
+  String toString() => message;
+}
+
+/// 서버(FastAPI)와 통하는 **유일한 문**. docs/api.md 의 주소를 하나씩 메서드로 만들었습니다.
+/// 서버 오류는 모두 한국어 메시지를 담은 [ApiException] 으로 바뀌어 나옵니다.
+/// [client] 를 밖에서 넣을 수 있게 해 두면 테스트에서 가짜 서버를 꽂을 수 있습니다.
+class ApiClient {
+  final http.Client _client;
+  final String baseUrl;
+
+  /// 서버가 꺼져 있을 때 오래 기다리지 않도록 몇 초 뒤 포기합니다(웹과 같은 5초 + 여유).
+  final Duration timeout;
+
+  ApiClient({http.Client? client, String? baseUrl, this.timeout = const Duration(seconds: 8)})
+      : _client = client ?? http.Client(),
+        baseUrl = baseUrl ?? Config.apiUrl;
+
+  Future<Meta> getMeta() async => Meta.fromJson(await _get('/meta') as Map<String, dynamic>);
+
+  Future<SpotPage> getSpots({
+    String? q,
+    String? theme,
+    String? area,
+    String? category,
+    bool? indoor,
+    int? cursor, // 앞 응답의 next_cursor. 처음에는 null
+    int size = 20,
+  }) async {
+    // 비어 있는 조건은 아예 보내지 않습니다.
+    final query = <String, String>{
+      if (q != null && q.trim().isNotEmpty) 'q': q.trim(),
+      if (theme != null && theme.isNotEmpty) 'theme': theme,
+      if (area != null && area.isNotEmpty) 'area': area,
+      if (category != null && category.isNotEmpty) 'category': category,
+      if (indoor != null) 'indoor': indoor.toString(),
+      if (cursor != null) 'cursor': '$cursor',
+      'size': '$size',
+    };
+    return SpotPage.fromJson(await _get('/spots', query: query) as Map<String, dynamic>);
+  }
+
+  Future<Spot> getSpot(int id) async => Spot.fromJson(await _get('/spots/$id') as Map<String, dynamic>);
+
+  /// GET /foreigner-spots — 외국인 여행자용 명소 전부. 20곳뿐이라 권역 거르기는 앱 안에서 합니다(웹과 같음).
+  Future<List<ForeignerSpot>> getForeignerSpots() async {
+    final json = await _get('/foreigner-spots') as Map<String, dynamic>;
+    return (json['items'] as List).map((e) => ForeignerSpot.fromJson(e as Map<String, dynamic>)).toList();
+  }
+
+  // ---- 공통 처리 ----
+
+  Future<dynamic> _get(String path, {Map<String, String>? query}) async {
+    final uri = Uri.parse('$baseUrl$path').replace(queryParameters: (query == null || query.isEmpty) ? null : query);
+    final request = http.Request('GET', uri)..headers['Accept'] = 'application/json';
+
+    final http.Response response;
+    try {
+      response = await http.Response.fromStream(await _client.send(request).timeout(timeout));
+    } catch (_) {
+      // 서버가 꺼져 있거나 주소가 틀린 경우. 앱이 죽지 않고 안내 문구를 보여 주게 합니다.
+      throw const ApiException('서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.');
+    }
+
+    // 한글이 깨지지 않도록 바이트를 직접 UTF-8 로 풉니다.
+    final text = utf8.decode(response.bodyBytes);
+    if (response.statusCode >= 200 && response.statusCode < 300) {
+      return text.isEmpty ? null : jsonDecode(text);
+    }
+    throw ApiException(_detailOf(text, response.statusCode), statusCode: response.statusCode);
+  }
+
+  /// 오류 본문 `{detail: "..."}` 에서 설명을 꺼냅니다. 모양이 다르면 기본 문구.
+  String _detailOf(String text, int status) {
+    try {
+      final json = jsonDecode(text);
+      if (json is Map && json['detail'] is String) return json['detail'] as String;
+    } catch (_) {}
+    if (status == 404) return '찾을 수 없어요.';
+    return '문제가 생겼어요. (오류 $status)';
+  }
+
+  void close() => _client.close();
+}

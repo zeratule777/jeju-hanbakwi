@@ -15,6 +15,14 @@
         "PYTHONUTF8": "1"
       },
       "jinja": false
+    },
+    {
+      "name": "앱 실행 (Flutter)",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "app",
+      "program": "lib/main.dart",
+      "toolArgs": ["--dart-define-from-file=env.json"]
     }
   ]
 }

@@ -1,0 +1,169 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:jeju_hanbakwi/app.dart';
+import 'package:jeju_hanbakwi/app_scope.dart';
+import 'package:jeju_hanbakwi/foreigner/foreigner_content.dart';
+import 'package:jeju_hanbakwi/models/foreigner_spot.dart';
+import 'package:jeju_hanbakwi/screens/foreigner_screen.dart';
+
+import 'support.dart';
+
+final content = loadTestContent();
+final serverSpots = [
+  ForeignerSpot.fromJson(foreignerSpotJson(id: 1, ko: '성산일출봉', area: '동부')),
+  ForeignerSpot.fromJson(foreignerSpotJson(id: 2, ko: '협재해수욕장', area: '서부')),
+];
+
+/// 테스트 글꼴은 글자마다 네모 한 칸이라 실제보다 훨씬 넓습니다. 그래서 태블릿 폭으로 띄웁니다.
+void useTabletSize(WidgetTester tester) {
+  tester.view.physicalSize = const Size(900, 1400);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+}
+
+/// 외국인 화면 하나만 띄웁니다(자동 넘김 끔).
+Future<void> pumpForeigner(WidgetTester tester, String lang, {List<ForeignerSpot>? spots}) async {
+  useTabletSize(tester);
+  await tester.pumpWidget(
+    AppScope(
+      api: FakeApi(foreignerSpots: spots),
+      shell: ShellController(),
+      content: content,
+      child: MaterialApp(home: ForeignerScreen(lang: lang, autoPlay: false)),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
+Messages t(String lang) => content.messages(lang);
+
+Future<void> scrollTo(WidgetTester tester, Finder finder) async {
+  await tester.scrollUntilVisible(finder, 300, scrollable: find.byType(Scrollable).first);
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  testWidgets('홈(언어 고르기): 언어 카드 넷 · 한국어 견본 · 불편 · 아이디어가 보인다', (tester) async {
+    useTabletSize(tester);
+    await tester.pumpWidget(JejuApp(api: FakeApi(), content: content));
+    await tester.pumpAndSettle();
+
+    expect(find.text(content.hub['title']!), findsOneWidget);
+    for (final lang in content.foreignLangs) {
+      expect(find.text(content.nativeName(lang)), findsOneWidget);
+    }
+    expect(find.text(content.hub['koreanSample']!), findsOneWidget);
+    await scrollTo(tester, find.text(content.foreignerText['ideasTitle']!));
+    expect(find.text(content.ideas.first.title), findsOneWidget);
+  });
+
+  testWidgets('홈: English 카드를 누르면 영어 화면, 홈 단추로 돌아온다', (tester) async {
+    useTabletSize(tester);
+    await tester.pumpWidget(JejuApp(api: FakeApi(foreignerSpots: serverSpots), content: content));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('English'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text(t('en').t('page.title')), findsOneWidget);
+
+    await tester.tap(find.byTooltip(t('en').t('header.home')));
+    await tester.pumpAndSettle();
+    expect(find.text(content.hub['title']!), findsOneWidget);
+  });
+
+  testWidgets('영어 화면: 인기 추천 · 서버의 명소 · 권역 칩', (tester) async {
+    await pumpForeigner(tester, 'en', spots: serverSpots);
+
+    expect(find.text(content.popular('en')!.title), findsOneWidget);
+    await scrollTo(tester, find.text('협재해수욕장'));
+    expect(find.text('성산일출봉'), findsWidgets);
+    expect(find.text(t('en').t('spots.offline')), findsNothing);
+
+    await tester.tap(find.text('${t('en').map('spots.areas')['동부']} 1'));
+    await tester.pumpAndSettle();
+    expect(find.text('협재해수욕장'), findsNothing);
+  });
+
+  testWidgets('서버가 꺼져 있으면 안내 한 줄과 샘플 20곳 (화면이 죽지 않음)', (tester) async {
+    await pumpForeigner(tester, 'ko'); // spots 를 안 주면 FakeApi 가 실패
+    final offline = find.text(t('ko').t('spots.offline'));
+    await scrollTo(tester, offline);
+    expect(offline, findsOneWidget);
+    expect(find.text('${t('ko').map('spots.areas')['전체']} 20'), findsOneWidget);
+  });
+
+  testWidgets('한국어 견본: 인기 추천이 없고, 돌아가기는 탐색 탭으로', (tester) async {
+    useTabletSize(tester);
+    await tester.pumpWidget(JejuApp(api: FakeApi(foreignerSpots: serverSpots), content: content));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(content.hub['koreanSample']!));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+
+    expect(find.text(t('ko').t('page.title')), findsOneWidget);
+    expect(find.text(t('en').t('page.title')), findsNothing);
+
+    final back = find.text(t('ko').t('page.backLabel'));
+    await scrollTo(tester, back);
+    await tester.tap(back);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('조건에 맞는 곳이 없어요'), findsOneWidget); // 탐색 탭(가짜 서버라 결과 없음)
+  });
+
+  testWidgets('언어 바꾸기: 日本語 를 누르면 일본어 화면으로 바뀐다', (tester) async {
+    await pumpForeigner(tester, 'en', spots: serverSpots);
+    await tester.tap(find.text('日本語'));
+    await tester.pumpAndSettle();
+    expect(find.text(t('ja').t('page.title')), findsOneWidget);
+    expect(find.text(t('en').t('page.title')), findsNothing);
+  });
+
+  testWidgets('보여 주기 카드: 크게 보기를 누르면 화면 가득 한글, 닫기로 돌아온다', (tester) async {
+    await pumpForeigner(tester, 'en', spots: serverSpots);
+    final big = find.text(t('en').t('show.bigView'));
+    await scrollTo(tester, big);
+    await tester.tap(big);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(Dialog), findsOneWidget);
+    expect(find.text(content.showPlaces.first.ko), findsWidgets);
+    await tester.tap(find.text(t('en').t('show.close')));
+    await tester.pumpAndSettle();
+    expect(find.byType(Dialog), findsNothing);
+  });
+
+  testWidgets('네 권역: 칩을 누르면 그 권역의 추천 명소 제목이 나온다', (tester) async {
+    await pumpForeigner(tester, 'en', spots: serverSpots);
+    final zone = content.zones.first;
+    final name = t('en').map('zones.names')[zone.id]!;
+    final chip = find.widgetWithText(ChoiceChip, name);
+    await scrollTo(tester, chip);
+    await tester.tap(chip);
+    await tester.pumpAndSettle();
+    expect(find.text(t('en').t('zones.listTitle').replaceAll('{zone}', name)), findsOneWidget);
+    // 이름 옆에 그 언어 이름이 한 줄로 붙어 있어 '포함'으로 찾습니다.
+    expect(find.textContaining(zone.spots.first.ko, findRichText: true), findsWidgets);
+  });
+
+  testWidgets('낮 · 밤: 밤을 고르면 밤 활동만', (tester) async {
+    await pumpForeigner(tester, 'en', spots: serverSpots);
+    final night = find.text(t('en').map('time.periods')['night']!);
+    await scrollTo(tester, night);
+    await tester.tap(night);
+    await tester.pumpAndSettle();
+    final nightFirst = content.timeActivities.where((a) => a.period == 'night').reduce((a, b) => a.order < b.order ? a : b);
+    final dayFirst = content.timeActivities.where((a) => a.period == 'day').reduce((a, b) => a.order < b.order ? a : b);
+    expect(find.text(nightFirst.ko), findsWidgets);
+    expect(find.text(dayFirst.ko), findsNothing);
+  });
+
+  testWidgets('바로 가기: 칩을 누르면 그 구역으로 내려간다', (tester) async {
+    await pumpForeigner(tester, 'en', spots: serverSpots);
+    final scrollable = find.byType(Scrollable).first;
+    final before = tester.state<ScrollableState>(scrollable).position.pixels;
+    await tester.tap(find.widgetWithText(OutlinedButton, t('en').t('page.spotsShort')));
+    await tester.pumpAndSettle();
+    expect(tester.state<ScrollableState>(scrollable).position.pixels, greaterThan(before + 500));
+  });
+}
