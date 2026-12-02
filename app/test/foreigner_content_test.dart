@@ -9,7 +9,7 @@ const usedKeys = [
   'header.brand', 'header.home',
   'page.kicker', 'page.title', 'page.lead', 'page.jumpLabel', 'page.langSwitchLabel',
   'page.demoTitle', 'page.demoLead', 'page.timeTitle', 'page.timeShort', 'page.timeLead',
-  'page.zonesTitle', 'page.zonesShort', 'page.zonesLead', 'page.spotsTitle', 'page.spotsShort', 'page.spotsLead',
+  'page.zonesTitle', 'page.zonesShort', 'page.zonesLead',
   'page.backLabel', 'page.backHref',
   'show.place', 'show.phrase', 'show.bigView', 'show.close', 'show.noMap',
   'map.open',
@@ -18,6 +18,7 @@ const usedKeys = [
   'zones.listTitle', 'zones.openMap',
   'hero.prev', 'hero.next', 'hero.pause', 'hero.play', 'hero.photo', 'hero.alt',
   'spots.photo', 'spots.loading', 'spots.empty', 'spots.offline', 'spots.free', 'spots.paid', 'spots.rainOk', 'spots.englishSign',
+  'spots.more', 'spots.less', 'spots.close', 'spots.details', 'spots.swipeHint',
   'foods.title', 'foods.short', 'foods.lead', 'foods.tapHint', 'foods.ingredients', 'foods.backToPhoto', 'foods.photo',
 ];
 

@@ -20,9 +20,6 @@ export const JA: ForeignerMessages = {
     zonesTitle: "四つのエリアで見る済州スポット 20",
     zonesShort: "エリア別スポット",
     zonesLead: "真ん中に漢拏山、まわりは海。エリアを押すとそこのスポットだけが写真で出て、写真を押すと詳しく見られます。1日1エリアずつ回れば移動が少なくて済みます。料金や時間は授業用のサンプル値です。",
-    spotsTitle: "気軽に行ける済州スポット 20",
-    spotsShort: "スポット写真",
-    spotsLead: "運転手さんに見せられるよう、韓国語の名前を大きく表示しています。エリアを選んでください。料金や時間は授業用のサンプル値です。",
     backLabel: "ほかの言語を選ぶ",
     backHref: "/",
   },
@@ -136,6 +133,7 @@ export const JA: ForeignerMessages = {
     less: "たたむ",
     close: "閉じる",
     details: "詳しく見る",
+    swipeHint: "{count}か所 · 横にスワイプ",
     stay: (minutes) => {
       const { hours, rest } = splitMinutes(minutes);
       if (hours === 0) return `約${rest}分`;

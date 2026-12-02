@@ -74,3 +74,20 @@ describe("언어별 바탕 · 강조색", () => {
     for (const src of firsts) expect(HERO_SLIDES.some((slide) => slide.src === src), src).toBe(true);
   });
 });
+
+// 섹션 제목(PageSection)은 검정 대신 강조색의 진한 쪽(primary-dark)으로 칠합니다.
+// 큰 글자(24px 이상 굵게)는 WCAG 기준이 3:1 이라 바탕(sand)과 3:1 이상이면 읽기에 충분합니다.
+describe("섹션 제목 색(primary-dark)", () => {
+  const root = Object.fromEntries(
+    [...(css.match(/@theme\s*\{([^}]*)\}/)?.[1] ?? "").matchAll(/--color-([\w-]+):\s*(#[0-9a-f]{6})/gi)].map((m) => [m[1], m[2]]),
+  );
+  it("한국어 견본(기본 색): 바탕과 3:1 이상", () => {
+    expect(contrast(root["primary-dark"], root["sand"])).toBeGreaterThanOrEqual(3);
+  });
+  for (const lang of FOREIGN_LANGS) {
+    it(`${lang}: 바탕과 3:1 이상`, () => {
+      const tokens = themeTokens(lang);
+      expect(contrast(tokens["primary-dark"], tokens["sand"])).toBeGreaterThanOrEqual(3);
+    });
+  }
+});

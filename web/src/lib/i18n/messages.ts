@@ -34,10 +34,6 @@ export type ForeignerMessages = {
     zonesTitle: string;
     zonesShort: string;
     zonesLead: string;
-    // 아래 셋은 웹에서는 권역별 명소 칸(zones*)으로 합쳐 쓰지 않습니다. 앱이 아직 두 칸으로 나뉘어 있어 앱을 옮길 때까지 남겨 둡니다.
-    spotsTitle: string;
-    spotsShort: string;
-    spotsLead: string;
     backLabel: string;
     backHref: string;
   };
@@ -101,6 +97,7 @@ export type ForeignerMessages = {
     less: string;
     close: string; // 자세히 보기 창 닫기
     details: string; // 타일을 누르면 열리는 창(화면 읽기 프로그램용 이름)
+    swipeHint: string; // 앱에서만 씀: 사진을 좌우로 넘기는 줄 위 안내. {count} 는 앱이 명소 수로 채움
     stay: (minutes: number) => string;
     areas: Record<AreaFilter, string>; // 서버의 한글 권역 이름 → 이 언어
     kinds: Record<SpotKind, string>;

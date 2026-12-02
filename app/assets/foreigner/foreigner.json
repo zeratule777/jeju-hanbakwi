@@ -70,9 +70,6 @@
         "zonesTitle": "네 권역으로 보는 명소 20",
         "zonesShort": "권역별 명소",
         "zonesLead": "한라산을 가운데 두고 바다를 따라 한 바퀴. 구역이나 칩을 누르면 그 권역의 명소만 사진으로 나오고, 사진을 누르면 자세히 볼 수 있어요. 하루에 한 권역씩 돌면 이동이 줄어요. 요금·시간은 수업용 샘플 값이에요.",
-        "spotsTitle": "외국인에게 쉬운 제주 명소 20",
-        "spotsShort": "명소 사진 카드",
-        "spotsLead": "한글 이름은 크게, 영어 이름과 소리 나는 대로는 작게 담았어요. 권역을 골라 보세요. 요금·시간 같은 이용 정보는 수업용 샘플 값이에요.",
         "backLabel": "제주 명소 더 둘러보기",
         "backHref": "/explore"
       },
@@ -265,6 +262,7 @@
         "less": "접기",
         "close": "닫기",
         "details": "자세히 보기",
+        "swipeHint": "{count}곳 · 옆으로 넘겨 보세요",
         "stay": {
           "minutes": "약 {m}분",
           "hours": "약 {h}시간",
@@ -332,9 +330,6 @@
         "zonesTitle": "20 spots in four zones",
         "zonesShort": "Spots by zone",
         "zonesLead": "Hallasan in the middle, the sea all around. Tap a zone to see only its spots, then tap a photo for details. Visiting one zone a day saves travel time. Prices and times are sample values from a class project.",
-        "spotsTitle": "20 easy spots in Jeju",
-        "spotsShort": "Spot photos",
-        "spotsLead": "The Korean name is shown large so you can show it to your driver. Pick a zone. Prices and times are sample values from a class project.",
         "backLabel": "Choose another language",
         "backHref": "/"
       },
@@ -515,6 +510,7 @@
         "less": "Show less",
         "close": "Close",
         "details": "Details",
+        "swipeHint": "{count} spots · swipe for more",
         "stay": {
           "minutes": "About {m} min",
           "hours": "About {h} h",
@@ -582,9 +578,6 @@
         "zonesTitle": "四个区域的 20 个景点",
         "zonesShort": "分区景点",
         "zonesLead": "汉拏山在中间，大海环绕四周。点一下区域就只显示那里的景点，点照片可以看详细介绍。一天玩一个区域，可以少走很多路。价格和时间是课堂项目的示例数据。",
-        "spotsTitle": "济州轻松游 20 个景点",
-        "spotsShort": "景点照片",
-        "spotsLead": "韩文名字放大显示，方便给司机看。请选择区域。价格和时间是课堂项目的示例数据。",
         "backLabel": "选择其他语言",
         "backHref": "/"
       },
@@ -765,6 +758,7 @@
         "less": "收起",
         "close": "关闭",
         "details": "查看详情",
+        "swipeHint": "{count} 个景点 · 左右滑动查看",
         "stay": {
           "minutes": "约{m}分钟",
           "hours": "约{h}小时",
@@ -832,9 +826,6 @@
         "zonesTitle": "四個區域的 20 個景點",
         "zonesShort": "分區景點",
         "zonesLead": "漢拏山在中間，大海環繞四周。點一下區域就只顯示那裡的景點，點照片可以看詳細介紹。一天玩一個區域，可以少走很多路。價格和時間是課堂專題的範例資料。",
-        "spotsTitle": "濟州輕鬆遊 20 個景點",
-        "spotsShort": "景點照片",
-        "spotsLead": "韓文名稱放大顯示，方便拿給司機看。請選擇區域。價格和時間是課堂專題的範例資料。",
         "backLabel": "選擇其他語言",
         "backHref": "/"
       },
@@ -1015,6 +1006,7 @@
         "less": "收起",
         "close": "關閉",
         "details": "查看詳情",
+        "swipeHint": "{count} 個景點 · 左右滑動查看",
         "stay": {
           "minutes": "約{m}分鐘",
           "hours": "約{h}小時",
@@ -1082,9 +1074,6 @@
         "zonesTitle": "四つのエリアで見る済州スポット 20",
         "zonesShort": "エリア別スポット",
         "zonesLead": "真ん中に漢拏山、まわりは海。エリアを押すとそこのスポットだけが写真で出て、写真を押すと詳しく見られます。1日1エリアずつ回れば移動が少なくて済みます。料金や時間は授業用のサンプル値です。",
-        "spotsTitle": "気軽に行ける済州スポット 20",
-        "spotsShort": "スポット写真",
-        "spotsLead": "運転手さんに見せられるよう、韓国語の名前を大きく表示しています。エリアを選んでください。料金や時間は授業用のサンプル値です。",
         "backLabel": "ほかの言語を選ぶ",
         "backHref": "/"
       },
@@ -1265,6 +1254,7 @@
         "less": "たたむ",
         "close": "閉じる",
         "details": "詳しく見る",
+        "swipeHint": "{count}か所 · 横にスワイプ",
         "stay": {
           "minutes": "約{m}分",
           "hours": "約{h}時間",
@@ -1365,9 +1355,6 @@
       "zonesTitle": "네 권역으로 보는 명소 20",
       "zonesShort": "권역별 명소",
       "zonesLead": "한라산을 가운데 두고 바다를 따라 한 바퀴. 구역이나 칩을 누르면 그 권역의 명소만 사진으로 나오고, 사진을 누르면 자세히 볼 수 있어요. 하루에 한 권역씩 돌면 이동이 줄어요. 요금·시간은 수업용 샘플 값이에요.",
-      "spotsTitle": "외국인에게 쉬운 제주 명소 20",
-      "spotsShort": "명소 사진 카드",
-      "spotsLead": "한글 이름은 크게, 영어 이름과 소리 나는 대로는 작게 담았어요. 권역을 골라 보세요. 요금·시간 같은 이용 정보는 수업용 샘플 값이에요.",
       "spotsLoading": "명소를 불러오는 중이에요...",
       "spotsEmpty": "이 권역에는 아직 명소가 없어요.",
       "spotsOffline": "서버에 연결하지 못해, 화면에 넣어 둔 같은 내용의 샘플을 보여 드리고 있어요.",

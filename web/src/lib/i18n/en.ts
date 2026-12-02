@@ -20,9 +20,6 @@ export const EN: ForeignerMessages = {
     zonesTitle: "20 spots in four zones",
     zonesShort: "Spots by zone",
     zonesLead: "Hallasan in the middle, the sea all around. Tap a zone to see only its spots, then tap a photo for details. Visiting one zone a day saves travel time. Prices and times are sample values from a class project.",
-    spotsTitle: "20 easy spots in Jeju",
-    spotsShort: "Spot photos",
-    spotsLead: "The Korean name is shown large so you can show it to your driver. Pick a zone. Prices and times are sample values from a class project.",
     backLabel: "Choose another language",
     backHref: "/",
   },
@@ -136,6 +133,7 @@ export const EN: ForeignerMessages = {
     less: "Show less",
     close: "Close",
     details: "Details",
+    swipeHint: "{count} spots · swipe for more",
     stay: (minutes) => {
       const { hours, rest } = splitMinutes(minutes);
       if (hours === 0) return `About ${rest} min`;

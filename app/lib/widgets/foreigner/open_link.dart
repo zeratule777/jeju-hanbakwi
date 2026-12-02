@@ -40,19 +40,59 @@ class LinkButton extends StatelessWidget {
 
 /// 구역 제목 + 한 줄 설명 (모든 구역이 같은 모양).
 class SectionTitle extends StatelessWidget {
-  const SectionTitle({super.key, required this.title, required this.lead});
+  const SectionTitle({super.key, required this.title, required this.lead, this.icon, this.palette});
   final String title;
   final String lead;
+
+  /// 여행자 화면 섹션 머리말(웹 PageSection 과 같은 모양): 아이콘 배지 · 강조색 큰 제목 · 짧은 강조 막대.
+  /// 둘 다 없으면(홈 화면) 예전처럼 검은 제목 + 회색 설명만.
+  final IconData? icon;
+  final LangPalette? palette;
 
   @override
   Widget build(BuildContext context) {
     final muted = Theme.of(context).colorScheme.onSurfaceVariant;
-    return Column(
+    final leadText = Text(lead, style: TextStyle(fontSize: 14, color: muted, height: 1.45));
+    final icon = this.icon;
+    final palette = this.palette;
+    if (icon == null || palette == null) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.ink)),
+          const SizedBox(height: 4),
+          leadText,
+        ],
+      );
+    }
+    // 제목과 회색 설명만 있으면 본문 카드 사이에 묻혀서, 아이콘 배지로 섹션을 알아보게 하고
+    // 제목은 검정 대신 그 언어 바탕에 맞는 강조색의 진한 쪽(primaryDark)으로 칠합니다(웹 text-primary-dark 와 같음).
+    return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.ink)),
-        const SizedBox(height: 4),
-        Text(lead, style: TextStyle(fontSize: 14, color: muted, height: 1.45)),
+        Container(
+          width: 44,
+          height: 44,
+          decoration: BoxDecoration(color: palette.primary, borderRadius: BorderRadius.circular(12)),
+          child: Icon(icon, color: Colors.white, size: 22),
+        ),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: palette.primaryDark, height: 1.25)),
+              const SizedBox(height: 8),
+              Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(color: palette.primary, borderRadius: BorderRadius.circular(999)),
+              ),
+              const SizedBox(height: 8),
+              leadText,
+            ],
+          ),
+        ),
       ],
     );
   }

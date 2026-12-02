@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../foreigner/foreigner_content.dart';
-import '../../foreigner/foreigner_logic.dart';
 import '../../theme.dart';
 import 'foreigner_scope.dart';
-import 'open_link.dart';
 
 /// 그림에서 누른 위치가 어느 권역인지. 타원 가운데(한라산)를 기준으로
 /// 위 · 아래 쪽이 더 가까우면 제주시(북) · 서귀포시(남), 옆이 더 가까우면 동부 · 서부.
@@ -16,83 +13,62 @@ String zoneAt(Offset point, Size size) {
   return dx > 0 ? 'east' : 'west';
 }
 
-/// '낯선 지리, 네 권역으로 한눈에': 한라산을 가운데 둔 타원 그림 + 고른 권역의 추천 명소.
-class ZoneMap extends StatefulWidget {
-  const ZoneMap({super.key});
+/// 권역 색: 그림 조각 · 명소 타일 윗선에 같은 색을 써서 어느 권역인지 맞춰 보게 합니다.
+Color zoneColor(String? id, ColorScheme scheme) => switch (id) {
+      'jeju' || 'east' => scheme.primary,
+      'seogwipo' || 'west' => scheme.secondary,
+      _ => AppColors.line,
+    };
 
-  @override
-  State<ZoneMap> createState() => _ZoneMapState();
-}
+/// 한라산을 가운데 둔 네 권역 그림. 무엇을 골랐는지는 부르는 쪽(ZoneSpots)이 갖고 있어,
+/// 옆의 칩 · 아래 명소 타일과 같은 선택을 함께 씁니다(웹 ZoneMap 과 같은 구조).
+class ZoneMap extends StatelessWidget {
+  const ZoneMap({super.key, required this.selected, required this.onChoose});
 
-class _ZoneMapState extends State<ZoneMap> {
-  String? _zone;
+  /// 강조할 권역 id ('전체'면 null)
+  final String? selected;
+  final ValueChanged<String> onChoose;
 
   @override
   Widget build(BuildContext context) {
-    final scope = ForeignerScope.of(context);
-    final t = scope.t;
+    final t = ForeignerScope.of(context).t;
     final names = t.map('zones.names');
-    final zones = scope.content.zones;
-    final selected = zones.where((z) => z.id == _zone).firstOrNull;
     final scheme = Theme.of(context).colorScheme;
 
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Wrap(
-              spacing: 6,
-              children: [
-                for (final z in zones)
-                  ChoiceChip(
-                    label: Text(names[z.id]!),
-                    selected: z.id == _zone,
-                    onSelected: (_) => setState(() => _zone = z.id),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Align(
-              alignment: Alignment.centerRight,
-              child: Text(t.t('zones.north'), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
-            ),
-            AspectRatio(
-              aspectRatio: 1.7,
-              child: LayoutBuilder(
-                builder: (context, box) {
-                  final size = Size(box.maxWidth, box.maxHeight);
-                  return Semantics(
-                    label: t.t('zones.svgTitle'),
-                    child: GestureDetector(
-                      onTapUp: (d) => setState(() => _zone = zoneAt(d.localPosition, size)),
-                      child: CustomPaint(
-                        size: size,
-                        painter: _ZonePainter(selected: _zone, primary: scheme.primary, secondary: scheme.secondary),
-                        child: _ZoneLabels(names: names, hallasan: t.t('zones.hallasan')),
-                      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // 폰 한 화면에 그림 · 칩 · 사진 한 줄이 함께 담기도록 그림을 조금 납작하게(2:1), 북쪽 표시는 그림 안 오른쪽 위에.
+        AspectRatio(
+          aspectRatio: 2.0,
+          child: LayoutBuilder(
+            builder: (context, box) {
+              final size = Size(box.maxWidth, box.maxHeight);
+              return Semantics(
+                label: t.t('zones.svgTitle'),
+                child: GestureDetector(
+                  onTapUp: (d) => onChoose(zoneAt(d.localPosition, size)),
+                  child: CustomPaint(
+                    size: size,
+                    painter: _ZonePainter(selected: selected, primary: scheme.primary, secondary: scheme.secondary),
+                    child: Stack(
+                      children: [
+                        _ZoneLabels(names: names, hallasan: t.t('zones.hallasan')),
+                        Align(
+                          alignment: Alignment.topRight,
+                          child: Text(t.t('zones.north'), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                        ),
+                      ],
                     ),
-                  );
-                },
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(t.t('zones.caption'), textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant)),
-            const Divider(height: 24),
-            if (selected == null)
-              Column(
-                children: [
-                  Icon(Icons.touch_app_outlined, color: scheme.onSurfaceVariant),
-                  Text(t.t('zones.emptyTitle'), style: const TextStyle(fontWeight: FontWeight.w700)),
-                  Text(t.t('zones.emptyBody'), textAlign: TextAlign.center, style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant)),
-                ],
-              )
-            else
-              _ZoneSpots(zone: selected),
-          ],
+                  ),
+                ),
+              );
+            },
+          ),
         ),
-      ),
+        const SizedBox(height: 4),
+        Text(t.t('zones.caption'), textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant)),
+      ],
     );
   }
 }
@@ -142,7 +118,8 @@ class _ZonePainter extends CustomPainter {
     corners.forEach((id, pts) {
       final isSel = id == selected;
       final base = (id == 'jeju' || id == 'east') ? primary : secondary;
-      final paint = Paint()..color = base.withValues(alpha: isSel ? 0.35 : 0.12);
+      final dimmed = selected != null && !isSel;
+      final paint = Paint()..color = base.withValues(alpha: isSel ? 0.35 : dimmed ? 0.04 : 0.12);
       canvas.drawPath(
         Path()
           ..moveTo(c.dx, c.dy)
@@ -176,44 +153,4 @@ class _ZonePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_ZonePainter old) => old.selected != selected || old.primary != primary;
-}
-
-class _ZoneSpots extends StatelessWidget {
-  const _ZoneSpots({required this.zone});
-  final Zone zone;
-
-  @override
-  Widget build(BuildContext context) {
-    final scope = ForeignerScope.of(context);
-    final t = scope.t;
-    final name = t.map('zones.names')[zone.id]!;
-    final kinds = t.map('zones.kinds');
-    final tips = t.map('zones.tips');
-    final scheme = Theme.of(context).colorScheme;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(fill(t.t('zones.listTitle'), {'zone': name}), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
-        Text(t.map('zones.leads')[zone.id]!, style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant)),
-        const SizedBox(height: 8),
-        for (final s in zone.spots)
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text.rich(TextSpan(children: [
-              TextSpan(text: s.ko, style: const TextStyle(fontWeight: FontWeight.w700)),
-              TextSpan(
-                text: '  ${[for (final l in scope.shows) s.names[l] ?? ''].where((x) => x.isNotEmpty).join(' · ')}',
-                style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),
-              ),
-            ])),
-            subtitle: Text('${kinds[s.kind] ?? s.kind} · ${tips[s.ko] ?? ''}', style: const TextStyle(fontSize: 13)),
-            trailing: IconButton(
-              tooltip: t.t('zones.openMap'),
-              icon: Icon(Icons.map_outlined, color: scheme.secondary),
-              onPressed: () => openLink(context, googleMapUri(s.mapQuery)),
-            ),
-          ),
-      ],
-    );
-  }
 }

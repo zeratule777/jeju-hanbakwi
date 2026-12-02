@@ -4,6 +4,8 @@ import 'package:jeju_hanbakwi/foreigner/foreigner_content.dart';
 import 'package:jeju_hanbakwi/foreigner/foreigner_logic.dart';
 import 'package:jeju_hanbakwi/models/foreigner_spot.dart';
 import 'package:jeju_hanbakwi/widgets/foreigner/zone_map.dart';
+import 'package:jeju_hanbakwi/widgets/foreigner/time_activities.dart';
+import 'package:jeju_hanbakwi/theme.dart';
 
 import 'support.dart';
 
@@ -106,5 +108,39 @@ void main() {
       expect(foodSounds(momguk, content.shows('ja')), ['モムグク']);
       expect(foodSounds(momguk, content.shows('ko')), hasLength(4));
     });
+  });
+
+  group('네 권역 그림 + 명소 타일 (웹 foreignerSpots 와 같은 계산)', () {
+    test('그림의 권역 id 와 칩 이름이 서로 오간다(고르지 않음 = 전체)', () {
+      expect(zoneToArea(null), '전체');
+      expect(zoneToArea('east'), '동부');
+      expect(areaToZone('서귀포시'), 'seogwipo');
+      expect(areaToZone('전체'), isNull);
+      for (final id in zoneArea.keys) {
+        expect(areaToZone(zoneToArea(id)), id);
+      }
+    });
+  });
+
+  test('periodBand: 낮은 강조색 옅게 → 모래색 · 진한 글자, 밤은 차콜 → 바다 틸 · 흰 글자 (웹 PERIOD_BAND 와 같음)', () {
+    final palette = LangPalette.of('ja');
+    final day = periodBand('day', palette);
+    expect(day.colors, [palette.primary.withValues(alpha: 0.2), palette.sand]);
+    expect(day.text, AppColors.ink);
+    final night = periodBand('night', palette);
+    expect(night.colors, [AppColors.ink, palette.secondary]);
+    expect(night.text, Colors.white);
+  });
+
+  test('섹션 제목 색(primaryDark)은 언어마다 바탕(sand)과 대비 3:1 이상 (큰 글자 기준, 웹 theme.test 와 같음)', () {
+    double contrast(Color a, Color b) {
+      final l = [a.computeLuminance(), b.computeLuminance()]..sort();
+      return (l[1] + 0.05) / (l[0] + 0.05);
+    }
+
+    for (final lang in ['ko', 'en', 'zh', 'zht', 'ja']) {
+      final p = LangPalette.of(lang);
+      expect(contrast(p.primaryDark, p.sand), greaterThanOrEqualTo(3), reason: lang);
+    }
   });
 }

@@ -37,7 +37,7 @@ describe("언어별 문구가 빠짐없이 있다", () => {
   it("외국어 화면의 머리글 · 제목 · 안내는 한국어 문구를 그대로 두지 않았다", () => {
     for (const lang of FOREIGN_LANGS) {
       const t = messagesFor(lang);
-      for (const text of [t.header.brand, t.header.home, t.page.title, t.page.lead, t.page.spotsLead, t.zones.leads.east]) {
+      for (const text of [t.header.brand, t.header.home, t.page.title, t.page.lead, t.page.zonesLead, t.zones.leads.east]) {
         expect(HANGUL.test(text), `${lang}: "${text}"`).toBe(false);
       }
     }

@@ -10,12 +10,11 @@ import '../widgets/foreigner/hero_carousel.dart';
 import '../widgets/foreigner/open_link.dart';
 import '../widgets/foreigner/popular_picks.dart';
 import '../widgets/foreigner/show_card_demo.dart';
-import '../widgets/foreigner/spot_gallery.dart';
 import '../widgets/foreigner/time_activities.dart';
-import '../widgets/foreigner/zone_map.dart';
+import '../widgets/foreigner/zone_spots.dart';
 
 /// 언어별 여행자 화면 (웹 /foreigner · /en · /zh · /zht · /ja 와 같은 순서).
-/// 첫 사진 → (외국어면) 인기 추천 → 직접 체험 → 낮 · 밤 → 네 권역 → 명소 20 → 향토 음식 → 돌아가기.
+/// 첫 사진 → (외국어면) 인기 추천 → 직접 체험 → 낮 · 밤 → 권역별 명소(네 권역 그림 + 명소 20) → 향토 음식 → 돌아가기.
 /// 언어마다 색 · 무늬 · 첫 사진이 다르고, 문구는 그 언어 하나로 나옵니다.
 class ForeignerScreen extends StatefulWidget {
   const ForeignerScreen({super.key, required this.lang, this.autoPlay = true});
@@ -38,7 +37,7 @@ class _ForeignerScreenState extends State<ForeignerScreen> {
   ForeignerSpotsController? _spots;
 
   // 바로 가기 칩이 그 구역으로 스크롤하려고 구역마다 열쇠를 둡니다.
-  final _keys = {for (final id in const ['popular', 'demo', 'time', 'zones', 'spots', 'foods']) id: GlobalKey()};
+  final _keys = {for (final id in const ['popular', 'demo', 'time', 'zones', 'foods']) id: GlobalKey()};
 
   @override
   void didChangeDependencies() {
@@ -97,12 +96,17 @@ class _ForeignerScreenState extends State<ForeignerScreen> {
     final t = scope.t;
     final popular = scope.content.popular(scope.lang);
 
-    Widget section(String id, String title, String lead, Widget body) => Padding(
+    // 섹션마다 아이콘 배지(웹 PageSection 과 같은 아이콘 뜻). 섹션 사이는 넉넉히 띄워 구분합니다.
+    Widget section(String id, IconData icon, String title, String lead, Widget body) => Padding(
           key: _keys[id],
-          padding: const EdgeInsets.fromLTRB(16, 28, 16, 0),
+          padding: const EdgeInsets.fromLTRB(16, 40, 16, 0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [SectionTitle(title: title, lead: lead), const SizedBox(height: 12), body],
+            children: [
+              SectionTitle(title: title, lead: lead, icon: icon, palette: scope.palette),
+              const SizedBox(height: 16),
+              body,
+            ],
           ),
         );
 
@@ -129,12 +133,12 @@ class _ForeignerScreenState extends State<ForeignerScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   HeroCarousel(autoPlay: widget.autoPlay, child: _heroText(context, popular?.short)),
-                  if (popular != null) section('popular', popular.title, popular.lead, PopularPicks(section: popular)),
-                  section('demo', t.t('page.demoTitle'), t.t('page.demoLead'), const ShowCardDemo()),
-                  section('time', t.t('page.timeTitle'), t.t('page.timeLead'), const TimeActivities()),
-                  section('zones', t.t('page.zonesTitle'), t.t('page.zonesLead'), const ZoneMap()),
-                  section('spots', t.t('page.spotsTitle'), t.t('page.spotsLead'), SpotGallery(controller: _spots!)),
-                  section('foods', t.t('foods.title'), t.t('foods.lead'), const FoodGallery()),
+                  if (popular != null) section('popular', Icons.star_rounded, popular.title, popular.lead, PopularPicks(section: popular)),
+                  section('demo', Icons.pan_tool_outlined, t.t('page.demoTitle'), t.t('page.demoLead'), const ShowCardDemo()),
+                  section('time', Icons.brightness_6_outlined, t.t('page.timeTitle'), t.t('page.timeLead'), const TimeActivities()),
+                  // 권역 그림과 명소 20곳을 한 칸으로: 그림에서 권역을 고르면 그 권역의 명소 사진이 바로 아래에 나옵니다.
+                  section('zones', Icons.map_outlined, t.t('page.zonesTitle'), t.t('page.zonesLead'), ZoneSpots(controller: _spots!)),
+                  section('foods', Icons.restaurant_menu, t.t('foods.title'), t.t('foods.lead'), const FoodGallery()),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 28, 16, 0),
                     child: Center(
@@ -164,7 +168,6 @@ class _ForeignerScreenState extends State<ForeignerScreen> {
       (id: 'demo', label: t.t('page.demoTitle')),
       (id: 'time', label: t.t('page.timeShort')),
       (id: 'zones', label: t.t('page.zonesShort')),
-      (id: 'spots', label: t.t('page.spotsShort')),
       (id: 'foods', label: t.t('foods.short')),
     ];
     const white = TextStyle(color: Colors.white);

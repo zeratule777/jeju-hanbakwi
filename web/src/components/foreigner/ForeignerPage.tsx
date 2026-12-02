@@ -3,9 +3,10 @@
 // 여행자에게 바로 쓸모 있는 것만 둡니다. 만드는 사람에게 하는 말(불편 · 개선 아이디어 · 다음 단계)은 한국어 홈(/)에 있습니다.
 // 조립만 합니다. 문구는 lib/i18n 의 화면 언어 문구, 계산은 lib/ 의 순수 함수에 있습니다.
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Hand, Map as MapIcon, Star, SunMoon, UtensilsCrossed } from "lucide-react";
 import { FoodGallery } from "./FoodGallery";
 import { HeroCarousel } from "./HeroCarousel";
+import { PageSection } from "./PageSection";
 import { PopularPicks } from "./PopularPicks";
 import { ShowCardDemo } from "./ShowCardDemo";
 import { TimeActivities } from "./TimeActivities";
@@ -68,50 +69,29 @@ export function ForeignerPage({ lang }: { lang: PageLang }) {
         </div>
       </HeroCarousel>
 
+      {/* 섹션 머리말은 PageSection 한 곳에서 같은 모양(아이콘 배지 · 강조색 큰 제목 · 강조 막대)으로. */}
       {popular && lang !== "ko" && (
-        <section id="popular" aria-labelledby="popular-title" className="scroll-mt-6 space-y-4">
-          <div className="space-y-1">
-            <h2 id="popular-title" className="text-xl font-bold">
-              {popular.title}
-            </h2>
-            <p className="break-keep text-sm text-muted">{popular.lead}</p>
-          </div>
+        <PageSection id="popular" icon={Star} title={popular.title} lead={popular.lead}>
           <PopularPicks lang={lang} />
-        </section>
+        </PageSection>
       )}
 
-      <section id="demo" aria-labelledby="demo-title" className="scroll-mt-6 space-y-4">
-        <div className="space-y-1">
-          <h2 id="demo-title" className="text-xl font-bold">{t.demoTitle}</h2>
-          <p className="break-keep text-sm text-muted">{t.demoLead}</p>
-        </div>
+      <PageSection id="demo" icon={Hand} title={t.demoTitle} lead={t.demoLead}>
         <ShowCardDemo lang={lang} />
-      </section>
+      </PageSection>
 
-      <section id="time" aria-labelledby="time-title" className="scroll-mt-6 space-y-4">
-        <div className="space-y-1">
-          <h2 id="time-title" className="text-xl font-bold">{t.timeTitle}</h2>
-          <p className="break-keep text-sm text-muted">{t.timeLead}</p>
-        </div>
+      <PageSection id="time" icon={SunMoon} title={t.timeTitle} lead={t.timeLead}>
         <TimeActivities lang={lang} />
-      </section>
+      </PageSection>
 
       {/* 권역 그림과 명소 20곳을 한 칸으로: 그림에서 권역을 고르면 그 권역의 명소 사진이 바로 아래에 나옵니다. */}
-      <section id="zones" aria-labelledby="zones-title" className="scroll-mt-6 space-y-4">
-        <div className="space-y-1">
-          <h2 id="zones-title" className="text-xl font-bold">{t.zonesTitle}</h2>
-          <p className="break-keep text-sm text-muted">{t.zonesLead}</p>
-        </div>
+      <PageSection id="zones" icon={MapIcon} title={t.zonesTitle} lead={t.zonesLead}>
         <ZoneSpots lang={lang} />
-      </section>
+      </PageSection>
 
-      <section id="foods" aria-labelledby="foods-title" className="scroll-mt-6 space-y-4">
-        <div className="space-y-1">
-          <h2 id="foods-title" className="text-xl font-bold">{foods.title}</h2>
-          <p className="break-keep text-sm text-muted">{foods.lead}</p>
-        </div>
+      <PageSection id="foods" icon={UtensilsCrossed} title={foods.title} lead={foods.lead}>
         <FoodGallery lang={lang} />
-      </section>
+      </PageSection>
 
       {/* 마무리: 다른 언어로 보기(외국어 화면) · 탐색으로 가기(한국어 견본) */}
       <div className="flex justify-center">

@@ -46,4 +46,16 @@ void main() {
     c.dispose();
     await pending;
   });
+
+  test('selectZone: 그림에서 고르면 칩도 그 권역, 같은 구역을 다시 누르면 전체', () async {
+    final c = ForeignerSpotsController(api: FakeApi(foreignerSpots: serverSpots), sample: sample);
+    await c.load();
+    c.selectZone('east');
+    expect(c.area, '동부');
+    expect(c.zone, 'east');
+    expect(c.visible.single.ko, '성산일출봉');
+    c.selectZone('east');
+    expect(c.area, '전체');
+    expect(c.zone, isNull);
+  });
 }

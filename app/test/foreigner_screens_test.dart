@@ -3,8 +3,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jeju_hanbakwi/app.dart';
 import 'package:jeju_hanbakwi/app_scope.dart';
 import 'package:jeju_hanbakwi/foreigner/foreigner_content.dart';
+import 'package:jeju_hanbakwi/foreigner/foreigner_logic.dart';
 import 'package:jeju_hanbakwi/models/foreigner_spot.dart';
 import 'package:jeju_hanbakwi/screens/foreigner_screen.dart';
+import 'package:jeju_hanbakwi/widgets/foreigner/zone_spots.dart';
+import 'package:jeju_hanbakwi/widgets/foreigner/time_activities.dart';
+import 'package:jeju_hanbakwi/widgets/foreigner/open_link.dart';
+import 'package:jeju_hanbakwi/theme.dart';
 
 import 'support.dart';
 
@@ -115,6 +120,15 @@ void main() {
     expect(find.textContaining('조건에 맞는 곳이 없어요'), findsOneWidget); // 탐색 탭(가짜 서버라 결과 없음)
   });
 
+  testWidgets('섹션 머리말: 아이콘 배지 · 제목은 그 언어 강조색(진한 쪽)', (tester) async {
+    await pumpForeigner(tester, 'zh', spots: serverSpots);
+    final title = find.text(t('zh').t('page.demoTitle')).last; // 바로 가기 칩에도 같은 글이 있어 아래쪽(섹션 제목)
+    await scrollTo(tester, title);
+    expect(tester.widget<Text>(title).style?.color, LangPalette.of('zh').primaryDark);
+    final header = find.ancestor(of: title, matching: find.byType(SectionTitle));
+    expect(find.descendant(of: header, matching: find.byIcon(Icons.pan_tool_outlined)), findsOneWidget);
+  });
+
   testWidgets('언어 바꾸기: 日本語 를 누르면 일본어 화면으로 바뀐다', (tester) async {
     await pumpForeigner(tester, 'en', spots: serverSpots);
     await tester.tap(find.text('日本語'));
@@ -137,21 +151,74 @@ void main() {
     expect(find.byType(Dialog), findsNothing);
   });
 
-  testWidgets('네 권역: 칩을 누르면 그 권역의 추천 명소 제목이 나온다', (tester) async {
+  testWidgets('권역별 명소: 칩을 누르면 그 권역 제목 · 명소만, 타일을 누르면 자세히 보기 창', (tester) async {
     await pumpForeigner(tester, 'en', spots: serverSpots);
-    final zone = content.zones.first;
-    final name = t('en').map('zones.names')[zone.id]!;
-    final chip = find.widgetWithText(ChoiceChip, name);
-    await scrollTo(tester, chip);
-    await tester.tap(chip);
+    final en = t('en');
+    final eastName = en.map('zones.names')['east']!;
+    final eastChip = find.widgetWithText(ChoiceChip, '${en.map('spots.areas')['동부']} 1');
+    await scrollTo(tester, eastChip);
+    await tester.ensureVisible(eastChip);
     await tester.pumpAndSettle();
-    expect(find.text(t('en').t('zones.listTitle').replaceAll('{zone}', name)), findsOneWidget);
-    // 이름 옆에 그 언어 이름이 한 줄로 붙어 있어 '포함'으로 찾습니다.
-    expect(find.textContaining(zone.spots.first.ko, findRichText: true), findsWidgets);
+    await tester.tap(eastChip);
+    await tester.pumpAndSettle();
+    expect(find.text(en.t('zones.listTitle').replaceAll('{zone}', eastName)), findsOneWidget);
+    expect(find.text('협재해수욕장'), findsNothing);
+
+    final tile = find.widgetWithText(InkWell, '성산일출봉');
+    await tester.ensureVisible(tile);
+    await tester.pumpAndSettle();
+    await tester.tap(tile);
+    await tester.pumpAndSettle();
+    expect(find.byType(BottomSheet), findsOneWidget);
+    // 같은 '구글 지도' 글이 화면 다른 곳에도 있어 창 안에서만 찾습니다.
+    final sheet = find.byType(BottomSheet);
+    expect(find.descendant(of: sheet, matching: find.text(en.t('zones.openMap'))), findsOneWidget);
+    expect(find.descendant(of: sheet, matching: find.text('성산일출봉')), findsOneWidget);
+
+    await tester.tap(find.descendant(of: sheet, matching: find.text(en.t('spots.close'))));
+    await tester.pumpAndSettle();
+    expect(find.byType(BottomSheet), findsNothing);
   });
 
-  testWidgets('낮 · 밤: 밤을 고르면 밤 활동만', (tester) async {
+  testWidgets('권역별 명소: 사진은 좌우로 넘기는 한 줄, 안내에 곳 수, 권역을 바꾸면 줄이 처음으로', (tester) async {
+    await pumpForeigner(tester, 'ko'); // 서버 실패 → 샘플 20곳
+    final ko = t('ko');
+    final hint = find.text(fill(ko.t('spots.swipeHint'), {'count': 20}));
+    await scrollTo(tester, hint);
+    expect(hint, findsOneWidget);
+
+    // 한 줄(가로 목록)이라 세로로 쌓이지 않는다: 모든 타일의 윗변 높이가 같다.
+    final row = find.byWidgetPredicate((w) => w is ListView && w.scrollDirection == Axis.horizontal);
+    expect(row, findsOneWidget);
+    final tops = tester.widgetList<SpotTile>(find.byType(SpotTile)).map((w) => tester.getTopLeft(find.byWidget(w)).dy).toSet();
+    expect(tops, hasLength(1));
+
+    // 옆으로 넘기면 뒤의 명소가 나온다
+    await tester.drag(row, const Offset(-600, 0));
+    await tester.pumpAndSettle();
+    final scrolled = tester.state<ScrollableState>(find.descendant(of: row, matching: find.byType(Scrollable))).position.pixels;
+    expect(scrolled, greaterThan(0));
+
+    // 권역을 바꾸면 줄이 처음(왼쪽 끝)으로
+    final east = find.widgetWithText(ChoiceChip, '${ko.map('spots.areas')['동부']} 7');
+    await tester.ensureVisible(east);
+    await tester.pumpAndSettle();
+    await tester.tap(east);
+    await tester.pumpAndSettle();
+    expect(find.text(fill(ko.t('spots.swipeHint'), {'count': 7})), findsOneWidget);
+    expect(tester.state<ScrollableState>(find.descendant(of: row, matching: find.byType(Scrollable))).position.pixels, 0);
+  });
+
+  testWidgets('낮 · 밤: 밤을 고르면 밤 활동만, 머리 띠가 밤 색(차콜 → 틸)으로 바뀐다', (tester) async {
     await pumpForeigner(tester, 'en', spots: serverSpots);
+    List<Color> bandColors() {
+      final box = tester.widget<AnimatedContainer>(find.byKey(const ValueKey('time-band')));
+      return ((box.decoration as BoxDecoration).gradient as LinearGradient).colors;
+    }
+
+    final palette = LangPalette.of('en');
+    expect(bandColors(), periodBand('day', palette).colors);
+
     final night = find.text(t('en').map('time.periods')['night']!);
     await scrollTo(tester, night);
     await tester.tap(night);
@@ -160,6 +227,7 @@ void main() {
     final dayFirst = content.timeActivities.where((a) => a.period == 'day').reduce((a, b) => a.order < b.order ? a : b);
     expect(find.text(nightFirst.ko), findsWidgets);
     expect(find.text(dayFirst.ko), findsNothing);
+    expect(bandColors(), [AppColors.ink, palette.secondary]);
   });
 
   testWidgets('향토 음식: 한글 이름 · 소리 나는 대로, 사진을 누르면 재료 → 다시 누르면 사진', (tester) async {
@@ -190,7 +258,7 @@ void main() {
     await pumpForeigner(tester, 'en', spots: serverSpots);
     final scrollable = find.byType(Scrollable).first;
     final before = tester.state<ScrollableState>(scrollable).position.pixels;
-    await tester.tap(find.widgetWithText(OutlinedButton, t('en').t('page.spotsShort')));
+    await tester.tap(find.widgetWithText(OutlinedButton, t('en').t('page.zonesShort')));
     await tester.pumpAndSettle();
     expect(tester.state<ScrollableState>(scrollable).position.pixels, greaterThan(before + 500));
   });

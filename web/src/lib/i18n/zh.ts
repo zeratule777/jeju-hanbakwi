@@ -20,9 +20,6 @@ export const ZH: ForeignerMessages = {
     zonesTitle: "四个区域的 20 个景点",
     zonesShort: "分区景点",
     zonesLead: "汉拏山在中间，大海环绕四周。点一下区域就只显示那里的景点，点照片可以看详细介绍。一天玩一个区域，可以少走很多路。价格和时间是课堂项目的示例数据。",
-    spotsTitle: "济州轻松游 20 个景点",
-    spotsShort: "景点照片",
-    spotsLead: "韩文名字放大显示，方便给司机看。请选择区域。价格和时间是课堂项目的示例数据。",
     backLabel: "选择其他语言",
     backHref: "/",
   },
@@ -136,6 +133,7 @@ export const ZH: ForeignerMessages = {
     less: "收起",
     close: "关闭",
     details: "查看详情",
+    swipeHint: "{count} 个景点 · 左右滑动查看",
     stay: (minutes) => {
       const { hours, rest } = splitMinutes(minutes);
       if (hours === 0) return `约${rest}分钟`;

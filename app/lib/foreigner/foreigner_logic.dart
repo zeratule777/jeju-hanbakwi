@@ -53,6 +53,23 @@ Map<String, int> countByArea(List<ForeignerSpot> spots) {
   return counts;
 }
 
+// ---------- 네 권역 그림 + 명소 사진을 합친 칸 (웹 lib/foreignerSpots.ts 와 같은 계산) ----------
+// 웹의 '더 보기(처음 6곳)'는 앱에 없습니다. 앱은 사진을 좌우로 넘기는 한 줄이라 20곳도 길어지지 않아서입니다.
+
+/// 그림의 권역 id → 서버가 쓰는 한글 권역 이름
+const Map<String, String> zoneArea = {'jeju': '제주시', 'seogwipo': '서귀포시', 'east': '동부', 'west': '서부'};
+
+/// 그림에서 고른 권역(없으면 null) → 칩 이름. 아무것도 안 골랐으면 '전체'.
+String zoneToArea(String? zone) => zoneArea[zone] ?? '전체';
+
+/// 칩 이름 → 그림의 권역 id. '전체'면 null(그림에서 아무 구역도 강조하지 않음).
+String? areaToZone(String area) {
+  for (final entry in zoneArea.entries) {
+    if (entry.value == area) return entry.key;
+  }
+  return null;
+}
+
 /// 카드의 소개 글. 한국어 견본은 한국어 한마디, 외국어 화면은 그 언어 소개.
 /// 그 언어 소개가 비어 있으면 영어 소개 → 한국어 한마디 순으로 대신합니다.
 String spotBlurb(ForeignerSpot spot, String lang) {
