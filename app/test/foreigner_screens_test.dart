@@ -6,10 +6,12 @@ import 'package:jeju_hanbakwi/foreigner/foreigner_content.dart';
 import 'package:jeju_hanbakwi/foreigner/foreigner_logic.dart';
 import 'package:jeju_hanbakwi/models/foreigner_spot.dart';
 import 'package:jeju_hanbakwi/screens/foreigner_screen.dart';
+import 'package:jeju_hanbakwi/widgets/foreigner/zone_map.dart';
 import 'package:jeju_hanbakwi/widgets/foreigner/zone_spots.dart';
 import 'package:jeju_hanbakwi/widgets/foreigner/time_activities.dart';
 import 'package:jeju_hanbakwi/widgets/foreigner/open_link.dart';
 import 'package:jeju_hanbakwi/theme.dart';
+
 
 import 'support.dart';
 
@@ -178,6 +180,30 @@ void main() {
     await tester.tap(find.descendant(of: sheet, matching: find.text(en.t('spots.close'))));
     await tester.pumpAndSettle();
     expect(find.byType(BottomSheet), findsNothing);
+  });
+
+  testWidgets('권역 그림: 동쪽 땅을 누르면 동부, 다시 누르면 전체 · 서귀포 이름표를 누르면 서귀포', (tester) async {
+    await pumpForeigner(tester, 'ko'); // 서버 실패 → 샘플 20곳
+    final mapFinder = find.byType(ZoneMap);
+    await scrollTo(tester, mapFinder);
+    await tester.ensureVisible(mapFinder);
+    await tester.pumpAndSettle();
+    final shape = loadTestContent().zoneMap;
+    final paint = find.descendant(of: mapFinder, matching: find.byType(CustomPaint)).first;
+    final box = tester.getRect(paint);
+    final scale = box.width / shape.view.width;
+    Offset at(Offset p) => box.topLeft + (p - shape.view.topLeft) * scale;
+    bool chipOn(String label) => tester.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, label)).selected;
+
+    await tester.tapAt(at(const Offset(520, 150))); // 동쪽 땅
+    await tester.pumpAndSettle();
+    expect(chipOn('동부 7'), isTrue);
+    await tester.tapAt(at(const Offset(520, 150))); // 같은 권역 다시 → 전체
+    await tester.pumpAndSettle();
+    expect(chipOn('전체 20'), isTrue);
+    await tester.tapAt(at(shape.pills['seogwipo']!)); // 바다 쪽 이름표
+    await tester.pumpAndSettle();
+    expect(chipOn('서귀포시 5'), isTrue);
   });
 
   testWidgets('권역별 명소: 사진은 좌우로 넘기는 한 줄, 안내에 곳 수, 권역을 바꾸면 줄이 처음으로', (tester) async {

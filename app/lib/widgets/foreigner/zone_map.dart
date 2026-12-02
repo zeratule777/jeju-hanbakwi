@@ -1,64 +1,73 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
+import '../../foreigner/foreigner_logic.dart';
+import '../../foreigner/jeju_map.dart';
 import '../../theme.dart';
 import 'foreigner_scope.dart';
+import 'zone_symbols.dart';
 
-/// 그림에서 누른 위치가 어느 권역인지. 타원 가운데(한라산)를 기준으로
-/// 위 · 아래 쪽이 더 가까우면 제주시(북) · 서귀포시(남), 옆이 더 가까우면 동부 · 서부.
-/// 화면 없이 테스트하려고 밖으로 뺐습니다.
-String zoneAt(Offset point, Size size) {
-  final dx = (point.dx - size.width / 2) / (size.width / 2);
-  final dy = (point.dy - size.height / 2) / (size.height / 2);
-  if (dy.abs() > dx.abs()) return dy < 0 ? 'jeju' : 'seogwipo';
-  return dx > 0 ? 'east' : 'west';
-}
-
-/// 권역 색: 그림 조각 · 명소 타일 윗선에 같은 색을 써서 어느 권역인지 맞춰 보게 합니다.
+/// 권역 색: 그림 조각 · 이름표 · 핀 · 명소 타일 윗선에 같은 색을 써서 어느 권역인지 맞춰 보게 합니다.
+/// 그림에서 이웃한 권역끼리 색이 달라 보이게 제주시 · 서귀포는 primary, 동부 · 서부는 secondary (웹 jejuZones.ts 와 같은 규칙).
 Color zoneColor(String? id, ColorScheme scheme) => switch (id) {
-      'jeju' || 'east' => scheme.primary,
-      'seogwipo' || 'west' => scheme.secondary,
+      'jeju' || 'seogwipo' => scheme.primary,
+      'east' || 'west' => scheme.secondary,
       _ => AppColors.line,
     };
 
-/// 한라산을 가운데 둔 네 권역 그림. 무엇을 골랐는지는 부르는 쪽(ZoneSpots)이 갖고 있어,
-/// 옆의 칩 · 아래 명소 타일과 같은 선택을 함께 씁니다(웹 ZoneMap 과 같은 구조).
+/// 제주를 네 권역으로 나눈 그림(웹 ZoneMap 과 같은 모양). 실제 해안선을 줄인 곡선 위에
+/// 권역 면 · 명소 핀 · 권역 상징물 · 바다 쪽 이름표(이름 + 곳 수)를 그립니다.
+/// 무엇을 골랐는지는 부르는 쪽(ZoneSpots)이 갖고 있어, 칩 · 아래 명소 줄과 같은 선택을 함께 씁니다.
 class ZoneMap extends StatelessWidget {
-  const ZoneMap({super.key, required this.selected, required this.onChoose});
+  const ZoneMap({super.key, required this.selected, required this.onChoose, required this.pins, required this.counts});
 
   /// 강조할 권역 id ('전체'면 null)
   final String? selected;
   final ValueChanged<String> onChoose;
+  final List<MapPin> pins;
+
+  /// 권역 id 별 곳 수. 불러오는 중이면 null(곳 수 동그라미를 숨김)
+  final Map<String, int>? counts;
 
   @override
   Widget build(BuildContext context) {
-    final t = ForeignerScope.of(context).t;
-    final names = t.map('zones.names');
+    final scope = ForeignerScope.of(context);
+    final t = scope.t;
+    final map = scope.content.zoneMap;
     final scheme = Theme.of(context).colorScheme;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // 폰 한 화면에 그림 · 칩 · 사진 한 줄이 함께 담기도록 그림을 조금 납작하게(2:1), 북쪽 표시는 그림 안 오른쪽 위에.
         AspectRatio(
-          aspectRatio: 2.0,
+          aspectRatio: map.view.width / map.view.height,
           child: LayoutBuilder(
             builder: (context, box) {
-              final size = Size(box.maxWidth, box.maxHeight);
+              final scale = box.maxWidth / map.view.width;
+              final pills = layoutPills(map, t.map('zones.names'), counts, scale, scheme);
               return Semantics(
                 label: t.t('zones.svgTitle'),
                 child: GestureDetector(
-                  onTapUp: (d) => onChoose(zoneAt(d.localPosition, size)),
-                  child: CustomPaint(
-                    size: size,
-                    painter: _ZonePainter(selected: selected, primary: scheme.primary, secondary: scheme.secondary),
-                    child: Stack(
-                      children: [
-                        _ZoneLabels(names: names, hallasan: t.t('zones.hallasan')),
-                        Align(
-                          alignment: Alignment.topRight,
-                          child: Text(t.t('zones.north'), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
-                        ),
-                      ],
+                  onTapUp: (d) {
+                    final p = d.localPosition / scale + map.view.topLeft;
+                    final pill = pills.where((pill) => pill.rect.contains(p)).firstOrNull;
+                    onChoose(pill?.id ?? map.zoneAtPoint(p));
+                  },
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: CustomPaint(
+                      size: Size(box.maxWidth, box.maxHeight),
+                      painter: _ZonePainter(
+                        map: map,
+                        scale: scale,
+                        selected: selected,
+                        scheme: scheme,
+                        pins: pins,
+                        pills: pills,
+                        hallasan: _text(t.t('zones.hallasan'), 11, scale, AppColors.ink),
+                        north: _text(t.t('zones.north'), 12, scale, AppColors.muted),
+                      ),
                     ),
                   ),
                 ),
@@ -73,84 +82,179 @@ class ZoneMap extends StatelessWidget {
   }
 }
 
-class _ZoneLabels extends StatelessWidget {
-  const _ZoneLabels({required this.names, required this.hallasan});
-  final Map<String, String> names;
-  final String hallasan;
+/// 그림 좌표로 쓴 글자 크기. 폰처럼 그림이 작게 줄어들면 글자가 너무 작아지지 않게 화면에서 최소 [minPx] 를 지킵니다.
+double _fontSize(double size, double scale, {double minPx = 10}) => math.max(size, minPx / scale);
 
-  @override
-  Widget build(BuildContext context) {
-    const style = TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.ink);
-    return Stack(
-      children: [
-        Align(alignment: const Alignment(0, -0.62), child: Text(names['jeju']!, style: style)),
-        Align(alignment: const Alignment(0, 0.66), child: Text(names['seogwipo']!, style: style)),
-        Align(alignment: const Alignment(0.7, 0), child: Text(names['east']!, style: style)),
-        Align(alignment: const Alignment(-0.7, 0), child: Text(names['west']!, style: style)),
-        Align(
-          alignment: const Alignment(0, 0.36), // 가운데 세모(한라산) 바로 아래
-          child: Text(hallasan, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.ink)),
-        ),
-      ],
-    );
-  }
+TextPainter _text(String text, double size, double scale, Color color) => TextPainter(
+      text: TextSpan(text: text, style: TextStyle(fontSize: _fontSize(size, scale), fontWeight: FontWeight.w700, color: color)),
+      textDirection: TextDirection.ltr,
+    )..layout();
+
+/// 바다 쪽 이름표 하나: 자리(그림 좌표) · 이름 글자 · 곳 수 글자
+class ZonePill {
+  ZonePill({required this.id, required this.rect, required this.name, required this.count, required this.unit});
+  final String id;
+  final Rect rect;
+  final TextPainter name;
+  final TextPainter? count;
+  final double unit; // 이름표 여백 · 동그라미 크기 배율(글자가 커진 만큼 함께 키움)
+}
+
+/// 이름표 자리 계산. 그리기와 '누른 곳 찾기'가 같은 자리를 쓰도록 한곳에서 정합니다.
+List<ZonePill> layoutPills(JejuMap map, Map<String, String> names, Map<String, int>? counts, double scale, ColorScheme scheme) {
+  return [
+    for (final entry in map.pills.entries)
+      () {
+        final id = entry.key;
+        final font = _fontSize(13, scale);
+        final unit = font / 13;
+        final name = TextPainter(
+          text: TextSpan(text: names[id] ?? id, style: TextStyle(fontSize: font, fontWeight: FontWeight.w700, color: zoneColor(id, scheme))),
+          textDirection: TextDirection.ltr,
+        )..layout();
+        final count = counts == null
+            ? null
+            : (TextPainter(
+                text: TextSpan(text: '${counts[id] ?? 0}', style: TextStyle(fontSize: 11 * unit, fontWeight: FontWeight.w700, color: Colors.white)),
+                textDirection: TextDirection.ltr,
+              )..layout());
+        final width = 14 * unit + name.width + 6 * unit + (count == null ? 8 * unit : 28 * unit);
+        final center = map.pillCenter(entry.value, width);
+        return ZonePill(id: id, rect: Rect.fromCenter(center: center, width: width, height: 28 * unit), name: name, count: count, unit: unit);
+      }(),
+  ];
 }
 
 class _ZonePainter extends CustomPainter {
-  _ZonePainter({required this.selected, required this.primary, required this.secondary});
+  _ZonePainter({
+    required this.map,
+    required this.scale,
+    required this.selected,
+    required this.scheme,
+    required this.pins,
+    required this.pills,
+    required this.hallasan,
+    required this.north,
+  });
+  final JejuMap map;
+  final double scale;
   final String? selected;
-  final Color primary;
-  final Color secondary;
+  final ColorScheme scheme;
+  final List<MapPin> pins;
+  final List<ZonePill> pills;
+  final TextPainter hallasan;
+  final TextPainter north;
+
+  bool _dimmed(String id) => selected != null && selected != id;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final oval = Rect.fromLTWH(4, 4, size.width - 8, size.height - 8);
-    final c = oval.center;
-    // 네 조각: 가운데에서 타원의 네 모서리 방향으로 자른 부채꼴
-    final corners = {
-      'jeju': [oval.topLeft, oval.topRight],
-      'east': [oval.topRight, oval.bottomRight],
-      'seogwipo': [oval.bottomRight, oval.bottomLeft],
-      'west': [oval.bottomLeft, oval.topLeft],
-    };
+    // 그림 좌표(x -40~640)를 위젯 크기에 맞춥니다. 아래는 모두 그림 좌표로 그립니다.
+    canvas.scale(scale);
+    canvas.translate(-map.view.left, -map.view.top);
+    final coast = map.coastPath();
+
+    canvas.drawRect(map.view, Paint()..color = MapColors.sea);
+    canvas.drawPath(coast, Paint()..color = MapColors.land);
+
+    // 권역 면 + 흰 점선 경계 (땅 안에만)
     canvas.save();
-    canvas.clipPath(Path()..addOval(oval));
-    corners.forEach((id, pts) {
-      final isSel = id == selected;
-      final base = (id == 'jeju' || id == 'east') ? primary : secondary;
-      final dimmed = selected != null && !isSel;
-      final paint = Paint()..color = base.withValues(alpha: isSel ? 0.35 : dimmed ? 0.04 : 0.12);
-      canvas.drawPath(
-        Path()
-          ..moveTo(c.dx, c.dy)
-          ..lineTo(pts[0].dx, pts[0].dy)
-          ..lineTo(pts[1].dx, pts[1].dy)
-          ..close(),
-        paint,
-      );
+    canvas.clipPath(coast);
+    map.sectors().forEach((id, path) {
+      final alpha = selected == id ? 0.28 : _dimmed(id) ? 0.06 : 0.16;
+      canvas.drawPath(path, Paint()..color = zoneColor(id, scheme).withValues(alpha: alpha));
     });
-    final line = Paint()
+    final dash = Paint()
       ..color = Colors.white
-      ..strokeWidth = 3;
-    canvas.drawLine(oval.topLeft, oval.bottomRight, line);
-    canvas.drawLine(oval.topRight, oval.bottomLeft, line);
+      ..strokeWidth = 1.5;
+    for (final end in map.boundaryEnds) {
+      _dashedLine(canvas, map.hallasan, end, dash);
+    }
     canvas.restore();
-    canvas.drawOval(oval, Paint()
+
+    // 해안선: 바깥 옅은 띠 + 가는 선
+    canvas.drawPath(coast, Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 2
-      ..color = AppColors.line);
-    // 한라산: 가운데 세모
-    final h = size.height * 0.16;
-    canvas.drawPath(
-      Path()
-        ..moveTo(c.dx, c.dy - h)
-        ..lineTo(c.dx - h * 0.8, c.dy + h * 0.35)
-        ..lineTo(c.dx + h * 0.8, c.dy + h * 0.35)
-        ..close(),
-      Paint()..color = AppColors.ink.withValues(alpha: 0.85),
-    );
+      ..strokeWidth = 5
+      ..color = MapColors.coastGlow.withValues(alpha: 0.55));
+    canvas.drawPath(coast, Paint()
+      ..style = PaintingStyle.stroke
+      ..color = MapColors.coast);
+    canvas.drawOval(map.udo, Paint()..color = MapColors.land);
+    canvas.drawOval(map.udo, Paint()
+      ..style = PaintingStyle.stroke
+      ..color = MapColors.coast);
+
+    // 한라산: 눈 덮인 꼭대기 + 이름
+    final h = map.hallasan;
+    canvas.drawPath(Path()
+      ..moveTo(h.dx, h.dy - 13)
+      ..relativeLineTo(11, 16)
+      ..relativeLineTo(-22, 0)
+      ..close(), Paint()..color = MapColors.peak);
+    canvas.drawPath(Path()
+      ..moveTo(h.dx, h.dy - 13)
+      ..relativeLineTo(4, 6)
+      ..relativeLineTo(-8, 0)
+      ..close(), Paint()..color = Colors.white);
+    hallasan.paint(canvas, Offset(h.dx - hallasan.width / 2, h.dy + 16 - hallasan.height / 2));
+
+    // 권역 상징물(고르지 않은 권역은 흐리게)
+    map.symbols.forEach((id, at) {
+      canvas.save();
+      canvas.translate(at.dx, at.dy);
+      canvas.scale(map.symbolScale);
+      if (_dimmed(id)) canvas.saveLayer(const Rect.fromLTWH(-24, -20, 48, 40), Paint()..color = Colors.black.withValues(alpha: 0.35));
+      paintZoneSymbol(canvas, id);
+      if (_dimmed(id)) canvas.restore();
+      canvas.restore();
+    });
+
+    // 명소 핀: 상징물 위에 그려 혹시 가까워져도 보이게. 폰에서 너무 작아지지 않게 화면에서 반지름 3 이상.
+    final r = math.max(4.5, 3 / scale);
+    for (final pin in pins) {
+      final at = map.project(pin.lat, pin.lng);
+      final alpha = _dimmed(pin.zone) ? 0.2 : 1.0;
+      canvas.drawCircle(at, r, Paint()..color = zoneColor(pin.zone, scheme).withValues(alpha: alpha));
+      canvas.drawCircle(at, r, Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5
+        ..color = Colors.white.withValues(alpha: alpha));
+    }
+
+    north.paint(canvas, Offset(map.view.right - 10 - north.width, 18 - north.height / 2));
+
+    // 바다 쪽 이름표
+    for (final pill in pills) {
+      final color = zoneColor(pill.id, scheme);
+      final dim = _dimmed(pill.id);
+      if (dim) canvas.saveLayer(pill.rect.inflate(2), Paint()..color = Colors.black.withValues(alpha: 0.35));
+      final rrect = RRect.fromRectAndRadius(pill.rect, Radius.circular(pill.rect.height / 2));
+      canvas.drawRRect(rrect, Paint()..color = Colors.white);
+      canvas.drawRRect(rrect, Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5
+        ..color = color);
+      pill.name.paint(canvas, Offset(pill.rect.left + 14 * pill.unit, pill.rect.center.dy - pill.name.height / 2));
+      final count = pill.count;
+      if (count != null) {
+        final c = Offset(pill.rect.right - 15 * pill.unit, pill.rect.center.dy);
+        canvas.drawCircle(c, 10 * pill.unit, Paint()..color = color);
+        count.paint(canvas, c - Offset(count.width / 2, count.height / 2));
+      }
+      if (dim) canvas.restore();
+    }
+  }
+
+  /// 4 그리고 4 쉬는 점선 (Canvas 에는 점선 그리기가 없어 직접 나눕니다)
+  void _dashedLine(Canvas canvas, Offset from, Offset to, Paint paint) {
+    final length = (to - from).distance;
+    final step = (to - from) / length;
+    for (var d = 0.0; d < length; d += 8) {
+      canvas.drawLine(from + step * d, from + step * math.min(d + 4, length), paint);
+    }
   }
 
   @override
-  bool shouldRepaint(_ZonePainter old) => old.selected != selected || old.primary != primary;
+  bool shouldRepaint(_ZonePainter old) => true; // 고른 권역 · 핀 · 크기 · 색이 바뀔 때마다 다시 그려도 가벼운 그림입니다.
 }

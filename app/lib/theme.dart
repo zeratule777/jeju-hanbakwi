@@ -12,6 +12,27 @@ class AppColors {
   static const surface = Color(0xFFFFFFFF); // 카드 바탕
 }
 
+/// '네 권역 그림'(ZoneMap) 전용 그림 색 (web/src/app/globals.css 의 --map-* 와 같은 값).
+/// 언어가 바뀌어도 바다 · 땅 · 상징물 색은 그대로이고, 권역 면 · 이름표 · 핀만 언어별 강조색을 씁니다.
+class MapColors {
+  static const sea = Color(0xFFE6F1FB); // 바다
+  static const land = Color(0xFFFBF8F1); // 땅
+  static const coast = Color(0xFF185FA5); // 해안선
+  static const coastGlow = Color(0xFF378ADD); // 해안선 바깥 옅은 띠 · 폭포 웅덩이 · 물결
+  static const peak = Color(0xFF5F5E5A); // 한라산 꼭대기
+  static const stone = Color(0xFFB4B2A9); // 돌하르방 몸
+  static const stoneMid = Color(0xFF888780); // 돌하르방 모자 · 코
+  static const stoneDark = Color(0xFF444441); // 돌하르방 윤곽
+  static const eye = Color(0xFF2C2C2A); // 돌하르방 눈
+  static const grass = Color(0xFF639922); // 성산일출봉
+  static const grassDark = Color(0xFF27500A); // 성산일출봉 윤곽
+  static const forest = Color(0xFF3B6D11); // 산방산 · 폭포 절벽
+  static const forestDark = Color(0xFF173404); // 산방산 윤곽
+  static const leaf = Color(0xFF97C459); // 산방산 결
+  static const sun = Color(0xFFEF9F27); // 해 · 유채꽃
+  static const falls = Color(0xFF85B7EB); // 폭포 물
+}
+
 /// 언어별 여행자 화면의 색 (web/src/app/globals.css 의 [data-theme] 과 같은 값).
 /// 버튼 글자가 흰색이라 primary 는 흰 글자와 대비 4.5:1 이상인 색만 씁니다(docs/design.md).
 class LangPalette {

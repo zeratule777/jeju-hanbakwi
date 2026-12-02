@@ -70,6 +70,18 @@ String? areaToZone(String area) {
   return null;
 }
 
+/// 권역 그림에 찍을 명소 핀 하나 (웹 MapPin 과 같은 모양)
+typedef MapPin = ({String zone, double lat, double lng});
+
+/// 그림에 찍을 핀: 위치를 모르거나(lat · lng 가 null) 권역을 모르는 명소는 뺍니다.
+List<MapPin> mapPins(List<ForeignerSpot> spots) => [
+      for (final spot in spots)
+        if (areaToZone(spot.area) case final zone? when spot.lat != null && spot.lng != null) (zone: zone, lat: spot.lat!, lng: spot.lng!),
+    ];
+
+/// 칩 이름별 개수 → 권역 id 별 개수(그림 이름표의 곳 수)
+Map<String, int> countsByZone(Map<String, int> counts) => {for (final id in zoneArea.keys) id: counts[zoneToArea(id)] ?? 0};
+
 /// 카드의 소개 글. 한국어 견본은 한국어 한마디, 외국어 화면은 그 언어 소개.
 /// 그 언어 소개가 비어 있으면 영어 소개 → 한국어 한마디 순으로 대신합니다.
 String spotBlurb(ForeignerSpot spot, String lang) {

@@ -11,6 +11,8 @@ class ForeignerSpot {
   final String area; // 제주시 · 서귀포시 · 동부 · 서부
   final String kind; // 바다 · 오름·산 · 폭포 …
   final String address;
+  final double? lat; // 권역 그림에 핀을 찍을 위치(모르면 null)
+  final double? lng;
   final String mapQuery;
   final String blurbEn;
   final String blurbZh;
@@ -36,6 +38,8 @@ class ForeignerSpot {
     required this.area,
     required this.kind,
     required this.address,
+    this.lat,
+    this.lng,
     required this.mapQuery,
     required this.blurbEn,
     required this.blurbZh,
@@ -65,6 +69,8 @@ class ForeignerSpot {
       area: s('area'),
       kind: s('kind'),
       address: s('address'),
+      lat: (json['lat'] as num?)?.toDouble(),
+      lng: (json['lng'] as num?)?.toDouble(),
       mapQuery: s('map_query'),
       blurbEn: s('blurb_en'),
       blurbZh: s('blurb_zh'),

@@ -14,7 +14,7 @@ import { SpotDetail } from "./SpotDetail";
 import { SpotTile } from "./SpotTile";
 import { ZoneMap, subName } from "./ZoneMap";
 import { useForeignerSpots } from "@/hooks/useForeignerSpots";
-import { AREA_FILTERS, areaToZone, countByArea, filterByArea, visibleSpots, zoneToArea, type AreaFilter } from "@/lib/foreignerSpots";
+import { AREA_FILTERS, areaToZone, countByArea, countsByZone, mapPins, filterByArea, visibleSpots, zoneToArea, type AreaFilter } from "@/lib/foreignerSpots";
 import { ZONES, findZone, toggleZone, type ZoneId } from "@/lib/jejuZones";
 import type { ForeignerSpotDto } from "@/lib/types";
 import type { PageLang } from "@/lib/i18n/lang";
@@ -49,7 +49,7 @@ export function ZoneSpots({ lang }: { lang: PageLang }) {
   return (
     <div className="space-y-4">
       <div className="grid gap-4 rounded-card border border-line bg-surface p-4 shadow-sm md:grid-cols-[1.3fr_1fr] md:items-center md:p-5">
-        <ZoneMap lang={lang} selectedId={zoneId} onChoose={chooseZone} />
+        <ZoneMap lang={lang} selectedId={zoneId} onChoose={chooseZone} pins={mapPins(spots)} counts={status === "ready" ? countsByZone(counts) : null} />
 
         <div className="space-y-3">
           {/* 그림을 누르기 어려운 사람(키보드 · 작은 화면)을 위해 같은 일을 하는 칩도 둡니다. */}

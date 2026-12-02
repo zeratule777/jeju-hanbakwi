@@ -390,3 +390,19 @@ export function visibleSpots<T>(spots: T[], area: AreaFilter, expanded: boolean)
   if (area !== "전체" || expanded || spots.length <= PREVIEW_COUNT) return { shown: spots, hidden: 0 };
   return { shown: spots.slice(0, PREVIEW_COUNT), hidden: spots.length - PREVIEW_COUNT };
 }
+
+/** 권역 그림에 찍을 명소 핀 하나 */
+export type MapPin = { key: string; zone: ZoneId; lat: number; lng: number };
+
+/** 그림에 찍을 핀: 위치를 모르거나(lat · lng 가 null) 권역을 모르는 명소는 뺍니다. */
+export function mapPins(spots: ForeignerSpotDto[]): MapPin[] {
+  return spots.flatMap((spot) => {
+    const zone = areaToZone(spot.area as AreaFilter);
+    return zone && spot.lat !== null && spot.lng !== null ? [{ key: spot.slug, zone, lat: spot.lat, lng: spot.lng }] : [];
+  });
+}
+
+/** 칩 이름별 개수 → 권역 id 별 개수(그림 이름표의 곳 수) */
+export function countsByZone(counts: Record<AreaFilter, number>): Record<ZoneId, number> {
+  return Object.fromEntries((Object.keys(ZONE_AREA) as ZoneId[]).map((id) => [id, counts[zoneToArea(id)] ?? 0])) as Record<ZoneId, number>;
+}

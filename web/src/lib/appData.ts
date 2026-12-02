@@ -12,6 +12,7 @@ import { HERO_SLIDES } from "./heroSlides";
 import { FOREIGN_LANGS, LANG_META, type PageLang } from "./i18n/lang";
 import { messagesFor } from "./i18n/messages";
 import { JEJU_FOODS } from "./jejuFoods";
+import { mapForApp } from "./jejuMap";
 import { ZONES } from "./jejuZones";
 import { POPULAR, pickKoreanName, pickPhoto } from "./popularPicks";
 import { FOREIGNER, HOME_HUB, LANG_CARDS } from "./brand";
@@ -77,8 +78,10 @@ export function buildAppData() {
     showPhrases: SHOW_PHRASES,
     driverLine: DRIVER_LINE,
     timeActivities: TIME_ACTIVITIES,
-    // 색 · 그림 위 글자 위치(color · label)는 웹 SVG 전용이라 앱에 보내지 않습니다.
+    // 권역 색(CSS 변수)은 웹 전용이라 앱에 보내지 않습니다. 앱은 zoneColor 로 같은 규칙(제주시 · 서귀포 primary, 동부 · 서부 secondary)을 씁니다.
     zones: ZONES.map((zone) => ({ id: zone.id, name: zone.name, en: zone.en, zh: zone.zh, ja: zone.ja, zht: zone.zht, lead: zone.lead, spots: zone.spots })),
+    // 네 권역 그림의 모양(해안선 · 경계 · 상징물 · 이름표 자리). 앱이 같은 그림을 그리도록 숫자를 그대로 보냅니다.
+    zoneMap: mapForApp(),
     heroSlides: HERO_SLIDES.map((slide) => ({ ...slide, src: appImagePath(slide.src) })),
     popular: Object.fromEntries(
       FOREIGN_LANGS.map((lang) => {

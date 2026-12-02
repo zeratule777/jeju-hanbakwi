@@ -2,74 +2,124 @@
 
 // 제주를 네 권역으로 나눈 그림. 구역(제주시·서귀포시·동부·서부)을 누르면 그 권역을 고릅니다.
 // 무엇을 골랐는지는 부르는 쪽(ZoneSpots)이 갖고 있어, 그림 옆 칩과 아래 명소 타일이 같은 선택을 함께 씁니다.
-// 실제 지도가 아니라 '방향 감각'을 잡아 주는 그림이라, 섬은 타원 · 경계는 한라산에서 뻗은 대각선으로 단순하게 그립니다.
-// 이름 · 안내는 화면 언어(lang)로, 그 아래 작은 글씨에 한국어 화면은 영어 이름을, 외국어 화면은 한글 이름(표지판과 맞춰 보기용)을 둡니다.
+// 실제 해안선을 줄인 곡선 위에 권역 면 · 명소 핀 · 권역 상징물 · 바다 쪽 이름표(이름 + 곳 수)를 그립니다.
+// 모양 숫자는 lib/jejuMap.ts 에 있고(앱도 같은 숫자), 이 파일은 그리기만 합니다.
 import { useId } from "react";
 import { ZONES, type Zone, type ZoneId } from "@/lib/jejuZones";
+import { BOUNDARY_ENDS, HALLASAN, MAP_VIEW, PILLS, SECTORS, SYMBOLS, SYMBOL_SCALE, UDO, coastPath, pillCenter, pillWidth, project } from "@/lib/jejuMap";
+import type { MapPin } from "@/lib/foreignerSpots";
 import type { PageLang } from "@/lib/i18n/lang";
 import { messagesFor } from "@/lib/i18n/messages";
-
-// 한라산(가운데)에서 대각선 방향으로 그림 밖까지 뻗은 삼각형 네 개. 타원으로 잘라 내면 네 구역이 됩니다.
-const CENTER = "300,162";
-const SECTORS: Record<ZoneId, string> = {
-  jeju: `${CENTER} -250,-348 850,-348`, // 북
-  east: `${CENTER} 850,-348 850,672`, // 동
-  seogwipo: `${CENTER} 850,672 -250,672`, // 남
-  west: `${CENTER} -250,672 -250,-348`, // 서
-};
+import { ZoneSymbol } from "./ZoneSymbol";
 
 /** 그림 속 이름 아래 작은 글씨: 한국어 화면은 영어 이름, 외국어 화면은 한글 이름 */
 export function subName(zone: Zone, lang: PageLang): { text: string; lang: string } {
   return lang === "ko" ? { text: zone.en, lang: "en" } : { text: zone.name, lang: "ko" };
 }
 
-export function ZoneMap({ lang, selectedId, onChoose }: { lang: PageLang; selectedId: ZoneId | null; onChoose: (id: ZoneId) => void }) {
+const COAST = coastPath();
+const points = (list: [number, number][]) => list.map((p) => p.join(",")).join(" ");
+
+export function ZoneMap({
+  lang,
+  selectedId,
+  onChoose,
+  pins,
+  counts,
+}: {
+  lang: PageLang;
+  selectedId: ZoneId | null;
+  onChoose: (id: ZoneId) => void;
+  pins: MapPin[];
+  counts: Record<ZoneId, number> | null; // 불러오는 중이면 null(곳 수 동그라미를 숨김)
+}) {
   const t = messagesFor(lang).zones;
-  const clipId = useId(); // 같은 화면에 그림이 둘 있어도 잘라 내기 id 가 겹치지 않게
+  const uid = useId(); // 같은 화면에 그림이 둘 있어도 id 가 겹치지 않게
+  const clipId = `${uid}-coast`;
+  const dimmed = (id: ZoneId) => selectedId !== null && selectedId !== id;
 
   return (
     <figure className="space-y-2">
-      <svg viewBox="0 0 600 320" className="h-auto w-full select-none" role="group" aria-labelledby={`${clipId}-title`}>
-        <title id={`${clipId}-title`}>{t.svgTitle}</title>
+      <svg
+        viewBox={`${MAP_VIEW.x} ${MAP_VIEW.y} ${MAP_VIEW.width} ${MAP_VIEW.height}`}
+        className="zone-map h-auto w-full select-none overflow-hidden rounded-xl"
+        role="group"
+        aria-labelledby={`${uid}-title`}
+      >
+        <title id={`${uid}-title`}>{t.svgTitle}</title>
         <defs>
           <clipPath id={clipId}>
-            <ellipse cx="300" cy="162" rx="270" ry="120" />
+            <path d={COAST} />
           </clipPath>
         </defs>
 
-        {/* 섬 바탕 */}
-        <ellipse cx="300" cy="162" rx="270" ry="120" fill="var(--color-sand)" />
+        <rect x={MAP_VIEW.x} y={MAP_VIEW.y} width={MAP_VIEW.width} height={MAP_VIEW.height} fill="var(--map-sea)" />
+        <path d={COAST} fill="var(--map-land)" />
 
-        {/* 누를 수 있는 네 구역 */}
+        {/* 누를 수 있는 네 구역(해안선으로 잘라 땅만) */}
         <g clipPath={`url(#${clipId})`}>
           {ZONES.map((zone) => (
-            <ZoneArea key={zone.id} zone={zone} label={t.areaLabel(t.names[zone.id])} points={SECTORS[zone.id]} active={selectedId === zone.id} dimmed={selectedId !== null && selectedId !== zone.id} onChoose={onChoose} />
+            <ZoneArea key={zone.id} zone={zone} label={t.areaLabel(t.names[zone.id])} active={selectedId === zone.id} dimmed={dimmed(zone.id)} onChoose={onChoose} />
           ))}
         </g>
 
-        {/* 섬 테두리는 구역 위에 그려 선이 또렷하게 */}
-        <ellipse cx="300" cy="162" rx="270" ry="120" fill="none" stroke="var(--color-line)" strokeWidth="3" pointerEvents="none" />
-
-        {/* 한라산과 글자는 누르는 데 방해되지 않게 pointerEvents 를 끕니다. */}
+        {/* 아래부터는 꾸밈 · 글자라 누르는 데 방해되지 않게 pointerEvents 를 끕니다(이름표만 예외). */}
         <g pointerEvents="none">
-          <polygon points="300,128 336,186 264,186" fill="var(--color-ink)" opacity="0.85" />
-          <text x="300" y="206" textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--color-ink)">
+          <g clipPath={`url(#${clipId})`} stroke="white" strokeWidth="1.5" strokeDasharray="4 4">
+            {BOUNDARY_ENDS.map(([x, y]) => (
+              <line key={`${x},${y}`} x1={HALLASAN[0]} y1={HALLASAN[1]} x2={x} y2={y} />
+            ))}
+          </g>
+          <path d={COAST} fill="none" stroke="var(--map-coast-glow)" strokeOpacity="0.55" strokeWidth="5" />
+          <path d={COAST} fill="none" stroke="var(--map-coast)" strokeWidth="1" />
+          <ellipse cx={UDO.x} cy={UDO.y} rx={UDO.rx} ry={UDO.ry} fill="var(--map-land)" stroke="var(--map-coast)" />
+
+          {/* 한라산: 눈 덮인 꼭대기 */}
+          <path d={`M${HALLASAN[0]},${HALLASAN[1] - 13} l11,16 h-22z`} fill="var(--map-peak)" />
+          <path d={`M${HALLASAN[0]},${HALLASAN[1] - 13} l4,6 h-8z`} fill="white" />
+          <text x={HALLASAN[0]} y={HALLASAN[1] + 16} textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--color-ink)">
             {t.hallasan}
           </text>
+
           {ZONES.map((zone) => (
-            <g key={zone.id}>
-              <text x={zone.label.x} y={zone.label.y} textAnchor="middle" fontSize="22" fontWeight="800" fill={zone.color}>
-                {t.names[zone.id]}
-              </text>
-              <text x={zone.label.x} y={zone.label.y + 18} textAnchor="middle" fontSize="11" fill="var(--color-muted)" lang={subName(zone, lang).lang}>
-                {subName(zone, lang).text}
-              </text>
+            <g
+              key={zone.id}
+              transform={`translate(${SYMBOLS[zone.id].join(",")}) scale(${SYMBOL_SCALE})`}
+              opacity={dimmed(zone.id) ? 0.35 : 1}
+              className="transition-opacity duration-200"
+            >
+              <ZoneSymbol id={zone.id} />
             </g>
           ))}
-          <text x="580" y="28" textAnchor="end" fontSize="12" fontWeight="700" fill="var(--color-muted)">
+
+          {/* 핀은 상징물 위에 그려, 혹시 가까워져도 핀이 보이게 */}
+          {pins.map((pin) => {
+            const [x, y] = project(pin.lat, pin.lng);
+            const zone = ZONES.find((z) => z.id === pin.zone);
+            return (
+              <circle
+                key={pin.key}
+                cx={x}
+                cy={y}
+                r="4.5"
+                fill={zone?.color ?? "var(--color-muted)"}
+                stroke="white"
+                strokeWidth="1.5"
+                opacity={dimmed(pin.zone) ? 0.2 : 1}
+                className="transition-opacity duration-200"
+              />
+            );
+          })}
+
+          <text x={MAP_VIEW.x + MAP_VIEW.width - 10} y="18" textAnchor="end" fontSize="12" fontWeight="700" fill="var(--color-muted)">
             {t.north}
           </text>
         </g>
+
+        {/* 바다 쪽 이름표. 땅이 좁은 폰에서도 글자가 그림과 겹치지 않게 바다에 둡니다. 눌러도 그 권역을 고릅니다. */}
+        {ZONES.map((zone) => (
+          <ZonePill key={zone.id} zone={zone} name={t.names[zone.id]} count={counts?.[zone.id] ?? null} dimmed={dimmed(zone.id)} onChoose={onChoose} />
+        ))}
       </svg>
       <figcaption className="text-center text-xs text-muted">{t.caption}</figcaption>
     </figure>
@@ -77,24 +127,10 @@ export function ZoneMap({ lang, selectedId, onChoose }: { lang: PageLang; select
 }
 
 /** 그림 속 한 구역. 마우스·터치로 누르거나, Tab 으로 와서 Enter·Space 로 고를 수 있습니다. */
-function ZoneArea({
-  zone,
-  label,
-  points,
-  active,
-  dimmed,
-  onChoose,
-}: {
-  zone: Zone;
-  label: string;
-  points: string;
-  active: boolean;
-  dimmed: boolean;
-  onChoose: (id: ZoneId) => void;
-}) {
+function ZoneArea({ zone, label, active, dimmed, onChoose }: { zone: Zone; label: string; active: boolean; dimmed: boolean; onChoose: (id: ZoneId) => void }) {
   return (
     <polygon
-      points={points}
+      points={points(SECTORS[zone.id])}
       role="button"
       tabIndex={0}
       aria-pressed={active}
@@ -107,10 +143,31 @@ function ZoneArea({
         }
       }}
       fill={zone.color}
-      fillOpacity={active ? 0.3 : dimmed ? 0.03 : 0.1}
-      stroke="var(--color-surface)"
-      strokeWidth="3"
-      className="cursor-pointer outline-none transition-[fill-opacity] duration-200 hover:[fill-opacity:0.22] focus-visible:[fill-opacity:0.22]"
+      fillOpacity={active ? 0.28 : dimmed ? 0.06 : 0.16}
+      className="cursor-pointer outline-none transition-[fill-opacity] duration-200 hover:[fill-opacity:0.24] focus-visible:[fill-opacity:0.24]"
     />
+  );
+}
+
+/** 이름표: 흰 알약 + 권역 이름 + 곳 수 동그라미. 같은 일을 하는 구역 버튼이 있어 화면 읽기 프로그램에는 숨깁니다. */
+function ZonePill({ zone, name, count, dimmed, onChoose }: { zone: Zone; name: string; count: number | null; dimmed: boolean; onChoose: (id: ZoneId) => void }) {
+  const width = pillWidth(name) - (count === null ? 24 : 0);
+  const [cx, cy] = pillCenter(PILLS[zone.id], width);
+  const left = cx - width / 2;
+  return (
+    <g aria-hidden="true" onClick={() => onChoose(zone.id)} opacity={dimmed ? 0.35 : 1} className="cursor-pointer transition-opacity duration-200">
+      <rect x={left} y={cy - 14} width={width} height="28" rx="14" fill="white" stroke={zone.color} strokeWidth="1.5" />
+      <text x={left + 14} y={cy} dominantBaseline="central" fontSize="13" fontWeight="700" fill={zone.color}>
+        {name}
+      </text>
+      {count !== null && (
+        <>
+          <circle cx={left + width - 15} cy={cy} r="10" fill={zone.color} />
+          <text x={left + width - 15} y={cy} textAnchor="middle" dominantBaseline="central" fontSize="11" fontWeight="700" fill="white">
+            {count}
+          </text>
+        </>
+      )}
+    </g>
   );
 }

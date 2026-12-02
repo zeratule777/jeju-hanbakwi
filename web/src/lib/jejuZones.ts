@@ -1,5 +1,5 @@
 // 제주 네 권역과 권역별 추천 명소. '네 권역 그림'에서 구역을 누르면 이 목록을 보여 줍니다.
-// 그림 속 위치(x, y)는 실제 지도가 아니라 방향 감각을 잡아 주는 대략값입니다.
+// 그림 모양(해안선 · 경계 · 상징물 자리)은 jejuMap.ts 에 있습니다.
 
 export type ZoneId = "jeju" | "seogwipo" | "east" | "west";
 
@@ -22,8 +22,8 @@ export type Zone = {
   ja: string; // 일본어
   zht: string; // 중국어(번체)
   lead: string; // 이 권역을 한 줄로
-  color: string; // globals.css 토큰(CSS 변수)
-  label: { x: number; y: number }; // 그림 속 이름 위치
+  // globals.css 토큰(CSS 변수). 그림에서 이웃한 권역끼리 색이 달라 보이게 제주시 · 서귀포는 primary, 동부 · 서부는 secondary.
+  color: string;
   spots: ZoneSpot[];
 };
 
@@ -34,7 +34,6 @@ export const ZONES: Zone[] = [
     en: "Jeju City · North", zh: "济州市 · 北部", ja: "済州市 · 北部", zht: "濟州市 · 北部",
     lead: "공항이 있는 북쪽 도시. 첫날과 마지막 날에 둘러보기 좋아요.",
     color: "var(--color-primary)",
-    label: { x: 300, y: 70 },
     spots: [
       { ko: "동문재래시장", en: "Dongmun Market", zh: "东门市场", ja: "東門市場", zht: "東門市場", kind: "시장", tip: "감귤과 먹거리가 가득해요. 손으로 가리켜 주문해도 괜찮아요.", mapQuery: "제주 동문재래시장" },
       { ko: "용두암", en: "Yongduam Rock", zh: "龙头岩", ja: "龍頭岩", zht: "龍頭岩", kind: "바위 해안", tip: "용 머리를 닮은 바위예요. 공항에서 가까워 잠깐 들르기 좋아요.", mapQuery: "용두암" },
@@ -47,8 +46,7 @@ export const ZONES: Zone[] = [
     name: "서귀포시",
     en: "Seogwipo · South", zh: "西归浦市 · 南部", ja: "西帰浦市 · 南部", zht: "西歸浦市 · 南部",
     lead: "따뜻한 남쪽 바다. 폭포와 해안 산책길이 모여 있어요.",
-    color: "var(--color-secondary)",
-    label: { x: 300, y: 252 },
+    color: "var(--color-primary)",
     spots: [
       { ko: "천지연폭포", en: "Cheonjiyeon Waterfall", zh: "天地渊瀑布", ja: "天地淵瀑布", zht: "天地淵瀑布", kind: "폭포", tip: "주차장에서 평평한 길로 걸어갈 수 있어요. 저녁에는 불이 켜져요.", mapQuery: "천지연폭포" },
       { ko: "정방폭포", en: "Jeongbang Waterfall", zh: "正房瀑布", ja: "正房瀑布", zht: "正房瀑布", kind: "폭포", tip: "바다로 바로 떨어지는 폭포예요. 계단을 내려가야 해요.", mapQuery: "정방폭포" },
@@ -61,8 +59,7 @@ export const ZONES: Zone[] = [
     name: "동부",
     en: "East", zh: "东部", ja: "東部", zht: "東部",
     lead: "해돋이와 섬 여행의 동쪽. 이른 아침에 출발하면 좋아요.",
-    color: "var(--color-primary-dark)",
-    label: { x: 492, y: 156 },
+    color: "var(--color-secondary)",
     spots: [
       { ko: "성산일출봉", en: "Seongsan Ilchulbong (Sunrise Peak)", zh: "城山日出峰", ja: "城山日出峰", zht: "城山日出峰", kind: "오름", tip: "해 뜨기 한 시간 전에 출발하세요. 정상까지 계단이 이어져요.", mapQuery: "성산일출봉" },
       { ko: "우도", en: "Udo Island", zh: "牛岛", ja: "牛島", zht: "牛島", kind: "섬", tip: "성산항에서 배를 타요. 바람이 세면 배가 쉬는 날이 있어요.", mapQuery: "우도" },
@@ -76,7 +73,6 @@ export const ZONES: Zone[] = [
     en: "West", zh: "西部", ja: "西部", zht: "西部",
     lead: "에메랄드빛 바다와 노을의 서쪽. 오후에 가면 좋아요.",
     color: "var(--color-secondary)",
-    label: { x: 108, y: 156 },
     spots: [
       { ko: "협재해수욕장", en: "Hyeopjae Beach", zh: "挟才海水浴场", ja: "挟才海水浴場", zht: "挾才海水浴場", kind: "바다", tip: "얕은 바다 건너로 비양도 섬이 보여요.", mapQuery: "협재해수욕장" },
       { ko: "한림공원", en: "Hallim Park", zh: "翰林公园", ja: "翰林公園", zht: "翰林公園", kind: "공원", tip: "정원과 용암 동굴을 함께 볼 수 있어요. 협재 바로 앞이에요.", mapQuery: "한림공원" },

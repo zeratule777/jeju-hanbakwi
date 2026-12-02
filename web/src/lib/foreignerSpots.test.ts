@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { FOREIGNER_SPOTS, PREVIEW_COUNT, areaToZone, countByArea, filterByArea, photoCredit, rainyDaySpots, sampleAsDto, spotsInZone, stayLabel, visibleSpots, zoneToArea } from "./foreignerSpots";
+import { FOREIGNER_SPOTS, PREVIEW_COUNT, areaToZone, countByArea, countsByZone, filterByArea, mapPins, photoCredit, rainyDaySpots, sampleAsDto, spotsInZone, stayLabel, visibleSpots, zoneToArea } from "./foreignerSpots";
 
 describe("FOREIGNER_SPOTS 샘플 데이터", () => {
   it("약 20곳이 있다", () => {
@@ -109,5 +109,19 @@ describe("권역 그림 + 명소 타일 합친 칸", () => {
   it("권역 하나를 고르면 접지 않고 모두 보여 준다", () => {
     const east = filterByArea(sampleAsDto(FOREIGNER_SPOTS), "동부");
     expect(visibleSpots(east, "동부", false)).toEqual({ shown: east, hidden: 0 });
+  });
+});
+
+describe("권역 그림의 핀 · 곳 수", () => {
+  it("핀: 위치 · 권역을 아는 명소만, 권역 id 로", () => {
+    const dtos = sampleAsDto(FOREIGNER_SPOTS);
+    expect(mapPins(dtos)).toHaveLength(20);
+    expect(mapPins(dtos).find((pin) => pin.key === "udo")).toMatchObject({ zone: "east", lat: 33.5064 });
+    const broken = [{ ...dtos[0], lat: null }, { ...dtos[1], area: "모름" }];
+    expect(mapPins(broken)).toEqual([]);
+  });
+
+  it("곳 수: 칩 이름별 개수를 권역 id 별로 (제주시 5 · 서귀포 5 · 동부 7 · 서부 3)", () => {
+    expect(countsByZone(countByArea(sampleAsDto(FOREIGNER_SPOTS)))).toEqual({ jeju: 5, seogwipo: 5, east: 7, west: 3 });
   });
 });

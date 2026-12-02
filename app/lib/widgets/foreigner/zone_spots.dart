@@ -42,7 +42,7 @@ class ZoneSpots extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    ZoneMap(selected: zone, onChoose: c.selectZone),
+                    ZoneMap(selected: zone, onChoose: c.selectZone, pins: c.pins, counts: c.loading ? null : countsByZone(counts)),
                     const SizedBox(height: 6),
                     // 그림을 누르기 어려운 사람을 위해 같은 일을 하는 칩도 둡니다.
                     Wrap(

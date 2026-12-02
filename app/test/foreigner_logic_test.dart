@@ -82,12 +82,51 @@ void main() {
     expect(tr.queryParameters['text'], '기사님, 성산일출봉 가 주세요.');
   });
 
-  test('zoneAt: 그림에서 누른 곳의 권역 (위 제주시 · 아래 서귀포시 · 오른쪽 동부 · 왼쪽 서부)', () {
-    const size = Size(340, 200);
-    expect(zoneAt(const Offset(170, 20), size), 'jeju');
-    expect(zoneAt(const Offset(170, 185), size), 'seogwipo');
-    expect(zoneAt(const Offset(320, 100), size), 'east');
-    expect(zoneAt(const Offset(15, 100), size), 'west');
+  group('네 권역 그림 (웹 jejuMap.ts 가 내보낸 모양)', () {
+    final content = loadTestContent();
+    final map = content.zoneMap;
+
+    test('위경도 → 그림 좌표가 웹과 같다 (성산일출봉 · 용두암)', () {
+      expect(map.project(33.4581, 126.9426), const Offset(561, 118));
+      expect(map.project(33.5162, 126.512), const Offset(267, 71));
+    });
+
+    test('누른 곳의 권역: 위 제주시 · 아래 서귀포 · 오른쪽 동부 · 왼쪽 서부', () {
+      expect(map.zoneAtPoint(const Offset(270, 80)), 'jeju');
+      expect(map.zoneAtPoint(const Offset(290, 290)), 'seogwipo');
+      expect(map.zoneAtPoint(const Offset(520, 150)), 'east');
+      expect(map.zoneAtPoint(const Offset(60, 230)), 'west');
+    });
+
+    test('견본 명소 20곳의 핀이 모두 자기 권역 안에 찍힌다 (한라산은 경계가 모이는 꼭대기라 뺌)', () {
+      final pins = mapPins(content.sampleSpots);
+      expect(pins, hasLength(20));
+      for (final spot in content.sampleSpots.where((s) => s.slug != 'hallasan')) {
+        expect(map.zoneAtPoint(map.project(spot.lat!, spot.lng!)), areaToZone(spot.area), reason: spot.ko);
+      }
+    });
+
+    test('곳 수: 칩 이름별 개수 → 권역 id 별 (제주시 5 · 서귀포 5 · 동부 7 · 서부 3)', () {
+      expect(countsByZone(countByArea(content.sampleSpots)), {'jeju': 5, 'seogwipo': 5, 'east': 7, 'west': 3});
+    });
+
+    test('이름표는 길어도 그림 안으로 들어온다', () {
+      final c = map.pillCenter(map.pills['west']!, 120);
+      expect(c.dx - 60, greaterThanOrEqualTo(map.view.left));
+    });
+
+    test('권역 색: 이웃한 권역끼리 다르다 (제주시 · 서귀포 primary, 동부 · 서부 secondary)', () {
+      final scheme = ColorScheme.fromSeed(seedColor: AppColors.primary).copyWith(primary: AppColors.primary, secondary: AppColors.secondary);
+      expect(zoneColor('jeju', scheme), zoneColor('seogwipo', scheme));
+      expect(zoneColor('east', scheme), zoneColor('west', scheme));
+      expect(zoneColor('jeju', scheme), isNot(zoneColor('east', scheme)));
+    });
+
+    test('위치를 모르는 명소는 핀에서 뺀다', () {
+      final s = content.sampleSpots.first;
+      final noPlace = ForeignerSpot.fromJson({'id': 1, 'area': s.area, 'lat': null, 'lng': null});
+      expect(mapPins([noPlace]), isEmpty);
+    });
   });
 
   group('향토 음식', () {

@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 
 import '../models/foreigner_spot.dart';
+import 'jeju_map.dart';
 
 const String foreignerJsonPath = 'assets/foreigner/foreigner.json';
 
@@ -341,6 +342,8 @@ class ForeignerContent {
   List<Zone> get zones => [for (final j in _list('zones')) Zone.fromJson(j)];
   List<HeroSlide> get heroSlides => [for (final j in _list('heroSlides')) HeroSlide.fromJson(j)];
   List<JejuFood> get foods => [for (final j in _list('foods')) JejuFood.fromJson(j)];
+  /// 네 권역 그림의 모양 (웹 jejuMap.ts 가 내보낸 숫자). 그릴 때마다 읽지 않도록 한 번만 만듭니다.
+  late final JejuMap zoneMap = JejuMap.fromJson(_json['zoneMap'] as Map<String, dynamic>);
   List<ForeignerSpot> get sampleSpots => [for (final j in _list('sampleSpots')) ForeignerSpot.fromJson(j)];
 
   /// 외국어 화면에만 있습니다. 한국어 견본이면 null.

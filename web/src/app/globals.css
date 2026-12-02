@@ -21,6 +21,30 @@
     "Noto Sans KR", "Malgun Gothic", sans-serif;
 }
 
+/*
+  '네 권역 그림'(ZoneMap) 전용 그림 색. 언어가 바뀌어도 바다 · 땅 · 돌하르방 · 오름 색은 그대로라 @theme 밖에 둡니다.
+  권역 면 · 이름표 · 핀은 언어별 강조색(primary · secondary)을 씁니다. 앱은 theme.dart 의 MapColors 에 같은 값.
+  그림(.zone-map) 안에서만 쓰는 값이라 그 상자에만 둡니다.
+*/
+.zone-map {
+  --map-sea: #e6f1fb; /* 바다 */
+  --map-land: #fbf8f1; /* 땅 */
+  --map-coast: #185fa5; /* 해안선 */
+  --map-coast-glow: #378add; /* 해안선 바깥 옅은 띠(반투명으로 씀) · 폭포 웅덩이 · 물결 */
+  --map-peak: #5f5e5a; /* 한라산 꼭대기 */
+  --map-stone: #b4b2a9; /* 돌하르방 몸 */
+  --map-stone-mid: #888780; /* 돌하르방 모자 · 코 */
+  --map-stone-dark: #444441; /* 돌하르방 윤곽 */
+  --map-eye: #2c2c2a; /* 돌하르방 눈 */
+  --map-grass: #639922; /* 성산일출봉 */
+  --map-grass-dark: #27500a; /* 성산일출봉 윤곽 */
+  --map-forest: #3b6d11; /* 산방산 · 폭포 절벽 */
+  --map-forest-dark: #173404; /* 산방산 윤곽 */
+  --map-leaf: #97c459; /* 산방산 결 */
+  --map-sun: #ef9f27; /* 해 · 유채꽃 */
+  --map-falls: #85b7eb; /* 폭포 물 */
+}
+
 body {
   background: var(--color-sand);
   color: var(--color-ink);

@@ -27,6 +27,9 @@ class ForeignerSpotsController extends ChangeNotifier with SafeNotifier {
 
   Map<String, int> get counts => countByArea(all);
 
+  /// 권역 그림에 찍을 명소 핀(고른 권역과 상관없이 20곳 모두)
+  List<MapPin> get pins => mapPins(all);
+
   Future<void> load() async {
     loading = true;
     notifyListeners();
