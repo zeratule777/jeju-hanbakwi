@@ -105,6 +105,23 @@ List<String> foodIngredients(JejuFood food, String lang) {
   return const [];
 }
 
+/// 향토 음식 줄 순서: 아침 · 속 편하게 / 한 끼 / 함께 나눠 · 저녁 / 간식 · 선물 (웹 FOOD_WHENS 와 같음)
+const foodWhens = ['morning', 'meal', 'share', 'snack'];
+
+/// '빼고 보기'에 두는 표시 (고기 · 해산물 없음은 빼는 조건이 아니라 안내라서 뺌)
+const skippableFlags = ['spicy', 'raw', 'pork', 'seafood'];
+
+/// '언제 먹나' 줄로 나누고, 줄 안은 쉬운 단계부터(같은 단계는 원래 순서). 음식이 없는 줄은 뺍니다(웹 foodRows 와 같음).
+List<({String when, List<JejuFood> foods})> foodRows(List<JejuFood> foods) => [
+      for (final when in foodWhens)
+        // 단계(1 · 2 · 3)마다 차례로 모읍니다. List.sort 는 같은 단계의 원래 순서를 지킨다고 약속하지 않아서입니다.
+        if ([for (final level in [1, 2, 3]) ...foods.where((f) => f.when == when && f.level == level)] case final row when row.isNotEmpty)
+          (when: when, foods: row),
+    ];
+
+/// '빼고 보기'로 고른 표시가 하나라도 있으면 흐리게 보일 음식
+bool isSkipped(JejuFood food, Set<String> skipped) => food.flags.any(skipped.contains);
+
 /// 한글 이름 옆에 둘 '소리 나는 대로' 이름들. 한국어 견본은 네 언어 모두, 외국어 화면은 그 언어 하나.
 List<String> foodSounds(JejuFood food, List<String> shows) =>
     [for (final lang in shows) food.sounds[lang] ?? ''].where((s) => s.isNotEmpty).toList();

@@ -136,16 +136,35 @@ void main() {
     test('foodIngredients: 화면 언어 → 영어 → 한국어 순으로 고른다', () {
       expect(foodIngredients(momguk, 'ja'), momguk.ingredients['ja']);
       final noJa = JejuFood(
-        id: 'x', ko: '몸국', kind: '국', sounds: momguk.sounds, photo: momguk.photo,
+        id: 'x', ko: '몸국', kind: '국', when: 'meal', level: 3, flags: const ['pork'], sounds: momguk.sounds, photo: momguk.photo,
         ingredients: {'ko': ['모자반'], 'en': ['Seaweed'], 'ja': []},
       );
       expect(foodIngredients(noJa, 'ja'), ['Seaweed']);
-      expect(foodIngredients(JejuFood(id: 'y', ko: '몸국', kind: '국', sounds: const {}, photo: momguk.photo, ingredients: {'ko': ['모자반']}), 'zh'), ['모자반']);
+      expect(foodIngredients(JejuFood(id: 'y', ko: '몸국', kind: '국', when: 'meal', level: 3, flags: const [], sounds: const {}, photo: momguk.photo, ingredients: {'ko': ['모자반']}), 'zh'), ['모자반']);
     });
 
     test('foodSounds: 외국어 화면은 그 언어 하나, 한국어 견본은 넷', () {
       expect(foodSounds(momguk, content.shows('ja')), ['モムグク']);
       expect(foodSounds(momguk, content.shows('ko')), hasLength(4));
+    });
+
+    test('foodRows: 네 줄(아침 · 한 끼 · 함께 나눠 · 간식), 줄 안은 쉬운 단계부터 (웹과 같은 순서)', () {
+      final rows = foodRows(content.foods);
+      expect([for (final r in rows) r.when], foodWhens);
+      expect([for (final r in rows) [for (final f in r.foods) f.id]], [
+        ['gogi-guksu', 'jeonbok-juk'],
+        ['momguk', 'jari-mulhoe', 'hanchi-mulhoe'],
+        ['okdom-gui', 'dombe-gogi', 'galchi-jorim'],
+        ['omegi-tteok', 'bing-tteok'],
+      ]);
+    });
+
+    test('isSkipped: 고른 표시가 하나라도 있으면 흐리게', () {
+      final galchi = content.foods.firstWhere((f) => f.id == 'galchi-jorim');
+      expect(isSkipped(galchi, {}), isFalse);
+      expect(isSkipped(galchi, {'spicy'}), isTrue);
+      expect(isSkipped(galchi, {'pork', 'raw'}), isFalse);
+      expect(skippableFlags, isNot(contains('noMeat')));
     });
   });
 

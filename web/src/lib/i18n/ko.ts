@@ -115,7 +115,7 @@ export const KO: ForeignerMessages = {
   foods: {
     title: "제주 향토 음식",
     short: "향토 음식",
-    lead: "이름은 뜻을 옮기지 않고 소리 나는 대로 적었어요. 식당에서는 한글 이름을 보여 주세요. 사진을 누르면 주요 재료가 나와요.",
+    lead: "언제 먹을지로 줄을 나누고, 줄 안은 처음 먹기 쉬운 음식부터 놓았어요. 이름은 소리 나는 대로 적었으니 식당에서는 한글 이름을 보여 주세요. 사진을 누르면 주요 재료가 나와요.",
     listLabel: "제주 향토 음식 목록",
     tapHint: "사진을 누르면 재료",
     ingredients: "주요 재료",
@@ -123,5 +123,18 @@ export const KO: ForeignerMessages = {
     photo: "사진",
     sound: "소리 나는 대로",
     kinds: { 국: "국", 국수: "국수", 고기: "고기", 생선: "생선", 죽: "죽", 물회: "물회", 떡: "떡" },
+    whens: {
+      morning: { title: "아침 · 속 편하게", sub: "해장이나 가벼운 시작" },
+      meal: { title: "한 끼", sub: "점심 한 그릇" },
+      share: { title: "함께 나눠 · 저녁", sub: "둘 이상이면 좋아요" },
+      snack: { title: "간식 · 선물", sub: "들고 다니기 좋아요" },
+    },
+    levels: { 1: "처음이라면", 2: "익숙해지면", 3: "모험" },
+    levelLabel: "도전 단계",
+    flags: { spicy: "매움", raw: "날것", pork: "돼지고기", seafood: "해산물", noMeat: "고기 · 해산물 없음" },
+    skipLabel: "빼고 보기",
+    skipped: "빠짐",
+    rowEmpty: "고른 조건에 맞는 음식이 이 줄에는 없어요.",
+    flagNote: "매운 정도와 날것 여부는 식당마다 조금씩 달라요.",
   },
 };

@@ -145,7 +145,7 @@ export const ZH: ForeignerMessages = {
   foods: {
     title: "济州乡土美食",
     short: "乡土美食",
-    lead: "菜名没有意译，而是按韩语发音写的。在餐厅把韩文名字给店员看就行。点照片可以看主要食材。",
+    lead: "按用餐时间分行，每行从最容易入口的开始排。菜名按韩语发音写，在餐厅请出示韩文名称。点照片可以看主要食材。",
     listLabel: "济州乡土美食列表",
     tapHint: "点照片看食材",
     ingredients: "主要食材",
@@ -153,5 +153,18 @@ export const ZH: ForeignerMessages = {
     photo: "照片",
     sound: "读音",
     kinds: { 국: "汤", 국수: "面", 고기: "猪肉", 생선: "鱼", 죽: "粥", 물회: "冷汤生鱼片", 떡: "年糕" },
+    whens: {
+      morning: { title: "早餐 · 暖胃", sub: "解酒或轻松开始一天" },
+      meal: { title: "一餐", sub: "午餐来一碗" },
+      share: { title: "一起分享 · 晚餐", sub: "两人以上更好" },
+      snack: { title: "点心 · 伴手礼", sub: "方便携带" },
+    },
+    levels: { 1: "初次尝试", 2: "渐入佳境", 3: "挑战" },
+    levelLabel: "挑战程度",
+    flags: { spicy: "辣", raw: "生食", pork: "猪肉", seafood: "海鲜", noMeat: "不含肉和海鲜" },
+    skipLabel: "不看含有",
+    skipped: "已排除",
+    rowEmpty: "这一行没有符合条件的美食。",
+    flagNote: "辣度和是否生食，各家餐厅会有些不同。",
   },
 };

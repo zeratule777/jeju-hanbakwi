@@ -195,6 +195,9 @@ class JejuFood {
   final String id;
   final String ko; // 식당에서 보여 줄 한글 이름
   final String kind; // 한글 갈래 (국 · 국수 · 고기 …) — 화면 언어 이름은 문구 foods.kinds
+  final String when; // 언제 먹나: morning · meal · share · snack (화면의 줄)
+  final int level; // 도전 단계 1 처음이라면 · 2 익숙해지면 · 3 모험
+  final List<String> flags; // 먹기 전에 알아 둘 표시: spicy · raw · pork · seafood · noMeat
   final Names sounds; // en · zh · zht · ja 로 소리 나는 대로
   final Map<String, List<String>> ingredients; // ko · en · zh · zht · ja
   final FoodPhoto photo;
@@ -203,6 +206,9 @@ class JejuFood {
     required this.id,
     required this.ko,
     required this.kind,
+    required this.when,
+    required this.level,
+    required this.flags,
     required this.sounds,
     required this.ingredients,
     required this.photo,
@@ -212,6 +218,9 @@ class JejuFood {
         id: json['id'] as String,
         ko: json['ko'] as String,
         kind: json['kind'] as String,
+        when: json['when'] as String,
+        level: json['level'] as int,
+        flags: (json['flags'] as List).cast<String>(),
         sounds: _names(json['sounds'] as Map<String, dynamic>),
         ingredients: {
           for (final entry in (json['ingredients'] as Map<String, dynamic>).entries) entry.key: (entry.value as List).cast<String>(),

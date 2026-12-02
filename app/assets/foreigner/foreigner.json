@@ -289,7 +289,7 @@
       "foods": {
         "title": "제주 향토 음식",
         "short": "향토 음식",
-        "lead": "이름은 뜻을 옮기지 않고 소리 나는 대로 적었어요. 식당에서는 한글 이름을 보여 주세요. 사진을 누르면 주요 재료가 나와요.",
+        "lead": "언제 먹을지로 줄을 나누고, 줄 안은 처음 먹기 쉬운 음식부터 놓았어요. 이름은 소리 나는 대로 적었으니 식당에서는 한글 이름을 보여 주세요. 사진을 누르면 주요 재료가 나와요.",
         "listLabel": "제주 향토 음식 목록",
         "tapHint": "사진을 누르면 재료",
         "ingredients": "주요 재료",
@@ -304,7 +304,42 @@
           "죽": "죽",
           "물회": "물회",
           "떡": "떡"
-        }
+        },
+        "whens": {
+          "morning": {
+            "title": "아침 · 속 편하게",
+            "sub": "해장이나 가벼운 시작"
+          },
+          "meal": {
+            "title": "한 끼",
+            "sub": "점심 한 그릇"
+          },
+          "share": {
+            "title": "함께 나눠 · 저녁",
+            "sub": "둘 이상이면 좋아요"
+          },
+          "snack": {
+            "title": "간식 · 선물",
+            "sub": "들고 다니기 좋아요"
+          }
+        },
+        "levels": {
+          "1": "처음이라면",
+          "2": "익숙해지면",
+          "3": "모험"
+        },
+        "levelLabel": "도전 단계",
+        "flags": {
+          "spicy": "매움",
+          "raw": "날것",
+          "pork": "돼지고기",
+          "seafood": "해산물",
+          "noMeat": "고기 · 해산물 없음"
+        },
+        "skipLabel": "빼고 보기",
+        "skipped": "빠짐",
+        "rowEmpty": "고른 조건에 맞는 음식이 이 줄에는 없어요.",
+        "flagNote": "매운 정도와 날것 여부는 식당마다 조금씩 달라요."
       }
     },
     "en": {
@@ -537,7 +572,7 @@
       "foods": {
         "title": "Jeju local food",
         "short": "Local food",
-        "lead": "Names are written the way they sound in Korean, not translated. Show the Korean name at the restaurant. Tap a photo to see the main ingredients.",
+        "lead": "Grouped by when to eat, with the easiest first in each row. Names are written the way they sound, so show the Korean name at the restaurant. Tap a photo to see the main ingredients.",
         "listLabel": "Jeju local food list",
         "tapHint": "Tap for ingredients",
         "ingredients": "Main ingredients",
@@ -552,7 +587,42 @@
           "죽": "Porridge",
           "물회": "Cold raw-fish soup",
           "떡": "Rice cake"
-        }
+        },
+        "whens": {
+          "morning": {
+            "title": "Morning · easy on the stomach",
+            "sub": "A gentle start or a hangover cure"
+          },
+          "meal": {
+            "title": "One-bowl meal",
+            "sub": "A bowl for lunch"
+          },
+          "share": {
+            "title": "Share it · dinner",
+            "sub": "Best with two or more"
+          },
+          "snack": {
+            "title": "Snacks · gifts",
+            "sub": "Easy to carry"
+          }
+        },
+        "levels": {
+          "1": "Easy start",
+          "2": "Getting adventurous",
+          "3": "Bold"
+        },
+        "levelLabel": "Challenge level",
+        "flags": {
+          "spicy": "Spicy",
+          "raw": "Raw",
+          "pork": "Pork",
+          "seafood": "Seafood",
+          "noMeat": "No meat or seafood"
+        },
+        "skipLabel": "Skip foods with",
+        "skipped": "Skipped",
+        "rowEmpty": "Nothing in this row matches your choices.",
+        "flagNote": "Spiciness and raw ingredients can vary by restaurant."
       }
     },
     "zh": {
@@ -785,7 +855,7 @@
       "foods": {
         "title": "济州乡土美食",
         "short": "乡土美食",
-        "lead": "菜名没有意译，而是按韩语发音写的。在餐厅把韩文名字给店员看就行。点照片可以看主要食材。",
+        "lead": "按用餐时间分行，每行从最容易入口的开始排。菜名按韩语发音写，在餐厅请出示韩文名称。点照片可以看主要食材。",
         "listLabel": "济州乡土美食列表",
         "tapHint": "点照片看食材",
         "ingredients": "主要食材",
@@ -800,7 +870,42 @@
           "죽": "粥",
           "물회": "冷汤生鱼片",
           "떡": "年糕"
-        }
+        },
+        "whens": {
+          "morning": {
+            "title": "早餐 · 暖胃",
+            "sub": "解酒或轻松开始一天"
+          },
+          "meal": {
+            "title": "一餐",
+            "sub": "午餐来一碗"
+          },
+          "share": {
+            "title": "一起分享 · 晚餐",
+            "sub": "两人以上更好"
+          },
+          "snack": {
+            "title": "点心 · 伴手礼",
+            "sub": "方便携带"
+          }
+        },
+        "levels": {
+          "1": "初次尝试",
+          "2": "渐入佳境",
+          "3": "挑战"
+        },
+        "levelLabel": "挑战程度",
+        "flags": {
+          "spicy": "辣",
+          "raw": "生食",
+          "pork": "猪肉",
+          "seafood": "海鲜",
+          "noMeat": "不含肉和海鲜"
+        },
+        "skipLabel": "不看含有",
+        "skipped": "已排除",
+        "rowEmpty": "这一行没有符合条件的美食。",
+        "flagNote": "辣度和是否生食，各家餐厅会有些不同。"
       }
     },
     "zht": {
@@ -1033,7 +1138,7 @@
       "foods": {
         "title": "濟州鄉土美食",
         "short": "鄉土美食",
-        "lead": "菜名沒有意譯，而是依照韓語發音寫成。在餐廳把韓文名稱拿給店員看就可以。點照片可以看主要食材。",
+        "lead": "依用餐時間分行，每行從最容易入口的開始排。菜名依韓語發音寫成，在餐廳請出示韓文名稱。點照片可以看主要食材。",
         "listLabel": "濟州鄉土美食列表",
         "tapHint": "點照片看食材",
         "ingredients": "主要食材",
@@ -1048,7 +1153,42 @@
           "죽": "粥",
           "물회": "冷湯生魚片",
           "떡": "年糕"
-        }
+        },
+        "whens": {
+          "morning": {
+            "title": "早餐 · 暖胃",
+            "sub": "解酒或輕鬆展開一天"
+          },
+          "meal": {
+            "title": "一餐",
+            "sub": "午餐來一碗"
+          },
+          "share": {
+            "title": "一起分享 · 晚餐",
+            "sub": "兩人以上更好"
+          },
+          "snack": {
+            "title": "點心 · 伴手禮",
+            "sub": "方便攜帶"
+          }
+        },
+        "levels": {
+          "1": "初次嘗試",
+          "2": "漸入佳境",
+          "3": "挑戰"
+        },
+        "levelLabel": "挑戰程度",
+        "flags": {
+          "spicy": "辣",
+          "raw": "生食",
+          "pork": "豬肉",
+          "seafood": "海鮮",
+          "noMeat": "不含肉和海鮮"
+        },
+        "skipLabel": "不看含有",
+        "skipped": "已排除",
+        "rowEmpty": "這一行沒有符合條件的美食。",
+        "flagNote": "辣度和是否生食，各家餐廳會有些不同。"
       }
     },
     "ja": {
@@ -1281,7 +1421,7 @@
       "foods": {
         "title": "済州の郷土料理",
         "short": "郷土料理",
-        "lead": "料理名は意味を訳さず、韓国語の音のまま書きました。お店では韓国語の名前を見せてください。写真をタップすると主な材料が出ます。",
+        "lead": "食べる時間で行を分け、各行は食べやすいものから並べました。料理名は韓国語の音のまま書いたので、お店では韓国語の名前を見せてください。写真をタップすると主な材料が出ます。",
         "listLabel": "済州の郷土料理一覧",
         "tapHint": "タップで材料",
         "ingredients": "主な材料",
@@ -1296,7 +1436,42 @@
           "죽": "お粥",
           "물회": "冷たい刺身スープ",
           "떡": "餅"
-        }
+        },
+        "whens": {
+          "morning": {
+            "title": "朝 · おなかにやさしく",
+            "sub": "二日酔いや軽めの一日のはじまりに"
+          },
+          "meal": {
+            "title": "一食",
+            "sub": "お昼に一杯"
+          },
+          "share": {
+            "title": "みんなで · 夕食",
+            "sub": "二人以上がおすすめ"
+          },
+          "snack": {
+            "title": "おやつ · おみやげ",
+            "sub": "持ち歩きやすい"
+          }
+        },
+        "levels": {
+          "1": "はじめてなら",
+          "2": "慣れてきたら",
+          "3": "チャレンジ"
+        },
+        "levelLabel": "チャレンジ度",
+        "flags": {
+          "spicy": "辛い",
+          "raw": "生",
+          "pork": "豚肉",
+          "seafood": "魚介",
+          "noMeat": "肉・魚介なし"
+        },
+        "skipLabel": "除いて見る",
+        "skipped": "除外",
+        "rowEmpty": "この行には条件に合う料理がありません。",
+        "flagNote": "辛さや生かどうかは、お店によって少し違います。"
       }
     }
   },
@@ -2537,6 +2712,11 @@
       "id": "momguk",
       "ko": "몸국",
       "kind": "국",
+      "when": "meal",
+      "level": 3,
+      "flags": [
+        "pork"
+      ],
       "sounds": {
         "en": "Momguk",
         "zh": "莫姆古克",
@@ -2581,6 +2761,11 @@
       "id": "gogi-guksu",
       "ko": "고기국수",
       "kind": "국수",
+      "when": "morning",
+      "level": 1,
+      "flags": [
+        "pork"
+      ],
       "sounds": {
         "en": "Gogi-guksu",
         "zh": "高基古克苏",
@@ -2630,6 +2815,11 @@
       "id": "dombe-gogi",
       "ko": "돔베고기",
       "kind": "고기",
+      "when": "share",
+      "level": 2,
+      "flags": [
+        "pork"
+      ],
       "sounds": {
         "en": "Dombe-gogi",
         "zh": "多姆贝高基",
@@ -2674,6 +2864,12 @@
       "id": "galchi-jorim",
       "ko": "갈치조림",
       "kind": "생선",
+      "when": "share",
+      "level": 2,
+      "flags": [
+        "spicy",
+        "seafood"
+      ],
       "sounds": {
         "en": "Galchi-jorim",
         "zh": "卡尔奇乔林",
@@ -2723,6 +2919,11 @@
       "id": "okdom-gui",
       "ko": "옥돔구이",
       "kind": "생선",
+      "when": "share",
+      "level": 1,
+      "flags": [
+        "seafood"
+      ],
       "sounds": {
         "en": "Okdom-gui",
         "zh": "奥克多姆古伊",
@@ -2762,6 +2963,11 @@
       "id": "jeonbok-juk",
       "ko": "전복죽",
       "kind": "죽",
+      "when": "morning",
+      "level": 1,
+      "flags": [
+        "seafood"
+      ],
       "sounds": {
         "en": "Jeonbok-juk",
         "zh": "全博克珠克",
@@ -2811,6 +3017,13 @@
       "id": "jari-mulhoe",
       "ko": "자리물회",
       "kind": "물회",
+      "when": "meal",
+      "level": 3,
+      "flags": [
+        "raw",
+        "seafood",
+        "spicy"
+      ],
       "sounds": {
         "en": "Jari-mulhoe",
         "zh": "扎里木尔会",
@@ -2860,6 +3073,13 @@
       "id": "hanchi-mulhoe",
       "ko": "한치물회",
       "kind": "물회",
+      "when": "meal",
+      "level": 3,
+      "flags": [
+        "raw",
+        "seafood",
+        "spicy"
+      ],
       "sounds": {
         "en": "Hanchi-mulhoe",
         "zh": "韩奇木尔会",
@@ -2909,6 +3129,11 @@
       "id": "bing-tteok",
       "ko": "빙떡",
       "kind": "떡",
+      "when": "snack",
+      "level": 2,
+      "flags": [
+        "noMeat"
+      ],
       "sounds": {
         "en": "Bing-tteok",
         "zh": "冰托克",
@@ -2948,6 +3173,11 @@
       "id": "omegi-tteok",
       "ko": "오메기떡",
       "kind": "떡",
+      "when": "snack",
+      "level": 1,
+      "flags": [
+        "noMeat"
+      ],
       "sounds": {
         "en": "Omegi-tteok",
         "zh": "欧梅基托克",

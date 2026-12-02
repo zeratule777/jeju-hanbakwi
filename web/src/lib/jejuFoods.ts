@@ -14,6 +14,24 @@ import type { PageLang, Translated } from "./i18n/lang";
 /** 음식 갈래(한글). 화면 언어 이름은 lib/i18n 의 foods.kinds 에 있습니다. */
 export type FoodKind = "국" | "국수" | "고기" | "생선" | "죽" | "물회" | "떡";
 
+// 화면은 '언제 먹나'로 줄을 나누고, 줄 안에서는 처음 먹기 쉬운 음식부터 보여 줍니다.
+// 열 가지를 일곱 갈래(국 · 국수 …)로 나누면 한 칸에 한두 개뿐이라 고르는 데 도움이 되지 않았고,
+// 외국인 여행자가 실제로 묻는 건 "언제 먹지?", "내가 먹을 수 있을까?", "피해야 할 게 들었나?" 셋이기 때문입니다.
+
+/** 언제 먹나: 아침 · 속 편하게 / 한 끼 / 함께 나눠 · 저녁 / 간식 · 선물 (화면의 줄 순서) */
+export const FOOD_WHENS = ["morning", "meal", "share", "snack"] as const;
+export type FoodWhen = (typeof FOOD_WHENS)[number];
+
+/** 도전 단계: 1 처음이라면(맵지 않고 익숙한 맛) · 2 익숙해지면 · 3 모험(바다풀 · 날것 · 뼈째) */
+export type FoodLevel = 1 | 2 | 3;
+
+/** 먹기 전에 알아 둘 표시. 매운 정도 · 날것 여부는 식당마다 조금씩 달라 '보통 그렇다'는 뜻입니다. */
+export const FOOD_FLAGS = ["spicy", "raw", "pork", "seafood", "noMeat"] as const;
+export type FoodFlag = (typeof FOOD_FLAGS)[number];
+
+/** '빼고 보기'에 두는 표시(고기 · 해산물 없음은 빼는 조건이 아니라 안내라서 뺌) */
+export const SKIPPABLE_FLAGS: FoodFlag[] = ["spicy", "raw", "pork", "seafood"];
+
 export type FoodPhoto = {
   src: string; // web/public 기준 주소
   author: string;
@@ -25,6 +43,9 @@ export type JejuFood = {
   id: string;
   ko: string; // 한글 이름(식당에서 보여 줄 이름)
   kind: FoodKind;
+  when: FoodWhen;
+  level: FoodLevel;
+  flags: FoodFlag[];
   sounds: Translated; // 각 언어로 '소리 나는 대로' 적은 이름 — 뜻을 옮긴 이름이 아닙니다
   ingredients: Record<PageLang, string[]>; // 주요 재료(사진을 누르면 보임)
   photo: FoodPhoto;
@@ -35,6 +56,7 @@ const WIKI = "https://commons.wikimedia.org/wiki/File:";
 export const JEJU_FOODS: JejuFood[] = [
   {
     id: "momguk", ko: "몸국", kind: "국",
+    when: "meal", level: 3, flags: ["pork"], // 모자반은 바다풀이라 해산물(생선 · 조개) 표시를 붙이지 않음
     sounds: { en: "Momguk", zh: "莫姆古克", zht: "莫姆古克", ja: "モムグク" },
     ingredients: {
       ko: ["모자반(바다풀)", "돼지 뼈 · 고기 국물", "메밀가루"],
@@ -47,6 +69,7 @@ export const JEJU_FOODS: JejuFood[] = [
   },
   {
     id: "gogi-guksu", ko: "고기국수", kind: "국수",
+    when: "morning", level: 1, flags: ["pork"],
     sounds: { en: "Gogi-guksu", zh: "高基古克苏", zht: "高基古克蘇", ja: "コギグクス" },
     ingredients: {
       ko: ["삶은 돼지고기", "돼지 뼈 국물", "밀국수(중면)", "파"],
@@ -59,6 +82,7 @@ export const JEJU_FOODS: JejuFood[] = [
   },
   {
     id: "dombe-gogi", ko: "돔베고기", kind: "고기",
+    when: "share", level: 2, flags: ["pork"],
     sounds: { en: "Dombe-gogi", zh: "多姆贝高基", zht: "多姆貝高基", ja: "トムベゴギ" },
     ingredients: {
       ko: ["삶은 돼지고기(나무 도마째 냄)", "멜젓(멸치젓) 찍어 먹기", "상추 · 쌈 채소"],
@@ -71,6 +95,7 @@ export const JEJU_FOODS: JejuFood[] = [
   },
   {
     id: "galchi-jorim", ko: "갈치조림", kind: "생선",
+    when: "share", level: 2, flags: ["spicy", "seafood"],
     sounds: { en: "Galchi-jorim", zh: "卡尔奇乔林", zht: "卡爾奇喬林", ja: "カルチジョリム" },
     ingredients: {
       ko: ["갈치", "무", "감자", "고춧가루 양념"],
@@ -83,6 +108,7 @@ export const JEJU_FOODS: JejuFood[] = [
   },
   {
     id: "okdom-gui", ko: "옥돔구이", kind: "생선",
+    when: "share", level: 1, flags: ["seafood"],
     sounds: { en: "Okdom-gui", zh: "奥克多姆古伊", zht: "奧克多姆古伊", ja: "オクトムグイ" },
     ingredients: {
       ko: ["옥돔(반건조)", "소금"],
@@ -98,6 +124,7 @@ export const JEJU_FOODS: JejuFood[] = [
   },
   {
     id: "jeonbok-juk", ko: "전복죽", kind: "죽",
+    when: "morning", level: 1, flags: ["seafood"],
     sounds: { en: "Jeonbok-juk", zh: "全博克珠克", zht: "全博克珠克", ja: "チョンボクチュク" },
     ingredients: {
       ko: ["전복", "쌀", "참기름", "전복 내장(초록빛을 냄)"],
@@ -110,6 +137,7 @@ export const JEJU_FOODS: JejuFood[] = [
   },
   {
     id: "jari-mulhoe", ko: "자리물회", kind: "물회",
+    when: "meal", level: 3, flags: ["raw", "seafood", "spicy"],
     sounds: { en: "Jari-mulhoe", zh: "扎里木尔会", zht: "紮里木爾會", ja: "チャリムルフェ" },
     ingredients: {
       ko: ["자리돔(작은 생선, 날것)", "된장", "오이 · 채소", "식초 넣은 찬 국물"],
@@ -125,6 +153,7 @@ export const JEJU_FOODS: JejuFood[] = [
   },
   {
     id: "hanchi-mulhoe", ko: "한치물회", kind: "물회",
+    when: "meal", level: 3, flags: ["raw", "seafood", "spicy"],
     sounds: { en: "Hanchi-mulhoe", zh: "韩奇木尔会", zht: "韓奇木爾會", ja: "ハンチムルフェ" },
     ingredients: {
       ko: ["한치(오징어, 날것)", "고추장 · 된장", "채소", "찬 국물"],
@@ -140,6 +169,7 @@ export const JEJU_FOODS: JejuFood[] = [
   },
   {
     id: "bing-tteok", ko: "빙떡", kind: "떡",
+    when: "snack", level: 2, flags: ["noMeat"],
     sounds: { en: "Bing-tteok", zh: "冰托克", zht: "冰托克", ja: "ピントック" },
     ingredients: {
       ko: ["메밀가루 부침(얇게)", "양념한 무채"],
@@ -155,6 +185,7 @@ export const JEJU_FOODS: JejuFood[] = [
   },
   {
     id: "omegi-tteok", ko: "오메기떡", kind: "떡",
+    when: "snack", level: 1, flags: ["noMeat"],
     sounds: { en: "Omegi-tteok", zh: "欧梅基托克", zht: "歐梅基托克", ja: "オメギトック" },
     ingredients: {
       ko: ["차조(찰기 있는 좁쌀)", "쑥", "팥고물"],
@@ -181,4 +212,25 @@ export function foodIngredients(food: JejuFood, lang: PageLang): string[] {
 /** 사진 아래 저작자 표시 한 줄. 예: "공석배 · CC BY 4.0" */
 export function photoCredit(photo: FoodPhoto): string {
   return `${photo.author} · ${photo.license}`;
+}
+
+/** '언제 먹나' 줄로 나누고, 줄 안은 쉬운 단계부터(같은 단계는 원래 순서). 음식이 없는 줄은 뺍니다. */
+export function foodRows(foods: JejuFood[]): { when: FoodWhen; foods: JejuFood[] }[] {
+  return FOOD_WHENS.map((when) => ({
+    when,
+    foods: foods.filter((food) => food.when === when).sort((a, b) => a.level - b.level), // sort 는 같은 값의 순서를 지킵니다
+  })).filter((row) => row.foods.length > 0);
+}
+
+/** '빼고 보기'로 고른 표시가 하나라도 있으면 흐리게 보일 음식 */
+export function isSkipped(food: JejuFood, skipped: ReadonlySet<FoodFlag>): boolean {
+  return food.flags.some((flag) => skipped.has(flag));
+}
+
+/** 표시 하나를 켜고 끕니다(새 Set 을 돌려줘 React 상태로 바로 씀). */
+export function toggleFlag(skipped: ReadonlySet<FoodFlag>, flag: FoodFlag): Set<FoodFlag> {
+  const next = new Set(skipped);
+  if (next.has(flag)) next.delete(flag);
+  else next.add(flag);
+  return next;
 }

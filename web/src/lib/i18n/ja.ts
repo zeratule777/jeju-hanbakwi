@@ -145,7 +145,7 @@ export const JA: ForeignerMessages = {
   foods: {
     title: "済州の郷土料理",
     short: "郷土料理",
-    lead: "料理名は意味を訳さず、韓国語の音のまま書きました。お店では韓国語の名前を見せてください。写真をタップすると主な材料が出ます。",
+    lead: "食べる時間で行を分け、各行は食べやすいものから並べました。料理名は韓国語の音のまま書いたので、お店では韓国語の名前を見せてください。写真をタップすると主な材料が出ます。",
     listLabel: "済州の郷土料理一覧",
     tapHint: "タップで材料",
     ingredients: "主な材料",
@@ -153,5 +153,18 @@ export const JA: ForeignerMessages = {
     photo: "写真",
     sound: "読み方",
     kinds: { 국: "スープ", 국수: "麺", 고기: "豚肉", 생선: "魚", 죽: "お粥", 물회: "冷たい刺身スープ", 떡: "餅" },
+    whens: {
+      morning: { title: "朝 · おなかにやさしく", sub: "二日酔いや軽めの一日のはじまりに" },
+      meal: { title: "一食", sub: "お昼に一杯" },
+      share: { title: "みんなで · 夕食", sub: "二人以上がおすすめ" },
+      snack: { title: "おやつ · おみやげ", sub: "持ち歩きやすい" },
+    },
+    levels: { 1: "はじめてなら", 2: "慣れてきたら", 3: "チャレンジ" },
+    levelLabel: "チャレンジ度",
+    flags: { spicy: "辛い", raw: "生", pork: "豚肉", seafood: "魚介", noMeat: "肉・魚介なし" },
+    skipLabel: "除いて見る",
+    skipped: "除外",
+    rowEmpty: "この行には条件に合う料理がありません。",
+    flagNote: "辛さや生かどうかは、お店によって少し違います。",
   },
 };

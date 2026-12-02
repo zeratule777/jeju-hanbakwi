@@ -4,7 +4,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { FOREIGN_LANGS, type PageLang } from "./i18n/lang";
 import { messagesFor } from "./i18n/messages";
-import { JEJU_FOODS, foodIngredients, photoCredit, type JejuFood } from "./jejuFoods";
+import { FOOD_FLAGS, FOOD_WHENS, JEJU_FOODS, SKIPPABLE_FLAGS, foodIngredients, foodRows, isSkipped, photoCredit, toggleFlag, type FoodFlag, type JejuFood } from "./jejuFoods";
 
 const PUBLIC = path.resolve(import.meta.dirname, "../../public");
 const ALL: PageLang[] = ["ko", ...FOREIGN_LANGS];
@@ -83,6 +83,66 @@ describe("음식 칸 문구", () => {
       for (const text of [t.title, t.lead, t.tapHint, t.ingredients, ...Object.values(t.kinds)]) {
         expect(HANGUL.test(text), `${lang}: "${text}"`).toBe(false);
       }
+    }
+  });
+});
+
+describe("언제 먹나 · 도전 단계 · 표시", () => {
+  it("네 줄(아침 · 한 끼 · 함께 나눠 · 간식)로 나뉘고, 줄 안은 쉬운 단계부터", () => {
+    const rows = foodRows(JEJU_FOODS);
+    expect(rows.map((row) => row.when)).toEqual([...FOOD_WHENS]);
+    expect(rows.map((row) => row.foods.map((food) => food.id))).toEqual([
+      ["gogi-guksu", "jeonbok-juk"],
+      ["momguk", "jari-mulhoe", "hanchi-mulhoe"],
+      ["okdom-gui", "dombe-gogi", "galchi-jorim"],
+      ["omegi-tteok", "bing-tteok"],
+    ]);
+    for (const row of rows) {
+      const levels = row.foods.map((food) => food.level);
+      expect(levels, row.when).toEqual([...levels].sort());
+    }
+  });
+
+  it("단계는 고르게 4 · 3 · 3, 표시는 아는 것만 · 겹치지 않게", () => {
+    const count = (level: number) => JEJU_FOODS.filter((food) => food.level === level).length;
+    expect([count(1), count(2), count(3)]).toEqual([4, 3, 3]);
+    for (const food of JEJU_FOODS) {
+      expect(food.flags.every((flag) => FOOD_FLAGS.includes(flag)), food.ko).toBe(true);
+      expect(new Set(food.flags).size, food.ko).toBe(food.flags.length);
+      // '고기 · 해산물 없음'은 돼지고기 · 해산물 표시와 함께 붙을 수 없음
+      if (food.flags.includes("noMeat")) expect(food.flags.some((flag) => flag === "pork" || flag === "seafood"), food.ko).toBe(false);
+    }
+    // 날것은 모두 물회, 맵다고 표시한 것은 고춧가루 · 고추장이 들어간 음식
+    expect(JEJU_FOODS.filter((food) => food.flags.includes("raw")).map((food) => food.kind)).toEqual(["물회", "물회"]);
+  });
+
+  it("빼고 보기: 고른 표시가 하나라도 있으면 흐리게, 다시 누르면 풀림", () => {
+    const galchi = JEJU_FOODS.find((food) => food.id === "galchi-jorim")!;
+    const none = new Set<FoodFlag>();
+    expect(isSkipped(galchi, none)).toBe(false);
+    const spicy = toggleFlag(none, "spicy");
+    expect(isSkipped(galchi, spicy)).toBe(true);
+    expect(none.size, "원래 Set 은 그대로").toBe(0);
+    expect(toggleFlag(spicy, "spicy").size).toBe(0);
+    expect(SKIPPABLE_FLAGS).not.toContain("noMeat");
+  });
+
+  it("돼지고기 · 해산물을 빼면 아침 · 한 끼 줄이 모두 흐려지고 간식 줄은 남는다", () => {
+    const skip = new Set<FoodFlag>(["pork", "seafood"]);
+    const rows = foodRows(JEJU_FOODS);
+    const visible = (when: string) => rows.find((row) => row.when === when)!.foods.filter((food) => !isSkipped(food, skip)).map((food) => food.id);
+    expect(visible("morning")).toEqual([]);
+    expect(visible("meal")).toEqual([]);
+    expect(visible("snack")).toEqual(["omegi-tteok", "bing-tteok"]);
+  });
+
+  it("모든 화면 언어에 줄 · 단계 · 표시 문구가 있다", () => {
+    for (const lang of ALL) {
+      const t = messagesFor(lang).foods;
+      for (const when of FOOD_WHENS) expect(t.whens[when].title && t.whens[when].sub, `${lang} ${when}`).toBeTruthy();
+      for (const level of [1, 2, 3] as const) expect(t.levels[level], `${lang} ${level}`).toBeTruthy();
+      for (const flag of FOOD_FLAGS) expect(t.flags[flag], `${lang} ${flag}`).toBeTruthy();
+      expect(t.skipLabel && t.skipped && t.rowEmpty && t.flagNote && t.levelLabel, lang).toBeTruthy();
     }
   });
 });

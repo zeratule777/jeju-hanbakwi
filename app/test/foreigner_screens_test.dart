@@ -9,6 +9,7 @@ import 'package:jeju_hanbakwi/screens/foreigner_screen.dart';
 import 'package:jeju_hanbakwi/widgets/foreigner/zone_map.dart';
 import 'package:jeju_hanbakwi/widgets/foreigner/zone_spots.dart';
 import 'package:jeju_hanbakwi/widgets/foreigner/time_activities.dart';
+import 'package:jeju_hanbakwi/widgets/foreigner/food_gallery.dart';
 import 'package:jeju_hanbakwi/widgets/foreigner/open_link.dart';
 import 'package:jeju_hanbakwi/theme.dart';
 
@@ -256,7 +257,7 @@ void main() {
     expect(bandColors(), [AppColors.ink, palette.secondary]);
   });
 
-  testWidgets('향토 음식: 한글 이름 · 소리 나는 대로, 사진을 누르면 재료 → 다시 누르면 사진', (tester) async {
+  testWidgets('향토 음식: 작은 카드에 한글 이름 · 소리, 누르면 아래 창에 큰 사진 · 재료 → 바깥을 누르면 닫힘', (tester) async {
     await pumpForeigner(tester, 'ja', spots: serverSpots);
     final momguk = content.foods.first;
     final name = find.text(momguk.ko);
@@ -264,20 +265,56 @@ void main() {
     expect(find.text('モムグク'), findsOneWidget);
     final firstIngredient = '· ${momguk.ingredients['ja']!.first}';
     expect(find.text(firstIngredient), findsNothing);
+    expect(find.byType(FoodDetailSheet), findsNothing);
 
-    final photo = find.text(t('ja').t('foods.tapHint')).first;
-    await tester.ensureVisible(photo);
+    // 줄이 '언제 먹나' 순서라 몸국은 첫 카드가 아님 → 몸국 카드를 찾아 누릅니다.
+    final card = find.ancestor(of: name, matching: find.byType(FoodCard));
+    await tester.ensureVisible(card);
     await tester.pumpAndSettle();
-    await tester.tap(photo);
+    await tester.tap(card);
     await tester.pumpAndSettle();
+    final sheet = find.byType(FoodDetailSheet);
+    expect(sheet, findsOneWidget);
+    expect(find.descendant(of: sheet, matching: find.text(momguk.ko)), findsOneWidget);
     expect(find.text(t('ja').t('foods.ingredients')), findsOneWidget);
     expect(find.text(firstIngredient), findsOneWidget);
 
-    await tester.ensureVisible(find.text(firstIngredient));
+    await tester.tapAt(const Offset(10, 10)); // 창 바깥(어두운 막)을 누르면 닫힘
     await tester.pumpAndSettle();
-    await tester.tap(find.text(firstIngredient));
+    expect(find.byType(FoodDetailSheet), findsNothing);
+  });
+
+  testWidgets('향토 음식: 언제 먹나 네 줄 · 단계 배지, 빼고 보기로 흐리게 · 줄이 다 흐려지면 안내', (tester) async {
+    await pumpForeigner(tester, 'en', spots: serverSpots);
+    final en = t('en');
+    for (final when in foodWhens) {
+      expect(find.text(en.t('foods.whens.$when.title')), findsOneWidget);
+    }
+    expect(find.text(en.map('foods.levels')['3']!), findsNWidgets(3)); // 모험: 몸국 · 자리물회 · 한치물회
+
+    bool skippedCard(String ko) =>
+        tester.widget<FoodCard>(find.ancestor(of: find.text(ko), matching: find.byType(FoodCard))).skipped;
+    expect(skippedCard('갈치조림'), isFalse);
+
+    final spicy = find.widgetWithText(FilterChip, en.map('foods.flags')['spicy']!);
+    await scrollTo(tester, spicy);
+    await tester.ensureVisible(spicy);
     await tester.pumpAndSettle();
-    expect(find.text(firstIngredient), findsNothing);
+    await tester.tap(spicy);
+    await tester.pumpAndSettle();
+    expect(skippedCard('갈치조림'), isTrue);
+    expect(skippedCard('옥돔구이'), isFalse);
+    expect(find.text(en.t('foods.rowEmpty')), findsNothing);
+
+    // 날것 · 돼지고기까지 빼면 한 끼 줄(몸국 · 물회 둘)이 모두 흐려져 안내가 나옵니다.
+    for (final flag in ['raw', 'pork']) {
+      await tester.tap(find.widgetWithText(FilterChip, en.map('foods.flags')[flag]!));
+      await tester.pumpAndSettle();
+    }
+    expect(find.text(en.t('foods.rowEmpty')), findsWidgets);
+    await tester.tap(spicy); // 다시 누르면 풀림
+    await tester.pumpAndSettle();
+    expect(skippedCard('갈치조림'), isFalse);
   });
 
   testWidgets('바로 가기: 칩을 누르면 그 구역으로 내려간다', (tester) async {

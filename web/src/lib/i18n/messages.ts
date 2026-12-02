@@ -5,7 +5,7 @@
 import type { DayPeriod } from "../foreignerIdeas";
 import type { AreaFilter, SpotKind } from "../foreignerSpots";
 import type { MapLang } from "../googleMap";
-import type { FoodKind } from "../jejuFoods";
+import type { FoodFlag, FoodKind, FoodLevel, FoodWhen } from "../jejuFoods";
 import type { ZoneId } from "../jejuZones";
 import { EN } from "./en";
 import { JA } from "./ja";
@@ -114,6 +114,14 @@ export type ForeignerMessages = {
     photo: string;
     sound: string; // '소리 나는 대로' 줄의 이름(화면 읽기 프로그램용)
     kinds: Record<FoodKind, string>;
+    whens: Record<FoodWhen, { title: string; sub: string }>; // 줄 머리말
+    levels: Record<FoodLevel, string>; // 도전 단계 배지
+    levelLabel: string; // '도전 단계'(화면 읽기 프로그램용)
+    flags: Record<FoodFlag, string>; // 먹기 전에 알아 둘 표시
+    skipLabel: string; // '빼고 보기' 칩 줄 이름
+    skipped: string; // 흐려진 카드에 붙는 말
+    rowEmpty: string; // 한 줄이 모두 흐려졌을 때
+    flagNote: string; // 표시는 '보통 그렇다'는 안내
   };
 };
 

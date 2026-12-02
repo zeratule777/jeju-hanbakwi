@@ -20,6 +20,7 @@ const usedKeys = [
   'spots.photo', 'spots.loading', 'spots.empty', 'spots.offline', 'spots.free', 'spots.paid', 'spots.rainOk', 'spots.englishSign',
   'spots.more', 'spots.less', 'spots.close', 'spots.details', 'spots.swipeHint',
   'foods.title', 'foods.short', 'foods.lead', 'foods.tapHint', 'foods.ingredients', 'foods.backToPhoto', 'foods.photo',
+  'foods.skipLabel', 'foods.skipped', 'foods.rowEmpty', 'foods.flagNote', 'foods.levelLabel',
 ];
 
 void main() {
@@ -48,6 +49,11 @@ void main() {
       }
       for (final food in content.foods) {
         expect(t.map('foods.kinds')[food.kind], isNotNull, reason: '$lang 에 음식 갈래 ${food.kind} 가 없어요');
+        expect(t.t('foods.whens.${food.when}.title'), isNotEmpty, reason: '$lang 줄 ${food.when}');
+        expect(t.map('foods.levels')['${food.level}'], isNotNull, reason: '$lang 단계 ${food.level}');
+        for (final flag in food.flags) {
+          expect(t.map('foods.flags')[flag], isNotNull, reason: '$lang 표시 $flag');
+        }
       }
     });
   }

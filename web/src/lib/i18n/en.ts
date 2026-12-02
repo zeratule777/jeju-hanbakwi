@@ -145,7 +145,7 @@ export const EN: ForeignerMessages = {
   foods: {
     title: "Jeju local food",
     short: "Local food",
-    lead: "Names are written the way they sound in Korean, not translated. Show the Korean name at the restaurant. Tap a photo to see the main ingredients.",
+    lead: "Grouped by when to eat, with the easiest first in each row. Names are written the way they sound, so show the Korean name at the restaurant. Tap a photo to see the main ingredients.",
     listLabel: "Jeju local food list",
     tapHint: "Tap for ingredients",
     ingredients: "Main ingredients",
@@ -153,5 +153,18 @@ export const EN: ForeignerMessages = {
     photo: "Photo",
     sound: "Sounds like",
     kinds: { 국: "Soup", 국수: "Noodles", 고기: "Pork", 생선: "Fish", 죽: "Porridge", 물회: "Cold raw-fish soup", 떡: "Rice cake" },
+    whens: {
+      morning: { title: "Morning · easy on the stomach", sub: "A gentle start or a hangover cure" },
+      meal: { title: "One-bowl meal", sub: "A bowl for lunch" },
+      share: { title: "Share it · dinner", sub: "Best with two or more" },
+      snack: { title: "Snacks · gifts", sub: "Easy to carry" },
+    },
+    levels: { 1: "Easy start", 2: "Getting adventurous", 3: "Bold" },
+    levelLabel: "Challenge level",
+    flags: { spicy: "Spicy", raw: "Raw", pork: "Pork", seafood: "Seafood", noMeat: "No meat or seafood" },
+    skipLabel: "Skip foods with",
+    skipped: "Skipped",
+    rowEmpty: "Nothing in this row matches your choices.",
+    flagNote: "Spiciness and raw ingredients can vary by restaurant.",
   },
 };
