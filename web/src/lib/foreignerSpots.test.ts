@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { FOREIGNER_SPOTS, countByArea, filterByArea, photoCredit, rainyDaySpots, sampleAsDto, spotsInZone, stayLabel } from "./foreignerSpots";
+import { FOREIGNER_SPOTS, PREVIEW_COUNT, areaToZone, countByArea, filterByArea, photoCredit, rainyDaySpots, sampleAsDto, spotsInZone, stayLabel, visibleSpots, zoneToArea } from "./foreignerSpots";
 
 describe("FOREIGNER_SPOTS 샘플 데이터", () => {
   it("약 20곳이 있다", () => {
@@ -83,5 +83,31 @@ describe("사진 카드 계산", () => {
     expect(stayLabel(40)).toBe("약 40분");
     expect(stayLabel(90)).toBe("약 1시간 30분");
     expect(stayLabel(120)).toBe("약 2시간");
+  });
+});
+
+describe("권역 그림 + 명소 타일 합친 칸", () => {
+  it("그림의 권역 id 와 칩 이름이 서로 오간다(고르지 않음 = 전체)", () => {
+    expect(zoneToArea(null)).toBe("전체");
+    expect(zoneToArea("east")).toBe("동부");
+    expect(areaToZone("서귀포시")).toBe("seogwipo");
+    expect(areaToZone("전체")).toBeNull();
+    for (const id of ["jeju", "seogwipo", "east", "west"] as const) expect(areaToZone(zoneToArea(id))).toBe(id);
+  });
+
+  it("20곳이 모두 네 권역 가운데 하나에 들어간다(권역 그림에서 빠지는 명소가 없다)", () => {
+    const counts = countByArea(sampleAsDto(FOREIGNER_SPOTS));
+    expect(counts["제주시"] + counts["서귀포시"] + counts["동부"] + counts["서부"]).toBe(20);
+  });
+
+  it("'전체'는 처음 몇 곳만, '더 보기'를 누르면 모두", () => {
+    const all = sampleAsDto(FOREIGNER_SPOTS);
+    expect(visibleSpots(all, "전체", false)).toEqual({ shown: all.slice(0, PREVIEW_COUNT), hidden: 20 - PREVIEW_COUNT });
+    expect(visibleSpots(all, "전체", true)).toEqual({ shown: all, hidden: 0 });
+  });
+
+  it("권역 하나를 고르면 접지 않고 모두 보여 준다", () => {
+    const east = filterByArea(sampleAsDto(FOREIGNER_SPOTS), "동부");
+    expect(visibleSpots(east, "동부", false)).toEqual({ shown: east, hidden: 0 });
   });
 });

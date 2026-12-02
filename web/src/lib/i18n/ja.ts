@@ -17,9 +17,9 @@ export const JA: ForeignerMessages = {
     timeTitle: "済州の昼と夜",
     timeShort: "昼と夜",
     timeLead: "昼か夜を選んで、時間の流れに沿って見てみましょう。アクティビティを押すと地図がそこへ移動します。",
-    zonesTitle: "四つのエリアで済州をつかむ",
-    zonesShort: "四つのエリア",
-    zonesLead: "真ん中に漢拏山、まわりは海。エリアを押すとおすすめスポットが出てきます。1日1エリアずつ回れば移動が少なくて済みます。",
+    zonesTitle: "四つのエリアで見る済州スポット 20",
+    zonesShort: "エリア別スポット",
+    zonesLead: "真ん中に漢拏山、まわりは海。エリアを押すとそこのスポットだけが写真で出て、写真を押すと詳しく見られます。1日1エリアずつ回れば移動が少なくて済みます。料金や時間は授業用のサンプル値です。",
     spotsTitle: "気軽に行ける済州スポット 20",
     spotsShort: "スポット写真",
     spotsLead: "運転手さんに見せられるよう、韓国語の名前を大きく表示しています。エリアを選んでください。料金や時間は授業用のサンプル値です。",
@@ -132,6 +132,10 @@ export const JA: ForeignerMessages = {
     paid: "有料",
     rainOk: "雨でもOK",
     englishSign: "英語の案内あり",
+    more: "すべて見る",
+    less: "たたむ",
+    close: "閉じる",
+    details: "詳しく見る",
     stay: (minutes) => {
       const { hours, rest } = splitMinutes(minutes);
       if (hours === 0) return `約${rest}分`;

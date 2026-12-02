@@ -116,3 +116,14 @@ CC BY · CC BY-SA 사진은 저작자 표시가 의무라 카드마다 사진 �
 | `hanchi-mulhoe.jpg` | 한치물회 | SEEMS (Flickr) | CC BY-SA 3.0 | [보기](https://commons.wikimedia.org/wiki/File:Korean_cuisine-Hanchi_mulhoe-Sliced_raw_mitra_squid_and_vegetables_in_cold_and_spicy_soup-01.jpg) |
 | `bing-tteok.jpg` | 빙떡 | Tong-Seob Kim (Flickr) | CC BY-SA 3.0 | [보기](https://commons.wikimedia.org/wiki/File:Korean_cuisine-Jeju_Island-Bingtteok-01.jpg) |
 | `omegi-tteok.jpg` | 오메기떡 | 3hrAgency | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:%EC%98%A4%EB%A9%94%EA%B8%B0%EB%96%A1_%EC%A0%95%EB%A9%B4.jpg) |
+
+## '이 나라 여행자에게 인기' 체험 · 음식 사진 (`web/public/popular-picks/`, 앱 `app/assets/foreigner/picks/`)
+
+명소 20곳에 없는 추천(애월 카페거리 · 흑돼지 거리 · 제주 승마체험)에 붙인 사진입니다(`web/src/lib/popularPicks.ts`). 모두 CC0 이고 가로 960px 로 줄이기만 했습니다.
+알맞은 사진이 없어 가까운 장면으로 대신한 것이 있습니다: 카페거리는 애월 바다(카페거리가 마주한 바다), 흑돼지 거리는 '흑돼지'라고 적히지 않은 두툼한 돼지고기 숯불구이, 승마체험은 오름 앞의 제주마(타는 모습은 아님).
+
+| 파일 | 추천 | 저작자 | 라이선스 | 원본 |
+|---|---|---|---|---|
+| `aewol-coast.jpg` | 애월 카페거리 (繁體中文) | Jeong seolah | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Aewol_in_Jeju.jpg) |
+| `pork-bbq.jpg` | 흑돼지 거리 (繁體中文 · 日本語) | eommina | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Korean_BBQ.jpg) |
+| `jeju-horse.jpg` | 제주 승마체험 (日本語) | MOON YOUNG GUN | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Jeju_horse_2.jpg) |

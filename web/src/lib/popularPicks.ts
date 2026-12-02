@@ -21,8 +21,24 @@ export type PopularPick = {
   local: string; // 그 언어로 된 이름
   mapQuery: string; // 구글 지도에서 찾을 이름
   reason: string; // 왜 이 언어권 여행자에게 인기인지 (그 언어로)
-  tags: string[]; // 사진이 없을 때 대체 그림 색을 고르는 데 씀 (바다 · 오름 · 숲 …)
+  tags: string[]; // 사진을 못 불러올 때 대체 그림 색을 고르는 데 씀 (바다 · 오름 · 숲 …)
+  /** 명소 20곳에 없는 체험 · 음식의 사진 (명소면 명소 사진을 씀). 출처는 docs/photo-credits.md */
+  photo?: PickPhoto;
 };
+
+export type PickPhoto = {
+  src: string; // web/public 기준 주소
+  author: string;
+  license: string;
+  sourceUrl: string;
+};
+
+const WIKI = "https://commons.wikimedia.org/wiki/File:";
+// 세 사진 모두 위키미디어 공용의 CC0 사진입니다.
+// 흑돼지 사진은 '제주 흑돼지'라고 적힌 공개 사진을 찾지 못해, 흑돼지 거리에서 먹는 것과 같은 두툼한 돼지고기 숯불구이 사진을 씁니다.
+const AEWOL_PHOTO: PickPhoto = { src: "/popular-picks/aewol-coast.jpg", author: "Jeong seolah", license: "CC0", sourceUrl: `${WIKI}Aewol_in_Jeju.jpg` };
+const PORK_PHOTO: PickPhoto = { src: "/popular-picks/pork-bbq.jpg", author: "eommina", license: "CC0", sourceUrl: `${WIKI}Korean_BBQ.jpg` };
+const HORSE_PHOTO: PickPhoto = { src: "/popular-picks/jeju-horse.jpg", author: "MOON YOUNG GUN", license: "CC0", sourceUrl: `${WIKI}Jeju_horse_2.jpg` };
 
 export type PopularSection = {
   title: string;
@@ -68,9 +84,9 @@ export const POPULAR: Record<ForeignLang, PopularSection> = {
     kinds: { place: "景點", food: "美食", experience: "體驗" },
     picks: [
       { id: "zht-haenyeo", kind: "experience", spotId: "haenyeo", local: "濟州海女博物館", mapQuery: "제주해녀박물관", reason: "韓劇播出後，「海女體驗」的討論大幅增加。先在這裡認識海女的故事。", tags: ["바다"] },
-      { id: "zht-cafe", kind: "food", ko: "애월 카페거리", local: "涯月咖啡街", mapQuery: "애월 카페거리", reason: "咖啡和蛋糕是台灣旅客最常提到的濟州美食。可以邊看海邊喝咖啡。", tags: ["바다"] },
+      { id: "zht-cafe", kind: "food", ko: "애월 카페거리", local: "涯月咖啡街", mapQuery: "애월 카페거리", reason: "咖啡和蛋糕是台灣旅客最常提到的濟州美食。可以邊看海邊喝咖啡。", tags: ["바다"], photo: AEWOL_PHOTO },
       { id: "zht-dongmun", kind: "food", spotId: "dongmun", local: "東門傳統市場", mapQuery: "제주 동문재래시장", reason: "濟州橘子在「旅行」話題中最常被提到，在市場可以買到新鮮的橘子和橘子甜點。", tags: ["시장"] },
-      { id: "zht-pork", kind: "food", ko: "흑돼지 거리", local: "黑豬肉一條街", mapQuery: "Black Pork Street Jeju", reason: "濟州黑豬肉是各國旅客都愛提的美食。", tags: [] },
+      { id: "zht-pork", kind: "food", ko: "흑돼지 거리", local: "黑豬肉一條街", mapQuery: "Black Pork Street Jeju", reason: "濟州黑豬肉是各國旅客都愛提的美食。", tags: [], photo: PORK_PHOTO },
     ],
   },
   ja: {
@@ -80,8 +96,8 @@ export const POPULAR: Record<ForeignLang, PopularSection> = {
     source: "済州観光公社の海外SNS分析（2023〜2025年）をもとにまとめた、話題の多い内容です。訪問者数のランキングではありません。",
     kinds: { place: "スポット", food: "グルメ", experience: "体験" },
     picks: [
-      { id: "ja-horse", kind: "experience", ko: "제주 승마체험", local: "乗馬体験", mapQuery: "제주 승마체험", reason: "日本のSNSで最も話題になった済州の体験。済州は昔から馬の島です。", tags: ["오름"] },
-      { id: "ja-pork", kind: "food", ko: "흑돼지 거리", local: "黒豚焼肉通り", mapQuery: "Black Pork Street Jeju", reason: "済州の黒豚は国を問わず一番人気のグルメ。夕食にどうぞ。", tags: [] },
+      { id: "ja-horse", kind: "experience", ko: "제주 승마체험", local: "乗馬体験", mapQuery: "제주 승마체험", reason: "日本のSNSで最も話題になった済州の体験。済州は昔から馬の島です。", tags: ["오름"], photo: HORSE_PHOTO },
+      { id: "ja-pork", kind: "food", ko: "흑돼지 거리", local: "黒豚焼肉通り", mapQuery: "Black Pork Street Jeju", reason: "済州の黒豚は国を問わず一番人気のグルメ。夕食にどうぞ。", tags: [], photo: PORK_PHOTO },
       { id: "ja-geomun", kind: "place", spotId: "geomunoreum", local: "拒文オルム", mapQuery: "거문오름", reason: "トレッキングはどの国でも人気。ガイドと歩くユネスコ世界遺産の火山です。", tags: ["오름"] },
       { id: "ja-bijarim", kind: "place", spotId: "bijarim", local: "榧子林", mapQuery: "비자림", reason: "日陰が多く歩きやすい森。のんびり散策したい人に。", tags: ["숲"] },
     ],
@@ -91,6 +107,13 @@ export const POPULAR: Record<ForeignLang, PopularSection> = {
 /** 추천에 연결된 명소(사진 · 한글 이름). 명소 20곳에 없는 체험 · 음식이면 null */
 export function pickSpot(pick: PopularPick): ForeignerSpot | null {
   return pick.spotId ? (FOREIGNER_SPOTS.find((spot) => spot.id === pick.spotId) ?? null) : null;
+}
+
+/** 카드 사진과 출처: 명소면 명소 사진, 아니면 추천에 붙인 사진. 둘 다 없으면 null(대체 그림) */
+export function pickPhoto(pick: PopularPick): PickPhoto | null {
+  const spot = pickSpot(pick);
+  if (spot) return { src: spot.photo.src, author: spot.photo.author, license: spot.photo.license, sourceUrl: spot.photo.sourceUrl };
+  return pick.photo ?? null;
 }
 
 /** 카드에 크게 쓸 한글 이름: 명소면 명소의 한글 이름, 아니면 pick.ko */

@@ -1,5 +1,5 @@
 // 외국인 여행자 화면의 본문. 한국어(/foreigner)와 언어별 화면(/foreigner/en · zh · ja)이 같은 본문을 씁니다.
-// 순서: 큰 사진 소개(+ 언어 바꾸기) → 이 나라 여행자에게 인기(외국어 화면만) → 체험(보여 주는 카드 · 지도) → 낮·밤 활동(지도) → 권역 그림 → 명소 사진 카드 → 향토 음식 사진 카드
+// 순서: 큰 사진 소개(+ 언어 바꾸기) → 이 나라 여행자에게 인기(외국어 화면만) → 체험(보여 주는 카드 · 지도) → 낮·밤 활동(지도) → 권역별 명소(네 권역 그림 + 명소 20곳 사진 타일) → 향토 음식 사진 카드
 // 여행자에게 바로 쓸모 있는 것만 둡니다. 만드는 사람에게 하는 말(불편 · 개선 아이디어 · 다음 단계)은 한국어 홈(/)에 있습니다.
 // 조립만 합니다. 문구는 lib/i18n 의 화면 언어 문구, 계산은 lib/ 의 순수 함수에 있습니다.
 import Link from "next/link";
@@ -8,9 +8,8 @@ import { FoodGallery } from "./FoodGallery";
 import { HeroCarousel } from "./HeroCarousel";
 import { PopularPicks } from "./PopularPicks";
 import { ShowCardDemo } from "./ShowCardDemo";
-import { SpotGallery } from "./SpotGallery";
 import { TimeActivities } from "./TimeActivities";
-import { ZoneMap } from "./ZoneMap";
+import { ZoneSpots } from "./ZoneSpots";
 import { FOREIGN_LANGS, LANG_META, type PageLang } from "@/lib/i18n/lang";
 import { messagesFor } from "@/lib/i18n/messages";
 import { POPULAR } from "@/lib/popularPicks";
@@ -25,7 +24,6 @@ export function ForeignerPage({ lang }: { lang: PageLang }) {
     ["#demo", t.demoTitle],
     ["#time", t.timeShort],
     ["#zones", t.zonesShort],
-    ["#spots", t.spotsShort],
     ["#foods", foods.short],
   ];
 
@@ -98,20 +96,13 @@ export function ForeignerPage({ lang }: { lang: PageLang }) {
         <TimeActivities lang={lang} />
       </section>
 
+      {/* 권역 그림과 명소 20곳을 한 칸으로: 그림에서 권역을 고르면 그 권역의 명소 사진이 바로 아래에 나옵니다. */}
       <section id="zones" aria-labelledby="zones-title" className="scroll-mt-6 space-y-4">
         <div className="space-y-1">
           <h2 id="zones-title" className="text-xl font-bold">{t.zonesTitle}</h2>
           <p className="break-keep text-sm text-muted">{t.zonesLead}</p>
         </div>
-        <ZoneMap lang={lang} />
-      </section>
-
-      <section id="spots" aria-labelledby="spots-title" className="scroll-mt-6 space-y-4">
-        <div className="space-y-1">
-          <h2 id="spots-title" className="text-xl font-bold">{t.spotsTitle}</h2>
-          <p className="break-keep text-sm text-muted">{t.spotsLead}</p>
-        </div>
-        <SpotGallery lang={lang} />
+        <ZoneSpots lang={lang} />
       </section>
 
       <section id="foods" aria-labelledby="foods-title" className="scroll-mt-6 space-y-4">

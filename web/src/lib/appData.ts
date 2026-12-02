@@ -13,7 +13,7 @@ import { FOREIGN_LANGS, LANG_META, type PageLang } from "./i18n/lang";
 import { messagesFor } from "./i18n/messages";
 import { JEJU_FOODS } from "./jejuFoods";
 import { ZONES } from "./jejuZones";
-import { POPULAR, pickKoreanName, pickSpot } from "./popularPicks";
+import { POPULAR, pickKoreanName, pickPhoto } from "./popularPicks";
 import { FOREIGNER, HOME_HUB, LANG_CARDS } from "./brand";
 
 const PAGE_LANGS: PageLang[] = ["ko", ...FOREIGN_LANGS];
@@ -24,6 +24,7 @@ export function appImagePath(webSrc: string): string {
   if (webSrc.startsWith("/hero/")) return `assets/foreigner/hero/${file}`;
   if (webSrc.startsWith("/foreigner-spots/")) return `assets/foreigner/spots/${file}`;
   if (webSrc.startsWith("/foreigner-foods/")) return `assets/foreigner/foods/${file}`;
+  if (webSrc.startsWith("/popular-picks/")) return `assets/foreigner/picks/${file}`;
   return webSrc;
 }
 
@@ -87,8 +88,13 @@ export function buildAppData() {
           {
             ...section,
             picks: section.picks.map((pick) => {
-              const spot = pickSpot(pick);
-              return { ...pick, ko: pickKoreanName(pick), photo: spot ? appImagePath(spot.photo.src) : null };
+              const photo = pickPhoto(pick);
+              return {
+                ...pick,
+                ko: pickKoreanName(pick),
+                photo: photo ? appImagePath(photo.src) : null,
+                credit: photo ? `${photo.author} · ${photo.license}` : null,
+              };
             }),
           },
         ];

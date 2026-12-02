@@ -365,3 +365,28 @@ export function stayLabel(minutes: number): string {
   if (hours === 0) return `약 ${rest}분`;
   return rest === 0 ? `약 ${hours}시간` : `약 ${hours}시간 ${rest}분`;
 }
+
+// ---------- 권역 그림 + 명소 타일을 합친 칸에서 쓰는 계산 ----------
+
+/** 그림에서 고른 권역(없으면 null) → 칩 · 거르기에 쓰는 권역 이름. 아무것도 안 골랐으면 "전체". */
+export function zoneToArea(zone: ZoneId | null): AreaFilter {
+  return zone ? (ZONE_AREA[zone] as AreaFilter) : "전체";
+}
+
+/** 칩 이름 → 그림의 권역 id. "전체"면 null(그림에서 아무 구역도 강조하지 않음). */
+export function areaToZone(area: AreaFilter): ZoneId | null {
+  const found = (Object.keys(ZONE_AREA) as ZoneId[]).find((id) => ZONE_AREA[id] === area);
+  return found ?? null;
+}
+
+/** '전체'일 때 처음에 보여 줄 타일 수. 20장을 한꺼번에 펼치면 화면이 너무 길어져서 줄입니다. */
+export const PREVIEW_COUNT = 6;
+
+/**
+ * 화면에 놓을 타일과 숨긴 개수. 권역 하나를 골랐으면(많아야 7곳) 모두 보여 주고,
+ * '전체'면 '더 보기'를 누르기 전까지 처음 PREVIEW_COUNT 곳만 보여 줍니다.
+ */
+export function visibleSpots<T>(spots: T[], area: AreaFilter, expanded: boolean): { shown: T[]; hidden: number } {
+  if (area !== "전체" || expanded || spots.length <= PREVIEW_COUNT) return { shown: spots, hidden: 0 };
+  return { shown: spots.slice(0, PREVIEW_COUNT), hidden: spots.length - PREVIEW_COUNT };
+}

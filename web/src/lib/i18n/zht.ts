@@ -18,9 +18,9 @@ export const ZHT: ForeignerMessages = {
     timeTitle: "濟州的白天與夜晚",
     timeShort: "白天和夜晚",
     timeLead: "選擇白天或夜晚，依照時間順序看看。點一下活動，地圖就會移到那裡。",
-    zonesTitle: "用四個區域認識濟州",
-    zonesShort: "四個區域",
-    zonesLead: "漢拏山在中間，大海環繞四周。點一下區域就能看到推薦景點。一天玩一個區域，可以少走很多路。",
+    zonesTitle: "四個區域的 20 個景點",
+    zonesShort: "分區景點",
+    zonesLead: "漢拏山在中間，大海環繞四周。點一下區域就只顯示那裡的景點，點照片可以看詳細介紹。一天玩一個區域，可以少走很多路。價格和時間是課堂專題的範例資料。",
     spotsTitle: "濟州輕鬆遊 20 個景點",
     spotsShort: "景點照片",
     spotsLead: "韓文名稱放大顯示，方便拿給司機看。請選擇區域。價格和時間是課堂專題的範例資料。",
@@ -133,6 +133,10 @@ export const ZHT: ForeignerMessages = {
     paid: "收費",
     rainOk: "下雨也可以",
     englishSign: "有英文標示",
+    more: "查看全部",
+    less: "收起",
+    close: "關閉",
+    details: "查看詳情",
     stay: (minutes) => {
       const { hours, rest } = splitMinutes(minutes);
       if (hours === 0) return `約${rest}分鐘`;

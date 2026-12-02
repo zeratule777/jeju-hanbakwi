@@ -79,6 +79,16 @@ void main() {
     expect(content.foods.first.sounds['en'], 'Momguk'); // 뜻(body soup)이 아니라 소리
   });
 
+  test('인기 추천은 모두 사진(앱 안 파일)과 저작자 표시가 있다', () {
+    for (final lang in content.foreignLangs) {
+      for (final pick in content.popular(lang)!.picks) {
+        expect(pick.photo, isNotNull, reason: '$lang ${pick.id} 사진 없음');
+        expect(File(pick.photo!).existsSync(), isTrue, reason: '$lang ${pick.photo}');
+        expect(pick.credit, isNotEmpty, reason: '$lang ${pick.id} 저작자');
+      }
+    }
+  });
+
   test('서버가 꺼졌을 때 쓰는 샘플 명소 20곳', () {
     expect(content.sampleSpots, hasLength(20));
   });

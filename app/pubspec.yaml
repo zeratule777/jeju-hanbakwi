@@ -76,6 +76,7 @@ flutter:
     - assets/foreigner/hero/
     - assets/foreigner/spots/
     - assets/foreigner/foods/
+    - assets/foreigner/picks/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

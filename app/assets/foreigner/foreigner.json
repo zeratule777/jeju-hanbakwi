@@ -67,9 +67,9 @@
         "timeTitle": "낮과 밤, 시간별로 즐기기",
         "timeShort": "낮·밤 즐길 거리",
         "timeLead": "낮과 밤을 골라 시간 순서대로 둘러보세요. 활동을 누르면 지도가 그곳으로 바뀌어요.",
-        "zonesTitle": "낯선 지리, 네 권역으로 한눈에",
-        "zonesShort": "네 권역 그림",
-        "zonesLead": "한라산을 가운데 두고 바다를 따라 한 바퀴. 구역을 누르면 그곳의 추천 명소가 나와요. 하루에 한 권역씩 돌면 이동이 줄어요.",
+        "zonesTitle": "네 권역으로 보는 명소 20",
+        "zonesShort": "권역별 명소",
+        "zonesLead": "한라산을 가운데 두고 바다를 따라 한 바퀴. 구역이나 칩을 누르면 그 권역의 명소만 사진으로 나오고, 사진을 누르면 자세히 볼 수 있어요. 하루에 한 권역씩 돌면 이동이 줄어요. 요금·시간은 수업용 샘플 값이에요.",
         "spotsTitle": "외국인에게 쉬운 제주 명소 20",
         "spotsShort": "명소 사진 카드",
         "spotsLead": "한글 이름은 크게, 영어 이름과 소리 나는 대로는 작게 담았어요. 권역을 골라 보세요. 요금·시간 같은 이용 정보는 수업용 샘플 값이에요.",
@@ -261,6 +261,10 @@
         "paid": "유료",
         "rainOk": "비 와도 OK",
         "englishSign": "영어 안내",
+        "more": "더 보기",
+        "less": "접기",
+        "close": "닫기",
+        "details": "자세히 보기",
         "stay": {
           "minutes": "약 {m}분",
           "hours": "약 {h}시간",
@@ -325,9 +329,9 @@
         "timeTitle": "Day and night in Jeju",
         "timeShort": "Day & night",
         "timeLead": "Choose day or night and follow the timeline. Tap an activity to move the map there.",
-        "zonesTitle": "Four zones to find your way",
-        "zonesShort": "Four zones",
-        "zonesLead": "Hallasan in the middle, the sea all around. Tap a zone to see its top spots. Visiting one zone a day saves travel time.",
+        "zonesTitle": "20 spots in four zones",
+        "zonesShort": "Spots by zone",
+        "zonesLead": "Hallasan in the middle, the sea all around. Tap a zone to see only its spots, then tap a photo for details. Visiting one zone a day saves travel time. Prices and times are sample values from a class project.",
         "spotsTitle": "20 easy spots in Jeju",
         "spotsShort": "Spot photos",
         "spotsLead": "The Korean name is shown large so you can show it to your driver. Pick a zone. Prices and times are sample values from a class project.",
@@ -507,6 +511,10 @@
         "paid": "Paid",
         "rainOk": "OK in rain",
         "englishSign": "English signs",
+        "more": "Show all",
+        "less": "Show less",
+        "close": "Close",
+        "details": "Details",
         "stay": {
           "minutes": "About {m} min",
           "hours": "About {h} h",
@@ -571,9 +579,9 @@
         "timeTitle": "济州的白天与夜晚",
         "timeShort": "白天和夜晚",
         "timeLead": "选择白天或夜晚，按时间顺序看看。点一下活动，地图就会移到那里。",
-        "zonesTitle": "用四个区域认识济州",
-        "zonesShort": "四个区域",
-        "zonesLead": "汉拏山在中间，大海环绕四周。点一下区域就能看到推荐景点。一天玩一个区域，可以少走很多路。",
+        "zonesTitle": "四个区域的 20 个景点",
+        "zonesShort": "分区景点",
+        "zonesLead": "汉拏山在中间，大海环绕四周。点一下区域就只显示那里的景点，点照片可以看详细介绍。一天玩一个区域，可以少走很多路。价格和时间是课堂项目的示例数据。",
         "spotsTitle": "济州轻松游 20 个景点",
         "spotsShort": "景点照片",
         "spotsLead": "韩文名字放大显示，方便给司机看。请选择区域。价格和时间是课堂项目的示例数据。",
@@ -753,6 +761,10 @@
         "paid": "收费",
         "rainOk": "下雨也可以",
         "englishSign": "有英文指示",
+        "more": "查看全部",
+        "less": "收起",
+        "close": "关闭",
+        "details": "查看详情",
         "stay": {
           "minutes": "约{m}分钟",
           "hours": "约{h}小时",
@@ -817,9 +829,9 @@
         "timeTitle": "濟州的白天與夜晚",
         "timeShort": "白天和夜晚",
         "timeLead": "選擇白天或夜晚，依照時間順序看看。點一下活動，地圖就會移到那裡。",
-        "zonesTitle": "用四個區域認識濟州",
-        "zonesShort": "四個區域",
-        "zonesLead": "漢拏山在中間，大海環繞四周。點一下區域就能看到推薦景點。一天玩一個區域，可以少走很多路。",
+        "zonesTitle": "四個區域的 20 個景點",
+        "zonesShort": "分區景點",
+        "zonesLead": "漢拏山在中間，大海環繞四周。點一下區域就只顯示那裡的景點，點照片可以看詳細介紹。一天玩一個區域，可以少走很多路。價格和時間是課堂專題的範例資料。",
         "spotsTitle": "濟州輕鬆遊 20 個景點",
         "spotsShort": "景點照片",
         "spotsLead": "韓文名稱放大顯示，方便拿給司機看。請選擇區域。價格和時間是課堂專題的範例資料。",
@@ -999,6 +1011,10 @@
         "paid": "收費",
         "rainOk": "下雨也可以",
         "englishSign": "有英文標示",
+        "more": "查看全部",
+        "less": "收起",
+        "close": "關閉",
+        "details": "查看詳情",
         "stay": {
           "minutes": "約{m}分鐘",
           "hours": "約{h}小時",
@@ -1063,9 +1079,9 @@
         "timeTitle": "済州の昼と夜",
         "timeShort": "昼と夜",
         "timeLead": "昼か夜を選んで、時間の流れに沿って見てみましょう。アクティビティを押すと地図がそこへ移動します。",
-        "zonesTitle": "四つのエリアで済州をつかむ",
-        "zonesShort": "四つのエリア",
-        "zonesLead": "真ん中に漢拏山、まわりは海。エリアを押すとおすすめスポットが出てきます。1日1エリアずつ回れば移動が少なくて済みます。",
+        "zonesTitle": "四つのエリアで見る済州スポット 20",
+        "zonesShort": "エリア別スポット",
+        "zonesLead": "真ん中に漢拏山、まわりは海。エリアを押すとそこのスポットだけが写真で出て、写真を押すと詳しく見られます。1日1エリアずつ回れば移動が少なくて済みます。料金や時間は授業用のサンプル値です。",
         "spotsTitle": "気軽に行ける済州スポット 20",
         "spotsShort": "スポット写真",
         "spotsLead": "運転手さんに見せられるよう、韓国語の名前を大きく表示しています。エリアを選んでください。料金や時間は授業用のサンプル値です。",
@@ -1245,6 +1261,10 @@
         "paid": "有料",
         "rainOk": "雨でもOK",
         "englishSign": "英語の案内あり",
+        "more": "すべて見る",
+        "less": "たたむ",
+        "close": "閉じる",
+        "details": "詳しく見る",
         "stay": {
           "minutes": "約{m}分",
           "hours": "約{h}時間",
@@ -1342,9 +1362,9 @@
       "timeTitle": "낮과 밤, 시간별로 즐기기",
       "timeShort": "낮·밤 즐길 거리",
       "timeLead": "낮과 밤을 골라 시간 순서대로 둘러보세요. 활동을 누르면 지도가 그곳으로 바뀌어요.",
-      "zonesTitle": "낯선 지리, 네 권역으로 한눈에",
-      "zonesShort": "네 권역 그림",
-      "zonesLead": "한라산을 가운데 두고 바다를 따라 한 바퀴. 구역을 누르면 그곳의 추천 명소가 나와요. 하루에 한 권역씩 돌면 이동이 줄어요.",
+      "zonesTitle": "네 권역으로 보는 명소 20",
+      "zonesShort": "권역별 명소",
+      "zonesLead": "한라산을 가운데 두고 바다를 따라 한 바퀴. 구역이나 칩을 누르면 그 권역의 명소만 사진으로 나오고, 사진을 누르면 자세히 볼 수 있어요. 하루에 한 권역씩 돌면 이동이 줄어요. 요금·시간은 수업용 샘플 값이에요.",
       "spotsTitle": "외국인에게 쉬운 제주 명소 20",
       "spotsShort": "명소 사진 카드",
       "spotsLead": "한글 이름은 크게, 영어 이름과 소리 나는 대로는 작게 담았어요. 권역을 골라 보세요. 요금·시간 같은 이용 정보는 수업용 샘플 값이에요.",
@@ -1998,7 +2018,8 @@
             "걷기"
           ],
           "ko": "제주올레 18코스",
-          "photo": "assets/foreigner/spots/olle.jpg"
+          "photo": "assets/foreigner/spots/olle.jpg",
+          "credit": "Teddy0408 · Public domain"
         },
         {
           "id": "en-hallasan",
@@ -2011,7 +2032,8 @@
             "오름"
           ],
           "ko": "한라산",
-          "photo": "assets/foreigner/spots/hallasan.jpg"
+          "photo": "assets/foreigner/spots/hallasan.jpg",
+          "credit": "작자 미상 · Public domain"
         },
         {
           "id": "en-geomun",
@@ -2024,7 +2046,8 @@
             "오름"
           ],
           "ko": "거문오름",
-          "photo": "assets/foreigner/spots/geomunoreum.jpg"
+          "photo": "assets/foreigner/spots/geomunoreum.jpg",
+          "credit": "강동희 · Public domain"
         },
         {
           "id": "en-seongsan",
@@ -2037,7 +2060,8 @@
             "오름"
           ],
           "ko": "성산일출봉",
-          "photo": "assets/foreigner/spots/seongsan.jpg"
+          "photo": "assets/foreigner/spots/seongsan.jpg",
+          "credit": "Bernard Gagnon · CC0"
         }
       ]
     },
@@ -2063,7 +2087,8 @@
             "오름"
           ],
           "ko": "성산일출봉",
-          "photo": "assets/foreigner/spots/seongsan.jpg"
+          "photo": "assets/foreigner/spots/seongsan.jpg",
+          "credit": "Bernard Gagnon · CC0"
         },
         {
           "id": "zh-yongmeori",
@@ -2076,7 +2101,8 @@
             "바다"
           ],
           "ko": "용머리해안",
-          "photo": "assets/foreigner/spots/yongmeori.jpg"
+          "photo": "assets/foreigner/spots/yongmeori.jpg",
+          "credit": "Bernard Gagnon · CC0"
         },
         {
           "id": "zh-hamdeok",
@@ -2089,7 +2115,8 @@
             "바다"
           ],
           "ko": "함덕해수욕장",
-          "photo": "assets/foreigner/spots/hamdeok.jpg"
+          "photo": "assets/foreigner/spots/hamdeok.jpg",
+          "credit": "Hong Da Hyeon · CC0"
         },
         {
           "id": "zh-dongmun",
@@ -2102,7 +2129,8 @@
             "시장"
           ],
           "ko": "동문재래시장",
-          "photo": "assets/foreigner/spots/dongmun.jpg"
+          "photo": "assets/foreigner/spots/dongmun.jpg",
+          "credit": "Abasaa · Public domain"
         }
       ]
     },
@@ -2128,7 +2156,8 @@
             "바다"
           ],
           "ko": "제주해녀박물관",
-          "photo": "assets/foreigner/spots/haenyeo.jpg"
+          "photo": "assets/foreigner/spots/haenyeo.jpg",
+          "credit": "Bernard Gagnon · CC0"
         },
         {
           "id": "zht-cafe",
@@ -2140,7 +2169,8 @@
           "tags": [
             "바다"
           ],
-          "photo": null
+          "photo": "assets/foreigner/picks/aewol-coast.jpg",
+          "credit": "Jeong seolah · CC0"
         },
         {
           "id": "zht-dongmun",
@@ -2153,7 +2183,8 @@
             "시장"
           ],
           "ko": "동문재래시장",
-          "photo": "assets/foreigner/spots/dongmun.jpg"
+          "photo": "assets/foreigner/spots/dongmun.jpg",
+          "credit": "Abasaa · Public domain"
         },
         {
           "id": "zht-pork",
@@ -2163,7 +2194,8 @@
           "mapQuery": "Black Pork Street Jeju",
           "reason": "濟州黑豬肉是各國旅客都愛提的美食。",
           "tags": [],
-          "photo": null
+          "photo": "assets/foreigner/picks/pork-bbq.jpg",
+          "credit": "eommina · CC0"
         }
       ]
     },
@@ -2188,7 +2220,8 @@
           "tags": [
             "오름"
           ],
-          "photo": null
+          "photo": "assets/foreigner/picks/jeju-horse.jpg",
+          "credit": "MOON YOUNG GUN · CC0"
         },
         {
           "id": "ja-pork",
@@ -2198,7 +2231,8 @@
           "mapQuery": "Black Pork Street Jeju",
           "reason": "済州の黒豚は国を問わず一番人気のグルメ。夕食にどうぞ。",
           "tags": [],
-          "photo": null
+          "photo": "assets/foreigner/picks/pork-bbq.jpg",
+          "credit": "eommina · CC0"
         },
         {
           "id": "ja-geomun",
@@ -2211,7 +2245,8 @@
             "오름"
           ],
           "ko": "거문오름",
-          "photo": "assets/foreigner/spots/geomunoreum.jpg"
+          "photo": "assets/foreigner/spots/geomunoreum.jpg",
+          "credit": "강동희 · Public domain"
         },
         {
           "id": "ja-bijarim",
@@ -2224,7 +2259,8 @@
             "숲"
           ],
           "ko": "비자림",
-          "photo": "assets/foreigner/spots/bijarim.jpg"
+          "photo": "assets/foreigner/spots/bijarim.jpg",
+          "credit": "lumoplank · CC0"
         }
       ]
     }

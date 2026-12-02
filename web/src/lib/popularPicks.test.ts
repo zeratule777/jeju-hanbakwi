@@ -1,8 +1,12 @@
 // '이 나라 여행자에게 인기' 데이터가 화면에 쓸 수 있는 모양인지 확인합니다.
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { FOREIGNER_SPOTS } from "./foreignerSpots";
 import { FOREIGN_LANGS } from "./i18n/lang";
-import { POPULAR, pickKoreanName, pickSpot, type PopularPick } from "./popularPicks";
+import { POPULAR, pickKoreanName, pickPhoto, pickSpot, type PopularPick } from "./popularPicks";
+
+const PUBLIC = path.resolve(import.meta.dirname, "../../public");
 
 const HANGUL = /\p{Script=Hangul}/u;
 // 일부러 한국어를 넣은 곳: 그대로 따라 말하라고 적은 한마디(이거 주세요 · 카드 돼요?)와 '오름' 같은 고유어
@@ -24,6 +28,15 @@ describe("POPULAR (언어권별 인기 추천)", () => {
         expect(pick.local && pick.mapQuery && pick.reason, pick.id).toBeTruthy();
         if (pick.spotId) expect(pickSpot(pick), `${pick.id} → ${pick.spotId} 가 명소 20곳에 없음`).not.toBeNull();
         else expect(pick.ko, `${pick.id}: 명소가 아니면 ko 가 필요`).toBeTruthy();
+      }
+    });
+
+    it(`${lang}: 모든 추천에 사진이 있고, 파일 · 저작자 · 원본 주소가 있다`, () => {
+      for (const pick of section.picks) {
+        const photo = pickPhoto(pick);
+        expect(photo, `${pick.id} 사진 없음`).not.toBeNull();
+        expect(existsSync(path.join(PUBLIC, photo!.src)), `${pick.id} ${photo!.src}`).toBe(true);
+        expect(photo!.author && photo!.license && photo!.sourceUrl, pick.id).toBeTruthy();
       }
     });
 

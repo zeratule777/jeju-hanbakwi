@@ -24,7 +24,7 @@ class PopularPicks extends StatelessWidget {
             scrollDirection: Axis.horizontal,
             itemCount: section.picks.length,
             separatorBuilder: (_, _) => const SizedBox(width: 12),
-            itemBuilder: (context, i) => _PickCard(pick: section.picks[i], kindLabel: section.kinds[section.picks[i].kind] ?? '', openLabel: t.t('map.open')),
+            itemBuilder: (context, i) => _PickCard(pick: section.picks[i], kindLabel: section.kinds[section.picks[i].kind] ?? '', openLabel: t.t('map.open'), photoLabel: t.t('spots.photo')),
           ),
         ),
         const SizedBox(height: 8),
@@ -35,10 +35,11 @@ class PopularPicks extends StatelessWidget {
 }
 
 class _PickCard extends StatelessWidget {
-  const _PickCard({required this.pick, required this.kindLabel, required this.openLabel});
+  const _PickCard({required this.pick, required this.kindLabel, required this.openLabel, required this.photoLabel});
   final PopularPick pick;
   final String kindLabel;
   final String openLabel;
+  final String photoLabel; // '사진' (출처 앞에 붙임)
 
   @override
   Widget build(BuildContext context) {
@@ -56,9 +57,9 @@ class _PickCard extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  // 체험 · 음식 추천은 사진이 없어 색 상자 + 아이콘으로 대신합니다.
+                  // 사진이 없거나 못 불러오면 색 상자 + 아이콘으로 대신합니다.
                   if (photo != null)
-                    Image.asset(photo, fit: BoxFit.cover)
+                    Image.asset(photo, fit: BoxFit.cover, errorBuilder: (_, _, _) => ColoredBox(color: scheme.primary.withValues(alpha: 0.12)))
                   else
                     ColoredBox(
                       color: scheme.primary.withValues(alpha: 0.12),
@@ -73,6 +74,16 @@ class _PickCard extends StatelessWidget {
                       child: Text(kindLabel, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: scheme.secondary)),
                     ),
                   ),
+                  if (pick.credit != null)
+                    Positioned(
+                      right: 6,
+                      bottom: 6,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        color: Colors.black45,
+                        child: Text('$photoLabel: ${pick.credit}', style: const TextStyle(color: Colors.white, fontSize: 10)),
+                      ),
+                    ),
                 ],
               ),
             ),

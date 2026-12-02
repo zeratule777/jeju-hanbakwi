@@ -17,9 +17,9 @@ export const ZH: ForeignerMessages = {
     timeTitle: "济州的白天与夜晚",
     timeShort: "白天和夜晚",
     timeLead: "选择白天或夜晚，按时间顺序看看。点一下活动，地图就会移到那里。",
-    zonesTitle: "用四个区域认识济州",
-    zonesShort: "四个区域",
-    zonesLead: "汉拏山在中间，大海环绕四周。点一下区域就能看到推荐景点。一天玩一个区域，可以少走很多路。",
+    zonesTitle: "四个区域的 20 个景点",
+    zonesShort: "分区景点",
+    zonesLead: "汉拏山在中间，大海环绕四周。点一下区域就只显示那里的景点，点照片可以看详细介绍。一天玩一个区域，可以少走很多路。价格和时间是课堂项目的示例数据。",
     spotsTitle: "济州轻松游 20 个景点",
     spotsShort: "景点照片",
     spotsLead: "韩文名字放大显示，方便给司机看。请选择区域。价格和时间是课堂项目的示例数据。",
@@ -132,6 +132,10 @@ export const ZH: ForeignerMessages = {
     paid: "收费",
     rainOk: "下雨也可以",
     englishSign: "有英文指示",
+    more: "查看全部",
+    less: "收起",
+    close: "关闭",
+    details: "查看详情",
     stay: (minutes) => {
       const { hours, rest } = splitMinutes(minutes);
       if (hours === 0) return `约${rest}分钟`;

@@ -115,7 +115,8 @@ class PopularPick {
   final String local; // 그 언어 이름
   final String mapQuery;
   final String reason;
-  final String? photo; // 명소 20곳에 없는 체험 · 음식이면 null
+  final String? photo; // 앱 안 사진 경로 (명소면 명소 사진, 체험 · 음식은 따로 붙인 사진)
+  final String? credit; // 사진 저작자 · 라이선스 ("Jeong seolah · CC0")
 
   const PopularPick({
     required this.id,
@@ -125,6 +126,7 @@ class PopularPick {
     required this.mapQuery,
     required this.reason,
     this.photo,
+    this.credit,
   });
 
   factory PopularPick.fromJson(Map<String, dynamic> json) => PopularPick(
@@ -135,6 +137,7 @@ class PopularPick {
         mapQuery: json['mapQuery'] as String,
         reason: json['reason'] as String,
         photo: json['photo'] as String?,
+        credit: json['credit'] as String?,
       );
 }
 

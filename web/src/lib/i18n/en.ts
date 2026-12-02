@@ -17,9 +17,9 @@ export const EN: ForeignerMessages = {
     timeTitle: "Day and night in Jeju",
     timeShort: "Day & night",
     timeLead: "Choose day or night and follow the timeline. Tap an activity to move the map there.",
-    zonesTitle: "Four zones to find your way",
-    zonesShort: "Four zones",
-    zonesLead: "Hallasan in the middle, the sea all around. Tap a zone to see its top spots. Visiting one zone a day saves travel time.",
+    zonesTitle: "20 spots in four zones",
+    zonesShort: "Spots by zone",
+    zonesLead: "Hallasan in the middle, the sea all around. Tap a zone to see only its spots, then tap a photo for details. Visiting one zone a day saves travel time. Prices and times are sample values from a class project.",
     spotsTitle: "20 easy spots in Jeju",
     spotsShort: "Spot photos",
     spotsLead: "The Korean name is shown large so you can show it to your driver. Pick a zone. Prices and times are sample values from a class project.",
@@ -132,6 +132,10 @@ export const EN: ForeignerMessages = {
     paid: "Paid",
     rainOk: "OK in rain",
     englishSign: "English signs",
+    more: "Show all",
+    less: "Show less",
+    close: "Close",
+    details: "Details",
     stay: (minutes) => {
       const { hours, rest } = splitMinutes(minutes);
       if (hours === 0) return `About ${rest} min`;
