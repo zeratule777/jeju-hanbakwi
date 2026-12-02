@@ -1,0 +1,31 @@
+// 앱(app/assets/foreigner/foreigner.json)의 문구 · 데이터가 웹 원본과 같은지 확인합니다.
+// 웹을 고친 뒤 이 테스트가 실패하면, web 폴더에서 아래처럼 실행해 앱 파일을 새로 만드세요.
+//   PowerShell:  $env:UPDATE_APP_DATA=1; npx vitest run src/lib/appData.test.ts; Remove-Item Env:UPDATE_APP_DATA
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { appImagePath, buildAppData } from "./appData";
+
+const APP_FILE = path.resolve(import.meta.dirname, "../../../app/assets/foreigner/foreigner.json");
+
+describe("앱 데이터 내보내기", () => {
+  it("웹 사진 주소를 앱 사진 경로로 바꾼다", () => {
+    expect(appImagePath("/hero/S001.jpg")).toBe("assets/foreigner/hero/S001.jpg");
+    expect(appImagePath("/foreigner-spots/udo.jpg")).toBe("assets/foreigner/spots/udo.jpg");
+  });
+
+  it("함수 문구를 빈칸 있는 글로 바꾼다", () => {
+    const data = buildAppData();
+    expect(data.messages.en.speak.voice).toBe("Voice: {name}");
+    expect(data.messages.en.spots.stay).toEqual({ minutes: "About {m} min", hours: "About {h} h", hoursMinutes: "About {h} h {m} min" });
+    expect(data.messages.ko.spots.stay.hoursMinutes).toBe("약 {h}시간 {m}분");
+    expect(data.messages.ja.zones.listTitle).toContain("{zone}");
+  });
+
+  it("앱 파일이 웹 원본과 같다", () => {
+    const json = `${JSON.stringify(buildAppData(), null, 2)}\n`;
+    if (process.env.UPDATE_APP_DATA === "1") writeFileSync(APP_FILE, json, "utf8");
+    expect(existsSync(APP_FILE)).toBe(true);
+    expect(readFileSync(APP_FILE, "utf8")).toBe(json);
+  });
+});

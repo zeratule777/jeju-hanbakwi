@@ -1,0 +1,97 @@
+// 앱(Flutter)이 쓸 외국인 여행자 화면의 문구 · 데이터를 JSON 한 덩어리로 만듭니다.
+//
+// 왜: 같은 문구(영어 · 중국어 간체 · 번체 · 일본어)를 앱에 손으로 옮겨 적으면 글자가 틀리기 쉽고,
+// 웹을 고칠 때마다 앱이 뒤처집니다. 그래서 웹의 원본을 그대로 JSON 으로 내보내 app/assets 에 둡니다.
+// 만들기 · 최신인지 확인은 appData.test.ts 가 합니다 (UPDATE_APP_DATA=1 로 실행하면 파일을 새로 씀).
+//
+// 함수로 된 문구(예: voice(name))는 JSON 에 넣을 수 없어 "{name}" 같은 빈칸이 있는 글로 바꿉니다.
+// 앱은 빈칸을 채워 씁니다.
+import { CATEGORY_LABEL, DRIVER_LINE, IDEAS, NEXT_STEPS, PAINS, SHOW_PHRASES, SHOW_PLACES, TIME_ACTIVITIES } from "./foreignerIdeas";
+import { FOREIGNER_SPOTS, sampleAsDto } from "./foreignerSpots";
+import { HERO_SLIDES } from "./heroSlides";
+import { FOREIGN_LANGS, LANG_META, type PageLang } from "./i18n/lang";
+import { messagesFor } from "./i18n/messages";
+import { ZONES } from "./jejuZones";
+import { POPULAR, pickKoreanName, pickSpot } from "./popularPicks";
+import { FOREIGNER, HOME_HUB, LANG_CARDS } from "./brand";
+
+const PAGE_LANGS: PageLang[] = ["ko", ...FOREIGN_LANGS];
+
+/** 웹 사진 주소(/hero/S001.jpg · /foreigner-spots/udo.jpg)를 앱에 함께 넣은 사진 경로로 바꿉니다. */
+export function appImagePath(webSrc: string): string {
+  const file = webSrc.split("/").pop() ?? "";
+  if (webSrc.startsWith("/hero/")) return `assets/foreigner/hero/${file}`;
+  if (webSrc.startsWith("/foreigner-spots/")) return `assets/foreigner/spots/${file}`;
+  return webSrc;
+}
+
+/** 머무는 시간 함수를 빈칸 세 개짜리 글로: 분만 · 시간만 · 시간+분 */
+function stayTemplates(stay: (minutes: number) => string) {
+  return {
+    minutes: stay(37).replace("37", "{m}"),
+    hours: stay(120).replace("2", "{h}"),
+    hoursMinutes: stay(157).replace("37", "{m}").replace("2", "{h}"),
+  };
+}
+
+function messagesJson(lang: PageLang) {
+  const t = messagesFor(lang);
+  return {
+    header: t.header,
+    page: t.page,
+    show: t.show,
+    speak: { ...t.speak, voice: t.speak.voice("{name}") },
+    map: { langsLabel: t.map.langsLabel, open: t.map.open, langLabels: t.map.langLabels },
+    time: t.time,
+    zones: { ...t.zones, listTitle: t.zones.listTitle("{zone}"), areaLabel: t.zones.areaLabel("{zone}") },
+    hero: { ...t.hero, alt: t.hero.alt("{name}") },
+    spots: { ...t.spots, stay: stayTemplates(t.spots.stay) },
+  };
+}
+
+export function buildAppData() {
+  return {
+    note: "web/src/lib/appData.ts 가 만든 파일입니다. 직접 고치지 말고 웹의 원본을 고친 뒤 다시 만드세요.",
+    langs: Object.fromEntries(
+      PAGE_LANGS.map((lang) => {
+        const meta = LANG_META[lang];
+        return [lang, { native: meta.native, shows: meta.shows, heroFirst: appImagePath(meta.heroFirst) }];
+      }),
+    ),
+    foreignLangs: FOREIGN_LANGS,
+    messages: Object.fromEntries(PAGE_LANGS.map((lang) => [lang, messagesJson(lang)])),
+    home: {
+      hub: HOME_HUB,
+      langCards: Object.fromEntries(FOREIGN_LANGS.map((lang) => [lang, { ...LANG_CARDS[lang], photo: appImagePath(LANG_CARDS[lang].photo) }])),
+      foreigner: FOREIGNER,
+      categoryLabel: CATEGORY_LABEL,
+      pains: PAINS,
+      ideas: IDEAS,
+      nextSteps: NEXT_STEPS,
+    },
+    showPlaces: SHOW_PLACES,
+    showPhrases: SHOW_PHRASES,
+    driverLine: DRIVER_LINE,
+    timeActivities: TIME_ACTIVITIES,
+    // 색 · 그림 위 글자 위치(color · label)는 웹 SVG 전용이라 앱에 보내지 않습니다.
+    zones: ZONES.map((zone) => ({ id: zone.id, name: zone.name, en: zone.en, zh: zone.zh, ja: zone.ja, zht: zone.zht, lead: zone.lead, spots: zone.spots })),
+    heroSlides: HERO_SLIDES.map((slide) => ({ ...slide, src: appImagePath(slide.src) })),
+    popular: Object.fromEntries(
+      FOREIGN_LANGS.map((lang) => {
+        const section = POPULAR[lang];
+        return [
+          lang,
+          {
+            ...section,
+            picks: section.picks.map((pick) => {
+              const spot = pickSpot(pick);
+              return { ...pick, ko: pickKoreanName(pick), photo: spot ? appImagePath(spot.photo.src) : null };
+            }),
+          },
+        ];
+      }),
+    ),
+    // 서버에 닿지 못할 때 보여 줄 명소 20곳 (서버 응답과 같은 모양)
+    sampleSpots: sampleAsDto(FOREIGNER_SPOTS).map((spot) => ({ ...spot, image_url: spot.image_url ? appImagePath(spot.image_url) : null })),
+  };
+}
