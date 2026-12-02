@@ -165,6 +165,57 @@ class PopularSection {
       );
 }
 
+/// 제주 향토 음식의 사진과 출처. CC BY · CC BY-SA 는 저작자 표시가 의무라 카드에 늘 보여 줍니다.
+class FoodPhoto {
+  final String src; // 앱 안 사진 경로
+  final String author;
+  final String license;
+  final String sourceUrl;
+
+  const FoodPhoto({required this.src, required this.author, required this.license, required this.sourceUrl});
+
+  factory FoodPhoto.fromJson(Map<String, dynamic> json) => FoodPhoto(
+        src: json['src'] as String,
+        author: json['author'] as String,
+        license: json['license'] as String,
+        sourceUrl: json['sourceUrl'] as String,
+      );
+
+  /// 사진 아래 한 줄. 예: "공석배 · CC BY 4.0"
+  String get credit => '$author · $license';
+}
+
+/// 제주 향토 음식 한 가지. 이름은 뜻을 옮기지 않고 언어마다 '소리 나는 대로' 적었습니다(몸국 → Momguk, body soup 아님).
+/// 무엇으로 만든 음식인지는 사진을 누르면 나오는 주요 재료로 알려 줍니다.
+class JejuFood {
+  final String id;
+  final String ko; // 식당에서 보여 줄 한글 이름
+  final String kind; // 한글 갈래 (국 · 국수 · 고기 …) — 화면 언어 이름은 문구 foods.kinds
+  final Names sounds; // en · zh · zht · ja 로 소리 나는 대로
+  final Map<String, List<String>> ingredients; // ko · en · zh · zht · ja
+  final FoodPhoto photo;
+
+  const JejuFood({
+    required this.id,
+    required this.ko,
+    required this.kind,
+    required this.sounds,
+    required this.ingredients,
+    required this.photo,
+  });
+
+  factory JejuFood.fromJson(Map<String, dynamic> json) => JejuFood(
+        id: json['id'] as String,
+        ko: json['ko'] as String,
+        kind: json['kind'] as String,
+        sounds: _names(json['sounds'] as Map<String, dynamic>),
+        ingredients: {
+          for (final entry in (json['ingredients'] as Map<String, dynamic>).entries) entry.key: (entry.value as List).cast<String>(),
+        },
+        photo: FoodPhoto.fromJson(json['photo'] as Map<String, dynamic>),
+      );
+}
+
 /// 홈의 불편 · 아이디어 (한국어).
 class Pain {
   final String category; // language · geography
@@ -286,6 +337,7 @@ class ForeignerContent {
   List<TimeActivity> get timeActivities => [for (final j in _list('timeActivities')) TimeActivity.fromJson(j)];
   List<Zone> get zones => [for (final j in _list('zones')) Zone.fromJson(j)];
   List<HeroSlide> get heroSlides => [for (final j in _list('heroSlides')) HeroSlide.fromJson(j)];
+  List<JejuFood> get foods => [for (final j in _list('foods')) JejuFood.fromJson(j)];
   List<ForeignerSpot> get sampleSpots => [for (final j in _list('sampleSpots')) ForeignerSpot.fromJson(j)];
 
   /// 외국어 화면에만 있습니다. 한국어 견본이면 null.

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support.dart';
@@ -16,6 +18,7 @@ const usedKeys = [
   'zones.listTitle', 'zones.openMap',
   'hero.prev', 'hero.next', 'hero.pause', 'hero.play', 'hero.photo', 'hero.alt',
   'spots.photo', 'spots.loading', 'spots.empty', 'spots.offline', 'spots.free', 'spots.paid', 'spots.rainOk', 'spots.englishSign',
+  'foods.title', 'foods.short', 'foods.lead', 'foods.tapHint', 'foods.ingredients', 'foods.backToPhoto', 'foods.photo',
 ];
 
 void main() {
@@ -42,6 +45,9 @@ void main() {
       for (final a in content.timeActivities) {
         expect(t.activity(a.id).keys, containsAll(['slot', 'hours', 'tip']), reason: '$lang 에 ${a.id} 문구가 없어요');
       }
+      for (final food in content.foods) {
+        expect(t.map('foods.kinds')[food.kind], isNotNull, reason: '$lang 에 음식 갈래 ${food.kind} 가 없어요');
+      }
     });
   }
 
@@ -58,6 +64,19 @@ void main() {
     for (final lang in content.foreignLangs) {
       expect(content.langCard(lang).photo, startsWith('assets/foreigner/'));
     }
+  });
+
+  test('향토 음식 10가지: 사진 파일이 앱에 있고, 모든 언어의 소리 · 재료가 있다', () {
+    expect(content.foods, hasLength(10));
+    for (final food in content.foods) {
+      expect(File(food.photo.src).existsSync(), isTrue, reason: '${food.ko} 사진 ${food.photo.src}');
+      expect(food.photo.credit, contains(food.photo.license));
+      for (final lang in content.foreignLangs) {
+        expect(food.sounds[lang], isNotEmpty, reason: '${food.ko} $lang 소리');
+        expect(food.ingredients[lang], hasLength(food.ingredients['ko']!.length), reason: '${food.ko} $lang 재료');
+      }
+    }
+    expect(content.foods.first.sounds['en'], 'Momguk'); // 뜻(body soup)이 아니라 소리
   });
 
   test('서버가 꺼졌을 때 쓰는 샘플 명소 20곳', () {

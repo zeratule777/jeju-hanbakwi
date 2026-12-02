@@ -283,6 +283,26 @@
           "문화": "문화",
           "걷기": "걷기"
         }
+      },
+      "foods": {
+        "title": "제주 향토 음식",
+        "short": "향토 음식",
+        "lead": "이름은 뜻을 옮기지 않고 소리 나는 대로 적었어요. 식당에서는 한글 이름을 보여 주세요. 사진을 누르면 주요 재료가 나와요.",
+        "listLabel": "제주 향토 음식 목록",
+        "tapHint": "사진을 누르면 재료",
+        "ingredients": "주요 재료",
+        "backToPhoto": "사진 다시 보기",
+        "photo": "사진",
+        "sound": "소리 나는 대로",
+        "kinds": {
+          "국": "국",
+          "국수": "국수",
+          "고기": "고기",
+          "생선": "생선",
+          "죽": "죽",
+          "물회": "물회",
+          "떡": "떡"
+        }
       }
     },
     "en": {
@@ -508,6 +528,26 @@
           "역사": "History",
           "문화": "Culture",
           "걷기": "Walking"
+        }
+      },
+      "foods": {
+        "title": "Jeju local food",
+        "short": "Local food",
+        "lead": "Names are written the way they sound in Korean, not translated. Show the Korean name at the restaurant. Tap a photo to see the main ingredients.",
+        "listLabel": "Jeju local food list",
+        "tapHint": "Tap for ingredients",
+        "ingredients": "Main ingredients",
+        "backToPhoto": "Back to photo",
+        "photo": "Photo",
+        "sound": "Sounds like",
+        "kinds": {
+          "국": "Soup",
+          "국수": "Noodles",
+          "고기": "Pork",
+          "생선": "Fish",
+          "죽": "Porridge",
+          "물회": "Cold raw-fish soup",
+          "떡": "Rice cake"
         }
       }
     },
@@ -735,6 +775,26 @@
           "문화": "文化",
           "걷기": "步行"
         }
+      },
+      "foods": {
+        "title": "济州乡土美食",
+        "short": "乡土美食",
+        "lead": "菜名没有意译，而是按韩语发音写的。在餐厅把韩文名字给店员看就行。点照片可以看主要食材。",
+        "listLabel": "济州乡土美食列表",
+        "tapHint": "点照片看食材",
+        "ingredients": "主要食材",
+        "backToPhoto": "返回照片",
+        "photo": "照片",
+        "sound": "读音",
+        "kinds": {
+          "국": "汤",
+          "국수": "面",
+          "고기": "猪肉",
+          "생선": "鱼",
+          "죽": "粥",
+          "물회": "冷汤生鱼片",
+          "떡": "年糕"
+        }
       }
     },
     "zht": {
@@ -961,6 +1021,26 @@
           "문화": "文化",
           "걷기": "步行"
         }
+      },
+      "foods": {
+        "title": "濟州鄉土美食",
+        "short": "鄉土美食",
+        "lead": "菜名沒有意譯，而是依照韓語發音寫成。在餐廳把韓文名稱拿給店員看就可以。點照片可以看主要食材。",
+        "listLabel": "濟州鄉土美食列表",
+        "tapHint": "點照片看食材",
+        "ingredients": "主要食材",
+        "backToPhoto": "返回照片",
+        "photo": "照片",
+        "sound": "讀音",
+        "kinds": {
+          "국": "湯",
+          "국수": "麵",
+          "고기": "豬肉",
+          "생선": "魚",
+          "죽": "粥",
+          "물회": "冷湯生魚片",
+          "떡": "年糕"
+        }
       }
     },
     "ja": {
@@ -1186,6 +1266,26 @@
           "역사": "歴史",
           "문화": "文化",
           "걷기": "散策"
+        }
+      },
+      "foods": {
+        "title": "済州の郷土料理",
+        "short": "郷土料理",
+        "lead": "料理名は意味を訳さず、韓国語の音のまま書きました。お店では韓国語の名前を見せてください。写真をタップすると主な材料が出ます。",
+        "listLabel": "済州の郷土料理一覧",
+        "tapHint": "タップで材料",
+        "ingredients": "主な材料",
+        "backToPhoto": "写真に戻る",
+        "photo": "写真",
+        "sound": "読み方",
+        "kinds": {
+          "국": "スープ",
+          "국수": "麺",
+          "고기": "豚肉",
+          "생선": "魚",
+          "죽": "お粥",
+          "물회": "冷たい刺身スープ",
+          "떡": "餅"
         }
       }
     }
@@ -2129,6 +2229,463 @@
       ]
     }
   },
+  "foods": [
+    {
+      "id": "momguk",
+      "ko": "몸국",
+      "kind": "국",
+      "sounds": {
+        "en": "Momguk",
+        "zh": "莫姆古克",
+        "zht": "莫姆古克",
+        "ja": "モムグク"
+      },
+      "ingredients": {
+        "ko": [
+          "모자반(바다풀)",
+          "돼지 뼈 · 고기 국물",
+          "메밀가루"
+        ],
+        "en": [
+          "Momjaban seaweed (sargassum)",
+          "Pork bone broth",
+          "Buckwheat flour"
+        ],
+        "zh": [
+          "马尾藻（海藻）",
+          "猪骨猪肉汤",
+          "荞麦粉"
+        ],
+        "zht": [
+          "馬尾藻（海藻）",
+          "豬骨豬肉湯",
+          "蕎麥粉"
+        ],
+        "ja": [
+          "ホンダワラ（海藻）",
+          "豚骨・豚肉のスープ",
+          "そば粉"
+        ]
+      },
+      "photo": {
+        "src": "assets/foreigner/foods/momguk.jpg",
+        "author": "공석배",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EC%8B%A0%EC%84%A4%EC%98%A4%EB%A6%84_%EB%AA%B8%EA%B5%AD.jpg"
+      }
+    },
+    {
+      "id": "gogi-guksu",
+      "ko": "고기국수",
+      "kind": "국수",
+      "sounds": {
+        "en": "Gogi-guksu",
+        "zh": "高基古克苏",
+        "zht": "高基古克蘇",
+        "ja": "コギグクス"
+      },
+      "ingredients": {
+        "ko": [
+          "삶은 돼지고기",
+          "돼지 뼈 국물",
+          "밀국수(중면)",
+          "파"
+        ],
+        "en": [
+          "Sliced boiled pork",
+          "Pork bone broth",
+          "Wheat noodles",
+          "Green onion"
+        ],
+        "zh": [
+          "白切猪肉",
+          "猪骨汤",
+          "小麦面条",
+          "葱"
+        ],
+        "zht": [
+          "白切豬肉",
+          "豬骨湯",
+          "小麥麵條",
+          "蔥"
+        ],
+        "ja": [
+          "ゆで豚",
+          "豚骨スープ",
+          "小麦麺",
+          "ねぎ"
+        ]
+      },
+      "photo": {
+        "src": "assets/foreigner/foods/gogi-guksu.jpg",
+        "author": "신동혁",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gogi-guksu.jpg"
+      }
+    },
+    {
+      "id": "dombe-gogi",
+      "ko": "돔베고기",
+      "kind": "고기",
+      "sounds": {
+        "en": "Dombe-gogi",
+        "zh": "多姆贝高基",
+        "zht": "多姆貝高基",
+        "ja": "トムベゴギ"
+      },
+      "ingredients": {
+        "ko": [
+          "삶은 돼지고기(나무 도마째 냄)",
+          "멜젓(멸치젓) 찍어 먹기",
+          "상추 · 쌈 채소"
+        ],
+        "en": [
+          "Boiled pork, served on a wooden board",
+          "Anchovy sauce (meljeot) for dipping",
+          "Lettuce for wraps"
+        ],
+        "zh": [
+          "水煮猪肉（放在木砧板上）",
+          "鳀鱼酱（蘸着吃）",
+          "生菜"
+        ],
+        "zht": [
+          "水煮豬肉（放在木砧板上）",
+          "鯷魚醬（沾著吃）",
+          "生菜"
+        ],
+        "ja": [
+          "ゆで豚（木のまな板ごと）",
+          "カタクチイワシの塩辛（つけて食べる）",
+          "サンチュ"
+        ]
+      },
+      "photo": {
+        "src": "assets/foreigner/foods/dombe-gogi.jpg",
+        "author": "신동혁",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dombe-gogi.jpg"
+      }
+    },
+    {
+      "id": "galchi-jorim",
+      "ko": "갈치조림",
+      "kind": "생선",
+      "sounds": {
+        "en": "Galchi-jorim",
+        "zh": "卡尔奇乔林",
+        "zht": "卡爾奇喬林",
+        "ja": "カルチジョリム"
+      },
+      "ingredients": {
+        "ko": [
+          "갈치",
+          "무",
+          "감자",
+          "고춧가루 양념"
+        ],
+        "en": [
+          "Hairtail fish (galchi)",
+          "Radish",
+          "Potato",
+          "Red chili sauce"
+        ],
+        "zh": [
+          "带鱼",
+          "白萝卜",
+          "土豆",
+          "辣椒酱料"
+        ],
+        "zht": [
+          "白帶魚",
+          "白蘿蔔",
+          "馬鈴薯",
+          "辣椒醬料"
+        ],
+        "ja": [
+          "タチウオ",
+          "大根",
+          "じゃがいも",
+          "唐辛子だれ"
+        ]
+      },
+      "photo": {
+        "src": "assets/foreigner/foods/galchi-jorim.jpg",
+        "author": "세미짱",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Galchi-jorim.jpg"
+      }
+    },
+    {
+      "id": "okdom-gui",
+      "ko": "옥돔구이",
+      "kind": "생선",
+      "sounds": {
+        "en": "Okdom-gui",
+        "zh": "奥克多姆古伊",
+        "zht": "奧克多姆古伊",
+        "ja": "オクトムグイ"
+      },
+      "ingredients": {
+        "ko": [
+          "옥돔(반건조)",
+          "소금"
+        ],
+        "en": [
+          "Red tilefish (okdom), half-dried",
+          "Salt"
+        ],
+        "zh": [
+          "方头鱼（半干）",
+          "盐"
+        ],
+        "zht": [
+          "馬頭魚（半乾）",
+          "鹽"
+        ],
+        "ja": [
+          "アマダイ（半干し）",
+          "塩"
+        ]
+      },
+      "photo": {
+        "src": "assets/foreigner/foods/okdom-gui.jpg",
+        "author": "아침꿀물 (Flickr)",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Jeju_Island-Okdom_gui-Grilled_Tilefish-01.jpg"
+      }
+    },
+    {
+      "id": "jeonbok-juk",
+      "ko": "전복죽",
+      "kind": "죽",
+      "sounds": {
+        "en": "Jeonbok-juk",
+        "zh": "全博克珠克",
+        "zht": "全博克珠克",
+        "ja": "チョンボクチュク"
+      },
+      "ingredients": {
+        "ko": [
+          "전복",
+          "쌀",
+          "참기름",
+          "전복 내장(초록빛을 냄)"
+        ],
+        "en": [
+          "Abalone",
+          "Rice",
+          "Sesame oil",
+          "Abalone innards (the green color)"
+        ],
+        "zh": [
+          "鲍鱼",
+          "大米",
+          "香油",
+          "鲍鱼内脏（让粥呈绿色）"
+        ],
+        "zht": [
+          "鮑魚",
+          "白米",
+          "香油",
+          "鮑魚內臟（讓粥呈綠色）"
+        ],
+        "ja": [
+          "アワビ",
+          "米",
+          "ごま油",
+          "アワビの肝（緑色のもと）"
+        ]
+      },
+      "photo": {
+        "src": "assets/foreigner/foods/jeonbok-juk.jpg",
+        "author": "bryan... (Flickr)",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jeonbok-juk.jpg"
+      }
+    },
+    {
+      "id": "jari-mulhoe",
+      "ko": "자리물회",
+      "kind": "물회",
+      "sounds": {
+        "en": "Jari-mulhoe",
+        "zh": "扎里木尔会",
+        "zht": "紮里木爾會",
+        "ja": "チャリムルフェ"
+      },
+      "ingredients": {
+        "ko": [
+          "자리돔(작은 생선, 날것)",
+          "된장",
+          "오이 · 채소",
+          "식초 넣은 찬 국물"
+        ],
+        "en": [
+          "Damselfish (jari), raw",
+          "Soybean paste (doenjang)",
+          "Cucumber and vegetables",
+          "Cold broth with vinegar"
+        ],
+        "zh": [
+          "雀鲷（小鱼，生的）",
+          "大酱",
+          "黄瓜和蔬菜",
+          "加醋的冰汤"
+        ],
+        "zht": [
+          "雀鯛（小魚，生的）",
+          "大醬",
+          "小黃瓜和蔬菜",
+          "加醋的冰湯"
+        ],
+        "ja": [
+          "スズメダイ（小魚・生）",
+          "味噌（テンジャン）",
+          "きゅうり・野菜",
+          "酢入りの冷たいスープ"
+        ]
+      },
+      "photo": {
+        "src": "assets/foreigner/foods/jari-mulhoe.jpg",
+        "author": "Tong-Seob Kim (Flickr)",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Jeju-Jari_mulhoe-Sliced_raw_damselfish_with_spicy_sauce-01.jpg"
+      }
+    },
+    {
+      "id": "hanchi-mulhoe",
+      "ko": "한치물회",
+      "kind": "물회",
+      "sounds": {
+        "en": "Hanchi-mulhoe",
+        "zh": "韩奇木尔会",
+        "zht": "韓奇木爾會",
+        "ja": "ハンチムルフェ"
+      },
+      "ingredients": {
+        "ko": [
+          "한치(오징어, 날것)",
+          "고추장 · 된장",
+          "채소",
+          "찬 국물"
+        ],
+        "en": [
+          "Mitre squid (hanchi), raw",
+          "Chili paste (gochujang)",
+          "Vegetables",
+          "Cold broth"
+        ],
+        "zh": [
+          "剑尖枪乌贼（鱿鱼，生的）",
+          "辣椒酱",
+          "蔬菜",
+          "冰汤"
+        ],
+        "zht": [
+          "透抽（劍尖槍鎖管，生的）",
+          "辣椒醬",
+          "蔬菜",
+          "冰湯"
+        ],
+        "ja": [
+          "ケンサキイカ（生）",
+          "コチュジャン",
+          "野菜",
+          "冷たいスープ"
+        ]
+      },
+      "photo": {
+        "src": "assets/foreigner/foods/hanchi-mulhoe.jpg",
+        "author": "SEEMS (Flickr)",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Hanchi_mulhoe-Sliced_raw_mitra_squid_and_vegetables_in_cold_and_spicy_soup-01.jpg"
+      }
+    },
+    {
+      "id": "bing-tteok",
+      "ko": "빙떡",
+      "kind": "떡",
+      "sounds": {
+        "en": "Bing-tteok",
+        "zh": "冰托克",
+        "zht": "冰托克",
+        "ja": "ピントック"
+      },
+      "ingredients": {
+        "ko": [
+          "메밀가루 부침(얇게)",
+          "양념한 무채"
+        ],
+        "en": [
+          "Thin buckwheat crepe",
+          "Seasoned shredded radish"
+        ],
+        "zh": [
+          "荞麦薄饼",
+          "调味萝卜丝"
+        ],
+        "zht": [
+          "蕎麥薄餅",
+          "調味蘿蔔絲"
+        ],
+        "ja": [
+          "そば粉の薄焼き",
+          "味付けした大根の千切り"
+        ]
+      },
+      "photo": {
+        "src": "assets/foreigner/foods/bing-tteok.jpg",
+        "author": "Tong-Seob Kim (Flickr)",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Jeju_Island-Bingtteok-01.jpg"
+      }
+    },
+    {
+      "id": "omegi-tteok",
+      "ko": "오메기떡",
+      "kind": "떡",
+      "sounds": {
+        "en": "Omegi-tteok",
+        "zh": "欧梅基托克",
+        "zht": "歐梅基托克",
+        "ja": "オメギトック"
+      },
+      "ingredients": {
+        "ko": [
+          "차조(찰기 있는 좁쌀)",
+          "쑥",
+          "팥고물"
+        ],
+        "en": [
+          "Sticky millet",
+          "Mugwort",
+          "Red bean coating"
+        ],
+        "zh": [
+          "黏小米",
+          "艾草",
+          "红豆粉（裹在外面）"
+        ],
+        "zht": [
+          "黏小米",
+          "艾草",
+          "紅豆粉（裹在外面）"
+        ],
+        "ja": [
+          "もちあわ",
+          "ヨモギ",
+          "あずき（外側にまぶす）"
+        ]
+      },
+      "photo": {
+        "src": "assets/foreigner/foods/omegi-tteok.jpg",
+        "author": "3hrAgency",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EC%98%A4%EB%A9%94%EA%B8%B0%EB%96%A1_%EC%A0%95%EB%A9%B4.jpg"
+      }
+    }
+  ],
   "sampleSpots": [
     {
       "id": 1,

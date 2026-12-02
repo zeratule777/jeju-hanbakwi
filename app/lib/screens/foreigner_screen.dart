@@ -4,6 +4,7 @@ import '../app_scope.dart';
 import '../controllers/foreigner_spots_controller.dart';
 import '../theme.dart';
 import '../widgets/foreigner/backdrop.dart';
+import '../widgets/foreigner/food_gallery.dart';
 import '../widgets/foreigner/foreigner_scope.dart';
 import '../widgets/foreigner/hero_carousel.dart';
 import '../widgets/foreigner/open_link.dart';
@@ -14,7 +15,7 @@ import '../widgets/foreigner/time_activities.dart';
 import '../widgets/foreigner/zone_map.dart';
 
 /// 언어별 여행자 화면 (웹 /foreigner · /en · /zh · /zht · /ja 와 같은 순서).
-/// 첫 사진 → (외국어면) 인기 추천 → 직접 체험 → 낮 · 밤 → 네 권역 → 명소 20 → 돌아가기.
+/// 첫 사진 → (외국어면) 인기 추천 → 직접 체험 → 낮 · 밤 → 네 권역 → 명소 20 → 향토 음식 → 돌아가기.
 /// 언어마다 색 · 무늬 · 첫 사진이 다르고, 문구는 그 언어 하나로 나옵니다.
 class ForeignerScreen extends StatefulWidget {
   const ForeignerScreen({super.key, required this.lang, this.autoPlay = true});
@@ -37,7 +38,7 @@ class _ForeignerScreenState extends State<ForeignerScreen> {
   ForeignerSpotsController? _spots;
 
   // 바로 가기 칩이 그 구역으로 스크롤하려고 구역마다 열쇠를 둡니다.
-  final _keys = {for (final id in const ['popular', 'demo', 'time', 'zones', 'spots']) id: GlobalKey()};
+  final _keys = {for (final id in const ['popular', 'demo', 'time', 'zones', 'spots', 'foods']) id: GlobalKey()};
 
   @override
   void didChangeDependencies() {
@@ -133,6 +134,7 @@ class _ForeignerScreenState extends State<ForeignerScreen> {
                   section('time', t.t('page.timeTitle'), t.t('page.timeLead'), const TimeActivities()),
                   section('zones', t.t('page.zonesTitle'), t.t('page.zonesLead'), const ZoneMap()),
                   section('spots', t.t('page.spotsTitle'), t.t('page.spotsLead'), SpotGallery(controller: _spots!)),
+                  section('foods', t.t('foods.title'), t.t('foods.lead'), const FoodGallery()),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 28, 16, 0),
                     child: Center(
@@ -163,6 +165,7 @@ class _ForeignerScreenState extends State<ForeignerScreen> {
       (id: 'time', label: t.t('page.timeShort')),
       (id: 'zones', label: t.t('page.zonesShort')),
       (id: 'spots', label: t.t('page.spotsShort')),
+      (id: 'foods', label: t.t('foods.short')),
     ];
     const white = TextStyle(color: Colors.white);
     final chipStyle = ButtonStyle(

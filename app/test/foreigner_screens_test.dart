@@ -80,7 +80,11 @@ void main() {
     expect(find.text('성산일출봉'), findsWidgets);
     expect(find.text(t('en').t('spots.offline')), findsNothing);
 
-    await tester.tap(find.text('${t('en').map('spots.areas')['동부']} 1'));
+    // 아래에 음식 칸이 생겨 화면이 더 내려갈 수 있으므로, 칩이 보이게 한 뒤 누릅니다.
+    final eastChip = find.text('${t('en').map('spots.areas')['동부']} 1');
+    await tester.ensureVisible(eastChip);
+    await tester.pumpAndSettle();
+    await tester.tap(eastChip);
     await tester.pumpAndSettle();
     expect(find.text('협재해수욕장'), findsNothing);
   });
@@ -156,6 +160,30 @@ void main() {
     final dayFirst = content.timeActivities.where((a) => a.period == 'day').reduce((a, b) => a.order < b.order ? a : b);
     expect(find.text(nightFirst.ko), findsWidgets);
     expect(find.text(dayFirst.ko), findsNothing);
+  });
+
+  testWidgets('향토 음식: 한글 이름 · 소리 나는 대로, 사진을 누르면 재료 → 다시 누르면 사진', (tester) async {
+    await pumpForeigner(tester, 'ja', spots: serverSpots);
+    final momguk = content.foods.first;
+    final name = find.text(momguk.ko);
+    await scrollTo(tester, name);
+    expect(find.text('モムグク'), findsOneWidget);
+    final firstIngredient = '· ${momguk.ingredients['ja']!.first}';
+    expect(find.text(firstIngredient), findsNothing);
+
+    final photo = find.text(t('ja').t('foods.tapHint')).first;
+    await tester.ensureVisible(photo);
+    await tester.pumpAndSettle();
+    await tester.tap(photo);
+    await tester.pumpAndSettle();
+    expect(find.text(t('ja').t('foods.ingredients')), findsOneWidget);
+    expect(find.text(firstIngredient), findsOneWidget);
+
+    await tester.ensureVisible(find.text(firstIngredient));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(firstIngredient));
+    await tester.pumpAndSettle();
+    expect(find.text(firstIngredient), findsNothing);
   });
 
   testWidgets('바로 가기: 칩을 누르면 그 구역으로 내려간다', (tester) async {

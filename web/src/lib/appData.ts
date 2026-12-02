@@ -11,17 +11,19 @@ import { FOREIGNER_SPOTS, sampleAsDto } from "./foreignerSpots";
 import { HERO_SLIDES } from "./heroSlides";
 import { FOREIGN_LANGS, LANG_META, type PageLang } from "./i18n/lang";
 import { messagesFor } from "./i18n/messages";
+import { JEJU_FOODS } from "./jejuFoods";
 import { ZONES } from "./jejuZones";
 import { POPULAR, pickKoreanName, pickSpot } from "./popularPicks";
 import { FOREIGNER, HOME_HUB, LANG_CARDS } from "./brand";
 
 const PAGE_LANGS: PageLang[] = ["ko", ...FOREIGN_LANGS];
 
-/** 웹 사진 주소(/hero/S001.jpg · /foreigner-spots/udo.jpg)를 앱에 함께 넣은 사진 경로로 바꿉니다. */
+/** 웹 사진 주소(/hero/S001.jpg · /foreigner-spots/udo.jpg · /foreigner-foods/momguk.jpg)를 앱에 함께 넣은 사진 경로로 바꿉니다. */
 export function appImagePath(webSrc: string): string {
   const file = webSrc.split("/").pop() ?? "";
   if (webSrc.startsWith("/hero/")) return `assets/foreigner/hero/${file}`;
   if (webSrc.startsWith("/foreigner-spots/")) return `assets/foreigner/spots/${file}`;
+  if (webSrc.startsWith("/foreigner-foods/")) return `assets/foreigner/foods/${file}`;
   return webSrc;
 }
 
@@ -46,6 +48,7 @@ function messagesJson(lang: PageLang) {
     zones: { ...t.zones, listTitle: t.zones.listTitle("{zone}"), areaLabel: t.zones.areaLabel("{zone}") },
     hero: { ...t.hero, alt: t.hero.alt("{name}") },
     spots: { ...t.spots, stay: stayTemplates(t.spots.stay) },
+    foods: t.foods,
   };
 }
 
@@ -91,6 +94,8 @@ export function buildAppData() {
         ];
       }),
     ),
+    // 제주 향토 음식 10가지(소리 나는 대로 적은 이름 · 언어별 재료 · 사진은 앱에 함께 넣은 파일)
+    foods: JEJU_FOODS.map((food) => ({ ...food, photo: { ...food.photo, src: appImagePath(food.photo.src) } })),
     // 서버에 닿지 못할 때 보여 줄 명소 20곳 (서버 응답과 같은 모양)
     sampleSpots: sampleAsDto(FOREIGNER_SPOTS).map((spot) => ({ ...spot, image_url: spot.image_url ? appImagePath(spot.image_url) : null })),
   };

@@ -12,6 +12,7 @@ describe("앱 데이터 내보내기", () => {
   it("웹 사진 주소를 앱 사진 경로로 바꾼다", () => {
     expect(appImagePath("/hero/S001.jpg")).toBe("assets/foreigner/hero/S001.jpg");
     expect(appImagePath("/foreigner-spots/udo.jpg")).toBe("assets/foreigner/spots/udo.jpg");
+    expect(appImagePath("/foreigner-foods/momguk.jpg")).toBe("assets/foreigner/foods/momguk.jpg");
   });
 
   it("함수 문구를 빈칸 있는 글로 바꾼다", () => {
@@ -20,6 +21,13 @@ describe("앱 데이터 내보내기", () => {
     expect(data.messages.en.spots.stay).toEqual({ minutes: "About {m} min", hours: "About {h} h", hoursMinutes: "About {h} h {m} min" });
     expect(data.messages.ko.spots.stay.hoursMinutes).toBe("약 {h}시간 {m}분");
     expect(data.messages.ja.zones.listTitle).toContain("{zone}");
+  });
+
+  it("음식 10가지와 음식 칸 문구를 앱 사진 경로로 내보낸다", () => {
+    const data = buildAppData();
+    expect(data.foods).toHaveLength(10);
+    expect(data.foods[0].photo.src).toBe("assets/foreigner/foods/momguk.jpg");
+    expect(data.messages.ja.foods.ingredients).toBe("主な材料");
   });
 
   it("앱 파일이 웹 원본과 같다", () => {

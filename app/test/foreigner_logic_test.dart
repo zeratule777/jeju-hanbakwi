@@ -87,4 +87,24 @@ void main() {
     expect(zoneAt(const Offset(320, 100), size), 'east');
     expect(zoneAt(const Offset(15, 100), size), 'west');
   });
+
+  group('향토 음식', () {
+    final content = loadTestContent();
+    final momguk = content.foods.first;
+
+    test('foodIngredients: 화면 언어 → 영어 → 한국어 순으로 고른다', () {
+      expect(foodIngredients(momguk, 'ja'), momguk.ingredients['ja']);
+      final noJa = JejuFood(
+        id: 'x', ko: '몸국', kind: '국', sounds: momguk.sounds, photo: momguk.photo,
+        ingredients: {'ko': ['모자반'], 'en': ['Seaweed'], 'ja': []},
+      );
+      expect(foodIngredients(noJa, 'ja'), ['Seaweed']);
+      expect(foodIngredients(JejuFood(id: 'y', ko: '몸국', kind: '국', sounds: const {}, photo: momguk.photo, ingredients: {'ko': ['모자반']}), 'zh'), ['모자반']);
+    });
+
+    test('foodSounds: 외국어 화면은 그 언어 하나, 한국어 견본은 넷', () {
+      expect(foodSounds(momguk, content.shows('ja')), ['モムグク']);
+      expect(foodSounds(momguk, content.shows('ko')), hasLength(4));
+    });
+  });
 }

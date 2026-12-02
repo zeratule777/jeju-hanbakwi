@@ -67,6 +67,19 @@ List<Idea> filterIdeas(List<Idea> ideas, String filter) =>
     filter == 'all' ? ideas : ideas.where((idea) => idea.category == filter).toList();
 
 /// 구글 지도 앱(또는 웹)에서 여는 주소. 키가 필요 없는 공개 주소 형식(api=1)입니다.
+/// 화면 언어의 주요 재료. 그 언어가 비어 있으면 영어 → 한국어 순으로 대신합니다(웹 foodIngredients 와 같음).
+List<String> foodIngredients(JejuFood food, String lang) {
+  for (final key in [lang, 'en', 'ko']) {
+    final items = food.ingredients[key];
+    if (items != null && items.isNotEmpty) return items;
+  }
+  return const [];
+}
+
+/// 한글 이름 옆에 둘 '소리 나는 대로' 이름들. 한국어 견본은 네 언어 모두, 외국어 화면은 그 언어 하나.
+List<String> foodSounds(JejuFood food, List<String> shows) =>
+    [for (final lang in shows) food.sounds[lang] ?? ''].where((s) => s.isNotEmpty).toList();
+
 Uri googleMapUri(String query) => Uri.https('www.google.com', '/maps/search/', {'api': '1', 'query': query});
 
 /// 구글 번역에서 한국어 문장을 여는 주소. 그 화면의 스피커 버튼으로 소리를 들을 수 있습니다.
