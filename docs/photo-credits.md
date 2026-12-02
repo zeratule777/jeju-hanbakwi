@@ -97,3 +97,22 @@
 | `olle.jpg` | 제주올레 18코스 | Teddy0408 | Public domain | [보기](https://commons.wikimedia.org/wiki/File:Jeju_olle_road.JPG) |
 | `geomunoreum.jpg` | 거문오름 | 강동희 | Public domain | [보기](https://commons.wikimedia.org/wiki/File:Geomunoreum.jpg) |
 | `haenyeo.jpg` | 제주해녀박물관 (해녀상 사진) | Bernard Gagnon | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Statue_of_Haenyeo.jpg) |
+
+## 제주 향토 음식 10가지 (`web/public/foreigner-foods/`)
+
+웹의 언어별 여행자 화면 '제주 향토 음식' 칸(`web/src/lib/jejuFoods.ts`)에 씁니다. 모두 위키미디어 공용 사진을 가로 960px 로 줄이기만 했습니다.
+CC BY · CC BY-SA 사진은 저작자 표시가 의무라 카드마다 사진 아래에 저작자 · 라이선스 · 원본 링크를 보여 줍니다.
+흑돼지 구이는 '제주 흑돼지'라고 확인되는 공개 사진을 찾지 못해, 같은 제주 돼지고기 음식인 돔베고기로 바꿨습니다.
+
+| 파일 | 음식 | 저작자 | 라이선스 | 원본 |
+|---|---|---|---|---|
+| `momguk.jpg` | 몸국 | 공석배 | CC BY 4.0 | [보기](https://commons.wikimedia.org/wiki/File:%EC%8B%A0%EC%84%A4%EC%98%A4%EB%A6%84_%EB%AA%B8%EA%B5%AD.jpg) |
+| `gogi-guksu.jpg` | 고기국수 | 신동혁 | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Gogi-guksu.jpg) |
+| `dombe-gogi.jpg` | 돔베고기 | 신동혁 | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Dombe-gogi.jpg) |
+| `galchi-jorim.jpg` | 갈치조림 | 세미짱 | CC BY 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Galchi-jorim.jpg) |
+| `okdom-gui.jpg` | 옥돔구이 | 아침꿀물 (Flickr) | CC BY-SA 3.0 | [보기](https://commons.wikimedia.org/wiki/File:Korean_cuisine-Jeju_Island-Okdom_gui-Grilled_Tilefish-01.jpg) |
+| `jeonbok-juk.jpg` | 전복죽 | bryan... (Flickr) | CC BY-SA 2.0 | [보기](https://commons.wikimedia.org/wiki/File:Jeonbok-juk.jpg) |
+| `jari-mulhoe.jpg` | 자리물회 | Tong-Seob Kim (Flickr) | CC BY-SA 3.0 | [보기](https://commons.wikimedia.org/wiki/File:Korean_cuisine-Jeju-Jari_mulhoe-Sliced_raw_damselfish_with_spicy_sauce-01.jpg) |
+| `hanchi-mulhoe.jpg` | 한치물회 | SEEMS (Flickr) | CC BY-SA 3.0 | [보기](https://commons.wikimedia.org/wiki/File:Korean_cuisine-Hanchi_mulhoe-Sliced_raw_mitra_squid_and_vegetables_in_cold_and_spicy_soup-01.jpg) |
+| `bing-tteok.jpg` | 빙떡 | Tong-Seob Kim (Flickr) | CC BY-SA 3.0 | [보기](https://commons.wikimedia.org/wiki/File:Korean_cuisine-Jeju_Island-Bingtteok-01.jpg) |
+| `omegi-tteok.jpg` | 오메기떡 | 3hrAgency | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:%EC%98%A4%EB%A9%94%EA%B8%B0%EB%96%A1_%EC%A0%95%EB%A9%B4.jpg) |

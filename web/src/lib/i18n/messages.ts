@@ -5,6 +5,7 @@
 import type { DayPeriod } from "../foreignerIdeas";
 import type { AreaFilter, SpotKind } from "../foreignerSpots";
 import type { MapLang } from "../googleMap";
+import type { FoodKind } from "../jejuFoods";
 import type { ZoneId } from "../jejuZones";
 import { EN } from "./en";
 import { JA } from "./ja";
@@ -98,6 +99,19 @@ export type ForeignerMessages = {
     stay: (minutes: number) => string;
     areas: Record<AreaFilter, string>; // 서버의 한글 권역 이름 → 이 언어
     kinds: Record<SpotKind, string>;
+  };
+  // 제주 향토 음식 칸. 음식 이름 · 재료는 lib/jejuFoods.ts 에 있고, 여기는 칸의 제목 · 안내 · 버튼 글만 둡니다.
+  foods: {
+    title: string;
+    short: string; // 바로 가기 칩
+    lead: string;
+    listLabel: string;
+    tapHint: string; // 사진 위 '누르면 재료' 표시
+    ingredients: string;
+    backToPhoto: string;
+    photo: string;
+    sound: string; // '소리 나는 대로' 줄의 이름(화면 읽기 프로그램용)
+    kinds: Record<FoodKind, string>;
   };
 };
 

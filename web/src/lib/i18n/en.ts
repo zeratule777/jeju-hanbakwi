@@ -140,4 +140,16 @@ export const EN: ForeignerMessages = {
     areas: { 전체: "All", 제주시: "Jeju City", 서귀포시: "Seogwipo", 동부: "East", 서부: "West" },
     kinds: { 바다: "Sea", "오름·산": "Mountain", 폭포: "Waterfall", 숲: "Forest", 시장: "Market", 역사: "History", 문화: "Culture", 걷기: "Walking" },
   },
+  foods: {
+    title: "Jeju local food",
+    short: "Local food",
+    lead: "Names are written the way they sound in Korean, not translated. Show the Korean name at the restaurant. Tap a photo to see the main ingredients.",
+    listLabel: "Jeju local food list",
+    tapHint: "Tap for ingredients",
+    ingredients: "Main ingredients",
+    backToPhoto: "Back to photo",
+    photo: "Photo",
+    sound: "Sounds like",
+    kinds: { 국: "Soup", 국수: "Noodles", 고기: "Pork", 생선: "Fish", 죽: "Porridge", 물회: "Cold raw-fish soup", 떡: "Rice cake" },
+  },
 };
