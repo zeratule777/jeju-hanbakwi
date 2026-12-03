@@ -93,6 +93,8 @@ def test_both_busy_is_502(client, with_key, monkeypatch):
     {"lang": "en", "messages": [{"role": "assistant", "text": "hi"}]},             # 마지막이 user 가 아님
     {"lang": "en", "messages": [{"role": "system", "text": "hi"}]},                # 없는 역할
     {"lang": "en", "messages": [{"role": "user", "text": "hi"}] * 13},             # 13개
+    {"lang": "en", "messages": [{"role": "user", "text": "hi"}, {"role": "assistant", "text": "가" * 4001},
+                                {"role": "user", "text": "hi"}]},                  # 지난 답이 4000자 넘음
 ])
 def test_bad_requests_are_422(client, with_key, body):
     assert client.post("/chat", json=body).status_code == 422
@@ -128,3 +130,14 @@ def test_call_gemini_puts_key_in_header_and_reports_status(monkeypatch, with_key
     assert seen["headers"]["x-goog-api-key"] == "test-key"
     assert "test-key" not in seen["url"]   # 키는 주소에 넣지 않습니다
     assert "/models/some-model:generateContent" in seen["url"]
+
+
+def test_long_previous_answer_is_ok(client, with_key, monkeypatch):
+    # 도우미의 지난 답은 500자를 넘기 쉽습니다. 이어 묻기가 422 로 막히면 안 됩니다. (실측에서 찾은 문제)
+    monkeypatch.setattr(chat, "call_gemini", lambda payload, model, timeout=None: gemini_text("ok"))
+    res = client.post("/chat", json={"lang": "en", "messages": [
+        {"role": "user", "text": "What is 몸국?"},
+        {"role": "assistant", "text": "a" * 1500},
+        {"role": "user", "text": "Is it spicy?"},
+    ]})
+    assert res.status_code == 200

@@ -77,9 +77,20 @@ class ForeignerSpotList(BaseModel):
 ChatLang = Literal["en", "zh", "zht", "ja", "ko"]
 
 
+# 사람이 적는 질문은 짧게, 도우미의 지난 답은 길어도 되게(답이 500자를 넘는 일이 흔함) 따로 묶습니다.
+USER_TEXT_MAX = 500
+ASSISTANT_TEXT_MAX = 4000
+
+
 class ChatMessage(BaseModel):
     role: Literal["user", "assistant"]
-    text: str = Field(min_length=1, max_length=500)
+    text: str = Field(min_length=1, max_length=ASSISTANT_TEXT_MAX)
+
+    @model_validator(mode="after")
+    def user_text_is_short(self):
+        if self.role == "user" and len(self.text) > USER_TEXT_MAX:
+            raise ValueError(f"질문은 {USER_TEXT_MAX}자까지입니다.")
+        return self
 
 
 class ChatRequest(BaseModel):
