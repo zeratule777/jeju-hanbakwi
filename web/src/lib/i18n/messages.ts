@@ -123,6 +123,16 @@ export type ForeignerMessages = {
     rowEmpty: string; // 한 줄이 모두 흐려졌을 때
     flagNote: string; // 표시는 '보통 그렇다'는 안내
   };
+  // 앱(Flutter)에서만 바꿔 쓰는 문장. 웹은 화면 안에 지도를 띄우고 사진을 눌러 재료를 보여 주지만,
+  // 앱은 'Google 지도' 버튼으로 열고 카드를 누르면 아래 창이 올라와서, 웹 문장을 그대로 쓰면 틀린 안내가 됩니다.
+  // appData.ts 가 앱용 JSON 을 만들 때 같은 자리(page.demoLead · page.timeLead · show.noMap · foods.lead · foods.tapHint)에 넣습니다.
+  app: {
+    demoLead: string;
+    timeLead: string;
+    noMap: string;
+    foodsLead: string;
+    foodsTapHint: string; // 카드의 화면 읽기 프로그램용 이름 뒤에 붙음
+  };
 };
 
 const MESSAGES: Record<PageLang, ForeignerMessages> = { ko: KO, en: EN, zh: ZH, zht: ZHT, ja: JA };

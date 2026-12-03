@@ -167,4 +167,11 @@ export const EN: ForeignerMessages = {
     rowEmpty: "Nothing in this row matches your choices.",
     flagNote: "Spiciness and raw ingredients can vary by restaurant.",
   },
+  app: {
+    demoLead: "Cards made for showing your phone to a taxi or bus driver. Pick a destination to open it in Google Maps. Tap 'Show large'.",
+    timeLead: "Choose day or night and follow the timeline. Each activity opens in Google Maps.",
+    noMap: "Phrases don't have a map. Pick a place in 'Show a destination' to open it in Google Maps.",
+    foodsLead: "Grouped by when to eat, with the easiest first in each row. Names are written the way they sound, so show the Korean name at the restaurant. Tap a card for a large photo and the main ingredients.",
+    foodsTapHint: "Tap for photo and ingredients",
+  },
 };

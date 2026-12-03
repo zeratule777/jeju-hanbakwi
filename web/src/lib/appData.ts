@@ -40,17 +40,18 @@ function stayTemplates(stay: (minutes: number) => string) {
 
 function messagesJson(lang: PageLang) {
   const t = messagesFor(lang);
+  // 웹과 앱이 다르게 동작하는 곳(지도 · 음식 카드)은 t.app 의 앱용 문장으로 바꿔 넣습니다.
   return {
     header: t.header,
-    page: t.page,
-    show: t.show,
+    page: { ...t.page, demoLead: t.app.demoLead, timeLead: t.app.timeLead },
+    show: { ...t.show, noMap: t.app.noMap },
     speak: { ...t.speak, voice: t.speak.voice("{name}") },
     map: { langsLabel: t.map.langsLabel, open: t.map.open, langLabels: t.map.langLabels },
     time: t.time,
     zones: { ...t.zones, listTitle: t.zones.listTitle("{zone}"), areaLabel: t.zones.areaLabel("{zone}") },
     hero: { ...t.hero, alt: t.hero.alt("{name}") },
     spots: { ...t.spots, stay: stayTemplates(t.spots.stay) },
-    foods: t.foods,
+    foods: { ...t.foods, lead: t.app.foodsLead, tapHint: t.app.foodsTapHint },
   };
 }
 

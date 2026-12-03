@@ -257,6 +257,19 @@ void main() {
     expect(bandColors(), [AppColors.ink, palette.secondary]);
   });
 
+  // 웹은 화면 안 지도 · 사진을 눌러 재료지만 앱은 Google 지도 버튼 · 카드를 눌러 아래 창이라, 안내 문장도 앱용이어야 합니다.
+  testWidgets('섹션 안내: 앱 동작에 맞는 문장(지도는 Google 지도로 열기, 음식은 카드를 누르기)', (tester) async {
+    await pumpForeigner(tester, 'en', spots: serverSpots);
+    final en = t('en');
+    expect(en.t('page.timeLead'), isNot(contains('move the map')));
+    expect(en.t('foods.lead'), contains('Tap a card'));
+    for (final lead in [en.t('page.demoLead'), en.t('page.timeLead'), en.t('foods.lead')]) {
+      final text = find.text(lead);
+      await scrollTo(tester, text);
+      expect(text, findsOneWidget);
+    }
+  });
+
   testWidgets('향토 음식: 작은 카드에 한글 이름 · 소리, 누르면 아래 창에 큰 사진 · 재료 → 바깥을 누르면 닫힘', (tester) async {
     await pumpForeigner(tester, 'ja', spots: serverSpots);
     final momguk = content.foods.first;

@@ -63,10 +63,10 @@
         "jumpLabel": "바로 가기",
         "langSwitchLabel": "화면 언어",
         "demoTitle": "직접 체험해 보기",
-        "demoLead": "택시나 버스에서 휴대폰 화면을 보여 주기만 하면 되도록 만든 카드예요. 목적지를 고르면 지도도 함께 나와요. '크게 보기'를 눌러 보세요.",
+        "demoLead": "택시나 버스에서 휴대폰 화면을 보여 주기만 하면 되도록 만든 카드예요. 목적지를 고르면 Google 지도로 바로 열 수 있어요. '크게 보기'를 눌러 보세요.",
         "timeTitle": "낮과 밤, 시간별로 즐기기",
         "timeShort": "낮·밤 즐길 거리",
-        "timeLead": "낮과 밤을 골라 시간 순서대로 둘러보세요. 활동을 누르면 지도가 그곳으로 바뀌어요.",
+        "timeLead": "낮과 밤을 골라 시간 순서대로 둘러보세요. 활동마다 Google 지도로 위치를 열 수 있어요.",
         "zonesTitle": "네 권역으로 보는 명소 20",
         "zonesShort": "권역별 명소",
         "zonesLead": "한라산을 가운데 두고 바다를 따라 한 바퀴. 구역이나 칩을 누르면 그 권역의 명소만 사진으로 나오고, 사진을 누르면 자세히 볼 수 있어요. 하루에 한 권역씩 돌면 이동이 줄어요. 요금·시간은 수업용 샘플 값이에요.",
@@ -79,7 +79,7 @@
         "phrase": "한마디 보여주기",
         "bigView": "크게 보기",
         "close": "닫기",
-        "noMap": "한마디에는 지도가 없어요. ‘목적지 보여주기’에서 장소를 고르면 지도가 함께 나와요."
+        "noMap": "한마디에는 지도가 없어요. ‘목적지 보여주기’에서 장소를 고르면 Google 지도로 열 수 있어요."
       },
       "speak": {
         "listen": "소리로 듣기",
@@ -289,9 +289,9 @@
       "foods": {
         "title": "제주 향토 음식",
         "short": "향토 음식",
-        "lead": "언제 먹을지로 줄을 나누고, 줄 안은 처음 먹기 쉬운 음식부터 놓았어요. 이름은 소리 나는 대로 적었으니 식당에서는 한글 이름을 보여 주세요. 사진을 누르면 주요 재료가 나와요.",
+        "lead": "언제 먹을지로 줄을 나누고, 줄 안은 처음 먹기 쉬운 음식부터 놓았어요. 이름은 소리 나는 대로 적었으니 식당에서는 한글 이름을 보여 주세요. 카드를 누르면 큰 사진과 주요 재료가 나와요.",
         "listLabel": "제주 향토 음식 목록",
-        "tapHint": "사진을 누르면 재료",
+        "tapHint": "누르면 사진과 재료",
         "ingredients": "주요 재료",
         "backToPhoto": "사진 다시 보기",
         "photo": "사진",
@@ -358,10 +358,10 @@
         "jumpLabel": "Jump to",
         "langSwitchLabel": "Language",
         "demoTitle": "Try it yourself",
-        "demoLead": "Cards made for showing your phone to a taxi or bus driver. Pick a destination and a map appears too. Tap 'Show large'.",
+        "demoLead": "Cards made for showing your phone to a taxi or bus driver. Pick a destination to open it in Google Maps. Tap 'Show large'.",
         "timeTitle": "Day and night in Jeju",
         "timeShort": "Day & night",
-        "timeLead": "Choose day or night and follow the timeline. Tap an activity to move the map there.",
+        "timeLead": "Choose day or night and follow the timeline. Each activity opens in Google Maps.",
         "zonesTitle": "20 spots in four zones",
         "zonesShort": "Spots by zone",
         "zonesLead": "Hallasan in the middle, the sea all around. Tap a zone to see only its spots, then tap a photo for details. Visiting one zone a day saves travel time. Prices and times are sample values from a class project.",
@@ -374,7 +374,7 @@
         "phrase": "Show a phrase",
         "bigView": "Show large",
         "close": "Close",
-        "noMap": "Phrases don't have a map. Pick a place in 'Show a destination' to see it on the map."
+        "noMap": "Phrases don't have a map. Pick a place in 'Show a destination' to open it in Google Maps."
       },
       "speak": {
         "listen": "Play in Korean",
@@ -572,9 +572,9 @@
       "foods": {
         "title": "Jeju local food",
         "short": "Local food",
-        "lead": "Grouped by when to eat, with the easiest first in each row. Names are written the way they sound, so show the Korean name at the restaurant. Tap a photo to see the main ingredients.",
+        "lead": "Grouped by when to eat, with the easiest first in each row. Names are written the way they sound, so show the Korean name at the restaurant. Tap a card for a large photo and the main ingredients.",
         "listLabel": "Jeju local food list",
-        "tapHint": "Tap for ingredients",
+        "tapHint": "Tap for photo and ingredients",
         "ingredients": "Main ingredients",
         "backToPhoto": "Back to photo",
         "photo": "Photo",
@@ -641,10 +641,10 @@
         "jumpLabel": "快速跳转",
         "langSwitchLabel": "语言",
         "demoTitle": "亲自试一试",
-        "demoLead": "坐出租车或公交车时，只要把手机屏幕给司机看就行。选好目的地，地图也会一起出现。试试“放大显示”。",
+        "demoLead": "坐出租车或公交车时，只要把手机屏幕给司机看就行。选好目的地，就能直接在谷歌地图中打开。试试“放大显示”。",
         "timeTitle": "济州的白天与夜晚",
         "timeShort": "白天和夜晚",
-        "timeLead": "选择白天或夜晚，按时间顺序看看。点一下活动，地图就会移到那里。",
+        "timeLead": "选择白天或夜晚，按时间顺序看看。每个活动都能在谷歌地图中打开。",
         "zonesTitle": "四个区域的 20 个景点",
         "zonesShort": "分区景点",
         "zonesLead": "汉拏山在中间，大海环绕四周。点一下区域就只显示那里的景点，点照片可以看详细介绍。一天玩一个区域，可以少走很多路。价格和时间是课堂项目的示例数据。",
@@ -657,7 +657,7 @@
         "phrase": "出示一句话",
         "bigView": "放大显示",
         "close": "关闭",
-        "noMap": "短句没有地图。在“出示目的地”里选择地点，就会一起显示地图。"
+        "noMap": "短句没有地图。在“出示目的地”里选择地点，就能在谷歌地图中打开。"
       },
       "speak": {
         "listen": "用韩语播放",
@@ -855,9 +855,9 @@
       "foods": {
         "title": "济州乡土美食",
         "short": "乡土美食",
-        "lead": "按用餐时间分行，每行从最容易入口的开始排。菜名按韩语发音写，在餐厅请出示韩文名称。点照片可以看主要食材。",
+        "lead": "按用餐时间分行，每行从最容易入口的开始排。菜名按韩语发音写，在餐厅请出示韩文名称。点卡片可以看大图和主要食材。",
         "listLabel": "济州乡土美食列表",
-        "tapHint": "点照片看食材",
+        "tapHint": "点卡片看照片和食材",
         "ingredients": "主要食材",
         "backToPhoto": "返回照片",
         "photo": "照片",
@@ -924,10 +924,10 @@
         "jumpLabel": "快速前往",
         "langSwitchLabel": "語言",
         "demoTitle": "親自試試看",
-        "demoLead": "搭計程車或公車時，只要把手機畫面拿給司機看就好。選好目的地，地圖也會一起出現。試試「放大顯示」。",
+        "demoLead": "搭計程車或公車時，只要把手機畫面拿給司機看就好。選好目的地，就能直接在 Google 地圖中開啟。試試「放大顯示」。",
         "timeTitle": "濟州的白天與夜晚",
         "timeShort": "白天和夜晚",
-        "timeLead": "選擇白天或夜晚，依照時間順序看看。點一下活動，地圖就會移到那裡。",
+        "timeLead": "選擇白天或夜晚，依照時間順序看看。每個活動都能在 Google 地圖中開啟。",
         "zonesTitle": "四個區域的 20 個景點",
         "zonesShort": "分區景點",
         "zonesLead": "漢拏山在中間，大海環繞四周。點一下區域就只顯示那裡的景點，點照片可以看詳細介紹。一天玩一個區域，可以少走很多路。價格和時間是課堂專題的範例資料。",
@@ -940,7 +940,7 @@
         "phrase": "出示一句話",
         "bigView": "放大顯示",
         "close": "關閉",
-        "noMap": "短句沒有地圖。在「出示目的地」裡選擇地點，就會一起顯示地圖。"
+        "noMap": "短句沒有地圖。在「出示目的地」裡選擇地點，就能在 Google 地圖中開啟。"
       },
       "speak": {
         "listen": "用韓語播放",
@@ -1138,9 +1138,9 @@
       "foods": {
         "title": "濟州鄉土美食",
         "short": "鄉土美食",
-        "lead": "依用餐時間分行，每行從最容易入口的開始排。菜名依韓語發音寫成，在餐廳請出示韓文名稱。點照片可以看主要食材。",
+        "lead": "依用餐時間分行，每行從最容易入口的開始排。菜名依韓語發音寫成，在餐廳請出示韓文名稱。點卡片可以看大圖和主要食材。",
         "listLabel": "濟州鄉土美食列表",
-        "tapHint": "點照片看食材",
+        "tapHint": "點卡片看照片和食材",
         "ingredients": "主要食材",
         "backToPhoto": "返回照片",
         "photo": "照片",
@@ -1207,10 +1207,10 @@
         "jumpLabel": "ページ内リンク",
         "langSwitchLabel": "言語",
         "demoTitle": "試してみる",
-        "demoLead": "タクシーやバスで、スマホの画面を見せるだけで伝わるカードです。目的地を選ぶと地図も表示されます。「大きく表示」を押してみてください。",
+        "demoLead": "タクシーやバスで、スマホの画面を見せるだけで伝わるカードです。目的地を選ぶと Google マップで開けます。「大きく表示」を押してみてください。",
         "timeTitle": "済州の昼と夜",
         "timeShort": "昼と夜",
-        "timeLead": "昼か夜を選んで、時間の流れに沿って見てみましょう。アクティビティを押すと地図がそこへ移動します。",
+        "timeLead": "昼か夜を選んで、時間の流れに沿って見てみましょう。アクティビティごとに Google マップで場所を開けます。",
         "zonesTitle": "四つのエリアで見る済州スポット 20",
         "zonesShort": "エリア別スポット",
         "zonesLead": "真ん中に漢拏山、まわりは海。エリアを押すとそこのスポットだけが写真で出て、写真を押すと詳しく見られます。1日1エリアずつ回れば移動が少なくて済みます。料金や時間は授業用のサンプル値です。",
@@ -1223,7 +1223,7 @@
         "phrase": "ひとことを見せる",
         "bigView": "大きく表示",
         "close": "閉じる",
-        "noMap": "ひとことには地図がありません。「行き先を見せる」で場所を選ぶと地図も表示されます。"
+        "noMap": "ひとことには地図がありません。「行き先を見せる」で場所を選ぶと Google マップで開けます。"
       },
       "speak": {
         "listen": "韓国語で再生",
@@ -1421,9 +1421,9 @@
       "foods": {
         "title": "済州の郷土料理",
         "short": "郷土料理",
-        "lead": "食べる時間で行を分け、各行は食べやすいものから並べました。料理名は韓国語の音のまま書いたので、お店では韓国語の名前を見せてください。写真をタップすると主な材料が出ます。",
+        "lead": "食べる時間で行を分け、各行は食べやすいものから並べました。料理名は韓国語の音のまま書いたので、お店では韓国語の名前を見せてください。カードをタップすると大きな写真と主な材料が出ます。",
         "listLabel": "済州の郷土料理一覧",
-        "tapHint": "タップで材料",
+        "tapHint": "タップで写真と材料",
         "ingredients": "主な材料",
         "backToPhoto": "写真に戻る",
         "photo": "写真",

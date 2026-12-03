@@ -5,6 +5,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { appImagePath, buildAppData } from "./appData";
+import { messagesFor } from "./i18n/messages";
 
 const APP_FILE = path.resolve(import.meta.dirname, "../../../app/assets/foreigner/foreigner.json");
 
@@ -28,6 +29,23 @@ describe("앱 데이터 내보내기", () => {
     expect(data.foods).toHaveLength(10);
     expect(data.foods[0].photo.src).toBe("assets/foreigner/foods/momguk.jpg");
     expect(data.messages.ja.foods.ingredients).toBe("主な材料");
+  });
+
+  it("지도 · 음식 카드처럼 앱이 다르게 움직이는 곳은 앱용 문장을 넣는다(웹 문장은 그대로)", () => {
+    const data = buildAppData();
+    for (const lang of ["ko", "en", "zh", "zht", "ja"] as const) {
+      const web = messagesFor(lang);
+      const app = data.messages[lang];
+      expect(app.page.demoLead).toBe(web.app.demoLead);
+      expect(app.page.timeLead).toBe(web.app.timeLead);
+      expect(app.show.noMap).toBe(web.app.noMap);
+      expect(app.foods.lead).toBe(web.app.foodsLead);
+      expect(app.foods.tapHint).toBe(web.app.foodsTapHint);
+      expect(app.page.timeLead, `${lang}: 웹 문장과 같으면 앱에 틀린 안내가 나감`).not.toBe(web.page.timeLead);
+      expect(app).not.toHaveProperty("app"); // 바꿔 넣었으니 따로 보내지 않음
+    }
+    expect(data.messages.en.page.timeLead).not.toContain("move the map");
+    expect(data.messages.ko.foods.lead).toContain("카드를 누르면");
   });
 
   it("앱 파일이 웹 원본과 같다", () => {
