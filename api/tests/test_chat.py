@@ -103,7 +103,8 @@ def test_bad_requests_are_422(client, with_key, body):
 def test_system_prompt_asks_for_explanation_not_literal_translation():
     text = chat.build_payload([ChatMessage(role="user", text="몸국")], "zht")["systemInstruction"]["parts"][0]["text"]
     assert "Traditional Chinese" in text
-    for must in ("Hangul", "Romanization", "literal", "ingredients", "taxi driver", "fully in Korean", "Do not invent", "do not do it"):
+    for must in ("Hangul", "Romanization", "literal", "ingredients", "taxi driver", "fully in Korean", "Do not invent", "do not do it",
+                 "Follow-up questions", "Never add that sentence to an in-scope answer"):
         assert must in text
 
 

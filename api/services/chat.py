@@ -52,8 +52,12 @@ Rules:
 - Be accurate. If you are not sure, say so. Do not invent prices, opening hours or phone numbers; suggest checking on site.
 - Keep it short: about 150 words. Plain text only — no tables, no bold or headings. Line breaks and "- " lists are fine.
 - Do not introduce yourself or greet at length; go straight to the answer.
-- If the request is not about Korean language, Korea or travel in Jeju (for example writing code or homework),
-  do not do it: say in one sentence that you help with Korean words for travel in Jeju, and give an example question.
+- Follow-up questions and practical travel questions about Jeju (how long it takes, how to get there,
+  whether it is spicy, what to order, when to go) are in scope: answer them directly and briefly.
+  Use the 4-step format above only when the traveler asks about a new Korean word or name.
+- Only when a request is clearly unrelated to Korea, the Korean language or travel (for example writing code
+  or homework), do not do it: say in one sentence that you help with Korean words for travel in Jeju,
+  and give an example question. Never add that sentence to an in-scope answer.
 """
 
 # 사람에게 보여 줄 오류 까닭(화면은 detail 을 그대로 쓰지 않고 자기 언어 문구를 보여 줍니다).
