@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../../auth/ai_key_store.dart';
 import '../../controllers/chat_controller.dart';
 import '../../theme.dart';
 import 'foreigner_scope.dart';
@@ -37,7 +39,8 @@ Future<void> openChatSheet(BuildContext context, ChatController controller) {
   );
 }
 
-/// 대화 창: 제목 · 소개 · (처음엔) 보기 질문 · 나눈 말 · 기다리는 중 / 쉬는 중 / 실패 · 입력 칸 · AI 안내.
+/// 대화 창: 제목 · (로그인 뒤) 남은 무료 횟수 · 소개 · (로그인 전) 구글 로그인 · (처음엔) 보기 질문 · 나눈 말 ·
+/// 기다리는 중 / 실패 · 본인 키 칸 · 입력 칸 · AI 안내. 웹 ChatHelper 와 같은 흐름입니다.
 class ChatSheet extends StatefulWidget {
   const ChatSheet({super.key, required this.controller});
 
@@ -50,6 +53,7 @@ class ChatSheet extends StatefulWidget {
 class _ChatSheetState extends State<ChatSheet> {
   final _input = TextEditingController();
   final _scroll = ScrollController();
+  bool _keyOpen = false; // 본인 키 칸을 직접 열었는지
 
   @override
   void dispose() {
@@ -103,6 +107,7 @@ class _ChatSheetState extends State<ChatSheet> {
                   ),
                 ),
                 const Divider(height: 1),
+                if (chat.loggedIn) _StatusRow(chat: chat, onToggleKey: () => setState(() => _keyOpen = !_keyOpen)),
                 Expanded(
                   child: ListView(
                     controller: _scroll,
@@ -110,7 +115,9 @@ class _ChatSheetState extends State<ChatSheet> {
                     children: [
                       Text(t.t('chat.lead'), style: TextStyle(color: palette.muted)),
                       const SizedBox(height: 12),
-                      if (chat.messages.isEmpty)
+                      if (!chat.auth.configured) _Notice(text: t.t('chat.loginNotReady')),
+                      if (chat.auth.configured && !chat.loggedIn) _SignInCard(onSignIn: chat.auth.signInWithGoogle),
+                      if (chat.loggedIn && chat.messages.isEmpty)
                         Wrap(
                           spacing: 8,
                           runSpacing: 8,
@@ -129,16 +136,9 @@ class _ChatSheetState extends State<ChatSheet> {
                             Text(t.t('chat.thinking'), style: TextStyle(color: palette.muted)),
                           ]),
                         ),
-                      if (chat.error != null)
-                        Container(
-                          margin: const EdgeInsets.only(top: 8),
-                          padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(
-                            border: Border.all(color: palette.line),
-                            borderRadius: BorderRadius.circular(AppRadius.card),
-                          ),
-                          child: Text(t.t(chat.error == ChatError.unavailable ? 'chat.unavailable' : 'chat.failed'), style: TextStyle(color: palette.muted)),
-                        ),
+                      if (chat.error != null) _Notice(text: t.t(chatErrorTextKey(chat.error!))),
+                      // 본인 키 칸은 대화 맨 아래 — "아래에 키를 넣으세요" 안내와 맞게(웹과 같음)
+                      if (chat.loggedIn && (_keyOpen || chat.needsKeyPanel)) _KeyPanel(store: chat.aiKey),
                     ],
                   ),
                 ),
@@ -153,6 +153,7 @@ class _ChatSheetState extends State<ChatSheet> {
                           Expanded(
                             child: TextField(
                               controller: _input,
+                              enabled: chat.loggedIn,
                               maxLength: chatMaxChars,
                               minLines: 1,
                               maxLines: 3,
@@ -167,7 +168,7 @@ class _ChatSheetState extends State<ChatSheet> {
                             builder: (context, _) => IconButton.filled(
                               tooltip: t.t('chat.send'),
                               icon: const Icon(Icons.send),
-                              onPressed: canSendChat(_input.text, chat.busy) ? _send : null,
+                              onPressed: chat.loggedIn && canSendChat(_input.text, chat.busy) ? _send : null,
                             ),
                           ),
                         ],
@@ -212,6 +213,180 @@ class _Bubble extends StatelessWidget {
           ),
           child: SelectableText(text, style: TextStyle(color: mine ? Colors.white : AppColors.ink, height: 1.45)),
         ),
+      ),
+    );
+  }
+}
+
+/// 안내 · 실패 문구 상자.
+class _Notice extends StatelessWidget {
+  const _Notice({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = ForeignerScope.of(context).palette;
+    return Container(
+      margin: const EdgeInsets.only(top: 8),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        border: Border.all(color: palette.line),
+        borderRadius: BorderRadius.circular(AppRadius.card),
+      ),
+      child: Text(text, style: TextStyle(color: palette.muted)),
+    );
+  }
+}
+
+/// 로그인 전: 무료 3번 안내 + 구글 로그인 버튼. 로그인은 브라우저에서 하고 앱으로 돌아옵니다(딥링크).
+class _SignInCard extends StatelessWidget {
+  const _SignInCard({required this.onSignIn});
+
+  final Future<void> Function() onSignIn;
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = ForeignerScope.of(context);
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: scope.palette.sand,
+        border: Border.all(color: scope.palette.line),
+        borderRadius: BorderRadius.circular(AppRadius.card),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(scope.t.t('chat.signInLead')),
+          const SizedBox(height: 12),
+          FilledButton.icon(onPressed: onSignIn, icon: const Icon(Icons.login), label: Text(scope.t.t('chat.signIn'))),
+        ],
+      ),
+    );
+  }
+}
+
+/// 로그인 뒤 창 위 한 줄: 남은 무료 횟수(또는 본인 키 사용 중) · 키 칸 열기 · 로그아웃.
+class _StatusRow extends StatelessWidget {
+  const _StatusRow({required this.chat, required this.onToggleKey});
+
+  final ChatController chat;
+  final VoidCallback onToggleKey;
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = ForeignerScope.of(context);
+    final t = scope.t;
+    final left = chat.freeLeft;
+    final status = chat.aiKey.hasKey ? t.t('chat.usingOwnKey') : (left == null ? '' : fillCount(t.t('chat.freeLeft'), left));
+    final small = TextStyle(fontSize: 12, color: scope.palette.muted);
+    return Container(
+      color: scope.palette.sand,
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      child: Row(
+        children: [
+          Flexible(child: Text(status, style: small.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink))),
+          TextButton.icon(
+            onPressed: onToggleKey,
+            icon: const Icon(Icons.key, size: 16),
+            label: Text(t.t('chat.keyTitle'), style: small),
+          ),
+          const Spacer(),
+          TextButton(onPressed: chat.auth.signOut, child: Text(t.t('chat.signOut'), style: small)),
+        ],
+      ),
+    );
+  }
+}
+
+/// 본인 Gemini 키 넣기 · 지우기. 키는 이 기기 보안 저장소에만 두고, 화면에는 앞뒤 4글자만 보여 줍니다.
+class _KeyPanel extends StatefulWidget {
+  const _KeyPanel({required this.store});
+
+  final AiKeyStore store;
+
+  @override
+  State<_KeyPanel> createState() => _KeyPanelState();
+}
+
+class _KeyPanelState extends State<_KeyPanel> {
+  final _field = TextEditingController();
+  bool _badShape = false;
+
+  @override
+  void dispose() {
+    _field.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    // 붙여 넣을 때 섞인 빈칸 · 줄바꿈은 지웁니다(웹과 같음).
+    // 모양이 틀리거나 저장이 안 되면 화면 언어의 안내를 보여 줍니다(store 의 한국어 까닭은 쓰지 않음).
+    final failed = await widget.store.save(_field.text.replaceAll(RegExp(r'\s+'), ''));
+    if (!mounted) return;
+    setState(() => _badShape = failed != null);
+    if (failed == null) _field.clear();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = ForeignerScope.of(context);
+    final t = scope.t;
+    final store = widget.store;
+    final small = TextStyle(fontSize: 12, color: scope.palette.muted);
+    return Container(
+      margin: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: scope.palette.sand,
+        border: Border.all(color: scope.palette.line),
+        borderRadius: BorderRadius.circular(AppRadius.card),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(children: [
+            Icon(Icons.key, size: 18, color: scope.palette.primary),
+            const SizedBox(width: 6),
+            Text(t.t('chat.keyTitle'), style: const TextStyle(fontWeight: FontWeight.w700)),
+          ]),
+          const SizedBox(height: 4),
+          Text(t.t('chat.keyHelp'), style: small),
+          const SizedBox(height: 8),
+          if (store.hasKey)
+            Row(children: [
+              Text(store.masked ?? '', style: const TextStyle(fontFamily: 'monospace')),
+              TextButton(onPressed: store.clear, child: Text(t.t('chat.keyRemove'))),
+            ])
+          else
+            Row(children: [
+              Expanded(
+                child: TextField(
+                  controller: _field,
+                  obscureText: true,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  decoration: InputDecoration(hintText: t.t('chat.keyPlaceholder'), isDense: true),
+                  onSubmitted: (_) => _save(),
+                ),
+              ),
+              const SizedBox(width: 8),
+              ListenableBuilder(
+                listenable: _field,
+                builder: (context, _) => FilledButton(
+                  onPressed: _field.text.trim().isEmpty ? null : _save,
+                  child: Text(t.t('chat.keySave')),
+                ),
+              ),
+            ]),
+          if (_badShape) Padding(padding: const EdgeInsets.only(top: 6), child: Text(t.t('chat.keyBadShape'), style: small)),
+          TextButton(
+            style: TextButton.styleFrom(padding: EdgeInsets.zero),
+            onPressed: () => launchUrl(Uri.parse('https://aistudio.google.com/apikey'), mode: LaunchMode.externalApplication),
+            child: Text(t.t('chat.keyGet')),
+          ),
+        ],
       ),
     );
   }

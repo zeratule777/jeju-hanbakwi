@@ -50,7 +50,7 @@ class _ForeignerScreenState extends State<ForeignerScreen> {
     if (_spots != null) return;
     final scope = AppScope.of(context);
     _spots = ForeignerSpotsController(api: scope.api, sample: scope.content.sampleSpots)..load();
-    _chat = ChatController(api: scope.api, lang: widget.lang);
+    _chat = ChatController(api: scope.api, lang: widget.lang, auth: scope.auth, aiKey: scope.aiKey);
   }
 
   @override

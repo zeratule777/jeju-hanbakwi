@@ -7,6 +7,13 @@ class Config {
 
   /// API 서버 주소. 고르는 규칙은 아래 [resolveApiUrl] 에 있습니다.
   static String get apiUrl => resolveApiUrl(_apiUrl, isWeb: kIsWeb);
+
+  // 챗봇의 구글 로그인용 Supabase 공개 값(비밀 키 아님). main 브랜치와 같은 이름.
+  static const String supabaseUrl = String.fromEnvironment('SUPABASE_URL');
+  static const String supabaseAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
+
+  /// 로그인 설정이 채워져 있는지. false 면 챗봇 창에 로그인 버튼 대신 안내를 보여 줍니다.
+  static bool get hasSupabase => supabaseUrl.isNotEmpty && supabaseAnonKey.isNotEmpty;
 }
 
 /// 에뮬레이터 안에서 "내 PC" 를 가리키는 특별한 주소. 에뮬레이터 밖(크롬 등)에서는 닿지 않습니다.

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:jeju_hanbakwi/api/api_client.dart';
+import 'package:jeju_hanbakwi/auth/auth_service.dart';
 import 'package:jeju_hanbakwi/foreigner/foreigner_content.dart';
 import 'package:jeju_hanbakwi/models/chat_message.dart';
 import 'package:jeju_hanbakwi/models/foreigner_spot.dart';
@@ -69,17 +70,26 @@ class FakeApi extends ApiClient {
   final List<Map<String, Object?>> spotCalls = [];
 
   /// 챗봇 답. chatStatus 를 주면 그 상태 번호로 실패합니다(503 = 서버에 AI 키 없음).
+  /// 서버처럼 본인 키 없이 묻는 것은 [freeLeft] 번까지만 되고, 그 뒤는 402 입니다.
   String chatReply = '몸국 (Momguk) — 돼지 뼈 국물에 모자반을 넣은 제주 국';
   int? chatStatus;
-  final List<({String lang, List<ChatMessage> messages})> chatCalls = [];
+  int freeLeft = 3;
+  final List<({String lang, List<ChatMessage> messages, String token, String? userKey})> chatCalls = [];
 
   @override
-  Future<String> chat(String lang, List<ChatMessage> messages) async {
-    chatCalls.add((lang: lang, messages: messages));
+  Future<ChatAnswer> chat(String lang, List<ChatMessage> messages, {required String token, String? userKey}) async {
+    chatCalls.add((lang: lang, messages: messages, token: token, userKey: userKey));
     final status = chatStatus;
     if (status != null) throw ApiException('챗봇 실패', statusCode: status);
-    return chatReply;
+    if (userKey == null) {
+      if (freeLeft == 0) throw const ApiException('무료 다 씀', statusCode: 402);
+      freeLeft--;
+    }
+    return ChatAnswer(reply: chatReply, keySource: userKey == null ? 'server' : 'user', freeLeft: freeLeft);
   }
+
+  @override
+  Future<int> chatFreeLeft(String token) async => freeLeft;
 
   @override
   Future<Meta> getMeta() async => const Meta(themes: ['바다', '오름'], areas: ['제주시', '동부'], categories: ['관광지']);
@@ -147,3 +157,31 @@ SpotPage pageOf(List<String> titles, {int? total = 2, int? nextCursor, int start
   total: total,
   size: 20,
 );
+
+/// Supabase 없이 로그인한 척하는 가짜 로그인. [logIn] · [signOut] 으로 바꿉니다.
+class FakeAuth extends AuthService {
+  FakeAuth({String? token}) : _token = token, super(configured: true);
+
+  String? _token;
+  int signInCalls = 0;
+
+  @override
+  bool get loggedIn => _token != null;
+
+  @override
+  String? get accessToken => _token;
+
+  void logIn(String token) {
+    _token = token;
+    notifyListeners();
+  }
+
+  @override
+  Future<void> signInWithGoogle() async => signInCalls++;
+
+  @override
+  Future<void> signOut() async {
+    _token = null;
+    notifyListeners();
+  }
+}

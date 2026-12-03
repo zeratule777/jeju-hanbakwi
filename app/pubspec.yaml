@@ -35,7 +35,11 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   http: ^1.6.0
+  # 한국어 도우미 챗봇의 구글 로그인에만 씁니다(데이터는 모두 API 서버로). main 브랜치와 같은 버전.
+  supabase_flutter: ^2.18.3
   flutter_map: ^8.3.2
+  # 챗봇에 넣은 본인 Gemini 키를 기기 보안 저장소(안드로이드 Keystore · iOS Keychain)에만 둡니다.
+  flutter_secure_storage: ^9.2.4
   latlong2: ^0.10.1
   # 구글 지도 · 구글 번역 링크를 바깥 앱(브라우저)으로 여는 데 씁니다.
   url_launcher: ^6.3.2

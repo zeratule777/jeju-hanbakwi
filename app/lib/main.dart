@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 
 import 'api/api_client.dart';
 import 'app.dart';
+import 'auth/ai_key_store.dart';
+import 'auth/auth_service.dart';
 import 'foreigner/foreigner_content.dart';
 
 Future<void> main() async {
@@ -15,8 +17,14 @@ Future<void> main() async {
   // 1) 웹에서 만든 외국인 화면 문구 · 데이터를 앱 안에서 읽습니다(서버가 꺼져 있어도 있음).
   final content = await ForeignerContent.load();
 
-  // 2) API 클라이언트. 주소는 env.json 의 API_URL (없으면 에뮬레이터 기본 주소).
-  runApp(JejuApp(api: ApiClient(), content: content));
+  // 2) 챗봇의 구글 로그인 준비(env.json 에 Supabase 공개 값이 비어 있으면 건너뜀)와,
+  //    이 기기 보안 저장소에 넣어 둔 본인 Gemini 키 꺼내기(없거나 못 읽어도 그대로 진행).
+  final auth = await createAuthService();
+  final aiKey = AiKeyStore(SecureKeyVault());
+  await aiKey.load();
+
+  // 3) API 클라이언트. 주소는 env.json 의 API_URL (없으면 에뮬레이터 기본 주소).
+  runApp(JejuApp(api: ApiClient(), content: content, auth: auth, aiKey: aiKey));
 }
 
 Future<void> _loadFonts() async {

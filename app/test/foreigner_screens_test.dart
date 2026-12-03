@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jeju_hanbakwi/auth/ai_key_store.dart';
+import 'package:jeju_hanbakwi/auth/auth_service.dart';
 import 'package:jeju_hanbakwi/app.dart';
 import 'package:jeju_hanbakwi/app_scope.dart';
 import 'package:jeju_hanbakwi/foreigner/foreigner_content.dart';
@@ -37,6 +39,8 @@ Future<void> pumpForeigner(WidgetTester tester, String lang, {List<ForeignerSpot
       api: FakeApi(foreignerSpots: spots),
       shell: ShellController(),
       content: content,
+      auth: AuthService.disabled(),
+      aiKey: AiKeyStore(MemoryKeyVault()),
       child: MaterialApp(home: ForeignerScreen(lang: lang, autoPlay: false)),
     ),
   );

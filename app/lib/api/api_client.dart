@@ -67,12 +67,14 @@ class ApiClient {
     return (json['items'] as List).map((e) => ForeignerSpot.fromJson(e as Map<String, dynamic>)).toList();
   }
 
-  /// POST /chat — 한국어 도우미의 답 한 개(docs/api.md). AI 는 몇 초에서 30초까지 걸려 따로 넉넉히 기다립니다.
-  /// 실패하면 [ApiException] — statusCode 503 은 서버에 AI 키가 없음, 그 밖은 잠깐 실패.
-  Future<String> chat(String lang, List<ChatMessage> messages) async {
+  /// POST /chat — 한국어 도우미의 답 한 개(docs/api.md). 로그인 필요: [token] 은 구글 로그인 토큰,
+  /// [userKey] 는 무료 3번 뒤 쓰는 본인 Gemini 키(있을 때만 X-Gemini-Key 로 보냄 — 서버는 저장하지 않음).
+  /// AI 는 몇 초에서 30초까지 걸려 따로 넉넉히 기다립니다.
+  /// 실패하면 [ApiException] — 401 로그인 · 402 무료 다 씀 · 400 키 틀림 · 429 너무 빠름 · 503 서버 AI 키 없음.
+  Future<ChatAnswer> chat(String lang, List<ChatMessage> messages, {required String token, String? userKey}) async {
     final uri = Uri.parse('$baseUrl/chat');
     final request = http.Request('POST', uri)
-      ..headers['Accept'] = 'application/json'
+      ..headers.addAll(_chatHeaders(token, userKey))
       ..headers['Content-Type'] = 'application/json'
       ..body = jsonEncode({
         'lang': lang,
@@ -85,18 +87,31 @@ class ApiClient {
       throw const ApiException('서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.');
     }
     final text = utf8.decode(response.bodyBytes);
-    if (response.statusCode == 200) return (jsonDecode(text) as Map<String, dynamic>)['reply'] as String;
+    if (response.statusCode == 200) return ChatAnswer.fromJson(jsonDecode(text) as Map<String, dynamic>);
     throw ApiException(_detailOf(text, response.statusCode), statusCode: response.statusCode);
   }
+
+  /// GET /chat/usage — 이 계정에 남은 무료 질문 수(docs/api.md).
+  Future<int> chatFreeLeft(String token) async {
+    final json = await _get('/chat/usage', headers: _chatHeaders(token, null)) as Map<String, dynamic>;
+    return json['free_left'] as int;
+  }
+
+  Map<String, String> _chatHeaders(String token, String? userKey) => {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+        if (userKey != null && userKey.isNotEmpty) 'X-Gemini-Key': userKey,
+      };
 
   /// 챗봇 답을 기다리는 시간(웹과 같은 45초). 서버가 붐비는 모델 대신 가벼운 모델로 다시 물으면 30초 가까이 걸립니다.
   static const chatTimeout = Duration(seconds: 45);
 
   // ---- 공통 처리 ----
 
-  Future<dynamic> _get(String path, {Map<String, String>? query}) async {
+  Future<dynamic> _get(String path, {Map<String, String>? query, Map<String, String>? headers}) async {
     final uri = Uri.parse('$baseUrl$path').replace(queryParameters: (query == null || query.isEmpty) ? null : query);
     final request = http.Request('GET', uri)..headers['Accept'] = 'application/json';
+    if (headers != null) request.headers.addAll(headers);
 
     final http.Response response;
     try {

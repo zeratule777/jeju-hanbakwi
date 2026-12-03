@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'api/api_client.dart';
+import 'auth/ai_key_store.dart';
+import 'auth/auth_service.dart';
 import 'foreigner/foreigner_content.dart';
 
 /// 탐색 탭에 "이 조건으로 검색해 줘" 하고 전달하는 요청.
@@ -37,6 +39,8 @@ class AppScope extends InheritedWidget {
     required this.api,
     required this.shell,
     required this.content,
+    required this.auth,
+    required this.aiKey,
     required super.child,
   });
 
@@ -45,6 +49,10 @@ class AppScope extends InheritedWidget {
 
   /// 웹에서 만든 문구 · 데이터 (assets/foreigner/foreigner.json)
   final ForeignerContent content;
+
+  /// 챗봇의 구글 로그인 상태 · 이 기기에만 둔 본인 Gemini 키
+  final AuthService auth;
+  final AiKeyStore aiKey;
 
   static AppScope of(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
