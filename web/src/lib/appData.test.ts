@@ -24,6 +24,12 @@ describe("앱 데이터 내보내기", () => {
     expect(data.messages.ja.zones.listTitle).toContain("{zone}");
   });
 
+  it("챗봇 문구를 웹과 같게 내보낸다", () => {
+    const data = buildAppData();
+    expect(data.messages.ja.chat).toEqual(messagesFor("ja").chat);
+    expect(data.messages.en.chat.examples).toHaveLength(3);
+  });
+
   it("음식 10가지와 음식 칸 문구를 앱 사진 경로로 내보낸다", () => {
     const data = buildAppData();
     expect(data.foods).toHaveLength(10);

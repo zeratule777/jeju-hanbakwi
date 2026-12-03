@@ -287,6 +287,9 @@ class Messages {
   /// 글 하나. 없는 경로면 테스트에서 바로 드러나도록 오류를 냅니다.
   String t(String path) => _at(path) as String;
 
+  /// 글 목록(예: 'chat.examples' → 보기 질문 셋)
+  List<String> list(String path) => (_at(path) as List).cast<String>();
+
   /// 글 묶음(예: 'spots.areas' → {'전체': 'All', …})
   Map<String, String> map(String path) => (_at(path) as Map).cast<String, String>();
 

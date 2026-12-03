@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../config.dart';
+import '../models/chat_message.dart';
 import '../models/foreigner_spot.dart';
 import '../models/spot.dart';
 
@@ -65,6 +66,31 @@ class ApiClient {
     final json = await _get('/foreigner-spots') as Map<String, dynamic>;
     return (json['items'] as List).map((e) => ForeignerSpot.fromJson(e as Map<String, dynamic>)).toList();
   }
+
+  /// POST /chat — 한국어 도우미의 답 한 개(docs/api.md). AI 는 몇 초에서 30초까지 걸려 따로 넉넉히 기다립니다.
+  /// 실패하면 [ApiException] — statusCode 503 은 서버에 AI 키가 없음, 그 밖은 잠깐 실패.
+  Future<String> chat(String lang, List<ChatMessage> messages) async {
+    final uri = Uri.parse('$baseUrl/chat');
+    final request = http.Request('POST', uri)
+      ..headers['Accept'] = 'application/json'
+      ..headers['Content-Type'] = 'application/json'
+      ..body = jsonEncode({
+        'lang': lang,
+        'messages': [for (final m in messages) {'role': m.role, 'text': m.text}],
+      });
+    final http.Response response;
+    try {
+      response = await http.Response.fromStream(await _client.send(request).timeout(chatTimeout));
+    } catch (_) {
+      throw const ApiException('서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.');
+    }
+    final text = utf8.decode(response.bodyBytes);
+    if (response.statusCode == 200) return (jsonDecode(text) as Map<String, dynamic>)['reply'] as String;
+    throw ApiException(_detailOf(text, response.statusCode), statusCode: response.statusCode);
+  }
+
+  /// 챗봇 답을 기다리는 시간(웹과 같은 45초). 서버가 붐비는 모델 대신 가벼운 모델로 다시 물으면 30초 가까이 걸립니다.
+  static const chatTimeout = Duration(seconds: 45);
 
   // ---- 공통 처리 ----
 

@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:jeju_hanbakwi/api/api_client.dart';
 import 'package:jeju_hanbakwi/foreigner/foreigner_content.dart';
+import 'package:jeju_hanbakwi/models/chat_message.dart';
 import 'package:jeju_hanbakwi/models/foreigner_spot.dart';
 import 'package:jeju_hanbakwi/models/spot.dart';
 
@@ -66,6 +67,19 @@ class FakeApi extends ApiClient {
   bool failSpots;
 
   final List<Map<String, Object?>> spotCalls = [];
+
+  /// 챗봇 답. chatStatus 를 주면 그 상태 번호로 실패합니다(503 = 서버에 AI 키 없음).
+  String chatReply = '몸국 (Momguk) — 돼지 뼈 국물에 모자반을 넣은 제주 국';
+  int? chatStatus;
+  final List<({String lang, List<ChatMessage> messages})> chatCalls = [];
+
+  @override
+  Future<String> chat(String lang, List<ChatMessage> messages) async {
+    chatCalls.add((lang: lang, messages: messages));
+    final status = chatStatus;
+    if (status != null) throw ApiException('챗봇 실패', statusCode: status);
+    return chatReply;
+  }
 
   @override
   Future<Meta> getMeta() async => const Meta(themes: ['바다', '오름'], areas: ['제주시', '동부'], categories: ['관광지']);

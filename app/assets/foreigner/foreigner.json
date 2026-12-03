@@ -340,6 +340,25 @@
         "skipped": "빠짐",
         "rowEmpty": "고른 조건에 맞는 음식이 이 줄에는 없어요.",
         "flagNote": "매운 정도와 날것 여부는 식당마다 조금씩 달라요."
+      },
+      "chat": {
+        "open": "한국어 물어보기",
+        "title": "한국어 도우미",
+        "lead": "간판 · 메뉴 · 지도에서 본 장소나 음식 이름을 적어 보세요. 글자 그대로 옮기지 않고 무엇인지 풀어 알려 드려요.",
+        "close": "닫기",
+        "placeholder": "예: 몸국이 뭐예요?",
+        "send": "보내기",
+        "examples": [
+          "몸국이 뭐예요?",
+          "성산일출봉은 무슨 뜻이에요?",
+          "고기국수는 매워요?"
+        ],
+        "you": "나",
+        "helper": "도우미",
+        "thinking": "답을 쓰는 중이에요…",
+        "unavailable": "지금은 도우미가 쉬고 있어요. 잠시 뒤에 다시 해 보세요.",
+        "failed": "답을 받지 못했어요. 다시 보내 주세요.",
+        "disclaimer": "답은 AI(Gemini)가 쓴 것이라 틀릴 수 있어요. 가격 · 영업시간은 현장에서 확인하세요."
       }
     },
     "en": {
@@ -623,6 +642,25 @@
         "skipped": "Skipped",
         "rowEmpty": "Nothing in this row matches your choices.",
         "flagNote": "Spiciness and raw ingredients can vary by restaurant."
+      },
+      "chat": {
+        "open": "Ask about Korean words",
+        "title": "Korean word helper",
+        "lead": "Type a place or food name you saw on a sign, menu or map. Instead of a word-for-word translation, I'll explain what it really is.",
+        "close": "Close",
+        "placeholder": "e.g. What is 몸국?",
+        "send": "Send",
+        "examples": [
+          "What is 몸국?",
+          "What does 성산일출봉 mean?",
+          "Is 고기국수 spicy?"
+        ],
+        "you": "You",
+        "helper": "Helper",
+        "thinking": "Writing an answer…",
+        "unavailable": "The helper is resting right now. Please try again later.",
+        "failed": "Couldn't get an answer. Please send it again.",
+        "disclaimer": "Answers are written by AI (Gemini) and may be wrong. Check prices and opening hours on site."
       }
     },
     "zh": {
@@ -906,6 +944,25 @@
         "skipped": "已排除",
         "rowEmpty": "这一行没有符合条件的美食。",
         "flagNote": "辣度和是否生食，各家餐厅会有些不同。"
+      },
+      "chat": {
+        "open": "问问韩语",
+        "title": "韩语小帮手",
+        "lead": "输入你在招牌、菜单或地图上看到的地名或菜名。不只是逐字直译，还会告诉你它到底是什么。",
+        "close": "关闭",
+        "placeholder": "例如：몸국 是什么？",
+        "send": "发送",
+        "examples": [
+          "몸국 是什么？",
+          "성산일출봉 是什么意思？",
+          "고기국수 辣吗？"
+        ],
+        "you": "我",
+        "helper": "小帮手",
+        "thinking": "正在写回答…",
+        "unavailable": "小帮手现在休息中，请稍后再试。",
+        "failed": "没有收到回答，请再发送一次。",
+        "disclaimer": "回答由 AI（Gemini）生成，可能有误。价格和营业时间请以现场为准。"
       }
     },
     "zht": {
@@ -1189,6 +1246,25 @@
         "skipped": "已排除",
         "rowEmpty": "這一行沒有符合條件的美食。",
         "flagNote": "辣度和是否生食，各家餐廳會有些不同。"
+      },
+      "chat": {
+        "open": "問問韓語",
+        "title": "韓語小幫手",
+        "lead": "輸入你在招牌、菜單或地圖上看到的地名或菜名。不只是逐字直譯，還會告訴你它到底是什麼。",
+        "close": "關閉",
+        "placeholder": "例如：몸국 是什麼？",
+        "send": "傳送",
+        "examples": [
+          "몸국 是什麼？",
+          "성산일출봉 是什麼意思？",
+          "고기국수 會辣嗎？"
+        ],
+        "you": "我",
+        "helper": "小幫手",
+        "thinking": "正在寫回答…",
+        "unavailable": "小幫手現在休息中，請稍後再試。",
+        "failed": "沒有收到回答，請再傳送一次。",
+        "disclaimer": "回答由 AI（Gemini）產生，可能有誤。價格和營業時間請以現場為準。"
       }
     },
     "ja": {
@@ -1472,6 +1548,25 @@
         "skipped": "除外",
         "rowEmpty": "この行には条件に合う料理がありません。",
         "flagNote": "辛さや生かどうかは、お店によって少し違います。"
+      },
+      "chat": {
+        "open": "韓国語を聞く",
+        "title": "韓国語ヘルパー",
+        "lead": "看板・メニュー・地図で見た地名や料理名を入力してください。直訳ではなく、実際にどんなものかを説明します。",
+        "close": "閉じる",
+        "placeholder": "例：몸국って何？",
+        "send": "送信",
+        "examples": [
+          "몸국って何ですか？",
+          "성산일출봉はどういう意味？",
+          "고기국수は辛いですか？"
+        ],
+        "you": "あなた",
+        "helper": "ヘルパー",
+        "thinking": "回答を書いています…",
+        "unavailable": "ヘルパーは今お休み中です。しばらくしてからお試しください。",
+        "failed": "回答を受け取れませんでした。もう一度送ってください。",
+        "disclaimer": "回答は AI（Gemini）が書いたもので、間違っている場合があります。料金・営業時間は現地で確認してください。"
       }
     }
   },

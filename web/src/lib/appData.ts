@@ -52,6 +52,7 @@ function messagesJson(lang: PageLang) {
     hero: { ...t.hero, alt: t.hero.alt("{name}") },
     spots: { ...t.spots, stay: stayTemplates(t.spots.stay) },
     foods: { ...t.foods, lead: t.app.foodsLead, tapHint: t.app.foodsTapHint },
+    chat: t.chat, // 한국어 도우미 챗봇 — 웹과 같은 문구(앱도 같은 서버 /chat 을 부름)
   };
 }
 

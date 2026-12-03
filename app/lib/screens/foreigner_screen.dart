@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../app_scope.dart';
+import '../controllers/chat_controller.dart';
 import '../controllers/foreigner_spots_controller.dart';
 import '../theme.dart';
 import '../widgets/foreigner/backdrop.dart';
+import '../widgets/foreigner/chat_helper.dart';
 import '../widgets/foreigner/food_gallery.dart';
 import '../widgets/foreigner/foreigner_scope.dart';
 import '../widgets/foreigner/hero_carousel.dart';
@@ -15,6 +17,7 @@ import '../widgets/foreigner/zone_spots.dart';
 
 /// 언어별 여행자 화면 (웹 /foreigner · /en · /zh · /zht · /ja 와 같은 순서).
 /// 첫 사진 → (외국어면) 인기 추천 → 직접 체험 → 낮 · 밤 → 권역별 명소(네 권역 그림 + 명소 20) → 향토 음식 → 돌아가기.
+/// 오른쪽 아래에는 한국어 도우미 챗봇 버튼(웹과 같음).
 /// 언어마다 색 · 무늬 · 첫 사진이 다르고, 문구는 그 언어 하나로 나옵니다.
 class ForeignerScreen extends StatefulWidget {
   const ForeignerScreen({super.key, required this.lang, this.autoPlay = true});
@@ -35,6 +38,7 @@ class ForeignerScreen extends StatefulWidget {
 
 class _ForeignerScreenState extends State<ForeignerScreen> {
   ForeignerSpotsController? _spots;
+  ChatController? _chat; // 한국어 도우미 챗봇. 화면이 들고 있어 대화 창을 닫았다 열어도 나눈 말이 남습니다
 
   // 바로 가기 칩이 그 구역으로 스크롤하려고 구역마다 열쇠를 둡니다.
   final _keys = {for (final id in const ['popular', 'demo', 'time', 'zones', 'foods']) id: GlobalKey()};
@@ -46,11 +50,13 @@ class _ForeignerScreenState extends State<ForeignerScreen> {
     if (_spots != null) return;
     final scope = AppScope.of(context);
     _spots = ForeignerSpotsController(api: scope.api, sample: scope.content.sampleSpots)..load();
+    _chat = ChatController(api: scope.api, lang: widget.lang);
   }
 
   @override
   void dispose() {
     _spots?.dispose();
+    _chat?.dispose();
     super.dispose();
   }
 
@@ -121,11 +127,12 @@ class _ForeignerScreenState extends State<ForeignerScreen> {
           ),
         ],
       ),
+      floatingActionButton: ChatButton(controller: _chat!),
       body: PatternBackdrop(
         pattern: patternFor(scope.lang),
         color: scope.palette.primary,
         child: SingleChildScrollView(
-          padding: const EdgeInsets.only(bottom: 32),
+          padding: const EdgeInsets.only(bottom: 96), // 오른쪽 아래 챗봇 버튼에 마지막 버튼이 가리지 않게
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 960),
