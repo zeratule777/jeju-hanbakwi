@@ -1,19 +1,21 @@
 "use client";
 
-// 상세: 큰 사진 → 분류·지역 → 제목 → 한 줄 소개 → 태그 → 실내/실외 → 소개 글 → 주소
+// 상세: 큰 사진(+ 사진 출처) → 분류·지역 → 제목 → 한 줄 소개 → 태그 → 실내/실외 → 소개 글 → 주소
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { MapPin } from "lucide-react";
 import { SpotImage } from "@/components/SpotImage";
 import { IndoorBadge } from "@/components/SpotCard";
-import { Empty } from "@/components/States";
+import { Empty, Loading, OfflineNotice } from "@/components/States";
+import { useSpot } from "@/hooks/useSpots";
 import { buildQuery } from "@/lib/format";
-import { getSpot } from "@/lib/spots";
 
 export default function SpotDetailPage() {
   const params = useParams<{ id: string }>();
-  // 임시 데이터에서 찾습니다. (3일차에 서버에 물어보는 것으로 바뀝니다)
-  const spot = getSpot(params.id);
+  // 서버(/spots/{id})에서 받아 옵니다. 서버가 꺼지면 내장 샘플에서 찾습니다.
+  const { status, spot, source } = useSpot(params.id);
+
+  if (status === "loading") return <Loading />;
 
   if (!spot) {
     return <Empty title="이 장소를 찾을 수 없어요" hint="주소가 틀렸거나 사라진 장소일 수 있어요." />;
@@ -21,7 +23,24 @@ export default function SpotDetailPage() {
 
   return (
     <article className="mx-auto max-w-3xl space-y-5">
-      <SpotImage imageUrl={spot.image_url} title={spot.title} tags={spot.theme_tags} className="aspect-16/9 w-full rounded-card" />
+      {source === "sample" && <OfflineNotice />}
+
+      <figure className="space-y-1.5">
+        <SpotImage imageUrl={spot.image_url} title={spot.title} tags={spot.theme_tags} className="aspect-16/9 w-full rounded-card" />
+        {/* CC 라이선스 사진은 저작자 · 라이선스를 꼭 보여 줘야 합니다(docs/api.md). 원본 주소가 있으면 링크로. */}
+        {spot.image_url && spot.image_credit && (
+          <figcaption className="text-right text-xs text-muted">
+            사진:{" "}
+            {spot.image_source_url ? (
+              <a href={spot.image_source_url} target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">
+                {spot.image_credit}
+              </a>
+            ) : (
+              spot.image_credit
+            )}
+          </figcaption>
+        )}
+      </figure>
 
       <div className="flex items-center gap-2 text-sm text-muted">
         <span>{spot.category}</span>
