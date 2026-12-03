@@ -8,6 +8,9 @@
   get_spot(spot_id) → 한 곳 또는 None
   list_foreigner_spots(area, indoor) → 목록 (id 순)
   get_foreigner_spot(slug) → 한 곳 또는 None
+  count_chat_usage(user_id, key_source, since) → 이 사람의 챗봇 사용 줄 수
+  add_chat_usage(user_id, key_source) → 새 줄의 id
+  delete_chat_usage(row_id, user_id) → 없음
 """
 
 import re
@@ -86,6 +89,24 @@ class SupabaseRepo:
     def get_foreigner_spot(self, slug: str):
         result = self.db.table("foreigner_spots").select(self._FOREIGNER_COLUMNS).eq("slug", slug).limit(1).execute()
         return result.data[0] if result.data else None
+
+    # ---------- 챗봇 사용 기록 (009_chat_usage.sql) ----------
+    # 질문 · 답 · 키는 적지 않고 "누가 · 언제 · 어떤 키로"만. 항상 user_id 조건을 붙입니다.
+    def count_chat_usage(self, user_id: str, key_source: str | None = None, since: str | None = None) -> int:
+        """이 사람의 사용 줄 수. key_source 를 주면 그 키로 쓴 것만, since(ISO 시각)를 주면 그 뒤의 것만."""
+        query = self.db.table("chat_usage").select("id", count="exact").eq("user_id", user_id)
+        if key_source:
+            query = query.eq("key_source", key_source)
+        if since:
+            query = query.gte("created_at", since)
+        return query.limit(1).execute().count or 0
+
+    def add_chat_usage(self, user_id: str, key_source: str) -> int:
+        result = self.db.table("chat_usage").insert({"user_id": user_id, "key_source": key_source}).execute()
+        return result.data[0]["id"]
+
+    def delete_chat_usage(self, row_id: int, user_id: str) -> None:
+        self.db.table("chat_usage").delete().eq("id", row_id).eq("user_id", user_id).execute()
 
 
 def get_repo() -> SupabaseRepo:

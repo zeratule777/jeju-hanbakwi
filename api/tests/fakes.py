@@ -83,6 +83,7 @@ class FakeRepo:
     def __init__(self):
         self.spots = [dict(spot) for spot in SPOTS]
         self.foreigner_spots = [dict(spot) for spot in FOREIGNER_SPOTS]
+        self.chat_usage = []   # 챗봇 사용 기록: {"id", "user_id", "key_source", "created_at"(ISO)}
 
     def list_spots(self, q=None, theme=None, area=None, category=None, indoor=None,
                    offset=0, after_id=None, limit=20):
@@ -110,3 +111,23 @@ class FakeRepo:
 
     def get_foreigner_spot(self, slug):
         return next((s for s in self.foreigner_spots if s["slug"] == slug), None)
+
+    # ---------- 챗봇 사용 기록 (진짜 repo 와 같은 모양) ----------
+    def count_chat_usage(self, user_id, key_source=None, since=None):
+        return sum(
+            1 for row in self.chat_usage
+            if row["user_id"] == user_id
+            and (key_source is None or row["key_source"] == key_source)
+            and (since is None or row["created_at"] >= since)
+        )
+
+    def add_chat_usage(self, user_id, key_source):
+        from datetime import datetime, timezone
+
+        row_id = len(self.chat_usage) + 1
+        self.chat_usage.append({"id": row_id, "user_id": user_id, "key_source": key_source,
+                                "created_at": datetime.now(timezone.utc).isoformat()})
+        return row_id
+
+    def delete_chat_usage(self, row_id, user_id):
+        self.chat_usage = [r for r in self.chat_usage if not (r["id"] == row_id and r["user_id"] == user_id)]

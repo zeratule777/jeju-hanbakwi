@@ -107,3 +107,17 @@ class ChatRequest(BaseModel):
 
 class ChatReply(BaseModel):
     reply: str
+    key_source: Literal["server", "user"]   # 이번 답에 쓴 키
+    free_left: int                          # 남은 무료 횟수(서버 키)
+
+
+class ChatUsage(BaseModel):
+    free_total: int
+    free_used: int
+    free_left: int
+
+
+class User(BaseModel):
+    """로그인한 사람. id 는 Supabase 가 확인해 준 값만 씁니다(화면이 보낸 값은 믿지 않음)."""
+    id: str
+    email: str | None = None

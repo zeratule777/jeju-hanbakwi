@@ -23,6 +23,7 @@
    - Vercel 의 Storage → Query 화면은 명령을 하나만 받으므로 [`supabase/cloud_setup_one_statement.sql`](../supabase/cloud_setup_one_statement.sql) 을 씁니다.
    - 이미 만든 DB 에 언어 칸(004~006)만 더할 때: Supabase SQL Editor 는 [`supabase/cloud_update_lang.sql`](../supabase/cloud_update_lang.sql), Vercel Query 화면은 `cloud_update_lang_one_statement.sql`.
    - 이미 만든 DB 에 관광지 사진만 더할 때: [`supabase/migrations/007_spot_photos.sql`](../supabase/migrations/007_spot_photos.sql)(7곳) → [`008_spot_photos_flickr.sql`](../supabase/migrations/008_spot_photos_flickr.sql)(2곳) (명령 하나씩이라 두 화면 모두 그대로 붙여 넣습니다).
+   - 이미 만든 DB 에 챗봇 사용 기록 표만 더할 때: [`supabase/migrations/009_chat_usage.sql`](../supabase/migrations/009_chat_usage.sql) (명령 하나라 두 화면 모두 그대로).
    - Vercel 의 Storage 에서 Supabase 를 만들면 `SUPABASE_URL` · `SUPABASE_SERVICE_ROLE_KEY` 가 연결한 프로젝트 환경변수에 자동으로 들어갑니다.
 3. Project Settings 의 API 화면에서 세 값을 적어 둡니다.
 

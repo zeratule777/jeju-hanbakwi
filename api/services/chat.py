@@ -68,11 +68,13 @@ class ChatUnavailable(Exception):
     """AI 를 부르지 못했거나 쓸 만한 답을 받지 못함. 주소는 502 로 바꿔 돌려줍니다.
 
     busy=True 는 붐빔 · 시간 초과처럼 다른 모델로 다시 물어볼 만한 경우입니다. (키가 틀린 401 등은 다시 묻지 않음)
+    bad_key=True 는 Gemini 가 키를 받지 않은 경우(400 · 401 · 403) — 사용자가 넣은 본인 키가 틀렸을 때 알려 주려고.
     """
 
-    def __init__(self, message: str, busy: bool = False):
+    def __init__(self, message: str, busy: bool = False, bad_key: bool = False):
         super().__init__(message)
         self.busy = busy
+        self.bad_key = bad_key
 
 
 def build_payload(messages: list[ChatMessage], lang: str) -> dict:
@@ -100,12 +102,15 @@ def read_reply(data: dict) -> str:
     return text
 
 
-def call_gemini(payload: dict, model: str, timeout: float = TIMEOUT_S) -> dict:
-    """Gemini 를 실제로 부릅니다. 키는 주소가 아니라 머리글(x-goog-api-key)에 넣어 서버 기록에 남지 않게 합니다."""
+def call_gemini(payload: dict, model: str, api_key: str, timeout: float = TIMEOUT_S) -> dict:
+    """Gemini 를 실제로 부릅니다. 키는 주소가 아니라 머리글(x-goog-api-key)에 넣어 서버 기록에 남지 않게 합니다.
+
+    api_key 는 서버 키이거나 사용자가 보낸 본인 키입니다. 어느 쪽이든 저장하거나 기록에 적지 않습니다.
+    """
     try:
         response = httpx.post(
             GEMINI_URL.format(model=model),
-            headers={"x-goog-api-key": settings.gemini_api_key},
+            headers={"x-goog-api-key": api_key},
             json=payload,
             timeout=timeout,
         )
@@ -114,16 +119,17 @@ def call_gemini(payload: dict, model: str, timeout: float = TIMEOUT_S) -> dict:
     if response.status_code != 200:
         # 응답 본문에는 요청 내용이 되풀이될 수 있어 상태 번호만 알립니다.
         busy = response.status_code == 429 or response.status_code >= 500
-        raise ChatUnavailable(f"AI 응답 {response.status_code}", busy=busy)
+        bad_key = response.status_code in (400, 401, 403)
+        raise ChatUnavailable(f"AI 응답 {response.status_code}", busy=busy, bad_key=bad_key)
     return response.json()
 
 
-def answer(messages: list[ChatMessage], lang: str) -> str:
+def answer(messages: list[ChatMessage], lang: str, api_key: str) -> str:
     """지난 말을 받아 도우미의 답 한 개를 돌려줍니다. 정한 모델이 붐비면 가벼운 모델로 한 번 더 묻습니다."""
     payload = build_payload(messages, lang)
     try:
-        return read_reply(call_gemini(payload, settings.gemini_model))
+        return read_reply(call_gemini(payload, settings.gemini_model, api_key))
     except ChatUnavailable as error:
         if not error.busy or settings.gemini_model == FALLBACK_MODEL:
             raise
-    return read_reply(call_gemini(payload, FALLBACK_MODEL, FALLBACK_TIMEOUT_S))
+    return read_reply(call_gemini(payload, FALLBACK_MODEL, api_key, FALLBACK_TIMEOUT_S))
