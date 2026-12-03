@@ -176,7 +176,8 @@ class _ForeignerScreenState extends State<ForeignerScreen> {
       foregroundColor: const WidgetStatePropertyAll(Colors.white),
       side: const WidgetStatePropertyAll(BorderSide(color: Colors.white54)),
       padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 12)),
-      backgroundColor: const WidgetStatePropertyAll(Color(0x33000000)),
+      // 사진 위쪽을 덜 어둡게 해서, 밝은 하늘 위에서도 칩이 보이도록 칩 바탕을 조금 더 어둡게(20% → 35%).
+      backgroundColor: const WidgetStatePropertyAll(Color(0x59000000)),
     );
 
     return Column(
@@ -205,7 +206,8 @@ class _ForeignerScreenState extends State<ForeignerScreen> {
         const SizedBox(height: 8),
         Text(t.t('page.lead'), style: white.copyWith(fontSize: 14, height: 1.45, color: Colors.white.withValues(alpha: 0.92))),
         const SizedBox(height: 14),
-        Text(t.t('page.jumpLabel'), style: white.copyWith(fontSize: 12, color: Colors.white70)),
+        // 이 줄은 어둡게 덮지 않은 사진 가운데쯤에 놓여, 흐린 흰색(70%)이면 바다 · 모래 위에서 묻힙니다.
+        Text(t.t('page.jumpLabel'), style: white.copyWith(fontSize: 12, fontWeight: FontWeight.w600, color: Colors.white.withValues(alpha: 0.92))),
         const SizedBox(height: 4),
         Wrap(
           spacing: 6,

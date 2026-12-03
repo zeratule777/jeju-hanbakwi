@@ -35,6 +35,23 @@ int stepIndex(int index, int count, int step) {
   return ((index + step) % count + count) % count;
 }
 
+/// 첫머리 사진을 조금 밝고 선명한 색으로 보이게 하는 색 행렬(ColorFilter.matrix 용 4x5 = 20칸).
+/// 웹의 CSS `brightness(1.08) saturate(1.12)` 와 같은 계산입니다. 채도는 회색(밝기)을 기준으로 벌리고,
+/// 그 결과에 밝기를 곱합니다. 회색은 회색 그대로 남아야 하므로 각 줄의 앞 세 칸 합은 [brightness] 입니다.
+List<double> heroPhotoMatrix({double brightness = 1.08, double saturation = 1.12}) {
+  const lr = 0.2126, lg = 0.7152, lb = 0.0722; // 사람 눈이 느끼는 밝기 비율
+  final s = saturation, rest = 1 - s;
+  final rows = [
+    [lr * rest + s, lg * rest, lb * rest],
+    [lr * rest, lg * rest + s, lb * rest],
+    [lr * rest, lg * rest, lb * rest + s],
+  ];
+  return [
+    for (final row in rows) ...[for (final v in row) v * brightness, 0, 0],
+    0, 0, 0, 1, 0, // 투명도는 그대로
+  ];
+}
+
 /// 낮 또는 밤의 활동만 이른 순서대로. 원본은 바꾸지 않습니다.
 List<TimeActivity> activitiesFor(List<TimeActivity> activities, String period) =>
     activities.where((a) => a.period == period).toList()..sort((a, b) => a.order.compareTo(b.order));

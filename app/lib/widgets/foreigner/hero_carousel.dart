@@ -70,22 +70,26 @@ class _HeroCarouselState extends State<HeroCarousel> {
               fit: StackFit.expand,
               children: [...previous, if (current != null) current],
             ),
-            child: Image.asset(
-              slide.src,
+            // 어둡게 덮는 양을 줄인 만큼 사진 자체를 조금 밝고 선명하게(웹과 같은 값).
+            child: ColorFiltered(
               key: ValueKey(slide.src),
-              fit: BoxFit.cover,
-              semanticLabel: fill(t.t('hero.alt'), {'name': slide.names['en'] ?? slide.ko}),
+              colorFilter: ColorFilter.matrix(heroPhotoMatrix()),
+              child: Image.asset(
+                slide.src,
+                fit: BoxFit.cover,
+                semanticLabel: fill(t.t('hero.alt'), {'name': slide.names['en'] ?? slide.ko}),
+              ),
             ),
           ),
-          // 글자가 사진 위에서도 읽히도록 위아래를 어둡게 덮습니다.
+          // 사진 전체를 덮으면 화면이 어두워 보여, 글이 놓이는 위쪽과 아래 막대 둘레만 어둡게 하고
+          // 그 사이는 사진 그대로 둡니다. 덜 어두워진 곳의 글자는 아래 그림자로 읽히게 합니다.
           const DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                // 시장처럼 복잡한 사진 위에서도 설명 글이 읽히도록 글이 놓이는 위쪽 절반을 충분히 어둡게.
-                colors: [Color(0x99000000), Color(0x77000000), Color(0x33000000), Color(0xCC000000)],
-                stops: [0, 0.5, 0.7, 1],
+                colors: [Color(0x80000000), Color(0x4D000000), Color(0x00000000), Color(0x00000000), Color(0x99000000)],
+                stops: [0, 0.45, 0.72, 0.78, 1],
               ),
             ),
           ),
@@ -108,12 +112,12 @@ class _HeroCarouselState extends State<HeroCarousel> {
               ),
             ),
           ),
-          Positioned(left: 16, right: 16, top: 48, child: widget.child),
+          Positioned(left: 16, right: 16, top: 48, child: DefaultTextStyle.merge(style: _shadowed, child: widget.child)),
           Positioned(
             left: 16,
             right: 16,
             bottom: 12,
-            child: Row(
+            child: DefaultTextStyle.merge(style: _shadowed, child: Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Expanded(
@@ -142,13 +146,20 @@ class _HeroCarouselState extends State<HeroCarousel> {
                 const SizedBox(width: 6),
                 _RoundButton(icon: Icons.chevron_right, label: t.t('hero.next'), onTap: () => _step(1)),
               ],
-            ),
+            )),
           ),
         ],
       ),
     );
   }
 }
+
+/// 밝은 하늘 · 흰 파도 위에 걸친 글자도 읽히도록 주는 옅은 그림자(웹의 text-shadow 와 같은 역할).
+/// DefaultTextStyle.merge 로 주므로 안쪽 글자들이 색 · 크기를 따로 정해도 그림자는 그대로 이어집니다.
+const _shadowed = TextStyle(shadows: [
+  Shadow(color: Color(0x73000000), offset: Offset(0, 1), blurRadius: 3),
+  Shadow(color: Color(0x40000000), offset: Offset(0, 2), blurRadius: 6),
+]);
 
 class _RoundButton extends StatelessWidget {
   const _RoundButton({required this.icon, required this.label, required this.onTap});

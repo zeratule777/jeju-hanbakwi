@@ -201,4 +201,25 @@ void main() {
       expect(contrast(p.primaryDark, p.sand), greaterThanOrEqualTo(3), reason: lang);
     }
   });
+
+  group('첫머리 사진 색 행렬', () {
+    test('밝기 · 채도 1 이면 사진을 바꾸지 않는다', () {
+      expect(heroPhotoMatrix(brightness: 1, saturation: 1),
+          [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0].map((v) => closeTo(v, 1e-9)).toList());
+    });
+
+    test('회색은 회색으로 남고 밝기만큼만 밝아진다(각 줄 합 = 밝기), 투명도는 그대로', () {
+      final m = heroPhotoMatrix();
+      for (var row = 0; row < 3; row++) {
+        expect(m[row * 5] + m[row * 5 + 1] + m[row * 5 + 2], closeTo(1.08, 1e-9));
+      }
+      expect(m.sublist(15), [0, 0, 0, 1, 0]);
+    });
+
+    test('채도를 올리면 자기 색은 더 강해지고 다른 색은 빠진다', () {
+      final m = heroPhotoMatrix();
+      expect(m[0], greaterThan(1.08)); // 빨강 → 빨강
+      expect(m[1], lessThan(0)); // 초록이 빨강에서 빠짐
+    });
+  });
 }
