@@ -27,8 +27,9 @@ export const HERO_SLIDES: HeroSlide[] = [
     ko: "협재해수욕장",
     en: "Hyeopjae Beach", zh: "挟才海水浴场", ja: "挟才海水浴場", zht: "挾才海水浴場",
     line: "버스로 한참 가는 서쪽 바다까지",
-    credit: "Lcarrion88 · CC BY-SA 4.0",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Hyeopjae_Beach_Scenery.jpg",
+    // 명소 카드의 S004(흐리고 뭉개진 휴대폰 사진) 대신, 화면 가득 늘려도 또렷한 맑은 날 사진을 씁니다
+    credit: "Engin Cukuroglu · CC BY-SA 3.0",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Jeju_Island_Hyeopje_Beach.jpg",
   },
   {
     src: "/hero/S001.jpg",
