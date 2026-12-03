@@ -11,9 +11,11 @@
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from config import settings
 from routers import foreigner, spots, system
+from services.photos import PHOTO_DIR
 
 app = FastAPI(title="제주 한 바퀴 API", version="1.1.0")
 
@@ -31,3 +33,7 @@ app.add_middleware(
 app.include_router(system.router)   # /health
 app.include_router(spots.router)    # /meta, /spots
 app.include_router(foreigner.router)  # /foreigner-spots (내 주제)
+
+# 관광지 샘플 사진은 우리 서버가 직접 내줍니다. (api/static/photos/S001.jpg → /photos/S001.jpg)
+# 수업 중 바깥 사이트가 막혀도 사진이 나오게 하려는 것입니다. 출처는 docs/photo-credits.md
+app.mount("/photos", StaticFiles(directory=PHOTO_DIR), name="photos")

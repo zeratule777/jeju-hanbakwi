@@ -25,5 +25,8 @@ class Settings:
     # 이 서버를 불러도 되는 화면 주소들(쉼표로 구분). 배포한 웹·앱 주소를 여기에 추가합니다.
     allowed_origins = [o.strip() for o in _env("ALLOWED_ORIGINS", "http://localhost:3000").split(",") if o.strip()]
 
+    # 배포한 이 서버의 주소(https). 사진 주소 앞에 붙입니다. 비우면 요청이 들어온 주소를 씁니다(로컬).
+    public_api_url = _env("PUBLIC_API_URL").rstrip("/")
+
 
 settings = Settings()
