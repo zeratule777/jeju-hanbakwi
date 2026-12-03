@@ -14,10 +14,10 @@ function browserStorage(): KeyStorage | null {
   }
 }
 
-/** 키 모양(서버와 같은 규칙: 영문 · 숫자 · - · _ 20~200자). 붙여 넣을 때 섞인 빈칸은 지웁니다. */
+/** 키 모양(서버와 같은 규칙: 영문 · 숫자 · - · _ · . 20~200자 — 새 키는 "AQ." 로 시작). 붙여 넣을 때 섞인 빈칸은 지웁니다. */
 export function cleanUserKey(raw: string): string | null {
   const key = raw.replace(/\s+/g, "");
-  return /^[A-Za-z0-9_-]{20,200}$/.test(key) ? key : null;
+  return /^[A-Za-z0-9_.-]{20,200}$/.test(key) ? key : null;
 }
 
 export function loadUserKey(storage: KeyStorage | null = browserStorage()): string | null {

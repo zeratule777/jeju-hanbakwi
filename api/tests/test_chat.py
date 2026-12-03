@@ -115,6 +115,14 @@ def test_odd_user_key_shape_is_400_before_ai(logged_in, with_key, answers, bad):
     assert answers == []
 
 
+def test_new_style_user_key_with_dot(logged_in, with_key, answers):
+    # 새 AI Studio 키는 "AQ." 처럼 점이 들어 있습니다. (실측에서 찾은 문제)
+    key = "AQ.FakeNewStyleKey_0123456789-abc"
+    res = logged_in.post("/chat", json=ASK, headers={"X-Gemini-Key": key})
+    assert res.json()["key_source"] == "user"
+    assert answers[-1]["api_key"] == key
+
+
 def test_user_key_works_without_server_key(logged_in, answers):
     # 서버 키가 없어도 본인 키로는 쓸 수 있고, 본인 키가 없으면 503
     assert logged_in.post("/chat", json=ASK).status_code == 503

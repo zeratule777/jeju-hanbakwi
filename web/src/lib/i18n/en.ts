@@ -185,7 +185,7 @@ export const EN: ForeignerMessages = {
     signIn: "Sign in with Google",
     signOut: "Sign out",
     loginNotReady: "Sign-in isn't set up yet, so the helper can't be used.",
-    freeLeft: "{n} free questions left",
+    freeLeft: "Free questions left: {n}",
     usingOwnKey: "Using your own key",
     keyTitle: "Your Gemini key",
     keyHelp: "After your 3 free questions, you can keep asking with your own key. It's saved only in this browser, never on our server.",

@@ -65,7 +65,7 @@ describe("chatErrorKind", () => {
 describe("fillCount", () => {
   it("{n} 을 숫자로 채움", () => {
     expect(fillCount("무료 {n}번 남음", 2)).toBe("무료 2번 남음");
-    expect(fillCount("{n} free questions left", 0)).toBe("0 free questions left");
+    expect(fillCount("Free questions left: {n}", 0)).toBe("Free questions left: 0");
   });
 });
 

@@ -119,7 +119,6 @@ export function ChatHelper({ lang }: { lang: PageLang }) {
             </button>
           </div>
         )}
-        {showKey && <ChatKeyPanel t={t} userKey={chat.userKey} onSave={chat.rememberKey} onRemove={chat.forgetKey} />}
         {signedIn && chat.messages.length === 0 && (
           // 처음에는 눌러 볼 수 있는 보기 질문(빈 상태)
           <div className="flex flex-wrap gap-2">
@@ -159,6 +158,8 @@ export function ChatHelper({ lang }: { lang: PageLang }) {
             {errorText(t, chat.error)}
           </p>
         )}
+        {/* 본인 키 칸은 대화 맨 아래(오류 문구 바로 밑)에 — "아래에 키를 넣으세요" 안내와 맞게, 새 말과 함께 보이게 */}
+        {showKey && <ChatKeyPanel t={t} userKey={chat.userKey} onSave={chat.rememberKey} onRemove={chat.forgetKey} />}
         <div ref={endRef} />
       </div>
 

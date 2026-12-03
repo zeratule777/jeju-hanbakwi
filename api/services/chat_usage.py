@@ -16,8 +16,9 @@ from services import chat
 FREE_TOTAL = 3          # 계정마다 처음 한 번만 주는 무료 횟수(다시 채워지지 않음)
 PER_MINUTE = 6          # 어떤 키든 1분에 이만큼까지 — 마구 부르는 것을 막음
 
-# Google AI Studio 키 모양(영문 · 숫자 · - · _). 이상한 값은 Gemini 에 보내기 전에 막습니다.
-_KEY_SHAPE = re.compile(r"[A-Za-z0-9_\-]{20,200}")
+# Google AI Studio 키 모양(영문 · 숫자 · - · _ · .). 새 키는 "AQ." 처럼 점이 들어 있습니다(실측에서 찾음).
+# 이상한 값은 Gemini 에 보내기 전에 막습니다.
+_KEY_SHAPE = re.compile(r"[A-Za-z0-9_.\-]{20,200}")
 
 
 def usage(repo, user: User) -> dict:

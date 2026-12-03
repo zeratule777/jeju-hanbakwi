@@ -31,6 +31,10 @@ describe("cleanUserKey", () => {
     expect(cleanUserKey(`  ${KEY}\n`)).toBe(KEY);
   });
 
+  it("점이 든 새 모양 키(AQ.…)도 받음", () => {
+    expect(cleanUserKey("AQ.FakeNewStyleKey_0123456789-abc")).toBe("AQ.FakeNewStyleKey_0123456789-abc");
+  });
+
   it("서버와 같은 규칙으로 이상한 모양은 거름", () => {
     for (const bad of ["", "short", "a".repeat(19), "key/with/slash_0123456789", "x".repeat(201)]) {
       expect(cleanUserKey(bad)).toBeNull();
