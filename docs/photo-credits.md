@@ -2,11 +2,11 @@
 
 샘플 관광지 사진은 모두 [위키미디어 공용](https://commons.wikimedia.org)에서 가져왔고, 각 사진의 라이선스(CC BY · CC BY-SA · CC0 · 퍼블릭 도메인)에 따라 저작자와 라이선스를 표시합니다.
 
-- 사진 파일은 `api/static/photos/` 에 있고(가로 960px, 원본을 고치지 않고 크기만 줄인 것), 우리 서버가 `/photos/S001.jpg` 주소로 내줍니다. 수업 중 바깥 사이트 접속이 막혀도 사진이 나오게 하려는 것입니다.
+- 사진 파일은 `api/static/photos/` 에 있고(가로 960px, 원본을 고치지 않고 크기만 줄인 것 · 본태박물관 · 이중섭미술관은 세로 사진), 우리 서버가 `/photos/S001.jpg` 주소로 내줍니다. 수업 중 바깥 사이트 접속이 막혀도 사진이 나오게 하려는 것입니다.
 - 화면에서는 상세 화면의 사진 아래에 출처를 보여 줍니다(`image_credit`, `image_source_url`).
 - 웹의 외국인 아이디어 화면(`/foreigner`) 첫머리 큰 사진은 이 중 4장(`S001` · `S004` · `S016` · `S019`)을 `web/public/hero/` 에 씁니다. 화면 가득 늘어나므로 위키미디어 공용 원본에서 가로 2400px(동문시장은 원본 2048px)로 다시 받아 JPEG 82 로 줄였습니다(2026-12-03). 단, 협재(`hero/S004.jpg`)는 아래 표의 사진이 늘리면 뭉개져 보여 다른 사진으로 바꿨습니다 — Engin Cukuroglu · CC BY-SA 3.0 · [보기](https://commons.wikimedia.org/wiki/File:Jeju_Island_Hyeopje_Beach.jpg) (앱 `app/assets/foreigner/hero/S004.jpg` 도 같은 사진, 가로 960px). 출처는 사진 오른쪽 위에 표시합니다(`web/src/lib/heroSlides.ts`).
 - 사진마다 아래 표의 라이선스가 그대로 적용됩니다(저장소의 다른 코드와 별개). CC BY-SA 사진을 고쳐서 다시 배포하면 같은 라이선스를 붙여야 합니다.
-- 사진이 있는 곳 55 / 전체 68. 알맞은 공개 사진을 찾지 못한 곳은 대체 그림으로 나옵니다.
+- 사진이 있는 곳 62 / 전체 68(2026-12-03 에 7곳 추가, `supabase/migrations/007_spot_photos.sql`). 그중 3곳(이중섭미술관 · 흑돼지거리 · 아랑조을거리)은 그 장소 사진이 없어 가까운 장면으로 대신했습니다. 알맞은 공개 사진을 찾지 못한 6곳(빛의 벙커 · 휴애리 · 스누피가든 · 절물자연휴양림 · 테디베어뮤지엄 · 제주도립미술관)은 대체 그림으로 나옵니다.
 - 내 주제로 바꿀 때는 직접 찍은 사진이나 TourAPI 사진(한국관광공사, 공공누리 조건 확인)을 쓰세요.
 
 | 파일 | 관광지 | 저작자 | 라이선스 | 원본 |
@@ -35,6 +35,7 @@
 | `S022.jpg` | 월정리해변 | Sgroey | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Jeju_woljeongri_beach_2.jpg) |
 | `S023.jpg` | 쇠소깍 | Jocelyndurrey | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:%EC%87%A0%EC%86%8C%EA%B9%8D_(5).jpg) |
 | `S024.jpg` | 산방산 | Korea.net / Korean Culture and Information Service | CC BY-SA 2.0 | [보기](https://commons.wikimedia.org/wiki/File:Sanbangsan_(5983281424).jpg) |
+| `S025.jpg` | 본태박물관 | 김나롱 | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:본태박물관.jpg) |
 | `S027.jpg` | 제주항공우주박물관 | Hunini | CC BY-SA 3.0 | [보기](https://commons.wikimedia.org/wiki/File:Jeju_Aerospace_Museum_20140606-01.JPG) |
 | `S028.jpg` | 에코랜드 테마파크 | Christian Bolz | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Jeju_Ecoland.jpg) |
 | `S030.jpg` | 한림공원 | Grapesurgeon | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Hallim_Park_21.jpg) |
@@ -43,11 +44,14 @@
 | `S033.jpg` | 이호테우해수욕장 | Grapesurgeon | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Iho_Tewoo_Beach_05.jpg) |
 | `S034.jpg` | 송악산 둘레길 | Lcarrion88 | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Songaksan.jpg) |
 | `S035.jpg` | 금오름 | Grapesurgeon | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Geum_Oreum_07.jpg) |
+| `S036.jpg` | 아부오름 | Rastignac9 | CC BY-SA 3.0 | [보기](https://commons.wikimedia.org/wiki/File:제주도_아부오름1.jpg) |
 | `S038.jpg` | 김녕미로공원 | 골뱅이 | CC BY-SA 3.0 | [보기](https://commons.wikimedia.org/wiki/File:Gimnyeong_Maze_Park,_Jeju_(%EC%A0%9C%EC%A3%BC_%EA%B9%80%EB%85%95%EB%AF%B8%EB%A1%9C%EA%B3%B5%EC%9B%90)_-_panoramio.jpg) |
 | `S039.jpg` | 제주돌문화공원 | Bernard Gagnon | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Jeju_Stone_Park_11.jpg) |
+| `S040.jpg` | 이중섭미술관 (근처 나무로 대신) | Tool79 | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:이중섭_박물관_근처_나무.jpg) |
 | `S041.jpg` | 천제연폭포 | Abasaa | Public domain | [보기](https://commons.wikimedia.org/wiki/File:Cheonjeyeon_Waterfall_02.JPG) |
 | `S042.jpg` | 여미지식물원 | WSTAY.com | CC BY 3.0 | [보기](https://commons.wikimedia.org/wiki/File:Yeomiji.jpg) |
 | `S043.jpg` | 제주4·3평화공원 | GtDX8NNO3Efn2oF6q0s3 | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Jeju_4.3_Peace_Park_-_Memorial_Hall.jpg) |
+| `S045.jpg` | 한담해안산책로 | Jeju Olle Foundation | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Jeju_Olle_Route_15-B.jpg) |
 | `S046.jpg` | 곽지해수욕장 | Jeong seolah | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Gwakji_Beach_in_Jeju_Island,_2022.jpg) |
 | `S047.jpg` | 성읍민속마을 | Trainholic | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Seongeup_Historic_Village.jpg) |
 | `S048.jpg` | 표선해수욕장 | Jocelyndurrey This photo was taken with LG G3 | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:%ED%91%9C%EC%84%A0%ED%95%B4%EB%B9%84%EC%B9%98%ED%95%B4%EB%B3%80_(1).jpg) |
@@ -59,13 +63,16 @@
 | `S056.jpg` | 삼성혈 | Abasaa | Public domain | [보기](https://commons.wikimedia.org/wiki/File:Samseonghyeol_03.JPG) |
 | `S057.jpg` | 제주목 관아 | Thddbwnd | CC BY-SA 3.0 | [보기](https://commons.wikimedia.org/wiki/File:Gwandeokjeong_Pavilion_2.JPG) |
 | `S058.jpg` | 도두봉 | Grapesurgeon | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Dodubong_05.jpg) |
+| `S059.jpg` | 흑돼지거리 (돼지고기 구이로 대신) | eommina | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Korean_BBQ.jpg) |
 | `S060.jpg` | 국수문화거리 | Seefooddiet | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Gogi-guksu_2024.jpg) |
+| `S061.jpg` | 아랑조을거리 (근처 서귀포매일올레시장으로 대신) | Seefooddiet | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Seogwipo_Maeil_Olle_Market_01.jpg) |
 | `S062.jpg` | 모슬포항 방어거리 | Grapesurgeon | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Moseulpo_Port_02.jpg) |
 | `S063.jpg` | 세화해변 카페거리 | Bohyunlee | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:%EC%84%B8%ED%99%94%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A52.JPG) |
 | `S064.jpg` | 제주들불축제 | Grapesurgeon | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Saebyeol_Oreum_01.jpg) |
 | `S065.jpg` | 성산일출축제 | Sukkim1996 | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Sunrise_with_Seongsan_Ilchulbong.jpg) |
 | `S066.jpg` | 서귀포유채꽃축제 | Joycekim77 | CC BY-SA 3.0 | [보기](https://commons.wikimedia.org/wiki/File:Canola_Flowers_Jeju_Island-_%EC%A0%9C%EC%A3%BC%EB%8F%84_%EC%9C%A0%EC%B1%84%EA%BD%83.jpg) |
 | `S067.jpg` | 제주레일바이크 | ProjectManhattan | CC BY-SA 3.0 | [보기](https://commons.wikimedia.org/wiki/File:Jeju_Rail_Bike.jpg) |
+| `S068.jpg` | 9.81파크 | Parksa9489 | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:9.81파크_제주_링고_운행_중.jpg) |
 
 ## 외국인 명소 샘플 20곳 (`web/public/foreigner-spots/`)
 
