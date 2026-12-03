@@ -22,9 +22,10 @@ class Spot(BaseModel):
 
 class SpotList(BaseModel):
     items: list[Spot]
-    total: int
+    total: int | None  # 커서로 이어 받을 때는 None
     page: int
     size: int
+    next_cursor: int | None  # 뒤에 더 있으면 이번 묶음의 마지막 id, 끝이면 None
 
 
 class Meta(BaseModel):

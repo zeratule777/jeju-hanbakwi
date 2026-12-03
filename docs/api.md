@@ -150,14 +150,19 @@
 | `area` | `동부` | 지역 |
 | `category` | `관광지` | 분류 |
 | `indoor` | `true` / `false` | 실내 / 실외 |
-| `page` | `1` | 쪽 번호(1부터) |
-| `size` | `20` | 한 쪽 개수(1~50, 기본 20) |
+| `page` | `1` | 쪽 번호(1부터). 웹이 씁니다 |
+| `cursor` | `20` | 앞 응답의 `next_cursor`. 주면 `page` 대신 "그 번호 다음부터" 받습니다. 앱의 '더 보기'가 씁니다 |
+| `size` | `20` | 한 번에 받는 개수(1~50, 기본 20) |
 
 응답:
 
 ```json
-{ "items": [ Spot, ... ], "total": 42, "page": 1, "size": 20 }
+{ "items": [ Spot, ... ], "total": 42, "page": 1, "size": 20, "next_cursor": 20 }
 ```
+
+- `total` 은 조건에 맞는 전체 개수입니다.
+- `next_cursor` 는 뒤에 더 있을 때 이번 묶음의 마지막 `id`, 끝이면 `null` 입니다.
+- 검색어(`q`)의 기호는 지우고 씁니다(30자까지).
 
 
 ### GET /foreigner-spots

@@ -84,9 +84,20 @@ class FakeRepo:
         self.spots = [dict(spot) for spot in SPOTS]
         self.foreigner_spots = [dict(spot) for spot in FOREIGNER_SPOTS]
 
-    def list_spots(self, page=1, size=20):
-        start = (page - 1) * size
-        return self.spots[start : start + size], len(self.spots)
+    def list_spots(self, q=None, theme=None, area=None, category=None, indoor=None,
+                   offset=0, after_id=None, limit=20):
+        word = (q or "").strip()
+        found = [
+            s for s in self.spots
+            if (not word or word in s["title"] or word in s["one_liner"])
+            and (not theme or theme in s["theme_tags"])
+            and (not area or s["area"] == area)
+            and (not category or s["category"] == category)
+            and (indoor is None or s["indoor"] == indoor)
+        ]
+        if after_id is not None:
+            return [s for s in found if s["id"] > after_id][:limit], None
+        return found[offset : offset + limit], len(found)
 
     def get_spot(self, spot_id):
         return next((s for s in self.spots if s["id"] == spot_id), None)

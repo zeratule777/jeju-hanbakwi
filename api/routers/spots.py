@@ -1,10 +1,11 @@
-"""관광지 주소: 선택지, 목록(쪽 나눔), 상세. 누구나 볼 수 있습니다."""
+"""관광지 주소: 선택지, 목록(검색 · 거르기 · 쪽 번호 또는 커서), 상세. 누구나 볼 수 있습니다."""
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 
 from constants import AREAS, CATEGORIES, THEMES
 from repo import get_repo
 from schemas import Meta, Spot, SpotList
+from services.paging import cut_page
 from services.photos import with_photo_address, with_photo_addresses
 
 router = APIRouter(tags=["관광지"])
@@ -18,12 +19,24 @@ def meta():
 @router.get("/spots", response_model=SpotList)
 def list_spots(
     request: Request,
+    q: str | None = Query(default=None, max_length=50),
+    theme: str | None = None,
+    area: str | None = None,
+    category: str | None = None,
+    indoor: bool | None = None,
     page: int = Query(default=1, ge=1),
+    cursor: int | None = Query(default=None, ge=0, description="앞 응답의 next_cursor. 주면 page 대신 씁니다"),
     size: int = Query(default=20, ge=1, le=50),
     repo=Depends(get_repo),
 ):
-    items, total = repo.list_spots(page=page, size=size)
-    return {"items": with_photo_addresses(items, request), "total": total, "page": page, "size": size}
+    # 하나 더 가져와서 "뒤에 더 있는지"를 봅니다. (services/paging.py)
+    rows, total = repo.list_spots(
+        q=q, theme=theme, area=area, category=category, indoor=indoor,
+        offset=(page - 1) * size, after_id=cursor, limit=size + 1,
+    )
+    items, next_cursor = cut_page(rows, size, lambda spot: spot["id"])
+    return {"items": with_photo_addresses(items, request), "total": total, "page": page, "size": size,
+            "next_cursor": next_cursor}
 
 
 @router.get("/spots/{spot_id}", response_model=Spot)
