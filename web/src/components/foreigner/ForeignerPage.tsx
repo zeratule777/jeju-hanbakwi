@@ -44,7 +44,7 @@ export function ForeignerPage({ lang }: { lang: PageLang }) {
                 lang={LANG_META[key].htmlLang}
                 aria-current={key === lang ? "page" : undefined}
                 className={`rounded-pill px-3 py-1 text-xs font-semibold backdrop-blur ${
-                  key === lang ? "bg-white text-ink" : "border border-white/40 bg-white/10 text-white hover:bg-white/25"
+                  key === lang ? "bg-white text-ink" : "border border-white/50 bg-ink/35 text-white hover:bg-ink/55" // 위쪽은 사진을 거의 안 어둡게 해서, 밝은 하늘 위에서도 보이게 칩 바탕을 어둡게
                 }`}
               >
                 {LANG_META[key].native}

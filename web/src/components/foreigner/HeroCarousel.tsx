@@ -36,16 +36,19 @@ export function HeroCarousel({ children, lang }: { children: React.ReactNode; la
           sizes="100vw"
           priority={i === 0}
           aria-hidden={i !== carousel.index}
-          className={`object-cover transition-opacity duration-1000 ${i === carousel.index ? "opacity-100" : "opacity-0"}`}
+          className={`object-cover brightness-108 saturate-112 transition-opacity duration-1000 ${i === carousel.index ? "opacity-100" : "opacity-0"}`}
         />
       ))}
-      {/* 글자가 어떤 사진 위에서도 읽히도록 위·아래를 어둡게 */}
-      <div className="absolute inset-0 bg-linear-to-t from-ink/85 via-ink/25 to-ink/40" aria-hidden="true" />
+      {/* 사진 전체를 덮으면 화면이 어두워 보여, 글이 놓이는 아래쪽만 어둡게 하고 위는 사진 그대로 둡니다 */}
+      <div className="absolute inset-0 bg-linear-to-t from-ink/70 via-ink/30 via-45% to-transparent to-75%" aria-hidden="true" />
+      {/* 밝은 하늘 위의 언어 칩 · 사진 출처가 묻히지 않도록 맨 위만 얇게 */}
+      <div className="absolute inset-x-0 top-0 h-1/4 bg-linear-to-b from-ink/35 to-transparent" aria-hidden="true" />
 
-      <div className="absolute inset-0 mx-auto flex max-w-6xl flex-col justify-end px-4 pb-28 text-white md:pb-32">{children}</div>
+      {/* 어둡게 한 띠 밖(밝은 하늘 · 흰 파도)에 걸친 글자도 읽히도록 옅은 그림자를 줍니다 */}
+      <div className="absolute inset-0 mx-auto flex max-w-6xl flex-col justify-end px-4 pb-28 text-white text-shadow-md text-shadow-ink/55 md:pb-32">{children}</div>
 
       {/* 아래 막대: 지금 사진 설명 · 넘기기 · 사진 출처 */}
-      <div className="absolute inset-x-0 bottom-0 mx-auto flex max-w-6xl items-end justify-between gap-4 px-4 pb-5 text-white">
+      <div className="absolute inset-x-0 bottom-0 mx-auto flex max-w-6xl items-end justify-between gap-4 px-4 pb-5 text-white text-shadow-sm text-shadow-ink/45">
         <div className="min-w-0" aria-live="polite">
           <p className="line-clamp-2 break-keep text-sm font-semibold leading-snug md:text-base">{t.lines[slide.src] ?? slide.line}</p>
           <p className="flex gap-2 truncate text-xs text-white/75">
