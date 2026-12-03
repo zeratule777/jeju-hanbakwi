@@ -1,6 +1,6 @@
 // 서버(api/) 부르기. 화면과 훅은 fetch 를 직접 쓰지 않고 여기 함수만 부릅니다.
 // 서버 주소는 web/.env.local 의 NEXT_PUBLIC_API_URL (없으면 로컬 기본 주소).
-import { chatErrorKind, historyToSend, type ChatErrorKind, type ChatMessage } from "./chat";
+import { chatErrorKind, historyToSend, type ChatErrorKind, type ChatMessage, type ChatReply, type ChatUsage } from "./chat";
 import type { PageLang } from "./i18n/lang";
 import { pageNumbers, SPOT_PAGE_SIZE } from "./spots";
 import type { ForeignerSpotDto, Spot } from "./types";
@@ -56,13 +56,26 @@ export class ChatError extends Error {
 /** AI 답은 몇 초에서 30초까지 걸립니다(서버가 붐비는 모델 대신 가벼운 모델로 다시 물을 때). 그보다 조금 넉넉히 기다립니다. */
 const CHAT_TIMEOUT_MS = 45_000;
 
-/** POST /chat — 한국어 도우미의 답 한 개. 지난 말은 historyToSend 로 줄여 보냅니다. */
-export async function askChat(lang: PageLang, messages: ChatMessage[]): Promise<string> {
+/** 로그인 토큰과(있으면) 본인 키를 머리글로. 본인 키는 이 브라우저에만 저장하고 물을 때만 보냅니다. */
+function chatHeaders(token: string, userKey: string | null): Record<string, string> {
+  return {
+    "Content-Type": "application/json",
+    Authorization: `Bearer ${token}`,
+    ...(userKey ? { "X-Gemini-Key": userKey } : {}),
+  };
+}
+
+/** POST /chat — 한국어 도우미의 답 한 개(로그인 필요). 지난 말은 historyToSend 로 줄여 보냅니다. */
+export async function askChat(
+  lang: PageLang,
+  messages: ChatMessage[],
+  auth: { token: string; userKey: string | null },
+): Promise<ChatReply> {
   let response: Response;
   try {
     response = await fetch(`${API_BASE}/chat`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: chatHeaders(auth.token, auth.userKey),
       body: JSON.stringify({ lang, messages: historyToSend(messages) }),
       signal: AbortSignal.timeout(CHAT_TIMEOUT_MS),
     });
@@ -70,5 +83,17 @@ export async function askChat(lang: PageLang, messages: ChatMessage[]): Promise<
     throw new ChatError(chatErrorKind(null)); // 서버가 꺼져 있거나 시간 초과
   }
   if (!response.ok) throw new ChatError(chatErrorKind(response.status));
-  return ((await response.json()) as { reply: string }).reply;
+  return (await response.json()) as ChatReply;
+}
+
+/** GET /chat/usage — 남은 무료 횟수(로그인 필요). */
+export async function fetchChatUsage(token: string): Promise<ChatUsage> {
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE}/chat/usage`, { headers: chatHeaders(token, null), signal: AbortSignal.timeout(TIMEOUT_MS) });
+  } catch {
+    throw new ChatError("failed");
+  }
+  if (!response.ok) throw new ChatError(chatErrorKind(response.status));
+  return (await response.json()) as ChatUsage;
 }

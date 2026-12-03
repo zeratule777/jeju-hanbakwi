@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { FOREIGN_LANGS, type PageLang } from "./i18n/lang";
 import { messagesFor } from "./i18n/messages";
-import { CHAT_ANSWER_MAX, CHAT_HISTORY, CHAT_MAX_CHARS, canSend, chatErrorKind, historyToSend, type ChatMessage } from "./chat";
+import { CHAT_ANSWER_MAX, CHAT_HISTORY, CHAT_MAX_CHARS, canSend, chatErrorKind, fillCount, historyToSend, type ChatMessage } from "./chat";
 
 const talk = (count: number): ChatMessage[] =>
   Array.from({ length: count }, (_, i) => ({ role: i % 2 === 0 ? "user" : "assistant", text: `말 ${i}` }));
@@ -48,10 +48,24 @@ describe("historyToSend", () => {
 });
 
 describe("chatErrorKind", () => {
+  it("로그인 · 무료 다 씀 · 키 틀림 · 너무 빠름을 가려냄", () => {
+    expect(chatErrorKind(401)).toBe("login");
+    expect(chatErrorKind(402)).toBe("freeUsedUp");
+    expect(chatErrorKind(400)).toBe("badKey");
+    expect(chatErrorKind(429)).toBe("tooMany");
+  });
+
   it("503 은 쉬는 중, 나머지는 잠깐 실패", () => {
     expect(chatErrorKind(503)).toBe("unavailable");
     expect(chatErrorKind(502)).toBe("failed");
     expect(chatErrorKind(null)).toBe("failed");
+  });
+});
+
+describe("fillCount", () => {
+  it("{n} 을 숫자로 채움", () => {
+    expect(fillCount("무료 {n}번 남음", 2)).toBe("무료 2번 남음");
+    expect(fillCount("{n} free questions left", 0)).toBe("0 free questions left");
   });
 });
 
@@ -64,6 +78,7 @@ describe("챗봇 문구", () => {
       const t = messagesFor(lang).chat;
       for (const [key, text] of Object.entries(t)) expect(text, `${lang}.chat.${key}`).toBeTruthy();
       expect(t.examples).toHaveLength(3);
+      expect(t.freeLeft, `${lang}.chat.freeLeft`).toContain("{n}"); // 남은 횟수 자리
     }
   });
 

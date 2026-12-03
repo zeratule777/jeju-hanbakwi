@@ -25,9 +25,24 @@ export function historyToSend(messages: ChatMessage[]): ChatMessage[] {
   return recent.map((m) => (m.role === "assistant" ? { ...m, text: m.text.slice(0, CHAT_ANSWER_MAX) } : m));
 }
 
-/** 실패 까닭: 503 은 서버에 AI 키가 없음(쉬는 중), 그 밖(502 · 연결 실패 · 시간 초과)은 잠깐 실패. */
-export type ChatErrorKind = "unavailable" | "failed";
+/**
+ * 실패 까닭(docs/api.md 의 POST /chat 오류 표). 화면은 까닭마다 할 일이 다릅니다.
+ * login 401 → 로그인 버튼 · freeUsedUp 402 → 본인 키 칸 · badKey 400 → 키 다시 확인 · tooMany 429 → 잠시 뒤
+ * unavailable 503 → 쉬는 중 · failed 그 밖(502 · 연결 실패 · 시간 초과) → 다시 보내기
+ */
+export type ChatErrorKind = "login" | "freeUsedUp" | "badKey" | "tooMany" | "unavailable" | "failed";
+
+const KIND_BY_STATUS: Record<number, ChatErrorKind> = { 401: "login", 402: "freeUsedUp", 400: "badKey", 429: "tooMany", 503: "unavailable" };
 
 export function chatErrorKind(status: number | null): ChatErrorKind {
-  return status === 503 ? "unavailable" : "failed";
+  return (status !== null && KIND_BY_STATUS[status]) || "failed";
+}
+
+/** POST /chat 의 응답. key_source: 이번 답에 쓴 키, free_left: 남은 무료 횟수 */
+export type ChatReply = { reply: string; key_source: "server" | "user"; free_left: number };
+export type ChatUsage = { free_total: number; free_used: number; free_left: number };
+
+/** 문구 안의 {n} 을 숫자로 바꿉니다(앱과 같은 문구를 쓰려고 함수 대신 빈칸 글로 둠). */
+export function fillCount(template: string, n: number): string {
+  return template.replace("{n}", String(n));
 }

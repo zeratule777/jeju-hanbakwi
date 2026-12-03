@@ -141,6 +141,24 @@ export type ForeignerMessages = {
     unavailable: string; // 서버에 AI 키가 없음(503)
     failed: string; // 잠깐 실패(502 · 연결 실패 · 시간 초과)
     disclaimer: string; // AI 답은 틀릴 수 있다는 안내
+    // 로그인 · 무료 3번 · 본인 키 ({n} 은 화면이 숫자로 채움 — 앱도 같은 문구를 씀)
+    signInLead: string;
+    signIn: string;
+    signOut: string;
+    loginNotReady: string; // 로그인 설정(Supabase)이 없을 때
+    freeLeft: string; // "무료 {n}번 남음"
+    usingOwnKey: string;
+    keyTitle: string;
+    keyHelp: string;
+    keyGet: string; // Google AI Studio 링크 글
+    keyPlaceholder: string;
+    keySave: string;
+    keyRemove: string;
+    keyBadShape: string;
+    needLogin: string; // 401
+    freeUsedUp: string; // 402
+    badKey: string; // 400
+    tooMany: string; // 429
   };
   app: {
     demoLead: string;
