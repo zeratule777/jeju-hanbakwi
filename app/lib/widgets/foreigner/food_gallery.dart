@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../foreigner/foreigner_content.dart';
@@ -17,7 +19,9 @@ const flagIcons = {
 };
 
 /// 카드 높이(글자 크기 보통일 때). 예전 4:3 사진 카드는 한 장이 화면 반을 차지했습니다.
-const _cardHeight = 100.0;
+/// 사진은 웹 폰 화면과 같은 160 × 142 — 음식이 알아볼 만큼 크되 4 권역 사진보다는 작게.
+const _cardHeight = 142.0;
+const _photoWidth = 160.0;
 
 const _whenIcons = {
   'morning': Icons.wb_twilight,
@@ -134,7 +138,7 @@ class _RowHeader extends StatelessWidget {
   }
 }
 
-/// 작은 가로형 카드: 왼쪽 정사각 사진 · 오른쪽 도전 단계 · 한글 이름 · 소리 · 표시 · 사진 출처.
+/// 가로형 카드: 왼쪽 사진(폭 160 · 좁은 카드는 절반) · 오른쪽 도전 단계 · 한글 이름 · 소리 · 표시 · 사진 출처.
 /// 웹은 카드 위에 재료를 덮지만, 앱은 손가락으로 누르는 화면이라 카드 어디를 눌러도
 /// 아래에서 창이 올라와 큰 사진과 재료를 보여 줍니다(명소 '자세히 보기'와 같은 방식).
 class FoodCard extends StatelessWidget {
@@ -162,11 +166,12 @@ class FoodCard extends StatelessWidget {
           label: '${food.ko} ${t.t('foods.tapHint')}',
           child: InkWell(
             onTap: () => showFoodDetail(context, food),
-            child: Row(
+            child: LayoutBuilder(builder: (context, box) => Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                AspectRatio(
-                  aspectRatio: 1,
+                SizedBox(
+                  // 넓은 화면은 한 줄에 카드 세 장이라 카드가 좁아집니다 — 사진이 글 칸을 다 먹지 않게 카드 폭의 절반까지만.
+                  width: math.min(_photoWidth, box.maxWidth / 2),
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
@@ -223,7 +228,7 @@ class FoodCard extends StatelessWidget {
                   ),
                 ),
               ],
-            ),
+            )),
           ),
         ),
       ),
