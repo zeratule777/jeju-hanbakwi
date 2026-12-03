@@ -1,12 +1,13 @@
 # 샘플 사진 출처
 
-샘플 관광지 사진은 [위키미디어 공용](https://commons.wikimedia.org)에서 가져왔고(테디베어뮤지엄 · 제주도립미술관 2장은 [Flickr](https://www.flickr.com)), 각 사진의 라이선스(CC BY · CC BY-SA · CC0 · 퍼블릭 도메인)에 따라 저작자와 라이선스를 표시합니다.
+샘플 관광지 사진은 [위키미디어 공용](https://commons.wikimedia.org)에서 가져왔고(테디베어뮤지엄 · 제주도립미술관 2장은 [Flickr](https://www.flickr.com), 빛의 벙커 · 휴애리 · 스누피가든 · 절물자연휴양림 4장은 한국관광공사 TourAPI), 각 사진의 라이선스(CC BY · CC BY-SA · CC0 · 퍼블릭 도메인 · 공공누리)에 따라 저작자와 라이선스를 표시합니다.
 
 - 사진 파일은 `api/static/photos/` 에 있고(가로 960px, 원본을 고치지 않고 크기만 줄인 것 · 본태박물관 · 이중섭미술관은 세로 사진), 우리 서버가 `/photos/S001.jpg` 주소로 내줍니다. 수업 중 바깥 사이트 접속이 막혀도 사진이 나오게 하려는 것입니다.
 - 화면에서는 상세 화면의 사진 아래에 출처를 보여 줍니다(`image_credit`, `image_source_url`).
 - 웹의 외국인 아이디어 화면(`/foreigner`) 첫머리 큰 사진은 이 중 4장(`S001` · `S004` · `S016` · `S019`)을 `web/public/hero/` 에 씁니다. 화면 가득 늘어나므로 위키미디어 공용 원본에서 가로 2400px(동문시장은 원본 2048px)로 다시 받아 JPEG 82 로 줄였습니다(2026-12-03). 단, 협재(`hero/S004.jpg`)는 아래 표의 사진이 늘리면 뭉개져 보여 다른 사진으로 바꿨습니다 — Engin Cukuroglu · CC BY-SA 3.0 · [보기](https://commons.wikimedia.org/wiki/File:Jeju_Island_Hyeopje_Beach.jpg) (앱 `app/assets/foreigner/hero/S004.jpg` 도 같은 사진, 가로 960px). 출처는 사진 오른쪽 위에 표시합니다(`web/src/lib/heroSlides.ts`).
 - 사진마다 아래 표의 라이선스가 그대로 적용됩니다(저장소의 다른 코드와 별개). CC BY-SA 사진을 고쳐서 다시 배포하면 같은 라이선스를 붙여야 합니다.
-- 사진이 있는 곳 64 / 전체 68(2026-12-03 에 7곳 추가 `007_spot_photos.sql`, 이어서 Flickr 의 CC BY 2.0 사진으로 2곳 추가 `008_spot_photos_flickr.sql`). 그중 3곳(이중섭미술관 · 흑돼지거리 · 아랑조을거리)은 그 장소 사진이 없어 가까운 장면으로 대신했습니다. Wikimedia Commons · Openverse · Flickr 에서도 알맞은 자유 라이선스 사진을 찾지 못한 4곳(빛의 벙커 · 휴애리 · 스누피가든 · 절물자연휴양림)은 대체 그림으로 나옵니다.
+- 사진이 있는 곳 68 / 전체 68(2026-12-03 에 7곳 추가 `007_spot_photos.sql`, 이어서 Flickr 의 CC BY 2.0 사진으로 2곳 `008_spot_photos_flickr.sql`, 마지막 4곳은 TourAPI 의 한국관광공사 사진 `010_spot_photos_tourapi.sql`). 그중 3곳(이중섭미술관 · 흑돼지거리 · 아랑조을거리)은 그 장소 사진이 없어 가까운 장면으로 대신했습니다.
+- TourAPI 사진(가로 940px)은 받은 파일을 그대로 씁니다. 공공누리 제1유형은 출처 표시만, 스누피가든 사진은 제3유형(출처 표시 + 변경 금지)이라 자르거나 크기를 바꾸지 않았습니다. 사진 오른쪽 아래의 한국관광공사 표시도 그대로 둡니다.
 - 내 주제로 바꿀 때는 직접 찍은 사진이나 TourAPI 사진(한국관광공사, 공공누리 조건 확인)을 쓰세요.
 
 | 파일 | 관광지 | 저작자 | 라이선스 | 원본 |
@@ -75,6 +76,10 @@
 | `S066.jpg` | 서귀포유채꽃축제 | Joycekim77 | CC BY-SA 3.0 | [보기](https://commons.wikimedia.org/wiki/File:Canola_Flowers_Jeju_Island-_%EC%A0%9C%EC%A3%BC%EB%8F%84_%EC%9C%A0%EC%B1%84%EA%BD%83.jpg) |
 | `S067.jpg` | 제주레일바이크 | ProjectManhattan | CC BY-SA 3.0 | [보기](https://commons.wikimedia.org/wiki/File:Jeju_Rail_Bike.jpg) |
 | `S068.jpg` | 9.81파크 | Parksa9489 | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:9.81파크_제주_링고_운행_중.jpg) |
+| `S026.jpg` | 빛의 벙커 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/18/3548818_image2_1.jpg) |
+| `S029.jpg` | 휴애리 자연생활공원 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/91/4066991_image2_1.jpg) |
+| `S037.jpg` | 스누피가든 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/77/3354377_image2_1.jpg) |
+| `S044.jpg` | 절물자연휴양림 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/58/4138058_image2_1.jpg) |
 
 ## 외국인 명소 샘플 20곳 (`web/public/foreigner-spots/`)
 

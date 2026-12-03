@@ -5,8 +5,8 @@ from services.photos import PHOTO_DIR
 
 
 def test_photo_files_are_served(client):
-    # 사진 64장(68곳 중 4곳은 자유 라이선스 사진이 없음)이 들어 있고, 서버가 /photos/… 로 내줍니다.
-    assert len(list(PHOTO_DIR.glob("S0*.jpg"))) == 64
+    # 68곳 모두 사진(마지막 4곳은 TourAPI 한국관광공사 사진)이 들어 있고, 서버가 /photos/… 로 내줍니다.
+    assert len(list(PHOTO_DIR.glob("S0*.jpg"))) == 68
     res = client.get("/photos/S001.jpg")
     assert res.status_code == 200
     assert res.headers["content-type"] == "image/jpeg"
