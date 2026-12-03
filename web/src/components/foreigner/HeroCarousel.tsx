@@ -34,6 +34,7 @@ export function HeroCarousel({ children, lang }: { children: React.ReactNode; la
           alt={t.alt(lang === "ko" ? item.ko : `${item[lang]} (${item.ko})`)}
           fill
           sizes="100vw"
+          quality={85}
           priority={i === 0}
           aria-hidden={i !== carousel.index}
           className={`object-cover brightness-108 saturate-112 transition-opacity duration-1000 ${i === carousel.index ? "opacity-100" : "opacity-0"}`}
