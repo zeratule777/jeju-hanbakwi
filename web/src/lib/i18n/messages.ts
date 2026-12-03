@@ -126,6 +126,22 @@ export type ForeignerMessages = {
   // 앱(Flutter)에서만 바꿔 쓰는 문장. 웹은 화면 안에 지도를 띄우고 사진을 눌러 재료를 보여 주지만,
   // 앱은 'Google 지도' 버튼으로 열고 카드를 누르면 아래 창이 올라와서, 웹 문장을 그대로 쓰면 틀린 안내가 됩니다.
   // appData.ts 가 앱용 JSON 을 만들 때 같은 자리(page.demoLead · page.timeLead · show.noMap · foods.lead · foods.tapHint)에 넣습니다.
+  // 한국어 도우미 챗봇(오른쪽 아래 버튼 → 대화 창). 답은 서버(/chat)의 AI 가 이 화면 언어로 씁니다.
+  chat: {
+    open: string; // 떠 있는 버튼
+    title: string;
+    lead: string; // 창 맨 위 한 줄 소개(이 도우미가 무엇을 하는지)
+    close: string;
+    placeholder: string;
+    send: string;
+    examples: string[]; // 처음에 눌러 볼 수 있는 질문(한글 고유명사를 일부러 넣음)
+    you: string; // 내 말 · 도우미 말 이름(화면 읽기 프로그램용)
+    helper: string;
+    thinking: string;
+    unavailable: string; // 서버에 AI 키가 없음(503)
+    failed: string; // 잠깐 실패(502 · 연결 실패 · 시간 초과)
+    disclaimer: string; // AI 답은 틀릴 수 있다는 안내
+  };
   app: {
     demoLead: string;
     timeLead: string;

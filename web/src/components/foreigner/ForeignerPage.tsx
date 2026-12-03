@@ -1,9 +1,10 @@
 // 외국인 여행자 화면의 본문. 한국어(/foreigner)와 언어별 화면(/foreigner/en · zh · ja)이 같은 본문을 씁니다.
-// 순서: 큰 사진 소개(+ 언어 바꾸기) → 이 나라 여행자에게 인기(외국어 화면만) → 체험(보여 주는 카드 · 지도) → 낮·밤 활동(지도) → 권역별 명소(네 권역 그림 + 명소 20곳 사진 타일) → 향토 음식 사진 카드
+// 순서(+ 오른쪽 아래 한국어 도우미 챗봇): 큰 사진 소개(+ 언어 바꾸기) → 이 나라 여행자에게 인기(외국어 화면만) → 체험(보여 주는 카드 · 지도) → 낮·밤 활동(지도) → 권역별 명소(네 권역 그림 + 명소 20곳 사진 타일) → 향토 음식 사진 카드
 // 여행자에게 바로 쓸모 있는 것만 둡니다. 만드는 사람에게 하는 말(불편 · 개선 아이디어 · 다음 단계)은 한국어 홈(/)에 있습니다.
 // 조립만 합니다. 문구는 lib/i18n 의 화면 언어 문구, 계산은 lib/ 의 순수 함수에 있습니다.
 import Link from "next/link";
 import { ArrowRight, Hand, Map as MapIcon, Star, SunMoon, UtensilsCrossed } from "lucide-react";
+import { ChatHelper } from "./ChatHelper";
 import { FoodGallery } from "./FoodGallery";
 import { HeroCarousel } from "./HeroCarousel";
 import { PageSection } from "./PageSection";
@@ -100,6 +101,9 @@ export function ForeignerPage({ lang }: { lang: PageLang }) {
           <ArrowRight size={16} aria-hidden="true" />
         </Link>
       </div>
+
+      {/* 한국어 도우미 챗봇: 화면 어디서든 오른쪽 아래 버튼으로 엽니다(data-theme 안에 두어 언어별 강조색을 따름). */}
+      <ChatHelper lang={lang} />
     </div>
   );
 }

@@ -1,5 +1,7 @@
 // 서버(api/) 부르기. 화면과 훅은 fetch 를 직접 쓰지 않고 여기 함수만 부릅니다.
 // 서버 주소는 web/.env.local 의 NEXT_PUBLIC_API_URL (없으면 로컬 기본 주소).
+import { chatErrorKind, historyToSend, type ChatErrorKind, type ChatMessage } from "./chat";
+import type { PageLang } from "./i18n/lang";
 import { pageNumbers, SPOT_PAGE_SIZE } from "./spots";
 import type { ForeignerSpotDto, Spot } from "./types";
 
@@ -40,4 +42,33 @@ export async function fetchSpot(id: string): Promise<Spot | null> {
 export async function fetchForeignerSpots(): Promise<ForeignerSpotDto[]> {
   const body = await getJson<{ items: ForeignerSpotDto[]; total: number }>("/foreigner-spots");
   return body.items;
+}
+
+/** POST /chat 이 실패했을 때. kind 로 화면이 '쉬는 중' / '다시 해 보세요' 를 고릅니다. */
+export class ChatError extends Error {
+  kind: ChatErrorKind;
+  constructor(kind: ChatErrorKind) {
+    super(`챗봇 실패: ${kind}`);
+    this.kind = kind;
+  }
+}
+
+/** AI 답은 몇 초에서 30초까지 걸립니다(서버가 붐비는 모델 대신 가벼운 모델로 다시 물을 때). 그보다 조금 넉넉히 기다립니다. */
+const CHAT_TIMEOUT_MS = 45_000;
+
+/** POST /chat — 한국어 도우미의 답 한 개. 지난 말은 historyToSend 로 줄여 보냅니다. */
+export async function askChat(lang: PageLang, messages: ChatMessage[]): Promise<string> {
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE}/chat`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ lang, messages: historyToSend(messages) }),
+      signal: AbortSignal.timeout(CHAT_TIMEOUT_MS),
+    });
+  } catch {
+    throw new ChatError(chatErrorKind(null)); // 서버가 꺼져 있거나 시간 초과
+  }
+  if (!response.ok) throw new ChatError(chatErrorKind(response.status));
+  return ((await response.json()) as { reply: string }).reply;
 }
