@@ -1,7 +1,8 @@
 "use client";
 
 // 향토 음식 카드 하나. 네 줄(언제 먹나)이 폰 한 화면에 가깝게 담기도록, 큰 사진을 위에 두지 않고
-// 왼쪽에 정사각 사진 · 오른쪽에 글을 두는 가로형 작은 카드로 만듭니다(예전 4:3 큰 사진은 카드 하나가 화면 반을 차지).
+// 왼쪽에 사진 · 오른쪽에 글을 두는 가로형 카드로 만듭니다(예전 4:3 큰 사진은 카드 하나가 화면 반을 차지).
+// 사진 폭은 폰 160 · 넓은 화면 208px — 음식이 알아볼 만큼 크되 4 권역 사진보다는 작게(글 칸이 좁아지지 않는 선).
 //   오른쪽: 도전 단계(●○○) · 식당에서 보여 줄 한글 이름(크게) · 소리 나는 대로 · 먹기 전에 알아 둘 표시 · 사진 출처
 // 뜻을 옮긴 이름(몸국 → body soup)은 오히려 헷갈리게 해서, 무엇으로 만든 음식인지는 사진을 누르면 카드 위에 덮이는 '주요 재료'로 알려 줍니다.
 // '빼고 보기'에 걸린 카드는 숨기지 않고 흐리게만 해서 "이런 음식도 있구나"는 남깁니다.
@@ -33,7 +34,7 @@ export function FoodCard({ food, lang, t, skipped }: { food: JejuFood; lang: Pag
   return (
     <li
       data-skipped={skipped || undefined}
-      className={`relative flex min-h-24 w-[85%] shrink-0 snap-start overflow-hidden rounded-card border border-line bg-surface shadow-sm transition-opacity duration-200 sm:w-auto ${skipped ? "opacity-35" : ""}`}
+      className={`relative flex min-h-36 sm:min-h-40 w-[85%] shrink-0 snap-start overflow-hidden rounded-card border border-line bg-surface shadow-sm transition-opacity duration-200 sm:w-auto ${skipped ? "opacity-35" : ""}`}
     >
       <button
         type="button"
@@ -41,7 +42,7 @@ export function FoodCard({ food, lang, t, skipped }: { food: JejuFood; lang: Pag
         aria-expanded={open}
         aria-controls={listId}
         aria-label={`${food.ko} — ${t.tapHint}`}
-        className="group relative w-24 shrink-0 self-stretch overflow-hidden sm:w-28"
+        className="group relative w-40 shrink-0 self-stretch overflow-hidden sm:w-52"
       >
         <img src={food.photo.src} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
         <span className="absolute bottom-1.5 right-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-ink/70 text-white group-hover:bg-ink/85" aria-hidden="true">
