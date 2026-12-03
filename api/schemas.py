@@ -1,6 +1,8 @@
 """주고받는 자료의 모양. docs/api.md 와 같아야 합니다."""
 
-from pydantic import BaseModel, Field
+from typing import Literal
+
+from pydantic import BaseModel, Field, model_validator
 
 
 class Spot(BaseModel):
@@ -68,3 +70,29 @@ class ForeignerSpot(BaseModel):
 class ForeignerSpotList(BaseModel):
     items: list[ForeignerSpot]
     total: int
+
+
+# ── 한국어 도우미 챗봇 (/chat) ──
+
+ChatLang = Literal["en", "zh", "zht", "ja", "ko"]
+
+
+class ChatMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    text: str = Field(min_length=1, max_length=500)
+
+
+class ChatRequest(BaseModel):
+    lang: ChatLang = "en"
+    # 지난 말이 너무 길면 AI 비용이 커지므로 최근 12개까지만 받습니다. (화면이 잘라서 보냅니다)
+    messages: list[ChatMessage] = Field(min_length=1, max_length=12)
+
+    @model_validator(mode="after")
+    def last_is_user(self):
+        if self.messages[-1].role != "user":
+            raise ValueError("마지막 말은 user 여야 합니다.")
+        return self
+
+
+class ChatReply(BaseModel):
+    reply: str

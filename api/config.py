@@ -28,5 +28,9 @@ class Settings:
     # 배포한 이 서버의 주소(https). 사진 주소 앞에 붙입니다. 비우면 요청이 들어온 주소를 씁니다(로컬).
     public_api_url = _env("PUBLIC_API_URL").rstrip("/")
 
+    # AI(Gemini) — 한국어 도우미 챗봇(/chat)에 씁니다. 키는 Google AI Studio 에서 받습니다. 비우면 챗봇이 503 을 돌려줍니다.
+    gemini_api_key = _env("GEMINI_API_KEY")
+    gemini_model = _env("GEMINI_MODEL") or "gemini-3.8-flash"
+
 
 settings = Settings()
