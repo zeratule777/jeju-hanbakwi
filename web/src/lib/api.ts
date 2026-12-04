@@ -1,6 +1,7 @@
 // 서버(api/) 부르기. 화면과 훅은 fetch 를 직접 쓰지 않고 여기 함수만 부릅니다.
 // 서버 주소는 web/.env.local 의 NEXT_PUBLIC_API_URL (없으면 로컬 기본 주소).
 import { chatErrorKind, historyToSend, type ChatErrorKind, type ChatMessage, type ChatReply, type ChatUsage } from "./chat";
+import type { ConsentStatus } from "./consent";
 import type { PageLang } from "./i18n/lang";
 import { pageNumbers, SPOT_PAGE_SIZE } from "./spots";
 import type { ForeignerSpotDto, Spot } from "./types";
@@ -96,4 +97,44 @@ export async function fetchChatUsage(token: string): Promise<ChatUsage> {
   }
   if (!response.ok) throw new ChatError(chatErrorKind(response.status));
   return (await response.json()) as ChatUsage;
+}
+
+/** /me/consent 가 실패했을 때. status: 서버 상태 번호(닿지 못하면 null) — 409 는 화면의 동의서가 옛것. */
+export class ConsentError extends Error {
+  status: number | null;
+  constructor(status: number | null) {
+    super(`동의 요청 실패 ${status ?? "연결 안 됨"}`);
+    this.status = status;
+  }
+}
+
+async function consentRequest(token: string, init: RequestInit = {}): Promise<Response> {
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE}/me/consent`, {
+      ...init,
+      headers: chatHeaders(token, null),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+  } catch {
+    throw new ConsentError(null);
+  }
+  if (!response.ok) throw new ConsentError(response.status);
+  return response;
+}
+
+/** GET /me/consent — 지금 버전의 개인정보 동의를 했는지(로그인 필요). */
+export async function fetchConsent(token: string): Promise<ConsentStatus> {
+  return (await (await consentRequest(token)).json()) as ConsentStatus;
+}
+
+/** POST /me/consent — 화면이 보여 준 동의서 버전으로 동의합니다. */
+export async function agreeConsent(token: string, version: string): Promise<ConsentStatus> {
+  const response = await consentRequest(token, { method: "POST", body: JSON.stringify({ version }) });
+  return (await response.json()) as ConsentStatus;
+}
+
+/** DELETE /me/consent — 동의 철회. */
+export async function withdrawConsent(token: string): Promise<void> {
+  await consentRequest(token, { method: "DELETE" });
 }

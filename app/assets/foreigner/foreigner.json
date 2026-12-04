@@ -46,6 +46,7 @@
     "zht",
     "ja"
   ],
+  "consentVersion": "2026-12-04",
   "messages": {
     "ko": {
       "header": {
@@ -377,6 +378,127 @@
         "freeUsedUp": "무료 3번을 모두 썼어요. 아래에 본인 Gemini 키를 넣으면 계속 물어볼 수 있어요.",
         "badKey": "넣은 키를 Gemini 가 받지 않았어요. 키를 다시 확인해 주세요.",
         "tooMany": "너무 빨리 물었어요. 1분쯤 뒤에 다시 해 보세요."
+      },
+      "privacy": {
+        "link": "개인정보 처리방침",
+        "title": "개인정보 처리방침",
+        "sample": "수업용 샘플입니다. 법률 검토를 받지 않았고, 실제 서비스 전에 운영자 · 연락처를 채우고 검토를 받아야 합니다.",
+        "version": "버전 {v}",
+        "sections": [
+          {
+            "title": "1. 이 방침이 다루는 것",
+            "items": [
+              "여행자 안내 화면은 로그인 없이 쓰며, 이때는 개인정보를 모으지 않아요.",
+              "개인정보는 한국어 도우미 챗봇을 쓰려고 구글로 로그인할 때만 처리해요."
+            ]
+          },
+          {
+            "title": "2. 모으는 항목과 목적",
+            "items": [
+              "구글 계정의 이메일 · 이름 · 프로필 사진 · 계정 ID — 로그인, 계정마다 무료 횟수 세기",
+              "챗봇 사용 기록(계정 ID · 시각 · 서버 키 / 본인 키) — 무료 3번 · 1분 6번 한도",
+              "동의 기록(계정 ID · 동의서 버전 · 동의 · 철회 시각) — 동의받은 증거",
+              "질문과 지난 대화 — 답을 만들려고 Google(Gemini)로 보내고, 서버는 저장하지 않아요.",
+              "본인 Gemini 키(선택) — 이 기기에만 저장하고, 물을 때만 Google 로 보내요. 서버에는 남지 않아요.",
+              "접속 기록(IP · 시각 · 브라우저) — 호스팅 회사(Vercel)가 운영 · 오류 확인을 위해 자동으로 남겨요.",
+              "질문에 이름 · 연락처 · 여권 번호 같은 개인정보를 적지 마세요. 만 14세 미만은 챗봇을 쓰지 않도록 해요."
+            ]
+          },
+          {
+            "title": "3. 보유 기간과 파기",
+            "items": [
+              "계정 정보 · 사용 기록 · 동의 기록: 계정을 지울 때까지(지우면 함께 지워져요).",
+              "질문 · 대화: 저장하지 않아요. 본인 키: '키 지우기'를 누를 때까지 이 기기에만 있어요.",
+              "파기는 DB 의 줄을 되살릴 수 없게 지워요. 계정 삭제는 아래 문의처로 요청해요."
+            ]
+          },
+          {
+            "title": "4. 처리를 맡기는 곳",
+            "items": [
+              "Supabase Inc. — 로그인 · DB 저장",
+              "Google LLC — 구글 로그인, 챗봇 답 만들기(Gemini API)",
+              "Vercel Inc. — 웹 화면 · 서버 실행"
+            ]
+          },
+          {
+            "title": "5. 나라 밖으로 옮기는 것(국외 이전)",
+            "items": [
+              "Google LLC(미국 등): 질문 · 지난 대화(본인 키를 쓰면 그 키도), 물을 때마다 암호화 연결로, 답을 만들려고. Google 의 Gemini API 약관을 따르며, 무료 등급 키로 물으면 Google 이 제품 개선에 쓸 수 있어요.",
+              "Supabase · Vercel: 계정 정보 · 기록 · 접속 기록. 서버 지역은 실제 서비스 전에 확인해 적어요."
+            ]
+          },
+          {
+            "title": "6. 거부할 권리와 불이익",
+            "items": [
+              "동의하지 않을 수 있어요.",
+              "동의하지 않으면 챗봇만 쓸 수 없고, 명소 · 음식 · 보여 주기 카드 등 나머지는 그대로 써요."
+            ]
+          },
+          {
+            "title": "7. 이용자의 권리",
+            "items": [
+              "내 정보를 보거나 고치거나 지우도록, 처리를 멈추도록 요청할 수 있어요.",
+              "챗봇 창의 '동의 철회'로 언제든 철회할 수 있어요. 다시 동의할 때까지 챗봇은 쓸 수 없어요."
+            ]
+          },
+          {
+            "title": "8. 안전하게 지키는 방법",
+            "items": [
+              "서버만 DB 에 접속하고 화면은 DB 를 직접 읽지 못해요.",
+              "모든 연결은 암호화(HTTPS)하고, 본인 키는 기록에 남기지 않아요. 광고 · 추적 쿠키는 쓰지 않아요."
+            ]
+          },
+          {
+            "title": "9. 문의처",
+            "items": [
+              "개인정보 보호책임자: [운영자 이름 · 이메일 — 실제 서비스 전에 적기]",
+              "개인정보침해신고센터 privacy.kisa.or.kr (118), 개인정보분쟁조정위원회 kopico.go.kr (1833-6972)",
+              "방침이 바뀌면 버전을 올리고, 동의서가 바뀌면 다시 동의를 받아요."
+            ]
+          }
+        ],
+        "back": "여행자 화면으로",
+        "consent": {
+          "title": "개인정보 수집 · 이용 동의",
+          "lead": "한국어 도우미 챗봇을 쓰려면 아래에 동의해 주세요.",
+          "rows": [
+            {
+              "label": "모으는 항목",
+              "value": "구글 계정의 이메일 · 이름 · 프로필 사진 · 계정 ID, 챗봇 사용 시각 · 횟수, 동의 기록"
+            },
+            {
+              "label": "목적",
+              "value": "로그인, 무료 횟수 · 사용 한도 관리, 챗봇 답 만들기"
+            },
+            {
+              "label": "보유 기간",
+              "value": "계정을 지울 때까지 (질문 · 대화 · 본인 키는 서버에 저장하지 않음)"
+            },
+            {
+              "label": "맡기는 곳 · 국외 이전",
+              "value": "질문은 답을 만들려고 Google(Gemini, 미국 등)로 보내요. 로그인 · 저장은 Supabase, 서버 실행은 Vercel 이 맡아요."
+            },
+            {
+              "label": "거부할 권리",
+              "value": "동의하지 않을 수 있어요. 그러면 챗봇만 쓸 수 없고 다른 화면은 그대로 써요."
+            }
+          ],
+          "agreeCollect": "개인정보 수집 · 이용에 동의합니다. (필수)",
+          "agreeTransfer": "질문을 Google(Gemini)로 보내는 국외 이전에 동의합니다. (필수)",
+          "viewFull": "전문 보기",
+          "agree": "동의하고 계속",
+          "decline": "동의 안 함 (로그아웃)",
+          "saving": "저장하는 중…",
+          "failed": "저장하지 못했어요. 잠시 뒤에 다시 해 주세요.",
+          "stale": "동의서가 바뀌었어요. 화면을 새로 고친 뒤 다시 동의해 주세요."
+        },
+        "inChat": {
+          "needConsent": "개인정보 수집 · 이용에 동의해야 도우미를 쓸 수 있어요.",
+          "giveConsent": "동의하기",
+          "withdraw": "동의 철회",
+          "withdrawConfirm": "동의를 철회할까요? 다시 동의할 때까지 도우미를 쓸 수 없어요.",
+          "checking": "동의 여부를 확인하는 중…"
+        }
       }
     },
     "en": {
@@ -697,6 +819,127 @@
         "freeUsedUp": "You've used your 3 free questions. Add your own Gemini key below to keep asking.",
         "badKey": "Gemini didn't accept that key. Please check it again.",
         "tooMany": "That was a bit fast. Please try again in about a minute."
+      },
+      "privacy": {
+        "link": "Privacy Policy",
+        "title": "Privacy Policy",
+        "sample": "This is a sample for class use. It has not had a legal review. Before a real service, fill in the operator and contact details and get it reviewed.",
+        "version": "Version {v}",
+        "sections": [
+          {
+            "title": "1. What this policy covers",
+            "items": [
+              "The traveler guide screens work without signing in, and no personal information is collected there.",
+              "Personal information is processed only when you sign in with Google to use the Korean helper chatbot."
+            ]
+          },
+          {
+            "title": "2. What we collect and why",
+            "items": [
+              "Google account email, name, profile photo and account ID - for signing in and counting free uses per account",
+              "Chatbot usage records (account ID, time, server key / your own key) - for the limits of 3 free questions and 6 per minute",
+              "Consent records (account ID, consent form version, time of consent and withdrawal) - as proof that you agreed",
+              "Your questions and earlier messages - sent to Google (Gemini) to create an answer; our server does not store them.",
+              "Your own Gemini key (optional) - stored only on this device and sent to Google only when you ask a question. It is not kept on our server.",
+              "Access logs (IP, time, browser) - recorded automatically by the hosting company (Vercel) for operation and error checks.",
+              "Please do not write personal information such as your name, contact details or passport number in your questions. Children under 14 should not use the chatbot."
+            ]
+          },
+          {
+            "title": "3. How long we keep it and how we delete it",
+            "items": [
+              "Account information, usage records and consent records: kept until you delete your account (they are deleted together).",
+              "Questions and conversations: not stored. Your own key: stays only on this device until you press 'Remove key'.",
+              "Deletion means erasing the rows in the database so they cannot be recovered. To delete your account, ask through the contact below."
+            ]
+          },
+          {
+            "title": "4. Who processes it for us",
+            "items": [
+              "Supabase Inc. - sign-in and database storage",
+              "Google LLC - Google sign-in and chatbot answers (Gemini API)",
+              "Vercel Inc. - running the web screens and the server"
+            ]
+          },
+          {
+            "title": "5. Transfers outside Korea",
+            "items": [
+              "Google LLC (United States and elsewhere): your questions and earlier messages (and your own key, if you use one), sent over an encrypted connection each time you ask, to create answers. Google's Gemini API terms apply, and if you ask with a free-tier key, Google may use the content to improve its products.",
+              "Supabase and Vercel: account information, records and access logs. The server regions will be checked and written down before a real service."
+            ]
+          },
+          {
+            "title": "6. Your right to refuse, and what happens if you do",
+            "items": [
+              "You may decline to agree.",
+              "If you do not agree, only the chatbot is unavailable. Spots, food, show cards and everything else still work."
+            ]
+          },
+          {
+            "title": "7. Your rights",
+            "items": [
+              "You may ask to see, correct or delete your information, or to stop its processing.",
+              "You can withdraw consent at any time with 'Withdraw consent' in the chatbot window. The chatbot stays unavailable until you agree again."
+            ]
+          },
+          {
+            "title": "8. How we keep it safe",
+            "items": [
+              "Only the server connects to the database; the screens cannot read it directly.",
+              "All connections are encrypted (HTTPS), and your own key is never written to logs. We do not use advertising or tracking cookies."
+            ]
+          },
+          {
+            "title": "9. Contact",
+            "items": [
+              "Privacy officer: [Operator name · email — fill in before real service]",
+              "Personal Information Infringement Report Center privacy.kisa.or.kr (118), Personal Information Dispute Mediation Committee kopico.go.kr (1833-6972)",
+              "When this policy changes we raise the version number, and when the consent form changes we ask for your consent again."
+            ]
+          }
+        ],
+        "back": "Back to traveler screens",
+        "consent": {
+          "title": "Consent to collection and use of personal information",
+          "lead": "Please agree to the following to use the Korean helper chatbot.",
+          "rows": [
+            {
+              "label": "What we collect",
+              "value": "Google account email, name, profile photo and account ID; chatbot usage times and counts; consent records"
+            },
+            {
+              "label": "Purpose",
+              "value": "Signing in, managing free uses and usage limits, and creating chatbot answers"
+            },
+            {
+              "label": "How long we keep it",
+              "value": "Until you delete your account (questions, conversations and your own key are not stored on the server)"
+            },
+            {
+              "label": "Processors and transfers abroad",
+              "value": "Your questions are sent to Google (Gemini, in the United States and elsewhere) to create answers. Supabase handles sign-in and storage, and Vercel runs the server."
+            },
+            {
+              "label": "Right to refuse",
+              "value": "You may decline. Then only the chatbot is unavailable and the other screens still work."
+            }
+          ],
+          "agreeCollect": "I agree to the collection and use of my personal information. (Required)",
+          "agreeTransfer": "I agree to my questions being sent to Google (Gemini) outside Korea. (Required)",
+          "viewFull": "View full text",
+          "agree": "Agree and continue",
+          "decline": "Decline (sign out)",
+          "saving": "Saving…",
+          "failed": "Couldn't save. Please try again in a moment.",
+          "stale": "The consent form has changed. Please refresh the page and agree again."
+        },
+        "inChat": {
+          "needConsent": "You need to agree to the collection and use of personal information to use the helper.",
+          "giveConsent": "Agree",
+          "withdraw": "Withdraw consent",
+          "withdrawConfirm": "Withdraw your consent? You won't be able to use the helper until you agree again.",
+          "checking": "Checking your consent…"
+        }
       }
     },
     "zh": {
@@ -1017,6 +1260,127 @@
         "freeUsedUp": "3 次免费提问已用完。在下方填入自己的 Gemini 密钥即可继续提问。",
         "badKey": "Gemini 没有接受这个密钥，请再检查一下。",
         "tooMany": "提问太快了，请过一分钟左右再试。"
+      },
+      "privacy": {
+        "link": "隐私政策",
+        "title": "隐私政策",
+        "sample": "这是教学用的示例，未经过法律审查。在正式提供服务之前，必须填写运营者和联系方式，并接受审查。",
+        "version": "版本 {v}",
+        "sections": [
+          {
+            "title": "1. 本政策涵盖的内容",
+            "items": [
+              "旅行者指南页面无需登录即可使用，使用时不会收集个人信息。",
+              "只有在为使用韩语助手聊天机器人而用 Google 登录时，才会处理个人信息。"
+            ]
+          },
+          {
+            "title": "2. 收集的项目和目的",
+            "items": [
+              "Google 账号的邮箱、姓名、头像、账号 ID — 用于登录，以及按账号计算免费次数",
+              "聊天机器人使用记录（账号 ID、时间、服务器密钥 / 自己的密钥）— 用于限制免费 3 次、每分钟 6 次",
+              "同意记录（账号 ID、同意书版本、同意和撤回的时间）— 作为已获得同意的证明",
+              "提问和之前的对话 — 为生成回答而发送给 Google（Gemini），服务器不会保存。",
+              "自己的 Gemini 密钥（可选）— 只保存在本设备上，仅在提问时发送给 Google，不会留在服务器上。",
+              "访问记录（IP、时间、浏览器）— 由托管公司（Vercel）为运营和排查错误而自动留存。",
+              "请不要在提问中写入姓名、联系方式、护照号码等个人信息。未满 14 周岁的儿童请勿使用聊天机器人。"
+            ]
+          },
+          {
+            "title": "3. 保存期限和销毁",
+            "items": [
+              "账号信息、使用记录、同意记录：保存到删除账号为止（删除账号时一并删除）。",
+              "提问和对话：不保存。自己的密钥：只保存在本设备上，直到点击“删除密钥”。",
+              "销毁是指将数据库中的记录彻底删除、无法恢复。如需删除账号，请通过下方联系方式提出申请。"
+            ]
+          },
+          {
+            "title": "4. 委托处理的机构",
+            "items": [
+              "Supabase Inc. — 登录和数据库存储",
+              "Google LLC — Google 登录、生成聊天机器人回答（Gemini API）",
+              "Vercel Inc. — 运行网页界面和服务器"
+            ]
+          },
+          {
+            "title": "5. 向境外传输（跨境传输）",
+            "items": [
+              "Google LLC（美国等）：提问和之前的对话（如使用自己的密钥，也包括该密钥），每次提问时通过加密连接发送，用于生成回答。适用 Google 的 Gemini API 条款；如使用免费等级的密钥提问，Google 可能将内容用于改进其产品。",
+              "Supabase、Vercel：账号信息、记录、访问记录。服务器所在地区将在正式提供服务之前确认并写明。"
+            ]
+          },
+          {
+            "title": "6. 拒绝的权利和可能的影响",
+            "items": [
+              "您可以不同意。",
+              "如果不同意，只是无法使用聊天机器人，景点、美食、出示卡片等其他功能照常使用。"
+            ]
+          },
+          {
+            "title": "7. 用户的权利",
+            "items": [
+              "您可以要求查看、更正或删除您的信息，或要求停止处理。",
+              "您可以随时通过聊天窗口中的“撤回同意”来撤回同意。在再次同意之前，将无法使用聊天机器人。"
+            ]
+          },
+          {
+            "title": "8. 安全保护措施",
+            "items": [
+              "只有服务器连接数据库，页面无法直接读取数据库。",
+              "所有连接均加密（HTTPS），自己的密钥不会写入日志。不使用广告和跟踪 Cookie。"
+            ]
+          },
+          {
+            "title": "9. 联系方式",
+            "items": [
+              "个人信息保护负责人：[运营者姓名 · 邮箱 — 正式提供服务前填写]",
+              "个人信息侵害举报中心 privacy.kisa.or.kr (118)，个人信息纠纷调解委员会 kopico.go.kr (1833-6972)",
+              "政策变更时会提高版本号，同意书变更时会重新征得您的同意。"
+            ]
+          }
+        ],
+        "back": "返回旅行者页面",
+        "consent": {
+          "title": "个人信息收集和使用同意",
+          "lead": "要使用韩语助手聊天机器人，请同意以下内容。",
+          "rows": [
+            {
+              "label": "收集的项目",
+              "value": "Google 账号的邮箱、姓名、头像、账号 ID，聊天机器人的使用时间和次数，同意记录"
+            },
+            {
+              "label": "目的",
+              "value": "登录、管理免费次数和使用限额、生成聊天机器人回答"
+            },
+            {
+              "label": "保存期限",
+              "value": "直到删除账号为止（提问、对话和自己的密钥不会保存在服务器上）"
+            },
+            {
+              "label": "委托机构 · 跨境传输",
+              "value": "提问会为生成回答而发送给 Google（Gemini，美国等）。登录和存储由 Supabase 负责，服务器运行由 Vercel 负责。"
+            },
+            {
+              "label": "拒绝的权利",
+              "value": "您可以不同意。那样只是无法使用聊天机器人，其他页面照常使用。"
+            }
+          ],
+          "agreeCollect": "我同意收集和使用个人信息。（必选）",
+          "agreeTransfer": "我同意将提问发送给境外的 Google（Gemini）。（必选）",
+          "viewFull": "查看全文",
+          "agree": "同意并继续",
+          "decline": "不同意（退出登录）",
+          "saving": "正在保存…",
+          "failed": "保存失败，请稍后再试。",
+          "stale": "同意书已更新。请刷新页面后重新同意。"
+        },
+        "inChat": {
+          "needConsent": "需要同意个人信息的收集和使用，才能使用助手。",
+          "giveConsent": "去同意",
+          "withdraw": "撤回同意",
+          "withdrawConfirm": "要撤回同意吗？在再次同意之前将无法使用助手。",
+          "checking": "正在确认是否已同意…"
+        }
       }
     },
     "zht": {
@@ -1337,6 +1701,127 @@
         "freeUsedUp": "3 次免費提問已用完。在下方填入自己的 Gemini 金鑰即可繼續提問。",
         "badKey": "Gemini 沒有接受這個金鑰，請再確認一下。",
         "tooMany": "提問太快了，請過一分鐘左右再試。"
+      },
+      "privacy": {
+        "link": "隱私權政策",
+        "title": "隱私權政策",
+        "sample": "這是教學用的範例，未經過法律審查。在正式提供服務之前，必須填寫營運者與聯絡方式，並接受審查。",
+        "version": "版本 {v}",
+        "sections": [
+          {
+            "title": "1. 本政策涵蓋的內容",
+            "items": [
+              "旅客指南頁面無須登入即可使用，使用時不會蒐集個人資料。",
+              "只有在為使用韓語小幫手聊天機器人而以 Google 登入時，才會處理個人資料。"
+            ]
+          },
+          {
+            "title": "2. 蒐集的項目與目的",
+            "items": [
+              "Google 帳號的電子郵件、姓名、大頭貼、帳號 ID — 用於登入，以及依帳號計算免費次數",
+              "聊天機器人使用紀錄（帳號 ID、時間、伺服器金鑰 / 自己的金鑰）— 用於限制免費 3 次、每分鐘 6 次",
+              "同意紀錄（帳號 ID、同意書版本、同意與撤回的時間）— 作為已取得同意的證明",
+              "提問與先前的對話 — 為產生回答而傳送給 Google（Gemini），伺服器不會儲存。",
+              "自己的 Gemini 金鑰（選填）— 只儲存在這台裝置上，僅在提問時傳送給 Google，不會留在伺服器上。",
+              "連線紀錄（IP、時間、瀏覽器）— 由主機代管公司（Vercel）為營運與查找錯誤而自動留存。",
+              "請不要在提問中寫入姓名、聯絡方式、護照號碼等個人資料。未滿 14 歲的兒童請勿使用聊天機器人。"
+            ]
+          },
+          {
+            "title": "3. 保存期間與銷毀",
+            "items": [
+              "帳號資料、使用紀錄、同意紀錄：保存到刪除帳號為止（刪除帳號時一併刪除）。",
+              "提問與對話：不儲存。自己的金鑰：只保存在這台裝置上，直到按下「刪除金鑰」。",
+              "銷毀是指將資料庫中的紀錄徹底刪除、無法復原。如需刪除帳號，請透過下方聯絡方式提出申請。"
+            ]
+          },
+          {
+            "title": "4. 委託處理的機構",
+            "items": [
+              "Supabase Inc. — 登入與資料庫儲存",
+              "Google LLC — Google 登入、產生聊天機器人回答（Gemini API）",
+              "Vercel Inc. — 執行網頁畫面與伺服器"
+            ]
+          },
+          {
+            "title": "5. 傳輸至境外（跨境傳輸）",
+            "items": [
+              "Google LLC（美國等）：提問與先前的對話（若使用自己的金鑰，也包括該金鑰），每次提問時透過加密連線傳送，用於產生回答。適用 Google 的 Gemini API 條款；若使用免費等級的金鑰提問，Google 可能將內容用於改進其產品。",
+              "Supabase、Vercel：帳號資料、紀錄、連線紀錄。伺服器所在地區將在正式提供服務之前確認並寫明。"
+            ]
+          },
+          {
+            "title": "6. 拒絕的權利與可能的影響",
+            "items": [
+              "您可以不同意。",
+              "若不同意，只是無法使用聊天機器人，景點、美食、出示卡片等其他功能照常使用。"
+            ]
+          },
+          {
+            "title": "7. 使用者的權利",
+            "items": [
+              "您可以要求查看、更正或刪除您的資料，或要求停止處理。",
+              "您可以隨時透過聊天視窗中的「撤回同意」來撤回同意。在再次同意之前，將無法使用聊天機器人。"
+            ]
+          },
+          {
+            "title": "8. 安全保護措施",
+            "items": [
+              "只有伺服器連線到資料庫，畫面無法直接讀取資料庫。",
+              "所有連線皆加密（HTTPS），自己的金鑰不會寫入紀錄。不使用廣告與追蹤 Cookie。"
+            ]
+          },
+          {
+            "title": "9. 聯絡方式",
+            "items": [
+              "個人資料保護負責人：[營運者姓名 · 電子郵件 — 正式提供服務前填寫]",
+              "個人資料侵害申訴中心 privacy.kisa.or.kr (118)，個人資料爭議調解委員會 kopico.go.kr (1833-6972)",
+              "政策變更時會提高版本號，同意書變更時會重新徵得您的同意。"
+            ]
+          }
+        ],
+        "back": "返回旅客頁面",
+        "consent": {
+          "title": "個人資料蒐集與使用同意",
+          "lead": "要使用韓語小幫手聊天機器人，請同意以下內容。",
+          "rows": [
+            {
+              "label": "蒐集的項目",
+              "value": "Google 帳號的電子郵件、姓名、大頭貼、帳號 ID，聊天機器人的使用時間與次數，同意紀錄"
+            },
+            {
+              "label": "目的",
+              "value": "登入、管理免費次數與使用上限、產生聊天機器人回答"
+            },
+            {
+              "label": "保存期間",
+              "value": "直到刪除帳號為止（提問、對話與自己的金鑰不會儲存在伺服器上）"
+            },
+            {
+              "label": "委託機構 · 跨境傳輸",
+              "value": "提問會為產生回答而傳送給 Google（Gemini，美國等）。登入與儲存由 Supabase 負責，伺服器執行由 Vercel 負責。"
+            },
+            {
+              "label": "拒絕的權利",
+              "value": "您可以不同意。那樣只是無法使用聊天機器人，其他頁面照常使用。"
+            }
+          ],
+          "agreeCollect": "我同意蒐集與使用個人資料。（必填）",
+          "agreeTransfer": "我同意將提問傳送給境外的 Google（Gemini）。（必填）",
+          "viewFull": "查看全文",
+          "agree": "同意並繼續",
+          "decline": "不同意（登出）",
+          "saving": "儲存中…",
+          "failed": "儲存失敗，請稍後再試。",
+          "stale": "同意書已更新。請重新整理頁面後再次同意。"
+        },
+        "inChat": {
+          "needConsent": "需要同意個人資料的蒐集與使用，才能使用小幫手。",
+          "giveConsent": "前往同意",
+          "withdraw": "撤回同意",
+          "withdrawConfirm": "要撤回同意嗎？在再次同意之前將無法使用小幫手。",
+          "checking": "正在確認是否已同意…"
+        }
       }
     },
     "ja": {
@@ -1657,6 +2142,127 @@
         "freeUsedUp": "無料の 3 回を使い切りました。下にご自身の Gemini キーを入れると続けて質問できます。",
         "badKey": "Gemini がこのキーを受け付けませんでした。キーをもう一度確認してください。",
         "tooMany": "少し速すぎました。1 分ほどしてからもう一度お試しください。"
+      },
+      "privacy": {
+        "link": "プライバシーポリシー",
+        "title": "プライバシーポリシー",
+        "sample": "授業用のサンプルです。法的な確認は受けていません。実際のサービスの前に、運営者と連絡先を記入し、確認を受ける必要があります。",
+        "version": "バージョン {v}",
+        "sections": [
+          {
+            "title": "1. このポリシーが対象とするもの",
+            "items": [
+              "旅行者向けの案内画面はログインなしで使え、その間は個人情報を集めません。",
+              "個人情報は、韓国語ヘルパーのチャットボットを使うために Google でログインするときだけ扱います。"
+            ]
+          },
+          {
+            "title": "2. 集める項目と目的",
+            "items": [
+              "Google アカウントのメールアドレス・名前・プロフィール写真・アカウント ID — ログインと、アカウントごとの無料回数の管理のため",
+              "チャットボットの利用記録（アカウント ID・時刻・サーバーのキー / ご自身のキー）— 無料 3 回・1 分 6 回の上限のため",
+              "同意の記録（アカウント ID・同意書のバージョン・同意と撤回の時刻）— 同意を得た証拠として",
+              "質問と、これまでの会話 — 答えを作るために Google（Gemini）へ送ります。サーバーには保存しません。",
+              "ご自身の Gemini キー（任意）— この端末にだけ保存し、質問するときだけ Google へ送ります。サーバーには残りません。",
+              "アクセス記録（IP・時刻・ブラウザ）— ホスティング会社（Vercel）が運用とエラー確認のために自動で残します。",
+              "質問には、名前・連絡先・パスポート番号などの個人情報を書かないでください。14 歳未満の方は、チャットボットを使わないようにしてください。"
+            ]
+          },
+          {
+            "title": "3. 保管期間と削除",
+            "items": [
+              "アカウント情報・利用記録・同意の記録：アカウントを削除するまで（削除すると一緒に消えます）。",
+              "質問・会話：保存しません。ご自身のキー：「キーを削除」を押すまで、この端末にだけ残ります。",
+              "削除とは、データベースの記録を復元できないように消すことです。アカウントの削除は、下の連絡先に依頼してください。"
+            ]
+          },
+          {
+            "title": "4. 処理を任せている先",
+            "items": [
+              "Supabase Inc. — ログインとデータベースへの保存",
+              "Google LLC — Google ログイン、チャットボットの答えの作成（Gemini API）",
+              "Vercel Inc. — ウェブ画面とサーバーの実行"
+            ]
+          },
+          {
+            "title": "5. 国外への移転",
+            "items": [
+              "Google LLC（米国など）：質問とこれまでの会話（ご自身のキーを使う場合はそのキーも）を、質問のたびに暗号化された接続で、答えを作るために送ります。Google の Gemini API 規約に従います。無料枠のキーで質問すると、Google が製品の改善に使うことがあります。",
+              "Supabase・Vercel：アカウント情報・記録・アクセス記録。サーバーの地域は、実際のサービスの前に確認して記載します。"
+            ]
+          },
+          {
+            "title": "6. 拒否する権利と不利益",
+            "items": [
+              "同意しないこともできます。",
+              "同意しない場合、使えなくなるのはチャットボットだけです。名所・グルメ・見せるカードなど、ほかの機能はそのまま使えます。"
+            ]
+          },
+          {
+            "title": "7. 利用者の権利",
+            "items": [
+              "ご自身の情報を見る・直す・消す、または処理を止めるよう求めることができます。",
+              "チャット画面の「同意を撤回」で、いつでも撤回できます。もう一度同意するまで、チャットボットは使えません。"
+            ]
+          },
+          {
+            "title": "8. 安全に守る方法",
+            "items": [
+              "データベースに接続するのはサーバーだけで、画面からは直接読めません。",
+              "すべての接続は暗号化（HTTPS）し、ご自身のキーは記録に残しません。広告や追跡のクッキーは使いません。"
+            ]
+          },
+          {
+            "title": "9. 連絡先",
+            "items": [
+              "個人情報保護責任者：[運営者の名前 · メール — 実際のサービスの前に記入]",
+              "個人情報侵害申告センター privacy.kisa.or.kr (118)、個人情報紛争調停委員会 kopico.go.kr (1833-6972)",
+              "ポリシーが変わるとバージョンを上げ、同意書が変わると改めて同意をいただきます。"
+            ]
+          }
+        ],
+        "back": "旅行者向け画面へ",
+        "consent": {
+          "title": "個人情報の収集・利用への同意",
+          "lead": "韓国語ヘルパーのチャットボットを使うには、以下に同意してください。",
+          "rows": [
+            {
+              "label": "集める項目",
+              "value": "Google アカウントのメールアドレス・名前・プロフィール写真・アカウント ID、チャットボットの利用時刻・回数、同意の記録"
+            },
+            {
+              "label": "目的",
+              "value": "ログイン、無料回数・利用上限の管理、チャットボットの答えの作成"
+            },
+            {
+              "label": "保管期間",
+              "value": "アカウントを削除するまで（質問・会話・ご自身のキーはサーバーに保存しません）"
+            },
+            {
+              "label": "処理を任せる先・国外移転",
+              "value": "質問は、答えを作るために Google（Gemini、米国など）へ送ります。ログインと保存は Supabase、サーバーの実行は Vercel が担当します。"
+            },
+            {
+              "label": "拒否する権利",
+              "value": "同意しないこともできます。その場合、使えなくなるのはチャットボットだけで、ほかの画面はそのまま使えます。"
+            }
+          ],
+          "agreeCollect": "個人情報の収集・利用に同意します。（必須）",
+          "agreeTransfer": "質問を Google（Gemini）へ送る国外移転に同意します。（必須）",
+          "viewFull": "全文を見る",
+          "agree": "同意して続ける",
+          "decline": "同意しない（ログアウト）",
+          "saving": "保存中…",
+          "failed": "保存できませんでした。しばらくしてからもう一度お試しください。",
+          "stale": "同意書が変わりました。画面を更新してから、もう一度同意してください。"
+        },
+        "inChat": {
+          "needConsent": "ヘルパーを使うには、個人情報の収集・利用への同意が必要です。",
+          "giveConsent": "同意する",
+          "withdraw": "同意を撤回",
+          "withdrawConfirm": "同意を撤回しますか？もう一度同意するまで、ヘルパーは使えません。",
+          "checking": "同意の状況を確認しています…"
+        }
       }
     }
   },

@@ -200,6 +200,96 @@ export const EN: ForeignerMessages = {
     badKey: "Gemini didn't accept that key. Please check it again.",
     tooMany: "That was a bit fast. Please try again in about a minute.",
   },
+  privacy: {
+    link: "Privacy Policy",
+    title: "Privacy Policy",
+    sample: "This is a sample for class use. It has not had a legal review. Before a real service, fill in the operator and contact details and get it reviewed.",
+    version: "Version {v}",
+    sections: [
+      {
+        title: "1. What this policy covers",
+        items: ["The traveler guide screens work without signing in, and no personal information is collected there.", "Personal information is processed only when you sign in with Google to use the Korean helper chatbot."],
+      },
+      {
+        title: "2. What we collect and why",
+        items: [
+          "Google account email, name, profile photo and account ID - for signing in and counting free uses per account",
+          "Chatbot usage records (account ID, time, server key / your own key) - for the limits of 3 free questions and 6 per minute",
+          "Consent records (account ID, consent form version, time of consent and withdrawal) - as proof that you agreed",
+          "Your questions and earlier messages - sent to Google (Gemini) to create an answer; our server does not store them.",
+          "Your own Gemini key (optional) - stored only on this device and sent to Google only when you ask a question. It is not kept on our server.",
+          "Access logs (IP, time, browser) - recorded automatically by the hosting company (Vercel) for operation and error checks.",
+          "Please do not write personal information such as your name, contact details or passport number in your questions. Children under 14 should not use the chatbot.",
+        ],
+      },
+      {
+        title: "3. How long we keep it and how we delete it",
+        items: [
+          "Account information, usage records and consent records: kept until you delete your account (they are deleted together).",
+          "Questions and conversations: not stored. Your own key: stays only on this device until you press 'Remove key'.",
+          "Deletion means erasing the rows in the database so they cannot be recovered. To delete your account, ask through the contact below.",
+        ],
+      },
+      {
+        title: "4. Who processes it for us",
+        items: ["Supabase Inc. - sign-in and database storage", "Google LLC - Google sign-in and chatbot answers (Gemini API)", "Vercel Inc. - running the web screens and the server"],
+      },
+      {
+        title: "5. Transfers outside Korea",
+        items: [
+          "Google LLC (United States and elsewhere): your questions and earlier messages (and your own key, if you use one), sent over an encrypted connection each time you ask, to create answers. Google's Gemini API terms apply, and if you ask with a free-tier key, Google may use the content to improve its products.",
+          "Supabase and Vercel: account information, records and access logs. The server regions will be checked and written down before a real service.",
+        ],
+      },
+      {
+        title: "6. Your right to refuse, and what happens if you do",
+        items: ["You may decline to agree.", "If you do not agree, only the chatbot is unavailable. Spots, food, show cards and everything else still work."],
+      },
+      {
+        title: "7. Your rights",
+        items: ["You may ask to see, correct or delete your information, or to stop its processing.", "You can withdraw consent at any time with 'Withdraw consent' in the chatbot window. The chatbot stays unavailable until you agree again."],
+      },
+      {
+        title: "8. How we keep it safe",
+        items: ["Only the server connects to the database; the screens cannot read it directly.", "All connections are encrypted (HTTPS), and your own key is never written to logs. We do not use advertising or tracking cookies."],
+      },
+      {
+        title: "9. Contact",
+        items: [
+          "Privacy officer: [Operator name · email — fill in before real service]",
+          "Personal Information Infringement Report Center privacy.kisa.or.kr (118), Personal Information Dispute Mediation Committee kopico.go.kr (1833-6972)",
+          "When this policy changes we raise the version number, and when the consent form changes we ask for your consent again.",
+        ],
+      },
+    ],
+    back: "Back to traveler screens",
+    consent: {
+      title: "Consent to collection and use of personal information",
+      lead: "Please agree to the following to use the Korean helper chatbot.",
+      rows: [
+        { label: "What we collect", value: "Google account email, name, profile photo and account ID; chatbot usage times and counts; consent records" },
+        { label: "Purpose", value: "Signing in, managing free uses and usage limits, and creating chatbot answers" },
+        { label: "How long we keep it", value: "Until you delete your account (questions, conversations and your own key are not stored on the server)" },
+        { label: "Processors and transfers abroad", value: "Your questions are sent to Google (Gemini, in the United States and elsewhere) to create answers. Supabase handles sign-in and storage, and Vercel runs the server." },
+        { label: "Right to refuse", value: "You may decline. Then only the chatbot is unavailable and the other screens still work." },
+      ],
+      agreeCollect: "I agree to the collection and use of my personal information. (Required)",
+      agreeTransfer: "I agree to my questions being sent to Google (Gemini) outside Korea. (Required)",
+      viewFull: "View full text",
+      agree: "Agree and continue",
+      decline: "Decline (sign out)",
+      saving: "Saving…",
+      failed: "Couldn't save. Please try again in a moment.",
+      stale: "The consent form has changed. Please refresh the page and agree again.",
+    },
+    inChat: {
+      needConsent: "You need to agree to the collection and use of personal information to use the helper.",
+      giveConsent: "Agree",
+      withdraw: "Withdraw consent",
+      withdrawConfirm: "Withdraw your consent? You won't be able to use the helper until you agree again.",
+      checking: "Checking your consent…",
+    },
+  },
   app: {
     demoLead: "Cards made for showing your phone to a taxi or bus driver. Pick a destination to open it in Google Maps. Tap 'Show large'.",
     timeLead: "Choose day or night and follow the timeline. Each activity opens in Google Maps.",

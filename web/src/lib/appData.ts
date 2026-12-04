@@ -16,6 +16,7 @@ import { mapForApp } from "./jejuMap";
 import { ZONES } from "./jejuZones";
 import { POPULAR, pickKoreanName, pickPhoto } from "./popularPicks";
 import { FOREIGNER, HOME_HUB, LANG_CARDS } from "./brand";
+import { CONSENT_VERSION } from "./consent";
 
 const PAGE_LANGS: PageLang[] = ["ko", ...FOREIGN_LANGS];
 
@@ -53,6 +54,7 @@ function messagesJson(lang: PageLang) {
     spots: { ...t.spots, stay: stayTemplates(t.spots.stay) },
     foods: { ...t.foods, lead: t.app.foodsLead, tapHint: t.app.foodsTapHint },
     chat: t.chat, // 한국어 도우미 챗봇 — 웹과 같은 문구(앱도 같은 서버 /chat 을 부름)
+    privacy: t.privacy, // 개인정보 처리방침 · 동의 창 — 웹과 같은 문구({v} 는 consentVersion 으로 채움)
   };
 }
 
@@ -66,6 +68,7 @@ export function buildAppData() {
       }),
     ),
     foreignLangs: FOREIGN_LANGS,
+    consentVersion: CONSENT_VERSION, // 개인정보 동의서 버전 — 서버 services/consent.py 와 같아야 함(POST /me/consent 로 보냄)
     messages: Object.fromEntries(PAGE_LANGS.map((lang) => [lang, messagesJson(lang)])),
     home: {
       hub: HOME_HUB,

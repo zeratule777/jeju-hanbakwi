@@ -50,6 +50,7 @@ describe("historyToSend", () => {
 describe("chatErrorKind", () => {
   it("로그인 · 무료 다 씀 · 키 틀림 · 너무 빠름을 가려냄", () => {
     expect(chatErrorKind(401)).toBe("login");
+    expect(chatErrorKind(403)).toBe("consent"); // 개인정보 동의 없음 → 동의 창
     expect(chatErrorKind(402)).toBe("freeUsedUp");
     expect(chatErrorKind(400)).toBe("badKey");
     expect(chatErrorKind(429)).toBe("tooMany");

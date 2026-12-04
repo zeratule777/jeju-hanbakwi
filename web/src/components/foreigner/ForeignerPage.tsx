@@ -102,6 +102,13 @@ export function ForeignerPage({ lang }: { lang: PageLang }) {
         </Link>
       </div>
 
+      {/* 개인정보 처리방침은 로그인과 상관없이 언제든 볼 수 있게 맨 아래에 둡니다. */}
+      <p className="text-center text-xs text-muted">
+        <Link href={`${LANG_META[lang].path}/privacy`} className="underline hover:text-primary">
+          {messagesFor(lang).privacy.link}
+        </Link>
+      </p>
+
       {/* 한국어 도우미 챗봇: 화면 어디서든 오른쪽 아래 버튼으로 엽니다(data-theme 안에 두어 언어별 강조색을 따름). */}
       <ChatHelper lang={lang} />
     </div>

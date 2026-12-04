@@ -27,12 +27,12 @@ export function historyToSend(messages: ChatMessage[]): ChatMessage[] {
 
 /**
  * 실패 까닭(docs/api.md 의 POST /chat 오류 표). 화면은 까닭마다 할 일이 다릅니다.
- * login 401 → 로그인 버튼 · freeUsedUp 402 → 본인 키 칸 · badKey 400 → 키 다시 확인 · tooMany 429 → 잠시 뒤
+ * login 401 → 로그인 버튼 · consent 403 → 개인정보 동의 창 · freeUsedUp 402 → 본인 키 칸 · badKey 400 → 키 다시 확인 · tooMany 429 → 잠시 뒤
  * unavailable 503 → 쉬는 중 · failed 그 밖(502 · 연결 실패 · 시간 초과) → 다시 보내기
  */
-export type ChatErrorKind = "login" | "freeUsedUp" | "badKey" | "tooMany" | "unavailable" | "failed";
+export type ChatErrorKind = "login" | "consent" | "freeUsedUp" | "badKey" | "tooMany" | "unavailable" | "failed";
 
-const KIND_BY_STATUS: Record<number, ChatErrorKind> = { 401: "login", 402: "freeUsedUp", 400: "badKey", 429: "tooMany", 503: "unavailable" };
+const KIND_BY_STATUS: Record<number, ChatErrorKind> = { 401: "login", 403: "consent", 402: "freeUsedUp", 400: "badKey", 429: "tooMany", 503: "unavailable" };
 
 export function chatErrorKind(status: number | null): ChatErrorKind {
   return (status !== null && KIND_BY_STATUS[status]) || "failed";

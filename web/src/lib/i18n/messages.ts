@@ -161,6 +161,36 @@ export type ForeignerMessages = {
     badKey: string; // 400
     tooMany: string; // 429
   };
+  // 개인정보 처리방침 화면 · 챗봇 첫 로그인 때의 동의 창 · 챗봇 안의 동의 안내 (원본 문서는 docs/privacy.md)
+  // {v} 는 화면이 동의서 버전(lib/consent.ts 의 CONSENT_VERSION)으로 채움 — 앱도 같은 문구를 씀
+  privacy: {
+    link: string; // 화면 맨 아래 · 동의 창의 '처리방침' 링크 글
+    title: string;
+    sample: string; // 수업용 샘플 · 실제 서비스 전 검토 필요
+    version: string; // "버전 {v}"
+    sections: { title: string; items: string[] }[];
+    back: string; // 여행자 화면으로 돌아가기
+    consent: {
+      title: string;
+      lead: string;
+      rows: { label: string; value: string }[]; // 항목 · 목적 · 보유 기간 · 맡기는 곳 · 국외 이전 · 거부할 권리
+      agreeCollect: string; // 필수 칸 1: 수집 · 이용
+      agreeTransfer: string; // 필수 칸 2: 국외 이전
+      viewFull: string; // 전문 보기
+      agree: string;
+      decline: string; // 동의 안 함(로그아웃)
+      saving: string;
+      failed: string; // 저장 · 확인 실패(서버 꺼짐 등)
+      stale: string; // 409 — 화면의 동의서가 옛 버전
+    };
+    inChat: {
+      needConsent: string; // 챗봇 창: 동의가 없어 쓸 수 없음(403 포함)
+      giveConsent: string; // 동의 창 다시 열기 버튼
+      withdraw: string; // 동의 철회 버튼
+      withdrawConfirm: string;
+      checking: string; // 동의 여부를 확인하는 중
+    };
+  };
   app: {
     demoLead: string;
     timeLead: string;
