@@ -21,3 +21,6 @@ Thumbs.db
 
 # Vercel CLI 가 'vercel link' 때 만드는 연결 정보 (프로젝트 ID 등)
 .vercel/
+
+# start.ps1 이 남기는 로그 · PID
+.run/
