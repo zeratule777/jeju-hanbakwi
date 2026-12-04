@@ -299,6 +299,18 @@ class Messages {
   /// 시간대 활동 한 개의 글(slot · hours · tip)
   Map<String, String> activity(String id) => map('time.items.$id');
 
+  /// 개인정보 처리방침의 절(제목 · 항목들) — 원본은 웹 i18n 의 privacy.sections
+  List<({String title, List<String> items})> privacySections() => [
+        for (final item in _at('privacy.sections') as List)
+          (title: (item as Map)['title'] as String, items: (item['items'] as List).cast<String>()),
+      ];
+
+  /// 동의 창의 표(항목 · 목적 · 보유 기간 · 맡기는 곳 · 거부할 권리)
+  List<({String label, String value})> consentRows() => [
+        for (final item in _at('privacy.consent.rows') as List)
+          (label: (item as Map)['label'] as String, value: item['value'] as String),
+      ];
+
   /// 구글 번역 링크 목록 [{label, to}]
   List<({String label, String to})> translateLinks() => [
         for (final item in _at('speak.translate') as List)
@@ -347,6 +359,9 @@ class ForeignerContent {
 
   /// 첫 사진 (화면마다 첫인상을 다르게)
   String heroFirst(String lang) => ((_json['langs'] as Map)[lang] as Map)['heroFirst'] as String;
+
+  /// 개인정보 동의서 버전(웹 lib/consent.ts · 서버 services/consent.py 와 같은 값). POST /me/consent 로 보냅니다.
+  String get consentVersion => _json['consentVersion'] as String;
 
   Messages messages(String lang) => Messages((_json['messages'] as Map)[lang] as Map<String, dynamic>);
 

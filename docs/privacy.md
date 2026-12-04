@@ -116,3 +116,17 @@
 [전문 보기] — 1부 처리방침
 [동의 안 함] — 로그아웃
 [동의하고 계속]
+
+---
+
+## 3부. 올리는 순서 (운영자가 직접)
+
+동의가 없으면 서버가 `/chat` 을 `403` 으로 막으므로, 순서가 어긋나면 챗봇이 잠시 멈춥니다.
+
+1. **클라우드 DB**: Supabase SQL Editor(또는 Vercel Storage > Query)에 `supabase/migrations/012_privacy_consents.sql` 을 통째로 붙여 넣고 실행 → `select count(*) from public.privacy_consents;` 가 `0`.
+   - 이것보다 서버를 먼저 올리면 `/me/consent` · `/chat` 이 `500`(표 없음)입니다.
+2. **서버 · 웹을 함께 배포**: 서버만 먼저 올리면 예전 웹은 동의 창 없이 `/chat` 이 `403` → '실패' 안내만 나옵니다.
+3. **앱**: 새 빌드를 설치해야 동의 카드가 나옵니다. 예전 앱은 `/chat` 이 `403` 이라 답을 받지 못합니다(앱은 죽지 않음).
+4. 확인: 웹에서 새로 로그인 → 동의 창 → 동의 → 챗봇 답 → '동의 철회' → 동의 창 다시. DB 에서 `select version, agreed_at, withdrawn_at from public.privacy_consents order by id desc limit 5;`
+
+동의서를 바꿀 때: 이 문서 → 웹 `web/src/lib/i18n/*.ts` 의 `privacy` 문구 → 버전 세 곳(서버 `services/consent.py`, 웹 `lib/consent.ts`, 앱 JSON 다시 만들기)을 함께 올립니다.

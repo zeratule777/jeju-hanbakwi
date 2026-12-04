@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../app_scope.dart';
 import '../controllers/chat_controller.dart';
 import '../controllers/foreigner_spots_controller.dart';
+import 'privacy_screen.dart';
 import '../theme.dart';
 import '../widgets/foreigner/backdrop.dart';
 import '../widgets/foreigner/chat_helper.dart';
@@ -50,7 +51,13 @@ class _ForeignerScreenState extends State<ForeignerScreen> {
     if (_spots != null) return;
     final scope = AppScope.of(context);
     _spots = ForeignerSpotsController(api: scope.api, sample: scope.content.sampleSpots)..load();
-    _chat = ChatController(api: scope.api, lang: widget.lang, auth: scope.auth, aiKey: scope.aiKey);
+    _chat = ChatController(
+      api: scope.api,
+      lang: widget.lang,
+      auth: scope.auth,
+      aiKey: scope.aiKey,
+      consentVersion: scope.content.consentVersion,
+    );
   }
 
   @override
@@ -154,6 +161,13 @@ class _ForeignerScreenState extends State<ForeignerScreen> {
                         icon: const Icon(Icons.arrow_back),
                         label: Text(t.t('page.backLabel')),
                       ),
+                    ),
+                  ),
+                  // 개인정보 처리방침은 로그인과 상관없이 언제든 볼 수 있게 맨 아래에 둡니다(웹과 같음).
+                  Center(
+                    child: TextButton(
+                      onPressed: () => PrivacyScreen.open(context, widget.lang),
+                      child: Text(t.t('privacy.link'), style: const TextStyle(fontSize: 12)),
                     ),
                   ),
                 ],

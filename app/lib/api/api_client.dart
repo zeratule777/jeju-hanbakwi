@@ -97,6 +97,22 @@ class ApiClient {
     return json['free_left'] as int;
   }
 
+  // ---- 개인정보 동의 (docs/api.md 의 /me/consent) ----
+
+  /// GET /me/consent — 서버의 지금 동의서 버전과, 그 버전에 동의했는지(로그인 필요).
+  Future<ConsentStatus> getConsent(String token) async =>
+      ConsentStatus.fromJson(await _get('/me/consent', headers: _chatHeaders(token, null)) as Map<String, dynamic>);
+
+  /// POST /me/consent — 화면이 보여 준 동의서 [version] 으로 동의합니다. 서버의 지금 버전과 다르면 409.
+  Future<ConsentStatus> agreeConsent(String token, String version) async => ConsentStatus.fromJson(
+        await _send('POST', '/me/consent', _chatHeaders(token, null), jsonEncode({'version': version})) as Map<String, dynamic>,
+      );
+
+  /// DELETE /me/consent — 동의 철회.
+  Future<void> withdrawConsent(String token) async {
+    await _send('DELETE', '/me/consent', _chatHeaders(token, null));
+  }
+
   Map<String, String> _chatHeaders(String token, String? userKey) => {
         'Accept': 'application/json',
         'Authorization': 'Bearer $token',
@@ -129,6 +145,26 @@ class ApiClient {
     throw ApiException(_detailOf(text, response.statusCode), statusCode: response.statusCode);
   }
 
+  /// 본문을 보내는 요청(POST · DELETE). 응답 처리는 _get 과 같습니다.
+  Future<dynamic> _send(String method, String path, Map<String, String> headers, [String? body]) async {
+    final request = http.Request(method, Uri.parse('$baseUrl$path'))..headers.addAll(headers);
+    if (body != null) {
+      request.headers['Content-Type'] = 'application/json';
+      request.body = body;
+    }
+    final http.Response response;
+    try {
+      response = await http.Response.fromStream(await _client.send(request).timeout(timeout));
+    } catch (_) {
+      throw const ApiException('서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.');
+    }
+    final text = utf8.decode(response.bodyBytes);
+    if (response.statusCode >= 200 && response.statusCode < 300) {
+      return text.isEmpty ? null : jsonDecode(text);
+    }
+    throw ApiException(_detailOf(text, response.statusCode), statusCode: response.statusCode);
+  }
+
   /// 오류 본문 `{detail: "..."}` 에서 설명을 꺼냅니다. 모양이 다르면 기본 문구.
   String _detailOf(String text, int status) {
     try {
@@ -140,4 +176,15 @@ class ApiClient {
   }
 
   void close() => _client.close();
+}
+
+/// GET · POST /me/consent 의 응답: 서버의 지금 동의서 버전과 그 버전에 동의했는지.
+class ConsentStatus {
+  final String version;
+  final bool agreed;
+
+  const ConsentStatus({required this.version, required this.agreed});
+
+  factory ConsentStatus.fromJson(Map<String, dynamic> json) =>
+      ConsentStatus(version: json['version'] as String, agreed: json['agreed'] as bool);
 }

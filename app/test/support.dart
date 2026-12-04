@@ -91,6 +91,34 @@ class FakeApi extends ApiClient {
   @override
   Future<int> chatFreeLeft(String token) async => freeLeft;
 
+  /// 개인정보 동의(GET · POST · DELETE /me/consent). 처음부터 동의한 사람으로 둬 챗봇 테스트가 그대로 돌게 합니다.
+  /// [consentServerVersion] 은 서버의 지금 버전(앱 JSON 의 버전과 같게), [consentStatus] 를 주면 그 상태 번호로 실패.
+  bool consentAgreed = true;
+  String consentServerVersion = loadTestContent().consentVersion;
+  int? consentStatus;
+  final List<String> consentCalls = []; // 'GET' · 'POST 버전' · 'DELETE'
+
+  @override
+  Future<ConsentStatus> getConsent(String token) async {
+    consentCalls.add('GET');
+    if (consentStatus != null) throw ApiException('동의 확인 실패', statusCode: consentStatus);
+    return ConsentStatus(version: consentServerVersion, agreed: consentAgreed);
+  }
+
+  @override
+  Future<ConsentStatus> agreeConsent(String token, String version) async {
+    consentCalls.add('POST $version');
+    if (version != consentServerVersion) throw const ApiException('동의서가 바뀜', statusCode: 409);
+    consentAgreed = true;
+    return ConsentStatus(version: consentServerVersion, agreed: true);
+  }
+
+  @override
+  Future<void> withdrawConsent(String token) async {
+    consentCalls.add('DELETE');
+    consentAgreed = false;
+  }
+
   @override
   Future<Meta> getMeta() async => const Meta(themes: ['바다', '오름'], areas: ['제주시', '동부'], categories: ['관광지']);
 

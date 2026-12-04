@@ -3,6 +3,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../auth/ai_key_store.dart';
 import '../../controllers/chat_controller.dart';
+import '../../screens/privacy_screen.dart';
 import '../../theme.dart';
 import 'foreigner_scope.dart';
 
@@ -39,8 +40,9 @@ Future<void> openChatSheet(BuildContext context, ChatController controller) {
   );
 }
 
-/// 대화 창: 제목 · (로그인 뒤) 남은 무료 횟수 · 소개 · (로그인 전) 구글 로그인 · (처음엔) 보기 질문 · 나눈 말 ·
-/// 기다리는 중 / 실패 · 본인 키 칸 · 입력 칸 · AI 안내. 웹 ChatHelper 와 같은 흐름입니다.
+/// 대화 창: 제목 · (로그인 뒤) 남은 무료 횟수 · 소개 · (로그인 전) 구글 로그인 · (첫 로그인 뒤) 개인정보 동의 카드 ·
+/// (처음엔) 보기 질문 · 나눈 말 · 기다리는 중 / 실패 · 본인 키 칸 · 동의 철회 · 입력 칸 · AI 안내. 웹 ChatHelper 와 같은 흐름입니다.
+/// 웹은 동의 창을 화면 가운데 띄우고, 앱은 로그인한 이 창 안에 카드로 보여 줍니다(로그인도 이 창에서 하므로).
 class ChatSheet extends StatefulWidget {
   const ChatSheet({super.key, required this.controller});
 
@@ -117,7 +119,22 @@ class _ChatSheetState extends State<ChatSheet> {
                       const SizedBox(height: 12),
                       if (!chat.auth.configured) _Notice(text: t.t('chat.loginNotReady')),
                       if (chat.auth.configured && !chat.loggedIn) _SignInCard(onSignIn: chat.auth.signInWithGoogle),
-                      if (chat.loggedIn && chat.messages.isEmpty)
+                      if (chat.loggedIn && chat.consent == ConsentState.checking)
+                        Row(children: [
+                          const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2)),
+                          const SizedBox(width: 8),
+                          Text(t.t('privacy.inChat.checking'), style: TextStyle(color: palette.muted)),
+                        ]),
+                      if (chat.loggedIn && (chat.consent == ConsentState.needed || chat.consent == ConsentState.stale))
+                        ConsentCard(chat: chat, lang: scope.lang),
+                      if (chat.loggedIn && chat.consent == ConsentState.error) ...[
+                        _Notice(text: t.t('privacy.consent.failed')),
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: TextButton(onPressed: chat.refreshConsent, child: Text(t.t('privacy.inChat.giveConsent'))),
+                        ),
+                      ],
+                      if (chat.canAsk && chat.messages.isEmpty)
                         Wrap(
                           spacing: 8,
                           runSpacing: 8,
@@ -138,7 +155,22 @@ class _ChatSheetState extends State<ChatSheet> {
                         ),
                       if (chat.error != null) _Notice(text: t.t(chatErrorTextKey(chat.error!))),
                       // 본인 키 칸은 대화 맨 아래 — "아래에 키를 넣으세요" 안내와 맞게(웹과 같음)
-                      if (chat.loggedIn && (_keyOpen || chat.needsKeyPanel)) _KeyPanel(store: chat.aiKey),
+                      if (chat.canAsk && (_keyOpen || chat.needsKeyPanel)) _KeyPanel(store: chat.aiKey),
+                      // 동의 철회 · 처리방침 — 상태 줄은 좁은 폰에서 넘치므로 대화 맨 아래에 작게 둡니다.
+                      if (chat.canAsk)
+                        Wrap(
+                          spacing: 4,
+                          children: [
+                            TextButton(
+                              onPressed: () => _confirmWithdraw(context, chat),
+                              child: Text(t.t('privacy.inChat.withdraw'), style: TextStyle(fontSize: 12, color: palette.muted)),
+                            ),
+                            TextButton(
+                              onPressed: () => PrivacyScreen.open(context, scope.lang),
+                              child: Text(t.t('privacy.link'), style: TextStyle(fontSize: 12, color: palette.muted)),
+                            ),
+                          ],
+                        ),
                     ],
                   ),
                 ),
@@ -153,7 +185,7 @@ class _ChatSheetState extends State<ChatSheet> {
                           Expanded(
                             child: TextField(
                               controller: _input,
-                              enabled: chat.loggedIn,
+                              enabled: chat.canAsk,
                               maxLength: chatMaxChars,
                               minLines: 1,
                               maxLines: 3,
@@ -168,7 +200,7 @@ class _ChatSheetState extends State<ChatSheet> {
                             builder: (context, _) => IconButton.filled(
                               tooltip: t.t('chat.send'),
                               icon: const Icon(Icons.send),
-                              onPressed: chat.loggedIn && canSendChat(_input.text, chat.busy) ? _send : null,
+                              onPressed: chat.canAsk && canSendChat(_input.text, chat.busy) ? _send : null,
                             ),
                           ),
                         ],
@@ -387,6 +419,116 @@ class _KeyPanelState extends State<_KeyPanel> {
             child: Text(t.t('chat.keyGet')),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// 동의 철회 전에 한 번 묻습니다. 철회하면 다시 동의할 때까지 도우미를 쓸 수 없습니다.
+Future<void> _confirmWithdraw(BuildContext context, ChatController chat) async {
+  final t = ForeignerScope.of(context).t;
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      content: Text(t.t('privacy.inChat.withdrawConfirm')),
+      actions: [
+        TextButton(onPressed: () => Navigator.of(context).pop(false), child: Text(t.t('chat.close'))),
+        TextButton(onPressed: () => Navigator.of(context).pop(true), child: Text(t.t('privacy.inChat.withdraw'))),
+      ],
+    ),
+  );
+  if (ok == true) await chat.withdrawConsent();
+}
+
+/// 개인정보 수집 · 이용 동의 카드(웹 ConsentDialog 와 같은 내용): 표 · 전문 보기 · 필수 두 칸 · 동의 안 함(로그아웃) · 동의하고 계속.
+class ConsentCard extends StatefulWidget {
+  const ConsentCard({super.key, required this.chat, required this.lang});
+
+  final ChatController chat;
+  final String lang;
+
+  @override
+  State<ConsentCard> createState() => _ConsentCardState();
+}
+
+class _ConsentCardState extends State<ConsentCard> {
+  bool _collect = false;
+  bool _transfer = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = ForeignerScope.of(context);
+    final t = scope.t;
+    final palette = scope.palette;
+    final chat = widget.chat;
+    final stale = chat.consent == ConsentState.stale;
+    final small = TextStyle(fontSize: 13, color: palette.muted);
+    // 바탕색은 Material 로 칠합니다(체크 칸 줄의 눌림 효과가 색 상자에 가려지지 않게).
+    return Material(
+      color: palette.sand,
+      shape: RoundedRectangleBorder(side: BorderSide(color: Theme.of(context).dividerColor), borderRadius: BorderRadius.circular(16)),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(children: [
+              Icon(Icons.verified_user_outlined, color: palette.primary),
+              const SizedBox(width: 8),
+              Expanded(child: Text(t.t('privacy.consent.title'), style: const TextStyle(fontWeight: FontWeight.w800))),
+            ]),
+            const SizedBox(height: 4),
+            Text(fillVersion(t.t('privacy.version'), chat.consentVersion), style: small.copyWith(fontSize: 11)),
+            const SizedBox(height: 8),
+            Text(t.t('privacy.consent.lead')),
+            const SizedBox(height: 8),
+            for (final row in t.consentRows())
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(row.label, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+                    Text(row.value, style: small),
+                  ],
+                ),
+              ),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: () => PrivacyScreen.open(context, widget.lang),
+                icon: const Icon(Icons.open_in_new, size: 16),
+                label: Text(t.t('privacy.consent.viewFull')),
+              ),
+            ),
+            CheckboxListTile(
+              value: _collect,
+              onChanged: (v) => setState(() => _collect = v ?? false),
+              controlAffinity: ListTileControlAffinity.leading,
+              contentPadding: EdgeInsets.zero,
+              dense: true,
+              title: Text(t.t('privacy.consent.agreeCollect')),
+            ),
+            CheckboxListTile(
+              value: _transfer,
+              onChanged: (v) => setState(() => _transfer = v ?? false),
+              controlAffinity: ListTileControlAffinity.leading,
+              contentPadding: EdgeInsets.zero,
+              dense: true,
+              title: Text(t.t('privacy.consent.agreeTransfer')),
+            ),
+            if (stale || chat.consentFailed) _Notice(text: t.t(stale ? 'privacy.consent.stale' : 'privacy.consent.failed')),
+            const SizedBox(height: 8),
+            FilledButton(
+              onPressed: canAgreeConsent(_collect, _transfer, chat.consentSaving) && !stale ? chat.agreeConsent : null,
+              child: Text(t.t(chat.consentSaving ? 'privacy.consent.saving' : 'privacy.consent.agree')),
+            ),
+            const SizedBox(height: 4),
+            OutlinedButton(onPressed: chat.declineConsent, child: Text(t.t('privacy.consent.decline'))),
+            const SizedBox(height: 8),
+            Text(t.t('privacy.sample'), style: small.copyWith(fontSize: 11)),
+          ],
+        ),
       ),
     );
   }

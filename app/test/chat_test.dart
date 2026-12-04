@@ -21,7 +21,13 @@ final content = loadTestContent();
 const userKey = 'AQ.FakeNewStyleKey_0123456789-abc'; // 모양만 맞춘 가짜 본인 키
 
 ChatController loggedInChat(FakeApi api, {AiKeyStore? aiKey}) =>
-    ChatController(api: api, lang: 'en', auth: FakeAuth(token: 'tok'), aiKey: aiKey ?? AiKeyStore(MemoryKeyVault()));
+    ChatController(
+      api: api,
+      lang: 'en',
+      auth: FakeAuth(token: 'tok'),
+      aiKey: aiKey ?? AiKeyStore(MemoryKeyVault()),
+      consentVersion: content.consentVersion,
+    );
 
 List<ChatMessage> talk(int count) => [
       for (var i = 0; i < count; i++) ChatMessage(role: i.isEven ? 'user' : 'assistant', text: '말 $i'),
@@ -174,7 +180,7 @@ void main() {
     test('로그인 전에는 서버를 부르지 않고 로그인 안내, 로그인하면 남은 횟수를 물음 · 로그아웃하면 지움', () async {
       final api = FakeApi();
       final auth = FakeAuth();
-      final chat = ChatController(api: api, lang: 'en', auth: auth, aiKey: AiKeyStore(MemoryKeyVault()));
+      final chat = ChatController(api: api, lang: 'en', auth: auth, aiKey: AiKeyStore(MemoryKeyVault()), consentVersion: content.consentVersion);
       expect(await chat.send('몸국?'), isFalse);
       expect(chat.error, ChatError.login);
       expect(api.chatCalls, isEmpty);
