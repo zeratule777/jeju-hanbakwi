@@ -5,7 +5,7 @@ import type { ForeignerMessages } from "./messages";
 import { splitMinutes } from "./lang";
 
 export const ZHT: ForeignerMessages = {
-  header: { brand: "濟州一圈", home: "首頁", languages: "語言", mainMenu: "主選單", bottomMenu: "底部選單" },
+  header: { brand: "濟州全覽", home: "首頁", languages: "語言", mainMenu: "主選單", bottomMenu: "底部選單" },
   page: {
     metaTitle: "濟州旅行 — 不會韓文也沒關係",
     kicker: "寫給外國旅客",
@@ -171,7 +171,7 @@ export const ZHT: ForeignerMessages = {
   },
   chat: {
     open: "問問韓語",
-    title: "韓語小幫手",
+    title: "全覽小幫手",
     lead: "輸入你在招牌、菜單或地圖上看到的地名或菜名。不只是逐字直譯，還會告訴你它到底是什麼。",
     close: "關閉",
     placeholder: "例如：몸국 是什麼？",
@@ -257,7 +257,7 @@ export const ZHT: ForeignerMessages = {
       {
         title: "9. 聯絡方式",
         items: [
-          "個人資料保護負責人：濟州一圈（教學專案）· 聯絡方式：github.com/zeratule777/jeju-hanbakwi/issues",
+          "個人資料保護負責人：濟州全覽（教學專案）· 聯絡方式：github.com/zeratule777/jeju-hanbakwi/issues",
           "個人資料侵害申訴中心 privacy.kisa.or.kr (118)，個人資料爭議調解委員會 kopico.go.kr (1833-6972)",
           "政策變更時會提高版本號，同意書變更時會重新徵得您的同意。",
         ],

@@ -1,4 +1,4 @@
-# 제주 한 바퀴 — 외국인 여행자 안내
+# 몬딱 제주 — 외국인 여행자 안내
 
 한글을 모르는 외국인 여행자가 제주에서 겪는 두 가지 불편, **언어 장벽**과 **낯선 지리**를 줄이는 여행 안내 서비스.
 수업 샘플 「제주 한 바퀴」([강사 저장소](https://github.com/lsy3709/jeju-hanbakwi))를 바탕으로, 웹과 앱이 **같은 서버** 를 쓰는 구조 위에 내 주제를 더했습니다.
@@ -46,7 +46,7 @@
 | 4 | 포트폴리오 pptx (38장) | [portfolio/jeju_portfolio.pptx](portfolio/jeju_portfolio.pptx) |
 | 5 | GitHub 코드 | <https://github.com/zeratule777/jeju-hanbakwi/tree/my-jeju> |
 
-<img src="portfolio/qr_web.png" alt="웹으로 가는 QR 코드" width="180">
+<img src="portfolio/qr_web.png" alt="웹으로 가는 QR 코드" width="240">
 
 영상과 QR 은 스크립트로 다시 만들 수 있습니다(저장소 맨 위 폴더에서, ffmpeg 가 있어야 함).
 

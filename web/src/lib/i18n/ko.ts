@@ -140,7 +140,7 @@ export const KO: ForeignerMessages = {
   },
   chat: {
     open: "한국어 물어보기",
-    title: "한국어 도우미",
+    title: "몬딱 물어봅서",
     lead: "간판 · 메뉴 · 지도에서 본 장소나 음식 이름을 적어 보세요. 글자 그대로 옮기지 않고 무엇인지 풀어 알려 드려요.",
     close: "닫기",
     placeholder: "예: 몸국이 뭐예요?",
@@ -226,7 +226,7 @@ export const KO: ForeignerMessages = {
       {
         title: "9. 문의처",
         items: [
-          "개인정보 보호책임자: 제주 한 바퀴 (수업 프로젝트) · 문의: github.com/zeratule777/jeju-hanbakwi/issues",
+          "개인정보 보호책임자: 몬딱 제주 (수업 프로젝트) · 문의: github.com/zeratule777/jeju-hanbakwi/issues",
           "개인정보침해신고센터 privacy.kisa.or.kr (118), 개인정보분쟁조정위원회 kopico.go.kr (1833-6972)",
           "방침이 바뀌면 버전을 올리고, 동의서가 바뀌면 다시 동의를 받아요.",
         ],

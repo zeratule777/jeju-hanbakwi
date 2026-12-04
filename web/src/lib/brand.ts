@@ -1,6 +1,6 @@
 // 서비스 이름과 문구를 한 곳에 모았습니다. 브랜드를 바꾸려면 여기만 고치세요.
 export const BRAND = {
-  name: "제주 한 바퀴",
+  name: "몬딱 제주",
   tagline: "나만의 제주 여행 길잡이",
   description:
     "취향에 맞는 제주 관광지를 찾아볼 수 있어요.",
@@ -30,7 +30,7 @@ export const FOREIGNER = {
   spotsLoading: "명소를 불러오는 중이에요...",
   spotsEmpty: "이 권역에는 아직 명소가 없어요.",
   spotsOffline: "서버에 연결하지 못해, 화면에 넣어 둔 같은 내용의 샘플을 보여 드리고 있어요.",
-  nextTitle: "제주 한 바퀴에 이렇게 담아요",
+  nextTitle: "몬딱 제주에 이렇게 담아요",
   backHome: "제주 명소 더 둘러보기", // 한국어 견본 화면 맨 아래 버튼(탐색으로 감)
 };
 

@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const { lang } = await params;
   if (!isForeignLang(lang)) return {};
   const { page, header } = messagesFor(lang);
-  // 탭 제목 끝의 서비스 이름도 그 언어로(기본 틀 "%s | 제주 한 바퀴" 대신)
+  // 탭 제목 끝의 서비스 이름도 그 언어로(기본 틀 "%s | 몬딱 제주" 대신)
   return { title: { absolute: `${page.metaTitle} | ${header.brand}` }, description: page.lead };
 }
 

@@ -50,7 +50,7 @@
   "messages": {
     "ko": {
       "header": {
-        "brand": "제주 한 바퀴",
+        "brand": "몬딱 제주",
         "home": "홈",
         "languages": "언어",
         "mainMenu": "주요 메뉴",
@@ -345,7 +345,7 @@
       },
       "chat": {
         "open": "한국어 물어보기",
-        "title": "한국어 도우미",
+        "title": "몬딱 물어봅서",
         "lead": "간판 · 메뉴 · 지도에서 본 장소나 음식 이름을 적어 보세요. 글자 그대로 옮기지 않고 무엇인지 풀어 알려 드려요.",
         "close": "닫기",
         "placeholder": "예: 몸국이 뭐예요?",
@@ -451,7 +451,7 @@
           {
             "title": "9. 문의처",
             "items": [
-              "개인정보 보호책임자: 제주 한 바퀴 (수업 프로젝트) · 문의: github.com/zeratule777/jeju-hanbakwi/issues",
+              "개인정보 보호책임자: 몬딱 제주 (수업 프로젝트) · 문의: github.com/zeratule777/jeju-hanbakwi/issues",
               "개인정보침해신고센터 privacy.kisa.or.kr (118), 개인정보분쟁조정위원회 kopico.go.kr (1833-6972)",
               "방침이 바뀌면 버전을 올리고, 동의서가 바뀌면 다시 동의를 받아요."
             ]
@@ -503,7 +503,7 @@
     },
     "en": {
       "header": {
-        "brand": "Jeju Hanbakwi",
+        "brand": "Monttak Jeju",
         "home": "Home",
         "languages": "Language",
         "mainMenu": "Main menu",
@@ -786,7 +786,7 @@
       },
       "chat": {
         "open": "Ask about Korean words",
-        "title": "Korean word helper",
+        "title": "Monttak helper",
         "lead": "Type a place or food name you saw on a sign, menu or map. Instead of a word-for-word translation, I'll explain what it really is.",
         "close": "Close",
         "placeholder": "e.g. What is 몸국?",
@@ -892,7 +892,7 @@
           {
             "title": "9. Contact",
             "items": [
-              "Privacy officer: Jeju Hanbakwi (class project) · Contact: github.com/zeratule777/jeju-hanbakwi/issues",
+              "Privacy officer: Monttak Jeju (class project) · Contact: github.com/zeratule777/jeju-hanbakwi/issues",
               "Personal Information Infringement Report Center privacy.kisa.or.kr (118), Personal Information Dispute Mediation Committee kopico.go.kr (1833-6972)",
               "When this policy changes we raise the version number, and when the consent form changes we ask for your consent again."
             ]
@@ -944,7 +944,7 @@
     },
     "zh": {
       "header": {
-        "brand": "济州一圈",
+        "brand": "济州全览",
         "home": "首页",
         "languages": "语言",
         "mainMenu": "主菜单",
@@ -1227,7 +1227,7 @@
       },
       "chat": {
         "open": "问问韩语",
-        "title": "韩语小帮手",
+        "title": "全览小帮手",
         "lead": "输入你在招牌、菜单或地图上看到的地名或菜名。不只是逐字直译，还会告诉你它到底是什么。",
         "close": "关闭",
         "placeholder": "例如：몸국 是什么？",
@@ -1333,7 +1333,7 @@
           {
             "title": "9. 联系方式",
             "items": [
-              "个人信息保护负责人：济州一圈（教学项目）· 联系方式：github.com/zeratule777/jeju-hanbakwi/issues",
+              "个人信息保护负责人：济州全览（教学项目）· 联系方式：github.com/zeratule777/jeju-hanbakwi/issues",
               "个人信息侵害举报中心 privacy.kisa.or.kr (118)，个人信息纠纷调解委员会 kopico.go.kr (1833-6972)",
               "政策变更时会提高版本号，同意书变更时会重新征得您的同意。"
             ]
@@ -1385,7 +1385,7 @@
     },
     "zht": {
       "header": {
-        "brand": "濟州一圈",
+        "brand": "濟州全覽",
         "home": "首頁",
         "languages": "語言",
         "mainMenu": "主選單",
@@ -1668,7 +1668,7 @@
       },
       "chat": {
         "open": "問問韓語",
-        "title": "韓語小幫手",
+        "title": "全覽小幫手",
         "lead": "輸入你在招牌、菜單或地圖上看到的地名或菜名。不只是逐字直譯，還會告訴你它到底是什麼。",
         "close": "關閉",
         "placeholder": "例如：몸국 是什麼？",
@@ -1774,7 +1774,7 @@
           {
             "title": "9. 聯絡方式",
             "items": [
-              "個人資料保護負責人：濟州一圈（教學專案）· 聯絡方式：github.com/zeratule777/jeju-hanbakwi/issues",
+              "個人資料保護負責人：濟州全覽（教學專案）· 聯絡方式：github.com/zeratule777/jeju-hanbakwi/issues",
               "個人資料侵害申訴中心 privacy.kisa.or.kr (118)，個人資料爭議調解委員會 kopico.go.kr (1833-6972)",
               "政策變更時會提高版本號，同意書變更時會重新徵得您的同意。"
             ]
@@ -1826,7 +1826,7 @@
     },
     "ja": {
       "header": {
-        "brand": "済州ひとめぐり",
+        "brand": "モンタク済州",
         "home": "ホーム",
         "languages": "言語",
         "mainMenu": "メインメニュー",
@@ -2109,7 +2109,7 @@
       },
       "chat": {
         "open": "韓国語を聞く",
-        "title": "韓国語ヘルパー",
+        "title": "モンタク ヘルパー",
         "lead": "看板・メニュー・地図で見た地名や料理名を入力してください。直訳ではなく、実際にどんなものかを説明します。",
         "close": "閉じる",
         "placeholder": "例：몸국って何？",
@@ -2215,7 +2215,7 @@
           {
             "title": "9. 連絡先",
             "items": [
-              "個人情報保護責任者：済州ひとめぐり（授業プロジェクト）・お問い合わせ：github.com/zeratule777/jeju-hanbakwi/issues",
+              "個人情報保護責任者：モンタク済州（授業プロジェクト）・お問い合わせ：github.com/zeratule777/jeju-hanbakwi/issues",
               "個人情報侵害申告センター privacy.kisa.or.kr (118)、個人情報紛争調停委員会 kopico.go.kr (1833-6972)",
               "ポリシーが変わるとバージョンを上げ、同意書が変わると改めて同意をいただきます。"
             ]
@@ -2324,7 +2324,7 @@
       "spotsLoading": "명소를 불러오는 중이에요...",
       "spotsEmpty": "이 권역에는 아직 명소가 없어요.",
       "spotsOffline": "서버에 연결하지 못해, 화면에 넣어 둔 같은 내용의 샘플을 보여 드리고 있어요.",
-      "nextTitle": "제주 한 바퀴에 이렇게 담아요",
+      "nextTitle": "몬딱 제주에 이렇게 담아요",
       "backHome": "제주 명소 더 둘러보기"
     },
     "categoryLabel": {

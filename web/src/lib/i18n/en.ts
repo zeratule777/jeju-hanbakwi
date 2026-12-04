@@ -4,7 +4,7 @@ import type { ForeignerMessages } from "./messages";
 import { splitMinutes } from "./lang";
 
 export const EN: ForeignerMessages = {
-  header: { brand: "Jeju Hanbakwi", home: "Home", languages: "Language", mainMenu: "Main menu", bottomMenu: "Bottom menu" },
+  header: { brand: "Monttak Jeju", home: "Home", languages: "Language", mainMenu: "Main menu", bottomMenu: "Bottom menu" },
   page: {
     metaTitle: "Jeju for travelers — no Korean needed",
     kicker: "For international travelers",
@@ -170,7 +170,7 @@ export const EN: ForeignerMessages = {
   },
   chat: {
     open: "Ask about Korean words",
-    title: "Korean word helper",
+    title: "Monttak helper",
     lead: "Type a place or food name you saw on a sign, menu or map. Instead of a word-for-word translation, I'll explain what it really is.",
     close: "Close",
     placeholder: "e.g. What is 몸국?",
@@ -256,7 +256,7 @@ export const EN: ForeignerMessages = {
       {
         title: "9. Contact",
         items: [
-          "Privacy officer: Jeju Hanbakwi (class project) · Contact: github.com/zeratule777/jeju-hanbakwi/issues",
+          "Privacy officer: Monttak Jeju (class project) · Contact: github.com/zeratule777/jeju-hanbakwi/issues",
           "Personal Information Infringement Report Center privacy.kisa.or.kr (118), Personal Information Dispute Mediation Committee kopico.go.kr (1833-6972)",
           "When this policy changes we raise the version number, and when the consent form changes we ask for your consent again.",
         ],

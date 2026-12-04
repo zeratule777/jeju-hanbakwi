@@ -4,7 +4,7 @@ import type { ForeignerMessages } from "./messages";
 import { splitMinutes } from "./lang";
 
 export const ZH: ForeignerMessages = {
-  header: { brand: "济州一圈", home: "首页", languages: "语言", mainMenu: "主菜单", bottomMenu: "底部菜单" },
+  header: { brand: "济州全览", home: "首页", languages: "语言", mainMenu: "主菜单", bottomMenu: "底部菜单" },
   page: {
     metaTitle: "济州旅行 — 不会韩语也没关系",
     kicker: "写给外国游客",
@@ -170,7 +170,7 @@ export const ZH: ForeignerMessages = {
   },
   chat: {
     open: "问问韩语",
-    title: "韩语小帮手",
+    title: "全览小帮手",
     lead: "输入你在招牌、菜单或地图上看到的地名或菜名。不只是逐字直译，还会告诉你它到底是什么。",
     close: "关闭",
     placeholder: "例如：몸국 是什么？",
@@ -256,7 +256,7 @@ export const ZH: ForeignerMessages = {
       {
         title: "9. 联系方式",
         items: [
-          "个人信息保护负责人：济州一圈（教学项目）· 联系方式：github.com/zeratule777/jeju-hanbakwi/issues",
+          "个人信息保护负责人：济州全览（教学项目）· 联系方式：github.com/zeratule777/jeju-hanbakwi/issues",
           "个人信息侵害举报中心 privacy.kisa.or.kr (118)，个人信息纠纷调解委员会 kopico.go.kr (1833-6972)",
           "政策变更时会提高版本号，同意书变更时会重新征得您的同意。",
         ],

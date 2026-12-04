@@ -4,7 +4,7 @@ import type { ForeignerMessages } from "./messages";
 import { splitMinutes } from "./lang";
 
 export const JA: ForeignerMessages = {
-  header: { brand: "済州ひとめぐり", home: "ホーム", languages: "言語", mainMenu: "メインメニュー", bottomMenu: "下部メニュー" },
+  header: { brand: "モンタク済州", home: "ホーム", languages: "言語", mainMenu: "メインメニュー", bottomMenu: "下部メニュー" },
   page: {
     metaTitle: "済州旅行 — 韓国語ができなくても大丈夫",
     kicker: "海外からの旅行者へ",
@@ -170,7 +170,7 @@ export const JA: ForeignerMessages = {
   },
   chat: {
     open: "韓国語を聞く",
-    title: "韓国語ヘルパー",
+    title: "モンタク ヘルパー",
     lead: "看板・メニュー・地図で見た地名や料理名を入力してください。直訳ではなく、実際にどんなものかを説明します。",
     close: "閉じる",
     placeholder: "例：몸국って何？",
@@ -256,7 +256,7 @@ export const JA: ForeignerMessages = {
       {
         title: "9. 連絡先",
         items: [
-          "個人情報保護責任者：済州ひとめぐり（授業プロジェクト）・お問い合わせ：github.com/zeratule777/jeju-hanbakwi/issues",
+          "個人情報保護責任者：モンタク済州（授業プロジェクト）・お問い合わせ：github.com/zeratule777/jeju-hanbakwi/issues",
           "個人情報侵害申告センター privacy.kisa.or.kr (118)、個人情報紛争調停委員会 kopico.go.kr (1833-6972)",
           "ポリシーが変わるとバージョンを上げ、同意書が変わると改めて同意をいただきます。",
         ],
