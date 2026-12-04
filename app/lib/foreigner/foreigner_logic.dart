@@ -35,6 +35,17 @@ int stepIndex(int index, int count, int step) {
   return ((index + step) % count + count) % count;
 }
 
+/// 자세히 보기 창 갤러리에 보여 줄 사진 한 장: 앱 안 사진(asset) 또는 서버 사진(url) 중 하나와 출처.
+typedef GalleryItem = ({String? asset, String? url, String? credit});
+
+/// 대표 사진(앱 안 파일)을 맨 앞에, 그다음 서버 갤러리 사진을 이어 붙입니다(웹 lib/spotGallery.ts 의 galleryItems 와 같은 순서).
+/// 주소가 빈 사진은 뺍니다. 서버가 꺼져 앱 안 데이터를 쓸 때는 갤러리가 비어 대표 사진 한 장만 남습니다.
+List<GalleryItem> galleryFor(ForeignerSpot spot) => [
+      if (spot.imageAsset != null) (asset: spot.imageAsset, url: null, credit: spot.imageCredit),
+      for (final photo in spot.gallery)
+        if (photo.url.isNotEmpty) (asset: null, url: photo.url, credit: photo.credit.isEmpty ? null : photo.credit),
+    ];
+
 /// 첫머리 사진을 조금 밝고 선명한 색으로 보이게 하는 색 행렬(ColorFilter.matrix 용 4x5 = 20칸).
 /// 웹의 CSS `brightness(1.08) saturate(1.12)` 와 같은 계산입니다. 채도는 회색(밝기)을 기준으로 벌리고,
 /// 그 결과에 밝기를 곱합니다. 회색은 회색 그대로 남아야 하므로 각 줄의 앞 세 칸 합은 [brightness] 입니다.

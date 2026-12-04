@@ -66,6 +66,36 @@ void main() {
     expect(spotBlurb(spot, 'zh'), 'A volcanic crater rising from the sea.'); // 중국어 소개가 비어 영어로
   });
 
+  group('galleryFor', () {
+    ForeignerSpot spotWith({String? image, List<GalleryPhoto> gallery = const []}) => ForeignerSpot.fromJson({
+          ...foreignerSpotJson(),
+          'image_url': image,
+          'gallery': [for (final p in gallery) {'image_url': p.url, 'image_credit': p.credit}],
+        });
+    const photos = [
+      GalleryPhoto(url: 'https://api.example.com/gallery/seongsan-1.jpg', credit: '한국관광공사 · 공공누리 제3유형 · TourAPI'),
+      GalleryPhoto(url: '', credit: ''), // 주소가 빈 사진은 빠짐
+      GalleryPhoto(url: 'https://api.example.com/gallery/seongsan-2.jpg', credit: ''),
+    ];
+
+    test('앱 안 대표 사진이 맨 앞, 그다음 서버 갤러리 사진(빈 주소는 빼고, 빈 출처는 null)', () {
+      final items = galleryFor(spotWith(image: '/foreigner-spots/seongsan.jpg', gallery: photos));
+      expect(items.map((i) => i.asset ?? i.url), [
+        'assets/foreigner/spots/seongsan.jpg',
+        'https://api.example.com/gallery/seongsan-1.jpg',
+        'https://api.example.com/gallery/seongsan-2.jpg',
+      ]);
+      expect(items[0].credit, 'Bernard Gagnon · CC0');
+      expect(items[1].credit, '한국관광공사 · 공공누리 제3유형 · TourAPI');
+      expect(items[2].credit, isNull);
+    });
+
+    test('갤러리가 없으면(서버 꺼짐) 대표 사진 한 장, 둘 다 없으면 빈 목록', () {
+      expect(galleryFor(spotWith(image: '/foreigner-spots/seongsan.jpg')), hasLength(1));
+      expect(galleryFor(spotWith()), isEmpty);
+    });
+  });
+
   test('filterIdeas: all 이면 모두', () {
     Idea idea(String id, String c) => Idea(id: id, category: c, icon: '', title: id, problem: '', solution: '', how: const []);
     final ideas = [idea('a', 'language'), idea('b', 'geography')];

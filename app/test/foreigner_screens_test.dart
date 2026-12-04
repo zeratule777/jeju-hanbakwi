@@ -12,6 +12,8 @@ import 'package:jeju_hanbakwi/widgets/foreigner/zone_map.dart';
 import 'package:jeju_hanbakwi/widgets/foreigner/zone_spots.dart';
 import 'package:jeju_hanbakwi/widgets/foreigner/time_activities.dart';
 import 'package:jeju_hanbakwi/widgets/foreigner/food_gallery.dart';
+import 'package:jeju_hanbakwi/widgets/foreigner/foreigner_scope.dart';
+import 'package:jeju_hanbakwi/widgets/foreigner/spot_gallery.dart';
 import 'package:jeju_hanbakwi/widgets/foreigner/open_link.dart';
 import 'package:jeju_hanbakwi/theme.dart';
 
@@ -341,5 +343,59 @@ void main() {
     await tester.tap(find.widgetWithText(OutlinedButton, t('en').t('page.zonesShort')));
     await tester.pumpAndSettle();
     expect(tester.state<ScrollableState>(scrollable).position.pixels, greaterThan(before + 500));
+  });
+
+  testWidgets('명소 사진 갤러리: 1 / 3 → 다음 → 2 / 3 · 출처가 바뀌고, 끝에서는 다음 버튼이 없다', (tester) async {
+    useTabletSize(tester);
+    final en = t('en');
+    const items = <GalleryItem>[
+      (asset: null, url: 'https://example.test/a.jpg', credit: 'A 출처'),
+      (asset: null, url: 'https://example.test/b.jpg', credit: 'B 출처'),
+      (asset: null, url: 'https://example.test/c.jpg', credit: null),
+    ];
+    await tester.pumpWidget(MaterialApp(
+      home: ForeignerScope(
+        lang: 'en',
+        content: content,
+        palette: LangPalette.en,
+        child: const Scaffold(body: SpotGallery(items: items, title: '성산일출봉')),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('1 / 3'), findsOneWidget);
+    expect(find.text('${en.t('spots.photo')}: A 출처'), findsOneWidget);
+    // 첫 사진에서는 이전 버튼이 없습니다(돌아 넘기지 않음).
+    expect(find.byTooltip(en.t('hero.prev')), findsNothing);
+
+    await tester.tap(find.byTooltip(en.t('hero.next')));
+    await tester.pumpAndSettle();
+    expect(find.text('2 / 3'), findsOneWidget);
+    expect(find.text('${en.t('spots.photo')}: B 출처'), findsOneWidget);
+
+    // 작은 사진 3번을 누르면 끝 사진: 다음 버튼이 사라지고, 출처 없는 사진은 출처 줄도 없습니다.
+    await tester.tap(find.bySemanticsLabel('${en.t('spots.photo')} 3'));
+    await tester.pumpAndSettle();
+    expect(find.text('3 / 3'), findsOneWidget);
+    expect(find.byTooltip(en.t('hero.next')), findsNothing);
+    expect(find.textContaining('${en.t('spots.photo')}: '), findsNothing);
+  });
+
+  testWidgets('명소 사진 갤러리: 사진이 한 장이면 버튼 · 숫자 · 작은 사진 줄이 없다', (tester) async {
+    final en = t('en');
+    await tester.pumpWidget(MaterialApp(
+      home: ForeignerScope(
+        lang: 'en',
+        content: content,
+        palette: LangPalette.en,
+        child: const Scaffold(
+          body: SpotGallery(items: [(asset: null, url: 'https://example.test/a.jpg', credit: 'A 출처')], title: '우도'),
+        ),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('1 / 1'), findsNothing);
+    expect(find.byTooltip(en.t('hero.next')), findsNothing);
+    expect(find.byType(ListView), findsNothing);
+    expect(find.text('${en.t('spots.photo')}: A 출처'), findsOneWidget);
   });
 }

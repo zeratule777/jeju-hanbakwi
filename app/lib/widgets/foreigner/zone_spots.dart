@@ -7,6 +7,7 @@ import '../../theme.dart';
 import '../state_views.dart';
 import 'foreigner_scope.dart';
 import 'open_link.dart';
+import 'spot_gallery.dart';
 import 'zone_map.dart';
 
 /// '네 권역으로 보는 명소 20' (웹 ZoneSpots 와 같은 구조).
@@ -243,7 +244,6 @@ class SpotDetailSheet extends StatelessWidget {
     final scope = ForeignerScope.of(context);
     final t = scope.t;
     final scheme = Theme.of(context).colorScheme;
-    final image = spot.imageAsset;
     final info = [
       stayText(t.map('spots.stay'), spot.stayMinutes),
       t.t(spot.free ? 'spots.free' : 'spots.paid'),
@@ -259,21 +259,8 @@ class SpotDetailSheet extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: AspectRatio(
-                aspectRatio: 16 / 9,
-                child: image != null
-                    ? Image.asset(image, fit: BoxFit.cover, errorBuilder: (_, _, _) => const ColoredBox(color: AppColors.line))
-                    : const ColoredBox(color: AppColors.line),
-              ),
-            ),
-            // 사진 출처: CC0 · 퍼블릭 도메인이라 의무는 아니지만 고마움의 뜻으로 표시
-            if (spot.imageCredit != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: Text('${t.t('spots.photo')}: ${spot.imageCredit}', style: TextStyle(fontSize: 11, color: scheme.onSurfaceVariant)),
-              ),
+            // 대표 사진 + 서버 갤러리 사진을 넘겨 봅니다. 사진 출처도 갤러리가 지금 사진의 것으로 보여 줍니다.
+            SpotGallery(items: galleryFor(spot), title: '${spot.ko} (${spot.en})'),
             const SizedBox(height: 8),
             Text(
               '${t.map('spots.kinds')[spot.kind] ?? spot.kind} · ${t.map('spots.areas')[spot.area] ?? spot.area}',

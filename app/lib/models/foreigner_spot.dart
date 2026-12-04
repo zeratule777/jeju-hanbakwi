@@ -26,6 +26,9 @@ class ForeignerSpot {
   final String? imageUrl;
   final String? imageCredit;
 
+  /// 자세히 보기 창에서 대표 사진 다음으로 넘겨 볼 사진(곳마다 2~5장). 서버가 내주는 사진이라 완전한 주소입니다.
+  final List<GalleryPhoto> gallery;
+
   const ForeignerSpot({
     required this.id,
     required this.slug,
@@ -52,6 +55,7 @@ class ForeignerSpot {
     required this.englishSign,
     this.imageUrl,
     this.imageCredit,
+    this.gallery = const [],
   });
 
   /// 번역이 아직 없는 옛 DB 여도 죽지 않도록 빈 값은 빈 문자열로 받습니다.
@@ -83,6 +87,11 @@ class ForeignerSpot {
       englishSign: (json['english_sign'] ?? false) as bool,
       imageUrl: json['image_url'] as String?,
       imageCredit: json['image_credit'] as String?,
+      // 갤러리 칸이 없던 서버 · 앱 안 데이터(foreigner.json)도 빈 목록으로 받습니다.
+      gallery: [
+        for (final photo in (json['gallery'] as List<dynamic>? ?? const []))
+          GalleryPhoto.fromJson(photo as Map<String, dynamic>),
+      ],
     );
   }
 
@@ -102,4 +111,15 @@ class ForeignerSpot {
         'ja' => ja,
         _ => ko,
       };
+}
+
+/// 갤러리 사진 한 장 (docs/api.md 의 ForeignerSpot.gallery). 사진마다 출처(공공누리 유형)가 다릅니다.
+class GalleryPhoto {
+  final String url;
+  final String credit;
+
+  const GalleryPhoto({required this.url, required this.credit});
+
+  factory GalleryPhoto.fromJson(Map<String, dynamic> json) =>
+      GalleryPhoto(url: (json['image_url'] ?? '') as String, credit: (json['image_credit'] ?? '') as String);
 }

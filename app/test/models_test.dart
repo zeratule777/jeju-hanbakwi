@@ -125,6 +125,18 @@ void main() {
       expect(spot.en, '');
       expect(spot.free, false);
       expect(spot.imageAsset, isNull);
+      expect(spot.gallery, isEmpty); // 갤러리 칸이 없던 서버 · 앱 안 데이터
+    });
+    test('갤러리 사진을 순서대로 주소 · 출처와 함께 읽는다', () {
+      final spot = ForeignerSpot.fromJson({
+        ...foreignerSpotJson(),
+        'gallery': [
+          {'image_url': 'https://api.example.com/gallery/seongsan-1.jpg', 'image_credit': '한국관광공사 · 공공누리 제3유형 · TourAPI', 'image_source_url': 'https://tong.visitkorea.or.kr/1.jpg'},
+          {'image_url': 'https://api.example.com/gallery/seongsan-2.jpg', 'image_credit': '한국관광공사 · 공공누리 제1유형 · TourAPI', 'image_source_url': null},
+        ],
+      });
+      expect(spot.gallery.map((p) => p.url), ['https://api.example.com/gallery/seongsan-1.jpg', 'https://api.example.com/gallery/seongsan-2.jpg']);
+      expect(spot.gallery.first.credit, '한국관광공사 · 공공누리 제3유형 · TourAPI');
     });
   });
 }
