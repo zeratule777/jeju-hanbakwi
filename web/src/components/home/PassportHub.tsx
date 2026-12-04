@@ -86,7 +86,7 @@ export function PassportHub() {
         <h2 id="langs-title" className="text-xs font-semibold tracking-widest text-muted">
           {HOME_HUB.visasTitle}
         </h2>
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid gap-5 sm:grid-cols-2 lg:gap-8">
           {FOREIGN_LANGS.map((lang, i) => {
             const card = LANG_CARDS[lang];
             const meta = LANG_META[lang];
@@ -95,33 +95,33 @@ export function PassportHub() {
               <li key={lang} data-theme={lang}>
                 <Link
                   href={meta.path}
-                  className="group relative block aspect-4/3 overflow-hidden rounded-lg bg-ink text-white outline-offset-4 sm:aspect-square"
+                  className="group relative block aspect-4/3 overflow-hidden rounded-lg bg-ink text-white outline-offset-4 lg:aspect-16/10"
                 >
                   <Image
                     src={card.photo}
                     alt=""
                     fill
-                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                    sizes="(min-width: 1280px) 600px, (min-width: 640px) 50vw, 100vw"
                     priority={i === 0}
                     className="postage-photo object-cover"
                   />
                   <span className="absolute inset-0 bg-linear-to-t from-ink/85 via-ink/20 to-transparent" aria-hidden="true" />
                   <span
                     lang={meta.htmlLang}
-                    className={`ink-stamp absolute right-3 top-3 flex h-24 w-24 flex-col items-center justify-center text-center leading-tight ${
+                    className={`ink-stamp absolute right-3 top-3 flex h-24 w-24 lg:right-5 lg:top-5 lg:h-36 lg:w-36 flex-col items-center justify-center text-center leading-tight ${
                       stamp.round ? "rounded-full" : "rounded-xl"
                     }`}
                     style={{ "--tilt": stamp.tilt } as CSSProperties}
                   >
-                    <span className="text-sm font-extrabold">{meta.native}</span>
-                    <span className="text-xs font-semibold">{card.stamp}</span>
-                    <span className="text-[10px] font-semibold tracking-wider">JEJU</span>
+                    <span className="text-sm font-extrabold lg:text-xl">{meta.native}</span>
+                    <span className="text-xs font-semibold lg:text-base">{card.stamp}</span>
+                    <span className="text-[10px] font-semibold tracking-wider lg:text-xs">JEJU</span>
                   </span>
-                  <span className="absolute inset-x-0 bottom-0 space-y-1 p-4">
-                    <span lang={meta.htmlLang} className="block text-lg font-bold">
+                  <span className="absolute inset-x-0 bottom-0 space-y-1 p-4 lg:p-6">
+                    <span lang={meta.htmlLang} className="block text-lg font-bold lg:text-3xl">
                       {card.greeting}
                     </span>
-                    <span className="block break-keep text-xs text-white/85">{card.who}</span>
+                    <span className="block break-keep text-xs text-white/85 lg:text-sm">{card.who}</span>
                     <span lang={meta.htmlLang} className="sr-only">
                       {card.cta}
                     </span>
