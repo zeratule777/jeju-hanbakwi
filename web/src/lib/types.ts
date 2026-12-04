@@ -45,4 +45,12 @@ export type ForeignerSpotDto = {
   image_url: string | null; // 웹(web/public) 기준 사진 경로
   image_credit: string | null;
   image_source_url: string | null;
+  gallery: GalleryPhotoDto[]; // 대표 사진 다음으로 넘겨 볼 사진(곳마다 2~5장, 서버 주소까지 붙은 완전한 주소)
+};
+
+/** 자세히 보기 창 갤러리의 사진 한 장 (docs/api.md 의 ForeignerSpot.gallery) */
+export type GalleryPhotoDto = {
+  image_url: string;
+  image_credit: string;
+  image_source_url: string | null;
 };

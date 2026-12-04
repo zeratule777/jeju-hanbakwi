@@ -5,10 +5,11 @@
 import { useEffect, useRef } from "react";
 import { Clock, CloudRain, ExternalLink, Languages, Ticket, X } from "lucide-react";
 import { btnPrimary } from "@/components/ui";
-import { SpotImage } from "@/components/SpotImage";
 import { LocalNames } from "./LocalNames";
+import { SpotGallery } from "./SpotGallery";
 import { googleMapLinkUrl } from "@/lib/googleMap";
 import { spotBlurb } from "@/lib/foreignerSpots";
+import { galleryItems } from "@/lib/spotGallery";
 import type { ForeignerSpotDto } from "@/lib/types";
 import type { PageLang } from "@/lib/i18n/lang";
 import { messagesFor } from "@/lib/i18n/messages";
@@ -41,7 +42,14 @@ export function SpotDetail({ spot, lang, onClose }: { spot: ForeignerSpotDto | n
     >
       {spot && (
         <div className="relative">
-          <SpotImage imageUrl={spot.image_url} title={`${spot.ko} (${spot.en})`} tags={[spot.kind]} className="aspect-video w-full" />
+          {/* key: 다른 명소를 열면 갤러리를 새로 만들어 첫 사진부터 보여 줍니다 */}
+          <SpotGallery
+            key={spot.slug}
+            items={galleryItems(spot)}
+            title={`${spot.ko} (${spot.en})`}
+            tags={[spot.kind]}
+            labels={{ prev: all.hero.prev, next: all.hero.next, photo: t.photo }}
+          />
           <button
             type="button"
             onClick={onClose}
@@ -50,19 +58,6 @@ export function SpotDetail({ spot, lang, onClose }: { spot: ForeignerSpotDto | n
           >
             <X size={18} aria-hidden="true" />
           </button>
-          {/* 사진 출처: CC0 · 퍼블릭 도메인이라 의무는 아니지만 고마움의 뜻으로 표시 */}
-          {spot.image_credit && (
-            <p className="truncate px-5 pt-1.5 text-[11px] text-muted">
-              {t.photo}:{" "}
-              {spot.image_source_url ? (
-                <a href={spot.image_source_url} target="_blank" rel="noopener noreferrer" className="hover:text-ink hover:underline">
-                  {spot.image_credit}
-                </a>
-              ) : (
-                spot.image_credit
-              )}
-            </p>
-          )}
           <div className="space-y-3 p-5 pt-2">
             <div>
               <p className="text-xs font-semibold text-muted">

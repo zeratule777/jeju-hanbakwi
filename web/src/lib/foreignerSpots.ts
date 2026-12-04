@@ -330,6 +330,7 @@ export function sampleAsDto(spots: ForeignerSpot[]): ForeignerSpotDto[] {
     image_url: spot.photo.src,
     image_credit: photoCredit(spot.photo),
     image_source_url: spot.photo.sourceUrl,
+    gallery: [], // 갤러리 사진은 서버가 내주는 사진이라, 서버가 꺼졌을 때는 대표 사진 한 장만 보여 줍니다
   }));
 }
 
