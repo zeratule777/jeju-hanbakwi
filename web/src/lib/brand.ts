@@ -40,6 +40,14 @@ export const HOME_HUB = {
   title: "어느 언어로 제주를 안내할까요?",
   lead: "언어를 고르면 그 언어로 된 여행자 화면으로 이동해요. 기사님께 보여 줄 한글 이름은 어느 언어 화면에서나 함께 나와요.",
   langsTitle: "안내 언어 고르기",
+  // 홈 첫 칸은 여권 모양: 표지(제주 말 인사) → 입국 도장(언어 고르기)
+  coverLine: "REPUBLIC OF KOREA · JEJU ISLAND",
+  passportWord: "여권 PASSPORT",
+  // 여권 맨 아래 기계 판독 줄 흉내(꾸밈). 몬딱 제주 · 혼저옵서예를 판독 줄 글자로
+  mrz: ["P<KORMONTTAK<<JEJU<<<<<<<<<<<<<<<<<<<<<", "HONJEOOPSEOYE<<WELCOME<<2026<<<<<<<<<<<"],
+  hello: "혼저옵서예!",
+  helloMeaning: "제주 말로 \"어서 오세요\" · 도장을 골라 입국하세요",
+  visasTitle: "VISAS · 입국 도장",
   statNote:
     "2025년 제주를 찾은 외국인은 중국 70.2% · 대만 10.4% · 일본 3.7% 순이에요(제주도관광협회 집계를 인용한 보도). 같은 중국어라도 중국 본토는 간체, 대만 · 홍콩은 번체를 써서 나눠 두었어요.",
   koreanSample: "한국어 견본 화면 보기",
@@ -48,10 +56,10 @@ export const HOME_HUB = {
 
 // 홈의 언어 카드. 인사와 버튼은 그 언어로, 누구를 위한 화면인지는 한국어로 적습니다.
 export const LANG_CARDS = {
-  en: { greeting: "Welcome to Jeju", who: "영어 · 여러 나라 여행자가 함께 읽어요", cta: "Start in English", photo: "/hero/S001.jpg" },
-  zh: { greeting: "欢迎来到济州", who: "중국어 간체 · 중국 본토, 제주 외국인 관광객의 70.2%", cta: "用简体中文开始", photo: "/hero/S019.jpg" },
-  zht: { greeting: "歡迎來到濟州", who: "중국어 번체 · 대만(10.4%) · 홍콩", cta: "用繁體中文開始", photo: "/hero/S016.jpg" },
-  ja: { greeting: "済州へようこそ", who: "일본어 · 제주 외국인 관광객 3위(3.7%)", cta: "日本語で始める", photo: "/hero/S004.jpg" },
+  en: { greeting: "Welcome to Jeju", who: "영어 · 여러 나라 여행자가 함께 읽어요", cta: "Start in English", stamp: "Welcome!", photo: "/hero/S001.jpg" },
+  zh: { greeting: "欢迎来到济州", who: "중국어 간체 · 중국 본토, 제주 외국인 관광객의 70.2%", cta: "用简体中文开始", stamp: "欢迎！", photo: "/hero/S019.jpg" },
+  zht: { greeting: "歡迎來到濟州", who: "중국어 번체 · 대만(10.4%) · 홍콩", cta: "用繁體中文開始", stamp: "歡迎！", photo: "/hero/S016.jpg" },
+  ja: { greeting: "済州へようこそ", who: "일본어 · 제주 외국인 관광객 3위(3.7%)", cta: "日本語で始める", stamp: "ようこそ！", photo: "/hero/S004.jpg" },
 } as const;
 
 // 상단 메뉴·하단 탭에서 함께 쓰는 메뉴 목록

@@ -158,6 +158,53 @@ body {
   background-size: 120px 120px;
 }
 
+/*
+  홈 여권 (PassportHub): 표지는 밤바다 네이비, 사진은 우표처럼 점선 테두리,
+  도장은 언어 화면의 대표색(data-theme 의 --color-primary)을 잉크로 씁니다.
+*/
+.passport-cover {
+  background: #0b2545;
+  color: #ffffff;
+}
+.passport-cover-line {
+  color: #9cc3e6;
+}
+/* 여권 표지 꾸밈: 보안 물결 무늬 · 금빛 한라산 문장 · 기계 판독 줄 */
+.passport-guilloche {
+  stroke: #1f5a96;
+}
+.passport-gold {
+  color: #e0b050;
+}
+.passport-mrz {
+  background: #0e3566;
+  color: #a9c8e8;
+}
+.passport-page {
+  background: #fbf3e4;
+  border-top: 4px solid var(--color-primary);
+}
+.postage-photo {
+  outline: 5px dotted #fbf3e4;
+  outline-offset: -3px;
+}
+.ink-stamp {
+  border: 2.5px solid var(--color-primary);
+  color: var(--color-primary);
+  background: rgb(251 243 228 / 0.88);
+  transform: rotate(var(--tilt, -6deg)); /* 손으로 찍은 듯 도장마다 기울기를 다르게(--tilt) */
+  transition: transform 0.2s ease;
+}
+.group:hover .ink-stamp,
+.group:focus-visible .ink-stamp {
+  transform: rotate(0deg) scale(1.08);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ink-stamp {
+    transition: none;
+  }
+}
+
 /* 홈은 회색 보조 글자가 귤 위에 겹칠 수 있어, 겹친 자리에서도 대비 4.5:1 이상이 되게 조금 진하게 */
 .home-page {
   --color-muted: #5f6673;

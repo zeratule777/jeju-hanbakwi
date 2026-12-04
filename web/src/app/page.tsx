@@ -1,14 +1,14 @@
-// 홈: 안내 언어 고르기(English · 简体中文 · 繁體中文 · 日本語) → 외국인 여행자가 겪는 불편 → 개선 아이디어 → 다음 단계 (아래 셋은 한국어)
+// 홈: 여권 모양으로 안내 언어 고르기(PassportHub — 표지 인사 + 입국 도장) → 외국인 여행자가 겪는 불편 → 개선 아이디어 → 다음 단계 (아래 셋은 한국어)
 // 불편 · 아이디어 · 다음 단계는 서비스를 만드는 사람(심사 · 수업)에게 하는 말이라 여행자 화면이 아니라 여기에 둡니다.
-// 언어 카드를 누르면 그 언어로 된 외국인 여행자 화면(/foreigner/en · zh · zht · ja)으로 갑니다.
+// 도장(우표 사진)을 누르면 그 언어로 된 외국인 여행자 화면(/foreigner/en · zh · zht · ja)으로 갑니다.
 // 예전 홈의 검색 · 테마 찾기는 '탐색'(/explore) 메뉴에 그대로 있습니다. 바탕은 감귤 무늬(.home-backdrop).
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Languages, Map } from "lucide-react";
+import { Languages, Map } from "lucide-react";
 import { IdeaBoard } from "@/components/foreigner/IdeaBoard";
 import { CATEGORY_LABEL, IDEAS, NEXT_STEPS, PAINS, type IdeaCategory } from "@/lib/foreignerIdeas";
-import { FOREIGN_LANGS, LANG_META } from "@/lib/i18n/lang";
-import { FOREIGNER, HOME_HUB, LANG_CARDS } from "@/lib/brand";
+import { LANG_META } from "@/lib/i18n/lang";
+import { FOREIGNER, HOME_HUB } from "@/lib/brand";
+import { PassportHub } from "@/components/home/PassportHub";
 
 const PAIN_GROUPS: { category: IdeaCategory; icon: typeof Languages; tone: string }[] = [
   { category: "language", icon: Languages, tone: "bg-primary/10 text-primary" },
@@ -20,63 +20,15 @@ export default function HomePage() {
     <div className="home-page space-y-12">
       {/* 홈 전체에 깔리는 감귤 무늬 바탕 (globals.css 의 .home-backdrop) */}
       <div className="home-backdrop" aria-hidden="true" />
-      <section aria-labelledby="langs-title" className="space-y-5 pt-2">
-        <div className="space-y-2">
-          <span className="inline-flex rounded-pill bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">{HOME_HUB.kicker}</span>
-          <h1 className="break-keep text-3xl font-extrabold md:text-4xl">{HOME_HUB.title}</h1>
-          <p className="max-w-2xl break-keep text-muted">{HOME_HUB.lead}</p>
-        </div>
-
-        <h2 id="langs-title" className="sr-only">
-          {HOME_HUB.langsTitle}
-        </h2>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {FOREIGN_LANGS.map((lang, i) => {
-            const card = LANG_CARDS[lang];
-            const meta = LANG_META[lang];
-            return (
-              <li key={lang}>
-                <Link
-                  href={meta.path}
-                  className="group relative flex h-64 flex-col justify-end overflow-hidden rounded-card bg-ink text-white shadow-sm outline-offset-4 lg:h-80"
-                >
-                  <Image
-                    src={card.photo}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                    priority={i === 0}
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <span className="absolute inset-0 bg-linear-to-t from-ink/90 via-ink/40 to-transparent" aria-hidden="true" />
-                  <span className="relative space-y-1.5 p-5">
-                    <span lang={meta.htmlLang} className="block text-3xl font-extrabold">
-                      {meta.native}
-                    </span>
-                    <span lang={meta.htmlLang} className="block text-lg font-semibold text-white/95">
-                      {card.greeting}
-                    </span>
-                    <span className="block break-keep text-sm text-white/80">{card.who}</span>
-                    <span
-                      lang={meta.htmlLang}
-                      className="mt-2 inline-flex items-center gap-1.5 rounded-pill bg-primary px-4 py-2 text-sm font-semibold group-hover:bg-primary-dark"
-                    >
-                      {card.cta}
-                      <ArrowRight size={16} aria-hidden="true" />
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+      <div className="space-y-3 pt-2">
+        <PassportHub />
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
           <p className="max-w-3xl break-keep">{HOME_HUB.statNote}</p>
           <Link href={LANG_META.ko.path} className="font-semibold text-secondary hover:underline">
             {HOME_HUB.koreanSample}
           </Link>
         </div>
-      </section>
+      </div>
 
       <section id="pains" aria-labelledby="pains-title" className="scroll-mt-6 space-y-4">
         <div className="space-y-1">
