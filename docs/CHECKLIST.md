@@ -301,7 +301,9 @@ my-jeju 서버에 없는 주소(날씨 · AI 플래너 · 내 여행 · 기업 �
 |---|---|---|
 | **포트폴리오 PPT** — `portfolio/jeju_portfolio.pptx` 38장, 강사 교본(`teacher/main:portfolio/jeju_portfolio.pptx`) 순서 그대로, 밤바다 네이비 + 해녀 주홍. 화면 사진은 배포 사이트(넓은 화면 1280 · 휴대폰 390)와 에뮬레이터(배포 서버용 빌드)에서 찍음. 같은 내용의 PDF `portfolio/jeju_portfolio.pdf` | ✅ LibreOffice 렌더링 | LibreOffice 로 PDF 를 만들어 38장을 모두 그림으로 보고 글자 넘침 · 겹침 없음 확인, 목차 13번 강조는 사용자 요청으로 뺌. ⏳ PowerPoint 로 직접 열어 보지 못함(이 PC 의 PowerPoint 가 파일 열기 오류) — 줄바꿈 위치가 조금 다를 수 있음 |
 | **`portfolio/README.md`** — 교본 모양의 제출물 표(영상 · PDF · 배포 주소와 QR · pptx · GitHub), 포트폴리오에 담은 것, 참고 (2026-12-04) | ✅ | 배포 웹 /foreigner · 서버 /docs · GitHub my-jeju 주소 200, 연결한 docs 파일 있음 |
-| 소개 영상 · 배포 주소 QR · README 제출물 칸 | ⏳ | 아직 만들지 않음 (portfolio/README.md 에 "준비 중") |
+| **소개 영상** — `portfolio/jeju_intro.mp4` 2분 3초(1280x720, 해설 음성 · 자막). `tools/make_video.py`(교본 스크립트를 내 화면에 맞게): 배포 웹에서 언어 고르기 → 영어 화면 → 인기 → 보여 주기 카드 크게 → 낮 · 밤 → 네 권역 · 성산일출봉 → 향토 음식 → 사진 갤러리 → 챗봇(로그인 전) → 일본어 → 처리방침. 작업 폴더 `tmp_video/` 는 .gitignore (2026-12-04) | ✅ | 배포 사이트로 녹화, 단추를 못 찾았다는 알림 없음. 장면마다 한 장씩 뽑아 13장 + 밤 · 처리방침 장면을 눈으로 확인(자막 · 화면이 맞음), 영상 · 소리 두 흐름 있음. ⏳ 소리를 귀로 끝까지 듣지는 않음 — 사람이 확인 |
+| **배포 주소 QR** — `portfolio/qr_web.png`(`tools/make_qr.py`, segno), 웹 첫 화면(언어 고르기) 주소 (2026-12-04) | ⏳ | 그림을 눈으로 확인. ⏳ 휴대폰 카메라로 찍어 열리는지는 사람이 확인 |
+| **README 제출물 칸** — 저장소 README 에 제출물 표 · QR · 다시 만드는 법, portfolio/README.md 의 "준비 중" 을 채움 (2026-12-04) | ✅ | 링크한 파일이 모두 있음 |
 
 ## 확인하다 찾아 고친 것
 

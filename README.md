@@ -22,6 +22,7 @@
 | `supabase/` | DB 테이블 정의 (SQL) |
 | `docs/` | 문서 (아래 "문서" 표) |
 | `dev/` | (강사용) Docker 로 띄우는 로컬 DB |
+| `tools/` | 제출물 만들기 — 소개 영상(`make_video.py`) · QR 코드(`make_qr.py`) |
 
 ## 배포 주소
 
@@ -32,6 +33,31 @@
 | 서버 (주소 직접 눌러 보기) | <https://jeju-hanbakwi-api-xi.vercel.app/docs> |
 
 앱은 배포 서버를 부르도록 빌드해 안드로이드 에뮬레이터에서 확인했습니다(아래 "처음 실행하기" 4번).
+
+## 제출물 — 영상 · 포트폴리오 · 배포 주소
+
+최종 프로젝트에서 내는 묶음입니다. 파일은 [portfolio/](portfolio/README.md) 폴더에 있습니다.
+
+| 번호 | 무엇 | 어디 |
+|---|---|---|
+| 1 | 기능 구현 · 소개 영상 (2분 3초, 음성 해설 · 자막) | [portfolio/jeju_intro.mp4](portfolio/jeju_intro.mp4) |
+| 2 | 포트폴리오 (PDF 38쪽) | [portfolio/jeju_portfolio.pdf](portfolio/jeju_portfolio.pdf) |
+| 3 | Vercel 배포 주소와 QR 코드 | 웹 <https://jeju-hanbakwi-bay.vercel.app> · 서버 <https://jeju-hanbakwi-api-xi.vercel.app/docs> · [QR 그림](portfolio/qr_web.png) |
+| 4 | 포트폴리오 pptx (38장) | [portfolio/jeju_portfolio.pptx](portfolio/jeju_portfolio.pptx) |
+| 5 | GitHub 코드 | <https://github.com/zeratule777/jeju-hanbakwi/tree/my-jeju> |
+
+<img src="portfolio/qr_web.png" alt="웹으로 가는 QR 코드" width="180">
+
+영상과 QR 은 스크립트로 다시 만들 수 있습니다(저장소 맨 위 폴더에서, ffmpeg 가 있어야 함).
+
+```powershell
+pip install playwright edge-tts pillow segno
+python -m playwright install chromium
+python tools/make_video.py
+python tools/make_qr.py
+```
+
+영상은 `tmp_video/jeju_intro.mp4`(git 에 안 올림)에 생기니 `portfolio/` 로 옮깁니다. QR 은 바로 `portfolio/qr_web.png` 에 생깁니다. 해설 문구와 장면 순서는 `tools/make_video.py` 위쪽의 `SCENES` 에서 고칩니다.
 
 ## 주요 기능 (내 주제)
 

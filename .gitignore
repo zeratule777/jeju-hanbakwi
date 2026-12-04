@@ -24,3 +24,6 @@ Thumbs.db
 
 # start.ps1 이 남기는 로그 · PID
 .run/
+
+# 소개 영상 작업 폴더 (tools/make_video.py)
+tmp_video/

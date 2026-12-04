@@ -1,0 +1,277 @@
+"""소개 영상 만들기 — 배포된 웹의 외국인 여행자 화면을 실제 브라우저로 조작하며 녹화하고, 무료 음성 합성(edge-tts)으로 해설과 자막을 붙입니다.
+강사 교본(teacher/main 의 tools/make_video.py)의 방식을 내 주제 화면에 맞게 고쳤습니다.
+
+쓰는 법 (저장소 맨 위 폴더에서):
+    python tools/make_video.py                      # 배포 주소로
+    python tools/make_video.py http://localhost:3000
+
+필요한 것: pip install playwright edge-tts pillow, playwright install chromium, ffmpeg(PATH · C:/ffmpeg/bin · winget 설치 폴더)
+결과: tmp_video/jeju_intro.mp4  (작업 파일은 tmp_video/work/ — git 에 올리지 않습니다)
+"""
+import asyncio
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import edge_tts
+from playwright.sync_api import sync_playwright
+
+WEB = (sys.argv[1] if len(sys.argv) > 1 else "https://jeju-hanbakwi-bay.vercel.app").rstrip("/")
+ROOT = Path(__file__).resolve().parent.parent
+WORK = ROOT / "tmp_video" / "work"
+OUT = ROOT / "tmp_video" / "jeju_intro.mp4"
+VOICE = "ko-KR-SunHiNeural"
+W, H = 1280, 720
+
+
+def tool(name):
+    """ffmpeg 찾기: PATH → C:/ffmpeg/bin → winget 이 설치한 폴더(PATH 를 새로 읽기 전에도 찾도록)."""
+    found = shutil.which(name)
+    if found:
+        return found
+    if Path(f"C:/ffmpeg/bin/{name}.exe").exists():
+        return f"C:/ffmpeg/bin/{name}.exe"
+    winget = Path(os.environ.get("LOCALAPPDATA", "")) / "Microsoft/WinGet/Packages"
+    hits = sorted(winget.glob(f"Gyan.FFmpeg*/*/bin/{name}.exe"))
+    return str(hits[-1]) if hits else name
+
+
+FFMPEG, FFPROBE = tool("ffmpeg"), tool("ffprobe")
+
+# 장면: (이름, 해설). 화면 조작은 아래 record() 에서 이름으로 고릅니다.
+SCENES = [
+    ("home", "제주 한 바퀴는 한글도 길도 모르는 외국인 여행자를 위한 제주 안내입니다. 첫 화면에서 영어, 중국어 간체와 번체, 일본어 가운데 안내 언어를 고릅니다."),
+    ("hero", "영어를 고르면 화면 문구가 모두 영어로 바뀝니다. 장소와 음식의 한글 이름은 그대로 두어, 간판이나 메뉴판과 맞춰 볼 수 있습니다."),
+    ("popular", "맨 위에는 이 나라 여행자에게 인기 있는 명소를 먼저 보여 줍니다."),
+    ("demo", "보여 주기 카드는 택시 기사님에게 휴대폰을 내밀기만 하면 되도록, 목적지를 큰 한글로 띄우고 지도도 함께 보여 줍니다."),
+    ("time", "낮과 밤 가운데 하나를 고르면 시간대별 즐길 거리가 나오고, 활동을 누르면 지도가 그곳으로 움직입니다."),
+    ("zones", "한라산을 가운데 두고 제주를 네 권역으로 나눠 명소 스무 곳을 보여 줍니다. 명소를 누르면 사진과 소개, 요금과 머무는 시간이 열립니다."),
+    ("foods", "향토 음식 열네 가지는 언제 먹으면 좋은지에 따라 나누고, 맵거나 날것인 음식은 빼고 볼 수 있습니다."),
+    ("photos", "음식 사진을 누르면 여러 장을 넘겨 보고, 사진마다 출처와 라이선스를 밝힙니다."),
+    ("chat", "모르는 한국어는 도우미 챗봇에게 묻습니다. 구글 로그인과 개인정보 동의를 거치면 무료로 세 번 물을 수 있습니다."),
+    ("ja", "같은 화면이 일본어와 중국어로도 똑같이 나옵니다. 문구는 웹에 한 번만 쓰고, 안드로이드 앱도 같은 원본과 같은 서버를 씁니다."),
+    ("privacy", "개인정보 처리방침은 로그인 없이 언제든 볼 수 있습니다. 코드는 깃허브에 공개되어 있습니다."),
+]
+
+CAPTION_JS = """
+(() => {
+  const show = () => {
+    let text = ''; try { text = sessionStorage.getItem('cap') || ''; } catch (e) { return; }
+    let el = document.getElementById('__cap');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = '__cap';
+      el.style.cssText = 'position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:2147483647;' +
+        'max-width:1100px;padding:10px 20px;border-radius:12px;background:rgba(20,20,20,.82);color:#fff;' +
+        'font:500 20px/1.45 "Malgun Gothic",sans-serif;text-align:center;pointer-events:none;word-break:keep-all';
+      (document.body || document.documentElement).appendChild(el);
+    }
+    el.textContent = text;
+    el.style.display = text ? 'block' : 'none';
+  };
+  window.__showCap = show;
+  if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);
+})();
+"""
+
+# 나타나기 효과(스크롤해야 보이는 카드 · 사진)를 깨우려고 끝까지 한 번 내린 뒤 맨 위로 돌아갑니다.
+WAKE_JS = """async () => {
+  for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise(r => setTimeout(r, 50)); }
+  scrollTo(0, 0);
+}"""
+
+
+async def speak():
+    """장면마다 해설 음성(mp3)을 만들고 길이(초)를 돌려줍니다."""
+    lengths = {}
+    for name, text in SCENES:
+        path = WORK / f"{name}.mp3"
+        await edge_tts.Communicate(text, VOICE, rate="+4%").save(str(path))
+        out = subprocess.run([FFPROBE, "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                             capture_output=True, text=True, check=True).stdout
+        lengths[name] = float(out.strip())
+    return lengths
+
+
+def record(lengths):
+    marks = []  # (이름, 영상 시작부터의 초)
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        ctx = browser.new_context(viewport={"width": W, "height": H}, record_video_dir=str(WORK), record_video_size={"width": W, "height": H})
+        ctx.add_init_script(CAPTION_JS)
+        page = ctx.new_page()
+        t0 = time.time()
+
+        def caption(text):
+            page.evaluate("t => { try { sessionStorage.setItem('cap', t); window.__showCap && window.__showCap(); } catch (e) {} }", text)
+
+        def begin(name):
+            """해설을 시작할 때 부릅니다. 자막을 띄우고 시작 시각을 적습니다."""
+            caption(dict(SCENES)[name])
+            marks.append((name, time.time() - t0))
+            return time.time() + lengths[name] + 0.7
+
+        def hold(until):
+            page.wait_for_timeout(max(0, int((until - time.time()) * 1000)))
+
+        def scroll(total, steps=24, pause=90):
+            for _ in range(steps):
+                page.mouse.wheel(0, total / steps)
+                page.wait_for_timeout(pause)
+
+        def go(path, settle):
+            caption("")
+            page.goto(WEB + path)
+            page.wait_for_timeout(settle)
+            page.evaluate(WAKE_JS)
+            page.wait_for_timeout(600)
+
+        def to_section(sid):
+            """구역 머리로 부드럽게 옮깁니다(위쪽 고정 메뉴 높이만큼 덜 내림)."""
+            page.evaluate("id => { const e = document.getElementById(id); if (e) scrollTo({top: e.getBoundingClientRect().top + scrollY - 76, behavior: 'smooth'}); }", sid)
+            page.wait_for_timeout(1200)
+
+        def click_text(selector, text):
+            """글자나 aria-label 에 text 가 들어간 단추를 누릅니다. 못 찾아도 영상은 계속 만듭니다."""
+            ok = page.evaluate("""([sel, text]) => {
+              const b = [...document.querySelectorAll(sel)].find(x => (x.getAttribute('aria-label') || x.innerText || '').includes(text));
+              if (!b) return false; b.scrollIntoView({block: 'center', behavior: 'smooth'}); b.click(); return true;
+            }""", [selector, text])
+            if not ok:
+                print(f"! 단추를 못 찾음: {text}")
+            return ok
+
+        # 1. 홈 — 언어 고르기
+        go("/", 3000)
+        end = begin("home")
+        page.wait_for_timeout(2500); scroll(260); page.wait_for_timeout(1200); scroll(-260)
+        hold(end)
+        click_text("a", "Start in English")
+        page.wait_for_timeout(3500)
+        page.evaluate(WAKE_JS); page.wait_for_timeout(600)
+
+        # 2. 영어 화면 첫머리
+        end = begin("hero"); hold(end)
+
+        # 3. 이 나라 여행자에게 인기
+        to_section("popular")
+        end = begin("popular"); page.wait_for_timeout(1500); scroll(240); hold(end)
+
+        # 4. 보여 주기 카드 — 크게 보기
+        to_section("demo")
+        end = begin("demo")
+        page.wait_for_timeout(2500)
+        if click_text("#demo button", "Show large"):
+            page.wait_for_timeout(3500)
+            page.keyboard.press("Escape")
+        hold(end)
+
+        # 5. 낮과 밤
+        to_section("time")
+        end = begin("time")
+        page.wait_for_timeout(2000)
+        click_text("#time button", "Night")
+        page.wait_for_timeout(2500); scroll(260); hold(end)
+
+        # 6. 네 권역 명소 → 성산일출봉 자세히
+        to_section("zones")
+        end = begin("zones")
+        page.wait_for_timeout(3000)
+        if click_text("#zones button", "성산일출봉"):
+            page.wait_for_timeout(3500); scroll(300)
+        hold(end + 1.0)
+        page.keyboard.press("Escape"); page.wait_for_timeout(600)
+
+        # 7. 향토 음식
+        to_section("foods")
+        end = begin("foods"); page.wait_for_timeout(2500); scroll(420, steps=30); hold(end)
+
+        # 8. 음식 사진 갤러리
+        to_section("foods")
+        end = begin("photos")
+        page.wait_for_timeout(1200)
+        if click_text("#foods button", "고등어회 — More photos"):
+            page.wait_for_timeout(2500)
+            page.keyboard.press("ArrowRight"); page.wait_for_timeout(1500)
+            page.keyboard.press("ArrowRight")
+        hold(end + 0.8)
+        page.keyboard.press("Escape"); page.wait_for_timeout(600)
+
+        # 9. 한국어 도우미 챗봇 (로그인 전 모습)
+        end = begin("chat")
+        page.wait_for_timeout(800)
+        click_text("button", "Ask about Korean words")
+        hold(end + 0.8)
+        page.keyboard.press("Escape")
+
+        # 10. 일본어 화면
+        go("/foreigner/ja", 3000)
+        end = begin("ja"); page.wait_for_timeout(2000); scroll(700, steps=30, pause=110); hold(end)
+
+        # 11. 처리방침
+        go("/foreigner/en/privacy", 2500)
+        end = begin("privacy"); page.wait_for_timeout(1500); scroll(500, steps=30, pause=110); hold(end + 1.0)
+        caption("")
+        page.wait_for_timeout(600)
+
+        video = page.video
+        ctx.close()
+        raw = Path(video.path())
+        browser.close()
+    return raw, marks
+
+
+def mux(raw, marks):
+    cmd = [FFMPEG, "-y", "-v", "error", "-i", str(raw)]
+    parts = []
+    for i, (name, at) in enumerate(marks, start=1):
+        cmd += ["-i", str(WORK / f"{name}.mp3")]
+        ms = int(at * 1000)
+        parts.append(f"[{i}:a]adelay={ms}|{ms}[a{i}]")
+    mix = "".join(f"[a{i}]" for i in range(1, len(marks) + 1))
+    graph = ";".join(parts) + f";{mix}amix=inputs={len(marks)}:normalize=0[aout]"
+    cmd += ["-filter_complex", graph, "-map", "0:v", "-map", "[aout]",
+            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "24", "-preset", "medium", "-r", "25",
+            "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(OUT)]
+    subprocess.run(cmd, check=True)
+
+
+def tighten(lengths, marks):
+    """화면이 뜨기를 기다리는 무음 구간을 잘라 냅니다. 해설 앞 1.2초 ~ 해설 뒤 1.4초만 남깁니다."""
+    extra = {"zones": 2.0, "photos": 1.8, "privacy": 2.0}          # 화면 변화를 더 보여 줄 장면
+    keep = []
+    for name, at in marks:
+        a, b = max(0, at - 1.2), at + lengths[name] + extra.get(name, 1.4)
+        if keep and a <= keep[-1][1]:
+            keep[-1][1] = max(keep[-1][1], b)
+        else:
+            keep.append([a, b])
+    v = "".join(f"[0:v]trim={a:.2f}:{b:.2f},setpts=PTS-STARTPTS[v{i}];[0:a]atrim={a:.2f}:{b:.2f},asetpts=PTS-STARTPTS[a{i}];" for i, (a, b) in enumerate(keep))
+    graph = v + "".join(f"[v{i}][a{i}]" for i in range(len(keep))) + f"concat=n={len(keep)}:v=1:a=1[v][a]"
+    full = WORK / "full.mp4"
+    OUT.replace(full)
+    subprocess.run([FFMPEG, "-y", "-v", "error", "-i", str(full), "-filter_complex", graph, "-map", "[v]", "-map", "[a]",
+                    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "23", "-preset", "medium", "-c:a", "aac", "-b:a", "128k",
+                    "-movflags", "+faststart", str(OUT)], check=True)
+
+
+def main():
+    if WORK.exists():
+        shutil.rmtree(WORK)
+    WORK.mkdir(parents=True)
+    lengths = asyncio.run(speak())
+    print("해설 길이(초):", {k: round(v, 1) for k, v in lengths.items()})
+    raw, marks = record(lengths)
+    json.dump({"web": WEB, "voice": VOICE, "marks": marks}, open(WORK / "marks.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    mux(raw, marks)
+    json.dump(lengths, open(WORK / "lengths.json", "w", encoding="utf-8"))
+    tighten(lengths, marks)
+    print("만든 파일:", OUT, f"{OUT.stat().st_size / 1e6:.1f}MB")
+
+
+if __name__ == "__main__":
+    main()
