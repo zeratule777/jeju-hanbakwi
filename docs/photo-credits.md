@@ -112,7 +112,7 @@
 | `geomunoreum.jpg` | 거문오름 | 강동희 | Public domain | [보기](https://commons.wikimedia.org/wiki/File:Geomunoreum.jpg) |
 | `haenyeo.jpg` | 제주해녀박물관 (해녀상 사진) | Bernard Gagnon | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Statue_of_Haenyeo.jpg) |
 
-## 제주 향토 음식 10가지 (`web/public/foreigner-foods/`)
+## 제주 향토 음식 처음 10가지 (`web/public/foreigner-foods/`)
 
 웹의 언어별 여행자 화면 '제주 향토 음식' 칸(`web/src/lib/jejuFoods.ts`)에 씁니다. 모두 위키미디어 공용 사진을 가로 960px 로 줄이기만 했습니다.
 CC BY · CC BY-SA 사진은 저작자 표시가 의무라 카드마다 사진 아래에 저작자 · 라이선스 · 원본 링크를 보여 줍니다.
@@ -166,6 +166,29 @@ CC BY · CC BY-SA 사진은 저작자 표시가 의무라 카드마다 사진 �
 | `omegi-tteok-2.jpg` | 오메기떡 | 한국관광공사 이범수 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/24/1940424.jpg) |
 | `omegi-tteok-3.jpg` | 오메기떡 | Republic of Korea (Flickr) | CC BY-SA 2.0 | [보기](https://commons.wikimedia.org/wiki/File:Jeju_Island_20141129_11_(15741302010).jpg) |
 | `omegi-tteok-4.jpg` | 오메기떡 | Republic of Korea (Flickr) | CC BY-SA 2.0 | [보기](https://commons.wikimedia.org/wiki/File:Jeju_Island_20141129_22_(15742851197).jpg) |
+
+## 뒤에 더한 향토 음식 4가지 (`web/public/foreigner-foods/`, 앱 `app/assets/foreigner/foods/`)
+
+해물뚝배기 · 보말칼국수 · 성게미역국 · 고등어회의 대표 사진과 갤러리 사진입니다(14장, 2026-12-04).
+모두 한국관광공사 포토코리아(관광사진 정보 API, 공공누리 제1유형)에서 제주에서 찍은 사진을 골라 가로 960px(세로 사진은 세로 960px)로 줄였습니다.
+흑돼지구이는 구운 흑돼지 사진이 없어(거리 · 간판 사진뿐) 넣지 않았습니다.
+
+| 파일 | 음식 | 저작자 | 라이선스 | 원본 |
+|---|---|---|---|---|
+| `haemul-ttukbaegi.jpg` | 해물뚝배기 (대표) | 한국관광공사 이범수 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/73/1805773.jpg) |
+| `haemul-ttukbaegi-1.jpg` | 해물뚝배기 | 한국관광공사 김지호 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/99/2005099.jpg) |
+| `haemul-ttukbaegi-2.jpg` | 해물뚝배기 | 한국관광공사 김지호 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/96/2005096.jpg) |
+| `haemul-ttukbaegi-3.jpg` | 해물뚝배기 | 한국관광공사 이범수 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/69/1940369.jpg) |
+| `haemul-ttukbaegi-4.jpg` | 해물뚝배기 | 한국관광공사 이범수 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/68/1940368.jpg) |
+| `bomal-kalguksu.jpg` | 보말칼국수 (대표) | 한국관광공사 이범수 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/56/1940356.jpg) |
+| `bomal-kalguksu-1.jpg` | 보말칼국수 | 한국관광공사 이범수 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/53/1940353.jpg) |
+| `seonge-miyeokguk.jpg` | 성게미역국 (대표) | 한국관광공사 김지호 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/04/2814604.jpg) |
+| `seonge-miyeokguk-1.jpg` | 성게미역국 | 한국관광공사 김지호 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/05/2814605.jpg) |
+| `godeungeo-hoe.jpg` | 고등어회 (대표) | 한국관광공사 김지호 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/96/2704296.jpg) |
+| `godeungeo-hoe-1.jpg` | 고등어회 | 한국관광공사 김지호 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/85/2704285.jpg) |
+| `godeungeo-hoe-2.jpg` | 고등어회 | 한국관광공사 김지호 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/98/2704298.jpg) |
+| `godeungeo-hoe-3.jpg` | 고등어회 | 한국관광공사 이범수 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/68/2704268.jpg) |
+| `godeungeo-hoe-4.jpg` | 고등어회 | 한국관광공사 김지호 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/83/2704283.jpg) |
 
 ## '이 나라 여행자에게 인기' 체험 · 음식 사진 (`web/public/popular-picks/`, 앱 `app/assets/foreigner/picks/`)
 

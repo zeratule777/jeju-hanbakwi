@@ -11,8 +11,8 @@ const ALL: PageLang[] = ["ko", ...FOREIGN_LANGS];
 const HANGUL = /\p{Script=Hangul}/u;
 
 describe("제주 향토 음식 데이터", () => {
-  it("10가지, id 는 겹치지 않는다", () => {
-    expect(JEJU_FOODS).toHaveLength(10);
+  it("14가지, id 는 겹치지 않는다", () => {
+    expect(JEJU_FOODS).toHaveLength(14);
     expect(new Set(JEJU_FOODS.map((food) => food.id)).size).toBe(JEJU_FOODS.length);
   });
 
@@ -20,13 +20,13 @@ describe("제주 향토 음식 데이터", () => {
     for (const food of JEJU_FOODS) {
       expect(existsSync(path.join(PUBLIC, food.photo.src)), `${food.ko} 사진 파일`).toBe(true);
       expect(food.photo.author && food.photo.license, food.ko).toBeTruthy();
-      expect(food.photo.sourceUrl).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+      expect(food.photo.sourceUrl).toMatch(/^https:\/\/(commons\.wikimedia\.org\/wiki\/File:|tong\.visitkorea\.or\.kr\/)/);
     }
   });
 
   it("갤러리: 대표 사진과 합쳐 2~5장, 파일 · 출처가 있고 같은 사진이 겹치지 않는다", () => {
     const withGallery = JEJU_FOODS.filter((food) => food.gallery?.length);
-    expect(withGallery.length).toBe(8);
+    expect(withGallery.length).toBe(12);
     for (const food of withGallery) {
       const photos = [food.photo, ...food.gallery!];
       expect(photos.length, food.ko).toBeGreaterThanOrEqual(2);
@@ -120,9 +120,9 @@ describe("언제 먹나 · 도전 단계 · 표시", () => {
     const rows = foodRows(JEJU_FOODS);
     expect(rows.map((row) => row.when)).toEqual([...FOOD_WHENS]);
     expect(rows.map((row) => row.foods.map((food) => food.id))).toEqual([
-      ["gogi-guksu", "jeonbok-juk"],
-      ["momguk", "jari-mulhoe", "hanchi-mulhoe"],
-      ["okdom-gui", "dombe-gogi", "galchi-jorim"],
+      ["gogi-guksu", "jeonbok-juk", "seonge-miyeokguk"],
+      ["haemul-ttukbaegi", "bomal-kalguksu", "momguk", "jari-mulhoe", "hanchi-mulhoe"],
+      ["okdom-gui", "dombe-gogi", "galchi-jorim", "godeungeo-hoe"],
       ["omegi-tteok", "bing-tteok"],
     ]);
     for (const row of rows) {
@@ -131,17 +131,17 @@ describe("언제 먹나 · 도전 단계 · 표시", () => {
     }
   });
 
-  it("단계는 고르게 4 · 3 · 3, 표시는 아는 것만 · 겹치지 않게", () => {
+  it("단계는 고르게 5 · 5 · 4, 표시는 아는 것만 · 겹치지 않게", () => {
     const count = (level: number) => JEJU_FOODS.filter((food) => food.level === level).length;
-    expect([count(1), count(2), count(3)]).toEqual([4, 3, 3]);
+    expect([count(1), count(2), count(3)]).toEqual([5, 5, 4]);
     for (const food of JEJU_FOODS) {
       expect(food.flags.every((flag) => FOOD_FLAGS.includes(flag)), food.ko).toBe(true);
       expect(new Set(food.flags).size, food.ko).toBe(food.flags.length);
       // '고기 · 해산물 없음'은 돼지고기 · 해산물 표시와 함께 붙을 수 없음
       if (food.flags.includes("noMeat")) expect(food.flags.some((flag) => flag === "pork" || flag === "seafood"), food.ko).toBe(false);
     }
-    // 날것은 모두 물회, 맵다고 표시한 것은 고춧가루 · 고추장이 들어간 음식
-    expect(JEJU_FOODS.filter((food) => food.flags.includes("raw")).map((food) => food.kind)).toEqual(["물회", "물회"]);
+    // 날것은 물회 둘과 고등어회
+    expect(JEJU_FOODS.filter((food) => food.flags.includes("raw")).map((food) => food.ko)).toEqual(["자리물회", "한치물회", "고등어회"]);
   });
 
   it("빼고 보기: 고른 표시가 하나라도 있으면 흐리게, 다시 누르면 풀림", () => {

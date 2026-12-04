@@ -30,9 +30,9 @@ describe("앱 데이터 내보내기", () => {
     expect(data.messages.en.chat.examples).toHaveLength(3);
   });
 
-  it("음식 10가지와 음식 칸 문구를 앱 사진 경로로 내보낸다", () => {
+  it("음식 14가지와 음식 칸 문구를 앱 사진 경로로 내보낸다", () => {
     const data = buildAppData();
-    expect(data.foods).toHaveLength(10);
+    expect(data.foods).toHaveLength(14);
     expect(data.foods[0].photo.src).toBe("assets/foreigner/foods/momguk.jpg");
     expect(data.foods[0].gallery[0].src).toBe("assets/foreigner/foods/momguk-1.jpg"); // 갤러리 사진도 앱 경로로
     expect(data.foods.find((food) => food.id === "bing-tteok")!.gallery).toEqual([]);

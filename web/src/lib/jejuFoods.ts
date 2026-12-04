@@ -1,4 +1,4 @@
-// 외국인 여행자에게 소개할 제주 향토 음식 10가지.
+// 외국인 여행자에게 소개할 제주 향토 음식 14가지.
 //
 // 왜 '소리 나는 대로'인가: 몸국을 "body soup"처럼 글자대로 옮기면 무슨 음식인지 오히려 알 수 없고,
 // 식당에서 그 이름으로 주문할 수도 없습니다. 그래서 이름은 각 언어로 '몸국'이 들리는 소리를 적고,
@@ -6,9 +6,10 @@
 //
 // - 영어는 로마자 표기(국어의 로마자 표기법), 일본어는 가타카나, 중국어는 소리가 비슷한 한자로 적었습니다.
 //   중국어 한자 표기는 정해진 규칙이 없어 원어민 검토가 필요합니다(docs/CHECKLIST.md ⏳).
-// - 사진은 모두 위키미디어 공용의 공개 사진입니다(가로 960px 로 줄이기만 함).
+// - 대표 사진은 위키미디어 공용 공개 사진(처음 10가지)과 한국관광공사 포토코리아 사진(뒤에 더한 4가지, 공공누리 제1유형)입니다. 모두 가로 960px 로 줄이기만 함.
+//   (흑돼지구이는 구운 흑돼지 사진을 찾지 못해 넣지 않았습니다. 고사리육개장 · 꿩메밀국수도 사진이 없어 뺐습니다.)
 //   CC BY · CC BY-SA 는 저작자 표시가 의무라 카드마다 저작자와 원본 주소를 보여 줍니다(docs/photo-credits.md).
-// - 갤러리(대표 사진 다음으로 넘겨 볼 사진)는 그 음식 사진이 더 있는 8가지에만 둡니다(1~4장).
+// - 갤러리(대표 사진 다음으로 넘겨 볼 사진)는 그 음식 사진이 더 있는 음식에만 둡니다(1~4장).
 //   한국관광공사 포토코리아(공공누리 제1유형, 가로 960px 로 줄임) · 위키미디어 · TourAPI 음식점 사진(제3유형 — 변경 금지라 받은 그대로).
 // - 지금은 화면(웹)에만 둔 샘플입니다. 양식과 배치를 정한 뒤 서버(api/)로 옮길지 정합니다.
 import type { PageLang, Translated } from "./i18n/lang";
@@ -243,6 +244,76 @@ export const JEJU_FOODS: JejuFood[] = [
       { src: "/foreigner-foods/omegi-tteok-2.jpg", author: "한국관광공사 이범수", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/24/1940424.jpg" },
       { src: "/foreigner-foods/omegi-tteok-3.jpg", author: "Republic of Korea (Flickr)", license: "CC BY-SA 2.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Jeju_Island_20141129_11_(15741302010).jpg" },
       { src: "/foreigner-foods/omegi-tteok-4.jpg", author: "Republic of Korea (Flickr)", license: "CC BY-SA 2.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Jeju_Island_20141129_22_(15742851197).jpg" },
+    ],
+  },
+  {
+    id: "haemul-ttukbaegi", ko: "해물뚝배기", kind: "국",
+    when: "meal", level: 1, flags: ["seafood"], // 된장 국물이라 맵지 않은 편 — 처음 먹는 해산물 음식으로 권함
+    sounds: { en: "Haemul-ttukbaegi", zh: "海穆尔图克拜吉", zht: "海穆爾圖克拜吉", ja: "ヘムルトゥッペギ" },
+    ingredients: {
+      ko: ["전복 · 조개 · 새우 · 게", "된장 국물", "두부 · 채소"],
+      en: ["Abalone, clams, shrimp and crab", "Soybean paste (doenjang) broth", "Tofu and vegetables"],
+      zh: ["鲍鱼、蛤蜊、虾、蟹", "大酱汤底", "豆腐和蔬菜"],
+      zht: ["鮑魚、蛤蜊、蝦、蟹", "大醬湯底", "豆腐和蔬菜"],
+      ja: ["アワビ・貝・エビ・カニ", "テンジャン（韓国味噌）のスープ", "豆腐・野菜"],
+    },
+    photo: { src: "/foreigner-foods/haemul-ttukbaegi.jpg", author: "한국관광공사 이범수", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/73/1805773.jpg" },
+    gallery: [
+      { src: "/foreigner-foods/haemul-ttukbaegi-1.jpg", author: "한국관광공사 김지호", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/99/2005099.jpg" },
+      { src: "/foreigner-foods/haemul-ttukbaegi-2.jpg", author: "한국관광공사 김지호", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/96/2005096.jpg" },
+      { src: "/foreigner-foods/haemul-ttukbaegi-3.jpg", author: "한국관광공사 이범수", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/69/1940369.jpg" },
+      { src: "/foreigner-foods/haemul-ttukbaegi-4.jpg", author: "한국관광공사 이범수", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/68/1940368.jpg" },
+    ],
+  },
+  {
+    id: "bomal-kalguksu", ko: "보말칼국수", kind: "국수",
+    when: "meal", level: 2, flags: ["seafood"],
+    sounds: { en: "Bomal-kalguksu", zh: "博马尔卡尔古克苏", zht: "博馬爾卡爾古克蘇", ja: "ボマルカルグクス" },
+    ingredients: {
+      ko: ["보말(작은 바다 고둥)", "칼국수 면", "보말 내장으로 낸 초록빛 국물", "김가루"],
+      en: ["Bomal (small sea snails)", "Knife-cut noodles (kalguksu)", "Green broth made from the snails", "Crumbled seaweed (gim)"],
+      zh: ["小海螺", "刀切面", "用海螺内脏熬的绿色汤", "海苔碎"],
+      zht: ["小海螺", "刀切麵", "用海螺內臟熬的綠色湯", "海苔碎"],
+      ja: ["ボマル（小さな巻貝）", "カルグクス（手打ちの麺）", "巻貝のわたで緑色になったスープ", "刻み海苔"],
+    },
+    photo: { src: "/foreigner-foods/bomal-kalguksu.jpg", author: "한국관광공사 이범수", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/56/1940356.jpg" },
+    gallery: [
+      { src: "/foreigner-foods/bomal-kalguksu-1.jpg", author: "한국관광공사 이범수", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/53/1940353.jpg" },
+    ],
+  },
+  {
+    id: "seonge-miyeokguk", ko: "성게미역국", kind: "국",
+    when: "morning", level: 2, flags: ["seafood"],
+    sounds: { en: "Seongge-miyeokguk", zh: "松格米约克古克", zht: "松格米約克古克", ja: "ソンゲミヨックク" },
+    ingredients: {
+      ko: ["성게알", "미역", "참기름 맑은 국물"],
+      en: ["Sea urchin roe", "Seaweed (miyeok)", "Clear broth with sesame oil"],
+      zh: ["海胆", "裙带菜", "香油清汤"],
+      zht: ["海膽", "裙帶菜", "香油清湯"],
+      ja: ["ウニ", "ワカメ", "ごま油の澄んだスープ"],
+    },
+    photo: { src: "/foreigner-foods/seonge-miyeokguk.jpg", author: "한국관광공사 김지호", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/04/2814604.jpg" },
+    gallery: [
+      { src: "/foreigner-foods/seonge-miyeokguk-1.jpg", author: "한국관광공사 김지호", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/05/2814605.jpg" },
+    ],
+  },
+  {
+    id: "godeungeo-hoe", ko: "고등어회", kind: "생선",
+    when: "share", level: 3, flags: ["raw", "seafood"], // 고등어는 금방 상해 회는 제주처럼 바다 가까운 곳에서 주로 먹습니다
+    sounds: { en: "Godeungeo-hoe", zh: "高登俄会", zht: "高登俄會", ja: "コドゥンオフェ" },
+    ingredients: {
+      ko: ["고등어(날것, 얇게 썬 것)", "김 · 양념밥에 싸 먹기", "초고추장 · 간장"],
+      en: ["Raw mackerel, thinly sliced", "Wrapped in seaweed with seasoned rice", "Chili-vinegar or soy dipping sauce"],
+      zh: ["生鲭鱼片", "用海苔包调味饭吃", "醋辣酱或酱油"],
+      zht: ["生鯖魚片", "用海苔包調味飯吃", "醋辣醬或醬油"],
+      ja: ["生のサバ（薄切り）", "海苔と味付けご飯で包む", "酢コチュジャンや醤油"],
+    },
+    photo: { src: "/foreigner-foods/godeungeo-hoe.jpg", author: "한국관광공사 김지호", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/96/2704296.jpg" },
+    gallery: [
+      { src: "/foreigner-foods/godeungeo-hoe-1.jpg", author: "한국관광공사 김지호", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/85/2704285.jpg" },
+      { src: "/foreigner-foods/godeungeo-hoe-2.jpg", author: "한국관광공사 김지호", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/98/2704298.jpg" },
+      { src: "/foreigner-foods/godeungeo-hoe-3.jpg", author: "한국관광공사 이범수", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/68/2704268.jpg" },
+      { src: "/foreigner-foods/godeungeo-hoe-4.jpg", author: "한국관광공사 김지호", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/83/2704283.jpg" },
     ],
   },
 ];
