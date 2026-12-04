@@ -11,9 +11,13 @@
   count_chat_usage(user_id, key_source, since) → 이 사람의 챗봇 사용 줄 수
   add_chat_usage(user_id, key_source) → 새 줄의 id
   delete_chat_usage(row_id, user_id) → 없음
+  get_consent(user_id, version) → 철회하지 않은 동의 한 줄 또는 None
+  add_consent(user_id, version) → 새 줄
+  withdraw_consents(user_id) → 없음
 """
 
 import re
+from datetime import datetime, timezone
 from functools import lru_cache
 
 from supabase import Client, create_client
@@ -107,6 +111,29 @@ class SupabaseRepo:
 
     def delete_chat_usage(self, row_id: int, user_id: str) -> None:
         self.db.table("chat_usage").delete().eq("id", row_id).eq("user_id", user_id).execute()
+
+    # ---------- 개인정보 동의 기록 (012_privacy_consents.sql) ----------
+    # 항상 user_id 조건을 붙입니다(서버는 비밀 키로 접속해 RLS 를 건너뜀).
+    def get_consent(self, user_id: str, version: str):
+        """이 사람이 이 버전에 동의하고 아직 철회하지 않은 줄(가장 최근). 없으면 None."""
+        result = (
+            self.db.table("privacy_consents").select("version, agreed_at")
+            .eq("user_id", user_id).eq("version", version).is_("withdrawn_at", "null")
+            .order("agreed_at", desc=True).limit(1).execute()
+        )
+        return result.data[0] if result.data else None
+
+    def add_consent(self, user_id: str, version: str) -> dict:
+        result = self.db.table("privacy_consents").insert({"user_id": user_id, "version": version}).execute()
+        row = result.data[0]
+        return {"version": row["version"], "agreed_at": row["agreed_at"]}
+
+    def withdraw_consents(self, user_id: str) -> None:
+        """아직 유효한 동의를 모두 철회(지우지 않고 철회 시각만 적음)."""
+        (
+            self.db.table("privacy_consents").update({"withdrawn_at": datetime.now(timezone.utc).isoformat()})
+            .eq("user_id", user_id).is_("withdrawn_at", "null").execute()
+        )
 
 
 def get_repo() -> SupabaseRepo:

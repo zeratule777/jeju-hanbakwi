@@ -126,6 +126,16 @@ class ChatUsage(BaseModel):
     free_left: int
 
 
+class ConsentRequest(BaseModel):
+    version: str = Field(min_length=1, max_length=40)   # 화면이 보여 준 동의서 버전
+
+
+class ConsentStatus(BaseModel):
+    version: str                 # 서버의 지금 동의서 버전
+    agreed: bool                 # 그 버전에 동의했고 철회하지 않았는지
+    agreed_at: str | None = None
+
+
 class User(BaseModel):
     """로그인한 사람. id 는 Supabase 가 확인해 준 값만 씁니다(화면이 보낸 값은 믿지 않음)."""
     id: str

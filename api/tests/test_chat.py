@@ -11,7 +11,7 @@ import main
 from auth import get_current_user
 from config import settings
 from schemas import ChatMessage, User
-from services import chat, chat_usage
+from services import chat, chat_usage, consent
 
 ASK = {"lang": "en", "messages": [{"role": "user", "text": "What is 몸국?"}]}
 USER_KEY = "AIzaUserOwnKey_0123456789abcdef"   # 모양만 맞춘 가짜 본인 키
@@ -27,9 +27,12 @@ def with_key(monkeypatch):
 
 
 @pytest.fixture
-def logged_in(client):
-    """u1 로 로그인한 것처럼. (client 가 끝날 때 바꿔 끼운 것을 모두 되돌립니다)"""
+def logged_in(client, repo):
+    """u1 로 로그인한 것처럼. (client 가 끝날 때 바꿔 끼운 것을 모두 되돌립니다)
+    챗봇은 개인정보 동의가 있어야 쓰므로 u1 · u2 는 지금 버전에 동의해 둡니다. 동의 없을 때는 test_consent.py."""
     main.app.dependency_overrides[get_current_user] = lambda: User(id="u1", email="u1@example.com")
+    for user_id in ("u1", "u2"):
+        repo.add_consent(user_id, consent.CONSENT_VERSION)
     return client
 
 

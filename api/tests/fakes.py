@@ -89,6 +89,7 @@ class FakeRepo:
         self.spots = [dict(spot) for spot in SPOTS]
         self.foreigner_spots = [dict(spot) for spot in FOREIGNER_SPOTS]
         self.chat_usage = []   # 챗봇 사용 기록: {"id", "user_id", "key_source", "created_at"(ISO)}
+        self.consents = []     # 개인정보 동의 기록: {"user_id", "version", "agreed_at", "withdrawn_at"}
 
     def list_spots(self, q=None, theme=None, area=None, category=None, indoor=None,
                    offset=0, after_id=None, limit=20):
@@ -136,3 +137,17 @@ class FakeRepo:
 
     def delete_chat_usage(self, row_id, user_id):
         self.chat_usage = [r for r in self.chat_usage if not (r["id"] == row_id and r["user_id"] == user_id)]
+
+    def get_consent(self, user_id, version):
+        rows = [r for r in self.consents if r["user_id"] == user_id and r["version"] == version and r["withdrawn_at"] is None]
+        return {"version": rows[-1]["version"], "agreed_at": rows[-1]["agreed_at"]} if rows else None
+
+    def add_consent(self, user_id, version):
+        row = {"user_id": user_id, "version": version, "agreed_at": f"2026-12-04T00:00:{len(self.consents):02d}+00:00", "withdrawn_at": None}
+        self.consents.append(row)
+        return {"version": version, "agreed_at": row["agreed_at"]}
+
+    def withdraw_consents(self, user_id):
+        for row in self.consents:
+            if row["user_id"] == user_id and row["withdrawn_at"] is None:
+                row["withdrawn_at"] = "2026-12-04T01:00:00+00:00"

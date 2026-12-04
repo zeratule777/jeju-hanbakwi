@@ -11,7 +11,7 @@ from fastapi import HTTPException
 
 from config import settings
 from schemas import ChatRequest, User
-from services import chat
+from services import chat, consent
 
 FREE_TOTAL = 3          # 계정마다 처음 한 번만 주는 무료 횟수(다시 채워지지 않음)
 PER_MINUTE = 6          # 어떤 키든 1분에 이만큼까지 — 마구 부르는 것을 막음
@@ -38,6 +38,7 @@ def clean_user_key(raw: str | None) -> str | None:
 
 def ask(repo, user: User, request: ChatRequest, user_key: str | None) -> dict:
     """한도를 확인하고 AI 에게 묻습니다. 서버 키로 묻다 실패하면 그 한 번은 세지 않습니다."""
+    consent.require(repo, user)   # 질문이 Google 로 가므로 지금 버전 동의가 먼저(없으면 403)
     key_source = "user" if user_key else "server"
     if key_source == "server" and not settings.gemini_api_key:
         raise HTTPException(status_code=503, detail=chat.NO_KEY)
