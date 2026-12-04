@@ -4,6 +4,7 @@ import 'package:jeju_hanbakwi/auth/ai_key_store.dart';
 import 'package:jeju_hanbakwi/auth/auth_service.dart';
 import 'package:jeju_hanbakwi/app.dart';
 import 'package:jeju_hanbakwi/app_scope.dart';
+import 'package:jeju_hanbakwi/brand.dart';
 import 'package:jeju_hanbakwi/foreigner/foreigner_content.dart';
 import 'package:jeju_hanbakwi/foreigner/foreigner_logic.dart';
 import 'package:jeju_hanbakwi/models/foreigner_spot.dart';
@@ -69,6 +70,19 @@ void main() {
     expect(find.text(content.hub['koreanSample']!), findsOneWidget);
     await scrollTo(tester, find.text(content.foreignerText['ideasTitle']!));
     expect(find.text(content.ideas.first.title), findsOneWidget);
+  });
+
+  testWidgets('홈: 휴대폰 폭에도 서비스 이름이 맨 위에 한 번, 넓은 폭은 왼쪽 메뉴에만 한 번', (tester) async {
+    tester.view.physicalSize = const Size(400, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(JejuApp(api: FakeApi(), content: content));
+    await tester.pumpAndSettle();
+    expect(find.text(Brand.name), findsOneWidget);
+
+    useTabletSize(tester);
+    await tester.pumpAndSettle();
+    expect(find.text(Brand.name), findsOneWidget);
   });
 
   testWidgets('홈: English 카드를 누르면 영어 화면, 홈 단추로 돌아온다', (tester) async {

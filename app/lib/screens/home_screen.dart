@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../app_scope.dart';
+import '../brand.dart';
 import '../foreigner/foreigner_content.dart';
 import '../theme.dart';
 import '../widgets/foreigner/backdrop.dart';
@@ -37,6 +38,12 @@ class HomeScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
+                        // 휴대폰 폭에는 왼쪽 메뉴(서비스 이름이 있는 곳)가 없어, 웹 머리글처럼 맨 위에 이름을 둔다.
+                        if (MediaQuery.sizeOf(context).width < 768) ...[
+                          const Text(Brand.name,
+                              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.primary)),
+                          const SizedBox(height: 12),
+                        ],
                         Align(
                           alignment: Alignment.centerLeft,
                           child: Container(
