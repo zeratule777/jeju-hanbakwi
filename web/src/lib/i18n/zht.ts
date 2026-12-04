@@ -204,7 +204,7 @@ export const ZHT: ForeignerMessages = {
   privacy: {
     link: "隱私權政策",
     title: "隱私權政策",
-    sample: "這是教學用的範例，未經過法律審查。在正式提供服務之前，必須填寫營運者與聯絡方式，並接受審查。",
+    sample: "這是教學用的範例，未經過法律審查。在正式提供服務之前，必須接受審查。",
     version: "版本 {v}",
     sections: [
       {
@@ -239,7 +239,7 @@ export const ZHT: ForeignerMessages = {
         title: "5. 傳輸至境外（跨境傳輸）",
         items: [
           "Google LLC（美國等）：提問與先前的對話（若使用自己的金鑰，也包括該金鑰），每次提問時透過加密連線傳送，用於產生回答。適用 Google 的 Gemini API 條款；若使用免費等級的金鑰提問，Google 可能將內容用於改進其產品。",
-          "Supabase、Vercel：帳號資料、紀錄、連線紀錄。伺服器所在地區將在正式提供服務之前確認並寫明。",
+          "Supabase、Vercel：帳號資料、紀錄、連線紀錄。皆在韓國首爾儲存與執行（Supabase ap-northeast-2、Vercel icn1）。",
         ],
       },
       {
@@ -257,7 +257,7 @@ export const ZHT: ForeignerMessages = {
       {
         title: "9. 聯絡方式",
         items: [
-          "個人資料保護負責人：[營運者姓名 · 電子郵件 — 正式提供服務前填寫]",
+          "個人資料保護負責人：濟州一圈（教學專案）· 聯絡方式：github.com/zeratule777/jeju-hanbakwi/issues",
           "個人資料侵害申訴中心 privacy.kisa.or.kr (118)，個人資料爭議調解委員會 kopico.go.kr (1833-6972)",
           "政策變更時會提高版本號，同意書變更時會重新徵得您的同意。",
         ],

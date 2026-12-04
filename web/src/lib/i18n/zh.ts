@@ -203,7 +203,7 @@ export const ZH: ForeignerMessages = {
   privacy: {
     link: "隐私政策",
     title: "隐私政策",
-    sample: "这是教学用的示例，未经过法律审查。在正式提供服务之前，必须填写运营者和联系方式，并接受审查。",
+    sample: "这是教学用的示例，未经过法律审查。在正式提供服务之前，必须接受审查。",
     version: "版本 {v}",
     sections: [
       {
@@ -238,7 +238,7 @@ export const ZH: ForeignerMessages = {
         title: "5. 向境外传输（跨境传输）",
         items: [
           "Google LLC（美国等）：提问和之前的对话（如使用自己的密钥，也包括该密钥），每次提问时通过加密连接发送，用于生成回答。适用 Google 的 Gemini API 条款；如使用免费等级的密钥提问，Google 可能将内容用于改进其产品。",
-          "Supabase、Vercel：账号信息、记录、访问记录。服务器所在地区将在正式提供服务之前确认并写明。",
+          "Supabase、Vercel：账号信息、记录、访问记录。均在韩国首尔保存和运行（Supabase ap-northeast-2、Vercel icn1）。",
         ],
       },
       {
@@ -256,7 +256,7 @@ export const ZH: ForeignerMessages = {
       {
         title: "9. 联系方式",
         items: [
-          "个人信息保护负责人：[运营者姓名 · 邮箱 — 正式提供服务前填写]",
+          "个人信息保护负责人：济州一圈（教学项目）· 联系方式：github.com/zeratule777/jeju-hanbakwi/issues",
           "个人信息侵害举报中心 privacy.kisa.or.kr (118)，个人信息纠纷调解委员会 kopico.go.kr (1833-6972)",
           "政策变更时会提高版本号，同意书变更时会重新征得您的同意。",
         ],

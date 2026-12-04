@@ -203,7 +203,7 @@ export const EN: ForeignerMessages = {
   privacy: {
     link: "Privacy Policy",
     title: "Privacy Policy",
-    sample: "This is a sample for class use. It has not had a legal review. Before a real service, fill in the operator and contact details and get it reviewed.",
+    sample: "This is a sample for class use. It has not had a legal review and must be reviewed before a real service.",
     version: "Version {v}",
     sections: [
       {
@@ -238,7 +238,7 @@ export const EN: ForeignerMessages = {
         title: "5. Transfers outside Korea",
         items: [
           "Google LLC (United States and elsewhere): your questions and earlier messages (and your own key, if you use one), sent over an encrypted connection each time you ask, to create answers. Google's Gemini API terms apply, and if you ask with a free-tier key, Google may use the content to improve its products.",
-          "Supabase and Vercel: account information, records and access logs. The server regions will be checked and written down before a real service.",
+          "Supabase and Vercel: account information, records and access logs. Both store and run them in Seoul, South Korea (Supabase ap-northeast-2, Vercel icn1).",
         ],
       },
       {
@@ -256,7 +256,7 @@ export const EN: ForeignerMessages = {
       {
         title: "9. Contact",
         items: [
-          "Privacy officer: [Operator name · email — fill in before real service]",
+          "Privacy officer: Jeju Hanbakwi (class project) · Contact: github.com/zeratule777/jeju-hanbakwi/issues",
           "Personal Information Infringement Report Center privacy.kisa.or.kr (118), Personal Information Dispute Mediation Committee kopico.go.kr (1833-6972)",
           "When this policy changes we raise the version number, and when the consent form changes we ask for your consent again.",
         ],

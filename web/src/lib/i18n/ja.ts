@@ -203,7 +203,7 @@ export const JA: ForeignerMessages = {
   privacy: {
     link: "プライバシーポリシー",
     title: "プライバシーポリシー",
-    sample: "授業用のサンプルです。法的な確認は受けていません。実際のサービスの前に、運営者と連絡先を記入し、確認を受ける必要があります。",
+    sample: "授業用のサンプルです。法的な確認は受けていません。実際のサービスの前に確認を受ける必要があります。",
     version: "バージョン {v}",
     sections: [
       {
@@ -238,7 +238,7 @@ export const JA: ForeignerMessages = {
         title: "5. 国外への移転",
         items: [
           "Google LLC（米国など）：質問とこれまでの会話（ご自身のキーを使う場合はそのキーも）を、質問のたびに暗号化された接続で、答えを作るために送ります。Google の Gemini API 規約に従います。無料枠のキーで質問すると、Google が製品の改善に使うことがあります。",
-          "Supabase・Vercel：アカウント情報・記録・アクセス記録。サーバーの地域は、実際のサービスの前に確認して記載します。",
+          "Supabase・Vercel：アカウント情報・記録・アクセス記録。どちらも韓国・ソウルで保存・実行します（Supabase ap-northeast-2、Vercel icn1）。",
         ],
       },
       {
@@ -256,7 +256,7 @@ export const JA: ForeignerMessages = {
       {
         title: "9. 連絡先",
         items: [
-          "個人情報保護責任者：[運営者の名前 · メール — 実際のサービスの前に記入]",
+          "個人情報保護責任者：済州ひとめぐり（授業プロジェクト）・お問い合わせ：github.com/zeratule777/jeju-hanbakwi/issues",
           "個人情報侵害申告センター privacy.kisa.or.kr (118)、個人情報紛争調停委員会 kopico.go.kr (1833-6972)",
           "ポリシーが変わるとバージョンを上げ、同意書が変わると改めて同意をいただきます。",
         ],

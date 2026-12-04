@@ -173,7 +173,7 @@ export const KO: ForeignerMessages = {
   privacy: {
     link: "개인정보 처리방침",
     title: "개인정보 처리방침",
-    sample: "수업용 샘플입니다. 법률 검토를 받지 않았고, 실제 서비스 전에 운영자 · 연락처를 채우고 검토를 받아야 합니다.",
+    sample: "수업용 샘플입니다. 법률 검토를 받지 않았고, 실제 서비스 전에 검토를 받아야 합니다.",
     version: "버전 {v}",
     sections: [
       {
@@ -208,7 +208,7 @@ export const KO: ForeignerMessages = {
         title: "5. 나라 밖으로 옮기는 것(국외 이전)",
         items: [
           "Google LLC(미국 등): 질문 · 지난 대화(본인 키를 쓰면 그 키도), 물을 때마다 암호화 연결로, 답을 만들려고. Google 의 Gemini API 약관을 따르며, 무료 등급 키로 물으면 Google 이 제품 개선에 쓸 수 있어요.",
-          "Supabase · Vercel: 계정 정보 · 기록 · 접속 기록. 서버 지역은 실제 서비스 전에 확인해 적어요.",
+          "Supabase · Vercel: 계정 정보 · 기록 · 접속 기록. 둘 다 대한민국 서울에서 저장 · 실행해요(Supabase ap-northeast-2, Vercel icn1).",
         ],
       },
       {
@@ -226,7 +226,7 @@ export const KO: ForeignerMessages = {
       {
         title: "9. 문의처",
         items: [
-          "개인정보 보호책임자: [운영자 이름 · 이메일 — 실제 서비스 전에 적기]",
+          "개인정보 보호책임자: 제주 한 바퀴 (수업 프로젝트) · 문의: github.com/zeratule777/jeju-hanbakwi/issues",
           "개인정보침해신고센터 privacy.kisa.or.kr (118), 개인정보분쟁조정위원회 kopico.go.kr (1833-6972)",
           "방침이 바뀌면 버전을 올리고, 동의서가 바뀌면 다시 동의를 받아요.",
         ],
