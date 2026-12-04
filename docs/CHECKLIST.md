@@ -300,7 +300,8 @@ my-jeju 서버에 없는 주소(날씨 · AI 플래너 · 내 여행 · 기업 �
 | 항목 | 확인 | 근거 |
 |---|---|---|
 | **포트폴리오 PPT** — `portfolio/jeju_portfolio.pptx` 38장, 강사 교본(`teacher/main:portfolio/jeju_portfolio.pptx`) 순서 그대로, 밤바다 네이비 + 해녀 주홍. 화면 사진은 배포 사이트(넓은 화면 1280 · 휴대폰 390)와 에뮬레이터(배포 서버용 빌드)에서 찍음. 같은 내용의 PDF `portfolio/jeju_portfolio.pdf` | ✅ LibreOffice 렌더링 | LibreOffice 로 PDF 를 만들어 38장을 모두 그림으로 보고 글자 넘침 · 겹침 없음 확인, 목차 13번 강조는 사용자 요청으로 뺌. ⏳ PowerPoint 로 직접 열어 보지 못함(이 PC 의 PowerPoint 가 파일 열기 오류) — 줄바꿈 위치가 조금 다를 수 있음 |
-| 소개 영상 · 배포 주소 QR · `portfolio/README.md` · README 제출물 칸 | ⏳ | 아직 만들지 않음 |
+| **`portfolio/README.md`** — 교본 모양의 제출물 표(영상 · PDF · 배포 주소와 QR · pptx · GitHub), 포트폴리오에 담은 것, 참고 (2026-12-04) | ✅ | 배포 웹 /foreigner · 서버 /docs · GitHub my-jeju 주소 200, 연결한 docs 파일 있음 |
+| 소개 영상 · 배포 주소 QR · README 제출물 칸 | ⏳ | 아직 만들지 않음 (portfolio/README.md 에 "준비 중") |
 
 ## 확인하다 찾아 고친 것
 
