@@ -173,6 +173,19 @@ void main() {
       expect(foodIngredients(JejuFood(id: 'y', ko: '몸국', kind: '국', when: 'meal', level: 3, flags: const [], sounds: const {}, photo: momguk.photo, ingredients: {'ko': ['모자반']}), 'zh'), ['모자반']);
     });
 
+    test('foodGalleryFor: 대표 사진 맨 앞 · 앱 안 파일 · 사진마다 출처와 원본 주소, 갤러리 없으면 한 장', () {
+      final items = foodGalleryFor(momguk);
+      expect(items, hasLength(1 + momguk.gallery.length));
+      expect(items.length, greaterThan(1)); // 몸국은 포토코리아 사진이 있습니다
+      expect(items.first.asset, momguk.photo.src);
+      expect(items.first.source, momguk.photo.sourceUrl);
+      expect(items[1].asset, 'assets/foreigner/foods/momguk-1.jpg');
+      expect(items[1].credit, '한국관광공사 김지호 · 공공누리 제1유형');
+      expect(items.every((i) => i.url == null), isTrue);
+      final bing = content.foods.firstWhere((f) => f.id == 'bing-tteok');
+      expect(foodGalleryFor(bing), hasLength(1));
+    });
+
     test('foodSounds: 외국어 화면은 그 언어 하나, 한국어 견본은 넷', () {
       expect(foodSounds(momguk, content.shows('ja')), ['モムグク']);
       expect(foodSounds(momguk, content.shows('ko')), hasLength(4));

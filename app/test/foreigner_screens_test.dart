@@ -349,9 +349,9 @@ void main() {
     useTabletSize(tester);
     final en = t('en');
     const items = <GalleryItem>[
-      (asset: null, url: 'https://example.test/a.jpg', credit: 'A 출처'),
-      (asset: null, url: 'https://example.test/b.jpg', credit: 'B 출처'),
-      (asset: null, url: 'https://example.test/c.jpg', credit: null),
+      (asset: null, url: 'https://example.test/a.jpg', credit: 'A 출처', source: null),
+      (asset: null, url: 'https://example.test/b.jpg', credit: 'B 출처', source: null),
+      (asset: null, url: 'https://example.test/c.jpg', credit: null, source: null),
     ];
     await tester.pumpWidget(MaterialApp(
       home: ForeignerScope(
@@ -388,7 +388,7 @@ void main() {
         content: content,
         palette: LangPalette.en,
         child: const Scaffold(
-          body: SpotGallery(items: [(asset: null, url: 'https://example.test/a.jpg', credit: 'A 출처')], title: '우도'),
+          body: SpotGallery(items: [(asset: null, url: 'https://example.test/a.jpg', credit: 'A 출처', source: null)], title: '우도'),
         ),
       ),
     ));

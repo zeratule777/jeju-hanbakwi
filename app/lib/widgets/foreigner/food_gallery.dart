@@ -7,7 +7,7 @@ import '../../foreigner/foreigner_logic.dart';
 import '../../theme.dart';
 import '../state_views.dart';
 import 'foreigner_scope.dart';
-import 'open_link.dart';
+import 'spot_gallery.dart';
 
 /// 표시 아이콘 (웹 FoodCard 의 FLAG_ICON 과 같은 뜻)
 const flagIcons = {
@@ -176,6 +176,21 @@ class FoodCard extends StatelessWidget {
                     fit: StackFit.expand,
                     children: [
                       Image.asset(food.photo.src, fit: BoxFit.cover, errorBuilder: (_, _, _) => const ColoredBox(color: AppColors.line)),
+                      // 사진이 더 있으면 왼쪽 위에 장수(웹 카드의 '사진 n장'과 같은 뜻 — 앱은 카드를 누르면 창에서 넘겨 봅니다)
+                      if (food.gallery.isNotEmpty)
+                        Positioned(
+                          left: 5,
+                          top: 5,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                            decoration: BoxDecoration(color: AppColors.ink.withValues(alpha: 0.7), borderRadius: BorderRadius.circular(999)),
+                            child: Row(mainAxisSize: MainAxisSize.min, children: [
+                              const Icon(Icons.photo_library_outlined, size: 12, color: Colors.white),
+                              const SizedBox(width: 3),
+                              Text('${1 + food.gallery.length}', style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Colors.white)),
+                            ]),
+                          ),
+                        ),
                       // 눌러 볼 수 있다는 작은 표시
                       Positioned(
                         right: 5,
@@ -269,20 +284,8 @@ class FoodDetailSheet extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: AspectRatio(
-              aspectRatio: 16 / 9,
-              child: Image.asset(food.photo.src, fit: BoxFit.cover, errorBuilder: (_, _, _) => const ColoredBox(color: AppColors.line)),
-            ),
-          ),
-          InkWell(
-            onTap: () => openLink(context, Uri.parse(food.photo.sourceUrl)),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              child: Text('${t.t('foods.photo')}: ${food.photo.credit}', style: TextStyle(fontSize: 11, color: scheme.onSurfaceVariant)),
-            ),
-          ),
+          // 대표 사진 + 갤러리를 넘겨 봅니다(명소 창과 같은 부품). 출처 줄은 지금 사진의 것, 누르면 원본.
+          SpotGallery(items: foodGalleryFor(food), title: food.ko),
           const SizedBox(height: 4),
           _LevelDots(level: food.level),
           Text(food.ko, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800, color: AppColors.ink)),

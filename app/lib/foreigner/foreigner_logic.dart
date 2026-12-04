@@ -35,15 +35,21 @@ int stepIndex(int index, int count, int step) {
   return ((index + step) % count + count) % count;
 }
 
-/// 자세히 보기 창 갤러리에 보여 줄 사진 한 장: 앱 안 사진(asset) 또는 서버 사진(url) 중 하나와 출처.
-typedef GalleryItem = ({String? asset, String? url, String? credit});
+/// 갤러리에 보여 줄 사진 한 장: 앱 안 사진(asset) 또는 서버 사진(url) 중 하나와 출처.
+/// source 는 출처 줄을 누르면 열 원본 주소(음식 사진처럼 원본 링크가 있을 때만).
+typedef GalleryItem = ({String? asset, String? url, String? credit, String? source});
 
 /// 대표 사진(앱 안 파일)을 맨 앞에, 그다음 서버 갤러리 사진을 이어 붙입니다(웹 lib/spotGallery.ts 의 galleryItems 와 같은 순서).
 /// 주소가 빈 사진은 뺍니다. 서버가 꺼져 앱 안 데이터를 쓸 때는 갤러리가 비어 대표 사진 한 장만 남습니다.
 List<GalleryItem> galleryFor(ForeignerSpot spot) => [
-      if (spot.imageAsset != null) (asset: spot.imageAsset, url: null, credit: spot.imageCredit),
+      if (spot.imageAsset != null) (asset: spot.imageAsset, url: null, credit: spot.imageCredit, source: null),
       for (final photo in spot.gallery)
-        if (photo.url.isNotEmpty) (asset: null, url: photo.url, credit: photo.credit.isEmpty ? null : photo.credit),
+        if (photo.url.isNotEmpty) (asset: null, url: photo.url, credit: photo.credit.isEmpty ? null : photo.credit, source: null),
+    ];
+
+/// 음식 창 갤러리: 대표 사진 맨 앞, 그다음 갤러리(모두 앱 안 파일 · 사진마다 출처와 원본 주소). 웹 foodGalleryItems 와 같은 순서.
+List<GalleryItem> foodGalleryFor(JejuFood food) => [
+      for (final photo in [food.photo, ...food.gallery]) (asset: photo.src, url: null, credit: photo.credit, source: photo.sourceUrl),
     ];
 
 /// 첫머리 사진을 조금 밝고 선명한 색으로 보이게 하는 색 행렬(ColorFilter.matrix 용 4x5 = 20칸).

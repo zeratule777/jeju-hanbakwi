@@ -78,6 +78,11 @@ void main() {
     for (final food in content.foods) {
       expect(File(food.photo.src).existsSync(), isTrue, reason: '${food.ko} 사진 ${food.photo.src}');
       expect(food.photo.credit, contains(food.photo.license));
+      // 갤러리 사진도 앱에 들어 있고, 대표 사진과 합쳐 5장 이하
+      for (final photo in food.gallery) {
+        expect(File(photo.src).existsSync(), isTrue, reason: '${food.ko} 갤러리 ${photo.src}');
+      }
+      expect(1 + food.gallery.length, lessThanOrEqualTo(5));
       for (final lang in content.foreignLangs) {
         expect(food.sounds[lang], isNotEmpty, reason: '${food.ko} $lang 소리');
         expect(food.ingredients[lang], hasLength(food.ingredients['ko']!.length), reason: '${food.ko} $lang 재료');

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../foreigner/foreigner_logic.dart';
 import '../../theme.dart';
 import 'foreigner_scope.dart';
+import 'open_link.dart';
 
 /// 자세히 보기 창 맨 위의 사진 갤러리 (웹 SpotGallery 와 같은 구성).
 ///   큰 사진(손가락으로 넘김) · 좌우 버튼 · '2 / 6' · 작은 사진 줄 · 지금 사진의 출처
@@ -37,6 +38,7 @@ class _SpotGalleryState extends State<SpotGallery> {
     final items = widget.items;
     final many = items.length > 1;
     final credit = items.isEmpty ? null : items[_index].credit;
+    final source = items.isEmpty ? null : items[_index].source;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -112,12 +114,15 @@ class _SpotGalleryState extends State<SpotGallery> {
               ),
             ),
           ),
-        // 사진 출처: 지금 보이는 사진의 것. 공공누리 · CC BY 는 출처 표시가 의무입니다.
+        // 사진 출처: 지금 보이는 사진의 것. 공공누리 · CC BY 는 출처 표시가 의무입니다. 원본 주소가 있으면 눌러서 엽니다.
         if (credit != null)
-          Padding(
-            padding: const EdgeInsets.only(top: 4),
-            child: Text('${t.t('spots.photo')}: $credit',
-                maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11, color: scheme.onSurfaceVariant)),
+          InkWell(
+            onTap: source == null ? null : () => openLink(context, Uri.parse(source)),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Text('${t.t('spots.photo')}: $credit',
+                  maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11, color: scheme.onSurfaceVariant)),
+            ),
           ),
       ],
     );

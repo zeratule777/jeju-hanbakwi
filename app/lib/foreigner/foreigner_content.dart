@@ -201,6 +201,7 @@ class JejuFood {
   final Names sounds; // en · zh · zht · ja 로 소리 나는 대로
   final Map<String, List<String>> ingredients; // ko · en · zh · zht · ja
   final FoodPhoto photo;
+  final List<FoodPhoto> gallery; // 대표 사진 다음으로 넘겨 볼 사진(사진을 더 찾지 못한 음식은 빈 목록)
 
   const JejuFood({
     required this.id,
@@ -212,6 +213,7 @@ class JejuFood {
     required this.sounds,
     required this.ingredients,
     required this.photo,
+    this.gallery = const [],
   });
 
   factory JejuFood.fromJson(Map<String, dynamic> json) => JejuFood(
@@ -226,6 +228,7 @@ class JejuFood {
           for (final entry in (json['ingredients'] as Map<String, dynamic>).entries) entry.key: (entry.value as List).cast<String>(),
         },
         photo: FoodPhoto.fromJson(json['photo'] as Map<String, dynamic>),
+        gallery: [for (final item in json['gallery'] as List<dynamic>? ?? const []) FoodPhoto.fromJson(item as Map<String, dynamic>)],
       );
 }
 
