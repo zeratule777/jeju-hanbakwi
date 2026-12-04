@@ -72,17 +72,39 @@ void main() {
     expect(find.text(content.ideas.first.title), findsOneWidget);
   });
 
-  testWidgets('홈: 휴대폰 폭에도 서비스 이름이 맨 위에 한 번, 넓은 폭은 왼쪽 메뉴에만 한 번', (tester) async {
+  testWidgets('홈 여권: 휴대폰 폭에도 표지에 서비스 이름, 넓은 폭은 왼쪽 메뉴에도', (tester) async {
     tester.view.physicalSize = const Size(400, 900);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(JejuApp(api: FakeApi(), content: content));
     await tester.pumpAndSettle();
-    expect(find.text(Brand.name), findsOneWidget);
+    expect(find.text('${content.hub['passportWord']} · ${Brand.name}'), findsOneWidget); // 표지 금빛 줄
+    expect(find.text(content.hub['hello']!), findsOneWidget);
 
     useTabletSize(tester);
     await tester.pumpAndSettle();
-    expect(find.text(Brand.name), findsOneWidget);
+    expect(find.text(Brand.name), findsOneWidget); // 왼쪽 메뉴
+  });
+
+  testWidgets('홈 여권: 도장 4장이 위에서 아래로, 日本語 도장을 누르면 일본어 화면', (tester) async {
+    useTabletSize(tester);
+    await tester.pumpWidget(JejuApp(api: FakeApi(foreignerSpots: serverSpots), content: content));
+    await tester.pumpAndSettle();
+    for (final lang in content.foreignLangs) {
+      expect(find.text(content.langCard(lang).stamp), findsOneWidget);
+    }
+    // 위에서 아래로 한 줄: 도장마다 세로 위치가 커진다
+    final tops = [for (final lang in content.foreignLangs) tester.getTopLeft(find.text(content.langCard(lang).stamp)).dy];
+    for (var i = 1; i < tops.length; i++) {
+      expect(tops[i], greaterThan(tops[i - 1]));
+    }
+
+    final ja = find.text(content.langCard('ja').stamp);
+    await scrollTo(tester, ja);
+    await tester.tap(ja);
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text(t('ja').t('page.title')), findsOneWidget);
   });
 
   testWidgets('홈: English 카드를 누르면 영어 화면, 홈 단추로 돌아온다', (tester) async {
@@ -129,6 +151,7 @@ void main() {
     useTabletSize(tester);
     await tester.pumpWidget(JejuApp(api: FakeApi(foreignerSpots: serverSpots), content: content));
     await tester.pumpAndSettle();
+    await scrollTo(tester, find.text(content.hub['koreanSample']!)); // 여권 아래에 있어 내려가서 누름
     await tester.tap(find.text(content.hub['koreanSample']!));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));

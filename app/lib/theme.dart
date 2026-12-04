@@ -10,6 +10,14 @@ class AppColors {
   static const line = Color(0xFFE7E2DA); // 테두리
   static const sand = Color(0xFFFAF7F2); // 페이지 바탕
   static const surface = Color(0xFFFFFFFF); // 카드 바탕
+  // 홈 여권 (web globals.css 의 .passport-* 와 같은 값)
+  static const passportCover = Color(0xFF0B2545); // 표지 밤바다 네이비
+  static const passportLine = Color(0xFF9CC3E6); // 표지 옅은 글자
+  static const passportWave = Color(0xFF1F5A96); // 보안 물결 무늬
+  static const passportGold = Color(0xFFE0B050); // 금빛 글자 · 한라산 문장
+  static const passportMrz = Color(0xFF0E3566); // 판독 줄 바탕
+  static const passportMrzText = Color(0xFFA9C8E8); // 판독 줄 글자
+  static const passportPage = Color(0xFFFBF3E4); // 도장 면 · 우표 점선
 }
 
 /// '네 권역 그림'(ZoneMap) 전용 그림 색 (web/src/app/globals.css 의 --map-* 와 같은 값).

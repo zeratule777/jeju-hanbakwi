@@ -324,14 +324,16 @@ class LangCard {
   final String who;
   final String cta;
   final String photo;
+  final String stamp; // 입국 도장 안 인사(Welcome! · 欢迎！ …)
 
-  const LangCard({required this.greeting, required this.who, required this.cta, required this.photo});
+  const LangCard({required this.greeting, required this.who, required this.cta, required this.photo, required this.stamp});
 
   factory LangCard.fromJson(Map<String, dynamic> json) => LangCard(
         greeting: json['greeting'] as String,
         who: json['who'] as String,
         cta: json['cta'] as String,
         photo: json['photo'] as String,
+        stamp: json['stamp'] as String,
       );
 }
 
@@ -385,7 +387,14 @@ class ForeignerContent {
   // ---- 홈 (한국어) ----
 
   /// 홈 위쪽 문구: kicker · title · lead · statNote · koreanSample · painsLead
-  Map<String, String> get hub => (_home['hub'] as Map).cast<String, String>();
+  /// (여권 판독 줄 mrz 는 글 두 줄 목록이라 hubMrz 로 따로 읽습니다)
+  Map<String, String> get hub => {
+        for (final e in (_home['hub'] as Map).entries)
+          if (e.value is String) e.key as String: e.value as String,
+      };
+
+  /// 여권 표지 맨 아래 기계 판독 줄 두 줄(꾸밈)
+  List<String> get hubMrz => ((_home['hub'] as Map)['mrz'] as List).cast<String>();
 
   /// 아이디어 화면 문구: painsTitle · ideasTitle · ideasLead · ideasEmpty · nextTitle …
   Map<String, String> get foreignerText => (_home['foreigner'] as Map).cast<String, String>();

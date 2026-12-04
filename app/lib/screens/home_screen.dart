@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../app_scope.dart';
-import '../brand.dart';
-import '../foreigner/foreigner_content.dart';
 import '../theme.dart';
 import '../widgets/foreigner/backdrop.dart';
 import '../widgets/foreigner/idea_board.dart';
 import '../widgets/foreigner/open_link.dart';
+import '../widgets/passport_hub.dart';
 import 'foreigner_screen.dart';
 
 /// 홈 = 언어 고르기 (웹 / 와 같은 내용).
@@ -38,44 +37,34 @@ class HomeScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        // 휴대폰 폭에는 왼쪽 메뉴(서비스 이름이 있는 곳)가 없어, 웹 머리글처럼 맨 위에 이름을 둔다.
-                        if (MediaQuery.sizeOf(context).width < 768) ...[
-                          const Text(Brand.name,
-                              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.primary)),
-                          const SizedBox(height: 12),
-                        ],
-                        Align(
-                          alignment: Alignment.centerLeft,
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                            decoration: BoxDecoration(
-                              color: AppColors.primary.withValues(alpha: 0.12),
-                              borderRadius: BorderRadius.circular(AppRadius.pill),
-                            ),
-                            child: Text(hub['kicker']!,
-                                style: const TextStyle(color: AppColors.primaryDark, fontWeight: FontWeight.w700, fontSize: 13)),
+                        // 여권: 표지(제주 말 인사) → 입국 도장 면. 앱은 스크롤이 편해 도장을 위에서 아래로 한 장씩.
+                        PassportCover(content: content),
+                        DecoratedBox(
+                          decoration: const BoxDecoration(
+                            color: AppColors.passportPage,
+                            border: Border(top: BorderSide(color: AppColors.primary, width: 4)),
+                            borderRadius: BorderRadius.vertical(bottom: Radius.circular(AppRadius.card)),
                           ),
-                        ),
-                        const SizedBox(height: 10),
-                        Text(hub['title']!, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: AppColors.ink, height: 1.25)),
-                        const SizedBox(height: 8),
-                        Text(hub['lead']!, style: TextStyle(fontSize: 15, color: muted, height: 1.5)),
-                        const SizedBox(height: 20),
-                        Text(hub['langsTitle']!, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
-                        const SizedBox(height: 10),
-                        LayoutBuilder(
-                          builder: (context, box) {
-                            final columns = box.maxWidth >= 640 ? 2 : 1;
-                            final width = (box.maxWidth - (columns - 1) * 12) / columns;
-                            return Wrap(
-                              spacing: 12,
-                              runSpacing: 12,
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(16, 18, 16, 20),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
-                                for (final lang in content.foreignLangs)
-                                  SizedBox(width: width, child: LangCardTile(lang: lang, content: content)),
+                                Text(hub['visasTitle']!,
+                                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 1.5, color: muted)),
+                                const SizedBox(height: 12),
+                                for (final (i, lang) in content.foreignLangs.indexed) ...[
+                                  if (i > 0) const SizedBox(height: 18),
+                                  VisaStampTile(
+                                    lang: lang,
+                                    index: i,
+                                    content: content,
+                                    onTap: () => ForeignerScreen.open(context, lang),
+                                  ),
+                                ],
                               ],
-                            );
-                          },
+                            ),
+                          ),
                         ),
                         const SizedBox(height: 10),
                         Text(hub['statNote']!, style: TextStyle(fontSize: 12, color: muted, height: 1.45)),
@@ -135,62 +124,6 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
             ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// 언어 카드 한 장: 사진(아래로 어둡게) 위에 그 언어 이름 · 인사 · 누가 읽는지 · 시작 버튼.
-class LangCardTile extends StatelessWidget {
-  const LangCardTile({super.key, required this.lang, required this.content});
-  final String lang;
-  final ForeignerContent content;
-
-  @override
-  Widget build(BuildContext context) {
-    final card = content.langCard(lang);
-    final color = LangPalette.of(lang).primary;
-    return Card(
-      child: InkWell(
-        onTap: () => ForeignerScreen.open(context, lang),
-        child: SizedBox(
-          height: 190,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              Image.asset(card.photo, fit: BoxFit.cover, errorBuilder: (_, _, _) => ColoredBox(color: color)),
-              const DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [Color(0x11000000), Color(0xCC000000)],
-                  ),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    Text(content.nativeName(lang),
-                        style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w800)),
-                    Text(card.greeting, style: const TextStyle(color: Colors.white, fontSize: 15)),
-                    Text(card.who, style: const TextStyle(color: Colors.white70, fontSize: 12)),
-                    const SizedBox(height: 8),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                      decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(AppRadius.pill)),
-                      child: Text('${card.cta}  →',
-                          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 13)),
-                    ),
-                  ],
-                ),
-              ),
-            ],
           ),
         ),
       ),
