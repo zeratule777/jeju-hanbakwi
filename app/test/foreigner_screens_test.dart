@@ -309,7 +309,7 @@ void main() {
     for (final when in foodWhens) {
       expect(find.text(en.t('foods.whens.$when.title')), findsOneWidget);
     }
-    expect(find.text(en.map('foods.levels')['3']!), findsNWidgets(3)); // 모험: 몸국 · 자리물회 · 한치물회
+    expect(find.text(en.map('foods.levels')['3']!), findsNWidgets(4)); // 모험: 몸국 · 자리물회 · 한치물회 · 고등어회
 
     bool skippedCard(String ko) =>
         tester.widget<FoodCard>(find.ancestor(of: find.text(ko), matching: find.byType(FoodCard))).skipped;
@@ -325,13 +325,15 @@ void main() {
     expect(skippedCard('옥돔구이'), isFalse);
     expect(find.text(en.t('foods.rowEmpty')), findsNothing);
 
-    // 날것 · 돼지고기까지 빼면 한 끼 줄(몸국 · 물회 둘)이 모두 흐려져 안내가 나옵니다.
-    for (final flag in ['raw', 'pork']) {
+    // 날것 · 돼지고기 · 해산물까지 빼면 한 끼 줄(해물뚝배기 · 보말칼국수 · 몸국 · 물회 둘)이 모두 흐려져 안내가 나옵니다.
+    for (final flag in ['raw', 'pork', 'seafood']) {
       await tester.tap(find.widgetWithText(FilterChip, en.map('foods.flags')[flag]!));
       await tester.pumpAndSettle();
     }
     expect(find.text(en.t('foods.rowEmpty')), findsWidgets);
-    await tester.tap(spicy); // 다시 누르면 풀림
+    await tester.tap(spicy); // 다시 누르면 풀림(갈치조림은 해산물이라 해산물도 풀어 봄)
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilterChip, en.map('foods.flags')['seafood']!));
     await tester.pumpAndSettle();
     expect(skippedCard('갈치조림'), isFalse);
   });

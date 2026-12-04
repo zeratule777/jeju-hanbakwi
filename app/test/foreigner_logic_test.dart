@@ -195,9 +195,9 @@ void main() {
       final rows = foodRows(content.foods);
       expect([for (final r in rows) r.when], foodWhens);
       expect([for (final r in rows) [for (final f in r.foods) f.id]], [
-        ['gogi-guksu', 'jeonbok-juk'],
-        ['momguk', 'jari-mulhoe', 'hanchi-mulhoe'],
-        ['okdom-gui', 'dombe-gogi', 'galchi-jorim'],
+        ['gogi-guksu', 'jeonbok-juk', 'seonge-miyeokguk'],
+        ['haemul-ttukbaegi', 'bomal-kalguksu', 'momguk', 'jari-mulhoe', 'hanchi-mulhoe'],
+        ['okdom-gui', 'dombe-gogi', 'galchi-jorim', 'godeungeo-hoe'],
         ['omegi-tteok', 'bing-tteok'],
       ]);
     });

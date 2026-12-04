@@ -73,8 +73,8 @@ void main() {
     }
   });
 
-  test('향토 음식 10가지: 사진 파일이 앱에 있고, 모든 언어의 소리 · 재료가 있다', () {
-    expect(content.foods, hasLength(10));
+  test('향토 음식 14가지: 사진 파일이 앱에 있고, 모든 언어의 소리 · 재료가 있다', () {
+    expect(content.foods, hasLength(14));
     for (final food in content.foods) {
       expect(File(food.photo.src).existsSync(), isTrue, reason: '${food.ko} 사진 ${food.photo.src}');
       expect(food.photo.credit, contains(food.photo.license));
