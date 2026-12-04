@@ -15,7 +15,7 @@ from fastapi.staticfiles import StaticFiles
 
 from config import settings
 from routers import chat, foreigner, spots, system
-from services.photos import PHOTO_DIR
+from services.photos import GALLERY_DIR, PHOTO_DIR
 
 app = FastAPI(title="제주 한 바퀴 API", version="1.1.0")
 
@@ -38,3 +38,5 @@ app.include_router(chat.router)     # /chat 한국어 도우미 챗봇 (내 주�
 # 관광지 샘플 사진은 우리 서버가 직접 내줍니다. (api/static/photos/S001.jpg → /photos/S001.jpg)
 # 수업 중 바깥 사이트가 막혀도 사진이 나오게 하려는 것입니다. 출처는 docs/photo-credits.md
 app.mount("/photos", StaticFiles(directory=PHOTO_DIR), name="photos")
+# 외국인 명소 갤러리 사진(TourAPI 한국관광공사 사진을 받은 그대로)도 같은 방식으로 내줍니다. (→ /gallery/seongsan-1.jpg)
+app.mount("/gallery", StaticFiles(directory=GALLERY_DIR), name="gallery")

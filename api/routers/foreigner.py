@@ -5,10 +5,11 @@
 
 from typing import Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 
 from repo import get_repo
 from schemas import ForeignerSpot, ForeignerSpotList
+from services.photos import with_gallery_addresses
 
 router = APIRouter(prefix="/foreigner-spots", tags=["외국인 여행자 명소"])
 
@@ -18,17 +19,19 @@ Area = Literal["제주시", "서귀포시", "동부", "서부"]
 
 @router.get("", response_model=ForeignerSpotList)
 def list_foreigner_spots(
+    request: Request,
     area: Area | None = Query(default=None),
     indoor: bool | None = Query(default=None),
     repo=Depends(get_repo),
 ):
-    items = repo.list_foreigner_spots(area=area, indoor=indoor)
+    # 갤러리 사진은 목록에도 넣습니다. 웹 · 앱이 목록에서 고른 명소로 자세히 보기 창을 바로 열기 때문입니다.
+    items = [with_gallery_addresses(spot, request) for spot in repo.list_foreigner_spots(area=area, indoor=indoor)]
     return {"items": items, "total": len(items)}
 
 
 @router.get("/{slug}", response_model=ForeignerSpot)
-def get_foreigner_spot(slug: str, repo=Depends(get_repo)):
+def get_foreigner_spot(slug: str, request: Request, repo=Depends(get_repo)):
     spot = repo.get_foreigner_spot(slug)
     if spot is None:
         raise HTTPException(status_code=404, detail="명소를 찾을 수 없습니다.")
-    return spot
+    return with_gallery_addresses(spot, request)

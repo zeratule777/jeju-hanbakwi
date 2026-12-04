@@ -82,7 +82,14 @@
   "english_sign": true,
   "image_url": "/foreigner-spots/seongsan.jpg",
   "image_credit": "Bernard Gagnon · CC0",
-  "image_source_url": "https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_01.jpg"
+  "image_source_url": "https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_01.jpg",
+  "gallery": [
+    {
+      "image_url": "https://jeju-hanbakwi-api-xi.vercel.app/gallery/seongsan-1.jpg",
+      "image_credit": "한국관광공사 · 공공누리 제3유형 · TourAPI",
+      "image_source_url": "https://tong.visitkorea.or.kr/cms/resource/..."
+    }
+  ]
 }
 ```
 
@@ -91,6 +98,8 @@
 - `area`: 제주시 · 서귀포시 · 동부 · 서부 (`/meta` 의 `areas` 와 같음)
 - `kind`: 바다 · 오름·산 · 폭포 · 숲 · 시장 · 역사 · 문화 · 걷기
 - `image_url` 은 **웹(`web/public`)에 있는 사진의 경로**입니다. 웹은 그대로 쓰고, 앱은 같은 사진을 앱 안(`app/assets/foreigner/spots/`)에 넣어 두고 **파일 이름**으로 찾습니다(서버가 꺼져도 사진이 보이게). 사진은 모두 CC0 · 퍼블릭 도메인입니다.
+- `gallery` 는 자세히 보기 창의 **사진 갤러리**에 대표 사진(`image_url`) 다음으로 넣을 사진입니다(곳마다 2~5장, 없으면 `[]`). 대표 사진과 달리 **우리 서버가 내주는 사진**이라 `image_url` 이 서버 주소까지 붙은 완전한 주소이고, 웹 · 앱 모두 그대로 씁니다.
+  - 사진은 한국관광공사 TourAPI 의 공공누리 제1유형(출처 표시) · 제3유형(출처 표시 + 변경 금지) 사진을 받은 그대로 씁니다. 사진마다 `image_credit` 을 보이는 곳에 적고, **자르지 말고 통째로**(`object-contain`) 보여 줍니다.
 - `free` · `indoor` · `stay_minutes` · `english_sign` 은 수업용 샘플 값이라 실제와 다를 수 있습니다.
 - 데이터는 샘플 20곳입니다(`supabase/seed_foreigner_spots.sql`). 한국관광공사 영문 관광정보 서비스 키가 생기면 그 데이터로 바꿉니다.
 

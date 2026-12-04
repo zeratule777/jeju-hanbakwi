@@ -67,6 +67,11 @@ def make_foreigner_spot(spot_id: int, slug: str, ko: str, area: str, indoor: boo
         "image_url": f"/foreigner-spots/{slug}.jpg",
         "image_credit": "홍길동 · CC0",
         "image_source_url": None,
+        # DB 처럼 짧은 주소로 둡니다. 서버가 응답할 때 서버 주소를 붙입니다.
+        "gallery": [
+            {"image_url": f"/gallery/{slug}-1.jpg", "image_credit": "한국관광공사 · 공공누리 제1유형 · TourAPI", "image_source_url": "https://tong.visitkorea.or.kr/a.jpg"},
+            {"image_url": f"/gallery/{slug}-2.jpg", "image_credit": "한국관광공사 · 공공누리 제3유형 · TourAPI", "image_source_url": "https://tong.visitkorea.or.kr/b.jpg"},
+        ],
     }
 
 

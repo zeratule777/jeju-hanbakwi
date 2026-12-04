@@ -141,3 +141,105 @@ CC BY · CC BY-SA 사진은 저작자 표시가 의무라 카드마다 사진 �
 | `aewol-coast.jpg` | 애월 카페거리 (繁體中文) | Jeong seolah | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Aewol_in_Jeju.jpg) |
 | `pork-bbq.jpg` | 흑돼지 거리 (繁體中文 · 日本語) | eommina | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Korean_BBQ.jpg) |
 | `jeju-horse.jpg` | 제주 승마체험 (日本語) | MOON YOUNG GUN | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Jeju_horse_2.jpg) |
+
+## 외국인 명소 갤러리 사진 (`api/static/gallery/`)
+
+자세히 보기 창에서 대표 사진 다음으로 넘겨 보는 사진입니다(곳마다 2~5장, 모두 95장, 2026-12-04). 한국관광공사 TourAPI(KorService2 `detailImage2`)에서 받은 사진 중 그 장소가 잘 보이는 것을 골랐고(편의시설 · 안내판 사진은 뺌), 받은 파일을 그대로 씁니다. 공공누리 제1유형은 출처 표시, 제3유형은 출처 표시 + 변경 금지라 자르거나 크기를 바꾸지 않고, 화면에서도 자르지 않고 통째로 보여 줍니다. 산방산은 산 자체 항목이 없어 산방굴사, 올레 18코스는 김만덕기념관–조천 구간 사진입니다.
+
+| 파일 | 명소 | 저작자 | 라이선스 | 원본 |
+|---|---|---|---|---|
+| `seongsan-1.jpg` | 성산일출봉 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/87/2653587_image2_1.jpg) |
+| `seongsan-2.jpg` | 성산일출봉 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/86/2653586_image2_1.jpg) |
+| `seongsan-3.jpg` | 성산일출봉 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/00/2613500_image2_1.jpg) |
+| `seongsan-4.jpg` | 성산일출봉 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/81/2944281_image2_1.bmp) |
+| `seongsan-5.jpg` | 성산일출봉 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/82/2944282_image2_1.bmp) |
+| `hallasan-1.jpg` | 한라산 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource_photo/38/3460338_image2_1.jpg) |
+| `hallasan-2.jpg` | 한라산 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource_photo/49/3459949_image2_1.jpg) |
+| `hallasan-3.jpg` | 한라산 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource_photo/14/3460314_image2_1.jpg) |
+| `hallasan-4.jpg` | 한라산 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource_photo/95/3460395_image2_1.jpg) |
+| `hallasan-5.jpg` | 한라산 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource_photo/43/3460343_image2_1.jpg) |
+| `udo-1.jpg` | 우도 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/78/3554778_image2_1.jpg) |
+| `udo-2.jpg` | 우도 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/79/3554779_image2_1.jpg) |
+| `udo-3.jpg` | 우도 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/70/3554770_image2_1.jpg) |
+| `udo-4.jpg` | 우도 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/72/3554772_image2_1.jpg) |
+| `udo-5.jpg` | 우도 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/75/3554775_image2_1.jpg) |
+| `hamdeok-1.jpg` | 함덕해수욕장 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/07/3354607_image2_1.jpg) |
+| `hamdeok-2.jpg` | 함덕해수욕장 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/08/3354608_image2_1.jpg) |
+| `hamdeok-3.jpg` | 함덕해수욕장 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/05/3354605_image2_1.jpg) |
+| `hamdeok-4.jpg` | 함덕해수욕장 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/04/3354604_image2_1.jpg) |
+| `hamdeok-5.jpg` | 함덕해수욕장 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/02/3354602_image2_1.jpg) |
+| `cheonjiyeon-1.jpg` | 천지연폭포 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/31/2918131_image2_1.JPG) |
+| `cheonjiyeon-2.jpg` | 천지연폭포 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/99/3011799_image2_1.jpg) |
+| `cheonjiyeon-3.jpg` | 천지연폭포 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/98/3011798_image2_1.jpg) |
+| `cheonjiyeon-4.jpg` | 천지연폭포 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/40/4094040_image2_1.jpg) |
+| `cheonjiyeon-5.jpg` | 천지연폭포 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/45/4094045_image2_1.jpg) |
+| `jeongbang-1.jpg` | 정방폭포 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource_photo/83/3406883_image2_1.jpg) |
+| `jeongbang-2.jpg` | 정방폭포 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource_photo/82/3406882_image2_1.jpg) |
+| `jeongbang-3.jpg` | 정방폭포 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/98/3430298_image2_1.jpg) |
+| `jeongbang-4.jpg` | 정방폭포 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource_photo/78/3406878_image2_1.jpg) |
+| `jeongbang-5.jpg` | 정방폭포 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource_photo/36/3052936_image2_1.jpg) |
+| `jusangjeolli-1.jpg` | 대포 주상절리대 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/62/3535262_image2_1.jpg) |
+| `jusangjeolli-2.jpg` | 대포 주상절리대 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/63/3535263_image2_1.jpg) |
+| `jusangjeolli-3.jpg` | 대포 주상절리대 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/64/3535264_image2_1.jpg) |
+| `sanbangsan-1.jpg` | 산방산(산방굴사) | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/60/3384460_image2_1.jpg) |
+| `sanbangsan-2.jpg` | 산방산(산방굴사) | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/38/4115438_image2_1.jpg) |
+| `sanbangsan-3.jpg` | 산방산(산방굴사) | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/61/3384461_image2_1.jpg) |
+| `sanbangsan-4.jpg` | 산방산(산방굴사) | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/40/4115440_image2_1.jpg) |
+| `sanbangsan-5.jpg` | 산방산(산방굴사) | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/42/4115442_image2_1.jpg) |
+| `yongduam-1.jpg` | 용두암 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource_photo/26/4127226_image2_1.jpg) |
+| `yongduam-2.jpg` | 용두암 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource_photo/51/4127251_image2_1.jpg) |
+| `yongduam-3.jpg` | 용두암 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource_photo/66/4127266_image2_1.jpg) |
+| `yongduam-4.jpg` | 용두암 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource_photo/38/4127238_image2_1.jpg) |
+| `yongduam-5.jpg` | 용두암 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource_photo/50/4127250_image2_1.jpg) |
+| `bijarim-1.jpg` | 비자림 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/07/4075307_image2_1.jpg) |
+| `bijarim-2.jpg` | 비자림 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/10/4075310_image2_1.jpg) |
+| `bijarim-3.jpg` | 비자림 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/26/3350626_image2_1.jpg) |
+| `bijarim-4.jpg` | 비자림 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/30/3350630_image2_1.jpg) |
+| `bijarim-5.jpg` | 비자림 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/08/4075308_image2_1.jpg) |
+| `dongmun-1.jpg` | 동문재래시장 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/18/3039518_image2_1.jpg) |
+| `dongmun-2.jpg` | 동문재래시장 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/13/3039513_image2_1.jpg) |
+| `dongmun-3.jpg` | 동문재래시장 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/63/3039563_image2_1.jpeg) |
+| `dongmun-4.jpg` | 동문재래시장 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/62/3039562_image2_1.jpeg) |
+| `stonepark-1.jpg` | 제주돌문화공원 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/84/3586284_image2_1.jpg) |
+| `stonepark-2.jpg` | 제주돌문화공원 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/93/3586293_image2_1.jpg) |
+| `stonepark-3.jpg` | 제주돌문화공원 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/82/3586282_image2_1.jpg) |
+| `stonepark-4.jpg` | 제주돌문화공원 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/90/3586290_image2_1.jpg) |
+| `stonepark-5.jpg` | 제주돌문화공원 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/88/3586288_image2_1.jpg) |
+| `cheonjeyeon-1.jpg` | 천제연폭포 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/61/3552161_image2_1.jpg) |
+| `cheonjeyeon-2.jpg` | 천제연폭포 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/64/4109164_image2_1.JPG) |
+| `cheonjeyeon-3.jpg` | 천제연폭포 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/69/4109169_image2_1.JPG) |
+| `cheonjeyeon-4.jpg` | 천제연폭포 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/67/4109167_image2_1.JPG) |
+| `cheonjeyeon-5.jpg` | 천제연폭포 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/62/3552162_image2_1.jpg) |
+| `gwakji-1.jpg` | 곽지해수욕장 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/27/3053127_image2_1.jpg) |
+| `gwakji-2.jpg` | 곽지해수욕장 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/26/3053126_image2_1.jpg) |
+| `gwakji-3.jpg` | 곽지해수욕장 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/32/3053132_image2_1.jpg) |
+| `gwakji-4.jpg` | 곽지해수욕장 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/34/3053134_image2_1.jpg) |
+| `gwakji-5.jpg` | 곽지해수욕장 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/36/3053136_image2_1.jpg) |
+| `samseonghyeol-1.jpg` | 삼성혈 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/40/4110140_image2_1.jpeg) |
+| `samseonghyeol-2.jpg` | 삼성혈 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/42/4110142_image2_1.jpg) |
+| `samseonghyeol-3.jpg` | 삼성혈 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/44/3555444_image2_1.jpg) |
+| `samseonghyeol-4.jpg` | 삼성혈 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/47/3555447_image2_1.jpg) |
+| `samseonghyeol-5.jpg` | 삼성혈 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/39/4110139_image2_1.jpeg) |
+| `gwandeokjeong-1.jpg` | 관덕정 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/39/3403539_image2_1.jpg) |
+| `gwandeokjeong-2.jpg` | 관덕정 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/36/3403536_image2_1.jpg) |
+| `gwandeokjeong-3.jpg` | 관덕정 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/37/3403537_image2_1.jpg) |
+| `gwandeokjeong-4.jpg` | 관덕정 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/82/4074282_image2_1.jpg) |
+| `gwandeokjeong-5.jpg` | 관덕정 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/38/3403538_image2_1.jpg) |
+| `yongmeori-1.jpg` | 용머리해안 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/02/3403902_image2_1.jpg) |
+| `yongmeori-2.jpg` | 용머리해안 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/99/3403899_image2_1.jpg) |
+| `yongmeori-3.jpg` | 용머리해안 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/03/3403903_image2_1.jpg) |
+| `yongmeori-4.jpg` | 용머리해안 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/08/3403908_image2_1.jpg) |
+| `yongmeori-5.jpg` | 용머리해안 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/04/3403904_image2_1.jpg) |
+| `olle18-1.jpg` | 제주올레 18코스 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/12/3554212_image2_1.jpg) |
+| `olle18-2.jpg` | 제주올레 18코스 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/11/3554211_image2_1.jpg) |
+| `olle18-3.jpg` | 제주올레 18코스 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/09/3554209_image2_1.jpg) |
+| `olle18-4.jpg` | 제주올레 18코스 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/14/3554214_image2_1.jpg) |
+| `geomunoreum-1.jpg` | 거문오름 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/75/4146075_image2_1.jpg) |
+| `geomunoreum-2.jpg` | 거문오름 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/73/4146073_image2_1.jpg) |
+| `geomunoreum-3.jpg` | 거문오름 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/69/4146069_image2_1.jpg) |
+| `geomunoreum-4.jpg` | 거문오름 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/70/4146070_image2_1.jpg) |
+| `haenyeo-1.jpg` | 제주해녀박물관 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/95/4145595_image2_1.jpg) |
+| `haenyeo-2.jpg` | 제주해녀박물관 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/02/4145602_image2_1.jpg) |
+| `haenyeo-3.jpg` | 제주해녀박물관 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/01/4145601_image2_1.jpg) |
+| `haenyeo-4.jpg` | 제주해녀박물관 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/99/4145599_image2_1.jpg) |
+| `haenyeo-5.jpg` | 제주해녀박물관 | 한국관광공사 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/98/4145598_image2_1.jpg) |

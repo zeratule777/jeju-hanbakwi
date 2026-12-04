@@ -13,6 +13,9 @@ from config import settings
 
 PHOTO_DIR = Path(__file__).parent.parent / "static" / "photos"
 PHOTO_PREFIX = "/photos/"
+# 외국인 명소 자세히 보기 창의 갤러리 사진 (api/static/gallery/seongsan-1.jpg → /gallery/seongsan-1.jpg)
+GALLERY_DIR = Path(__file__).parent.parent / "static" / "gallery"
+GALLERY_PREFIX = "/gallery/"
 
 
 def with_photo_address(spot: dict, request: Request) -> dict:
@@ -31,3 +34,17 @@ def with_photo_address(spot: dict, request: Request) -> dict:
 
 def with_photo_addresses(spots: list[dict], request: Request) -> list[dict]:
     return [with_photo_address(spot, request) for spot in spots]
+
+
+def with_gallery_addresses(spot: dict, request: Request) -> dict:
+    """외국인 명소의 갤러리 사진(/gallery/…)마다 서버 주소를 붙인 새 사전을 돌려줍니다.
+
+    대표 사진(image_url)은 웹이 내주는 사진이라 그대로 두고, 갤러리만 우리 서버 사진이라 주소를 붙입니다.
+    갤러리 칸이 없던 데이터(011 실행 전)는 빈 목록으로 내려 화면이 깨지지 않게 합니다.
+    """
+    base = settings.public_api_url or str(request.base_url).rstrip("/")
+    gallery = [
+        {**photo, "image_url": base + photo["image_url"]} if photo.get("image_url", "").startswith(GALLERY_PREFIX) else photo
+        for photo in spot.get("gallery") or []
+    ]
+    return {**spot, "gallery": gallery}  # 원본은 건드리지 않고 복사본을 돌려줍니다

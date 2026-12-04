@@ -3,7 +3,7 @@
 FIELDS = {
     "id", "slug", "ko", "roman", "en", "zh", "ja", "zht", "area", "kind", "address", "lat", "lng", "map_query",
     "blurb_en", "blurb_zh", "blurb_ja", "blurb_zht", "tip_ko", "free", "indoor", "stay_minutes", "english_sign",
-    "image_url", "image_credit", "image_source_url",
+    "image_url", "image_credit", "image_source_url", "gallery",
 }
 
 

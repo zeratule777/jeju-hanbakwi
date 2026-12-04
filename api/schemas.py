@@ -36,6 +36,14 @@ class Meta(BaseModel):
     categories: list[str]
 
 
+class GalleryPhoto(BaseModel):
+    """자세히 보기 창 갤러리의 사진 한 장. 사진마다 출처(공공누리 유형)가 달라 함께 내려 줍니다."""
+
+    image_url: str                        # 서버 주소까지 붙은 완전한 주소
+    image_credit: str = ""
+    image_source_url: str | None = None
+
+
 class ForeignerSpot(BaseModel):
     """외국인 여행자용 명소 (내 주제). 이름을 한글 · 소리 · 영어 세 가지로 갖습니다."""
 
@@ -65,6 +73,7 @@ class ForeignerSpot(BaseModel):
     image_url: str | None = None          # 웹(web/public) 기준 사진 경로
     image_credit: str | None = None
     image_source_url: str | None = None
+    gallery: list[GalleryPhoto] = []      # 대표 사진 다음으로 넘겨 볼 사진(곳마다 2~5장)
 
 
 class ForeignerSpotList(BaseModel):
