@@ -8,8 +8,11 @@
 //   중국어 한자 표기는 정해진 규칙이 없어 원어민 검토가 필요합니다(docs/CHECKLIST.md ⏳).
 // - 사진은 모두 위키미디어 공용의 공개 사진입니다(가로 960px 로 줄이기만 함).
 //   CC BY · CC BY-SA 는 저작자 표시가 의무라 카드마다 저작자와 원본 주소를 보여 줍니다(docs/photo-credits.md).
+// - 갤러리(대표 사진 다음으로 넘겨 볼 사진)는 그 음식 사진이 더 있는 8가지에만 둡니다(1~4장).
+//   한국관광공사 포토코리아(공공누리 제1유형, 가로 960px 로 줄임) · 위키미디어 · TourAPI 음식점 사진(제3유형 — 변경 금지라 받은 그대로).
 // - 지금은 화면(웹)에만 둔 샘플입니다. 양식과 배치를 정한 뒤 서버(api/)로 옮길지 정합니다.
 import type { PageLang, Translated } from "./i18n/lang";
+import type { GalleryItem } from "./spotGallery";
 
 /** 음식 갈래(한글). 화면 언어 이름은 lib/i18n 의 foods.kinds 에 있습니다. */
 export type FoodKind = "국" | "국수" | "고기" | "생선" | "죽" | "물회" | "떡";
@@ -49,6 +52,8 @@ export type JejuFood = {
   sounds: Translated; // 각 언어로 '소리 나는 대로' 적은 이름 — 뜻을 옮긴 이름이 아닙니다
   ingredients: Record<PageLang, string[]>; // 주요 재료(사진을 누르면 보임)
   photo: FoodPhoto;
+  /** 대표 사진 다음으로 넘겨 볼 사진. 그 음식 사진을 더 찾지 못한 음식은 없음(대표 사진 한 장). */
+  gallery?: FoodPhoto[];
 };
 
 const WIKI = "https://commons.wikimedia.org/wiki/File:";
@@ -66,6 +71,12 @@ export const JEJU_FOODS: JejuFood[] = [
       ja: ["ホンダワラ（海藻）", "豚骨・豚肉のスープ", "そば粉"],
     },
     photo: { src: "/foreigner-foods/momguk.jpg", author: "공석배", license: "CC BY 4.0", sourceUrl: `${WIKI}%EC%8B%A0%EC%84%A4%EC%98%A4%EB%A6%84_%EB%AA%B8%EA%B5%AD.jpg` },
+    gallery: [
+      { src: "/foreigner-foods/momguk-1.jpg", author: "한국관광공사 김지호", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/70/2027470.jpg" },
+      { src: "/foreigner-foods/momguk-2.jpg", author: "한국관광공사 김지호", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/68/2027468.jpg" },
+      { src: "/foreigner-foods/momguk-3.jpg", author: "한국관광공사 이범수", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/64/1805764.jpg" },
+      { src: "/foreigner-foods/momguk-4.jpg", author: "한국관광공사 이범수", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/63/1805763.jpg" },
+    ],
   },
   {
     id: "gogi-guksu", ko: "고기국수", kind: "국수",
@@ -79,6 +90,12 @@ export const JEJU_FOODS: JejuFood[] = [
       ja: ["ゆで豚", "豚骨スープ", "小麦麺", "ねぎ"],
     },
     photo: { src: "/foreigner-foods/gogi-guksu.jpg", author: "신동혁", license: "CC0", sourceUrl: `${WIKI}Gogi-guksu.jpg` },
+    gallery: [
+      { src: "/foreigner-foods/gogi-guksu-1.jpg", author: "황성훈", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/01/3052901.jpg" },
+      { src: "/foreigner-foods/gogi-guksu-2.jpg", author: "한국관광공사 이경연", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/24/2609724.jpg" },
+      { src: "/foreigner-foods/gogi-guksu-3.jpg", author: "한국관광공사 이범수", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/99/1861999.jpg" },
+      { src: "/foreigner-foods/gogi-guksu-4.jpg", author: "한국관광공사 이경연", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/25/2609725.jpg" },
+    ],
   },
   {
     id: "dombe-gogi", ko: "돔베고기", kind: "고기",
@@ -92,6 +109,10 @@ export const JEJU_FOODS: JejuFood[] = [
       ja: ["ゆで豚（木のまな板ごと）", "カタクチイワシの塩辛（つけて食べる）", "サンチュ"],
     },
     photo: { src: "/foreigner-foods/dombe-gogi.jpg", author: "신동혁", license: "CC0", sourceUrl: `${WIKI}Dombe-gogi.jpg` },
+    gallery: [
+      { src: "/foreigner-foods/dombe-gogi-1.jpg", author: "한국관광공사", license: "공공누리 제3유형", sourceUrl: "https://tong.visitkorea.or.kr/cms/resource/66/2836966_image2_1.jpg" },
+      { src: "/foreigner-foods/dombe-gogi-2.jpg", author: "한국관광공사", license: "공공누리 제3유형", sourceUrl: "https://tong.visitkorea.or.kr/cms/resource/67/2836967_image2_1.jpg" },
+    ],
   },
   {
     id: "galchi-jorim", ko: "갈치조림", kind: "생선",
@@ -105,6 +126,12 @@ export const JEJU_FOODS: JejuFood[] = [
       ja: ["タチウオ", "大根", "じゃがいも", "唐辛子だれ"],
     },
     photo: { src: "/foreigner-foods/galchi-jorim.jpg", author: "세미짱", license: "CC BY 4.0", sourceUrl: `${WIKI}Galchi-jorim.jpg` },
+    gallery: [
+      { src: "/foreigner-foods/galchi-jorim-1.jpg", author: "한국관광공사 김지호", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/98/2814598.jpg" },
+      { src: "/foreigner-foods/galchi-jorim-2.jpg", author: "한국관광공사 이범수", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/34/2010234.jpg" },
+      { src: "/foreigner-foods/galchi-jorim-3.jpg", author: "한국관광공사 이범수", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/21/2704221.jpg" },
+      { src: "/foreigner-foods/galchi-jorim-4.jpg", author: "한국관광공사 김지호", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/24/2704224.jpg" },
+    ],
   },
   {
     id: "okdom-gui", ko: "옥돔구이", kind: "생선",
@@ -121,6 +148,10 @@ export const JEJU_FOODS: JejuFood[] = [
       src: "/foreigner-foods/okdom-gui.jpg", author: "아침꿀물 (Flickr)", license: "CC BY-SA 3.0",
       sourceUrl: `${WIKI}Korean_cuisine-Jeju_Island-Okdom_gui-Grilled_Tilefish-01.jpg`,
     },
+    gallery: [
+      { src: "/foreigner-foods/okdom-gui-1.jpg", author: "SEEMS (Flickr)", license: "CC BY-SA 3.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Korean_grilled_tile_fish-Okdom_gui-01.jpg" },
+      { src: "/foreigner-foods/okdom-gui-2.jpg", author: "Korea.net (KOCIS)", license: "CC BY-SA 2.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:KOCIS_Trip_to_Jeju_Island_and_Seoul_(6279277436).jpg" },
+    ],
   },
   {
     id: "jeonbok-juk", ko: "전복죽", kind: "죽",
@@ -134,6 +165,12 @@ export const JEJU_FOODS: JejuFood[] = [
       ja: ["アワビ", "米", "ごま油", "アワビの肝（緑色のもと）"],
     },
     photo: { src: "/foreigner-foods/jeonbok-juk.jpg", author: "bryan... (Flickr)", license: "CC BY-SA 2.0", sourceUrl: `${WIKI}Jeonbok-juk.jpg` },
+    gallery: [
+      { src: "/foreigner-foods/jeonbok-juk-1.jpg", author: "한국관광공사 김지호", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/88/1923588.jpg" },
+      { src: "/foreigner-foods/jeonbok-juk-2.jpg", author: "한국관광공사 김지호", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/91/1012991.jpg" },
+      { src: "/foreigner-foods/jeonbok-juk-3.jpg", author: "한국관광공사 김지호", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/87/1923587.jpg" },
+      { src: "/foreigner-foods/jeonbok-juk-4.jpg", author: "Sgroey", license: "CC BY-SA 4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Korean_breakfast_abalone_porridge.jpg" },
+    ],
   },
   {
     id: "jari-mulhoe", ko: "자리물회", kind: "물회",
@@ -150,6 +187,9 @@ export const JEJU_FOODS: JejuFood[] = [
       src: "/foreigner-foods/jari-mulhoe.jpg", author: "Tong-Seob Kim (Flickr)", license: "CC BY-SA 3.0",
       sourceUrl: `${WIKI}Korean_cuisine-Jeju-Jari_mulhoe-Sliced_raw_damselfish_with_spicy_sauce-01.jpg`,
     },
+    gallery: [
+      { src: "/foreigner-foods/jari-mulhoe-1.jpg", author: "김형찬", license: "CC BY 2.0 kr", sourceUrl: "https://commons.wikimedia.org/wiki/File:Jaridom-mulhoe.jpg" },
+    ],
   },
   {
     id: "hanchi-mulhoe", ko: "한치물회", kind: "물회",
@@ -198,6 +238,12 @@ export const JEJU_FOODS: JejuFood[] = [
       src: "/foreigner-foods/omegi-tteok.jpg", author: "3hrAgency", license: "CC BY-SA 4.0",
       sourceUrl: `${WIKI}%EC%98%A4%EB%A9%94%EA%B8%B0%EB%96%A1_%EC%A0%95%EB%A9%B4.jpg`,
     },
+    gallery: [
+      { src: "/foreigner-foods/omegi-tteok-1.jpg", author: "한국관광공사 이범수", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/26/1940426.jpg" },
+      { src: "/foreigner-foods/omegi-tteok-2.jpg", author: "한국관광공사 이범수", license: "공공누리 제1유형", sourceUrl: "https://tong.visitkorea.or.kr/cms2/website/24/1940424.jpg" },
+      { src: "/foreigner-foods/omegi-tteok-3.jpg", author: "Republic of Korea (Flickr)", license: "CC BY-SA 2.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Jeju_Island_20141129_11_(15741302010).jpg" },
+      { src: "/foreigner-foods/omegi-tteok-4.jpg", author: "Republic of Korea (Flickr)", license: "CC BY-SA 2.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Jeju_Island_20141129_22_(15742851197).jpg" },
+    ],
   },
 ];
 
@@ -212,6 +258,11 @@ export function foodIngredients(food: JejuFood, lang: PageLang): string[] {
 /** 사진 아래 저작자 표시 한 줄. 예: "공석배 · CC BY 4.0" */
 export function photoCredit(photo: FoodPhoto): string {
   return `${photo.author} · ${photo.license}`;
+}
+
+/** 사진 갤러리에 넘길 목록: 대표 사진 맨 앞, 그다음 갤러리. 사진마다 출처가 달라 함께 들고 갑니다. */
+export function foodGalleryItems(food: JejuFood): GalleryItem[] {
+  return [food.photo, ...(food.gallery ?? [])].map((photo) => ({ src: photo.src, credit: photoCredit(photo), sourceUrl: photo.sourceUrl }));
 }
 
 /** '언제 먹나' 줄로 나누고, 줄 안은 쉬운 단계부터(같은 단계는 원래 순서). 음식이 없는 줄은 뺍니다. */

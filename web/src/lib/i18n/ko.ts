@@ -120,6 +120,7 @@ export const KO: ForeignerMessages = {
     tapHint: "사진을 누르면 재료",
     ingredients: "주요 재료",
     backToPhoto: "사진 다시 보기",
+    morePhotos: "사진 더 보기",
     photo: "사진",
     sound: "소리 나는 대로",
     kinds: { 국: "국", 국수: "국수", 고기: "고기", 생선: "생선", 죽: "죽", 물회: "물회", 떡: "떡" },

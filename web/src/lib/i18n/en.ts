@@ -150,6 +150,7 @@ export const EN: ForeignerMessages = {
     tapHint: "Tap for ingredients",
     ingredients: "Main ingredients",
     backToPhoto: "Back to photo",
+    morePhotos: "More photos",
     photo: "Photo",
     sound: "Sounds like",
     kinds: { 국: "Soup", 국수: "Noodles", 고기: "Pork", 생선: "Fish", 죽: "Porridge", 물회: "Cold raw-fish soup", 떡: "Rice cake" },

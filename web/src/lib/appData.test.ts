@@ -34,6 +34,8 @@ describe("앱 데이터 내보내기", () => {
     const data = buildAppData();
     expect(data.foods).toHaveLength(10);
     expect(data.foods[0].photo.src).toBe("assets/foreigner/foods/momguk.jpg");
+    expect(data.foods[0].gallery[0].src).toBe("assets/foreigner/foods/momguk-1.jpg"); // 갤러리 사진도 앱 경로로
+    expect(data.foods.find((food) => food.id === "bing-tteok")!.gallery).toEqual([]);
     expect(data.messages.ja.foods.ingredients).toBe("主な材料");
   });
 

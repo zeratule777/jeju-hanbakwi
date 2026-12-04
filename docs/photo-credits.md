@@ -131,6 +131,42 @@ CC BY · CC BY-SA 사진은 저작자 표시가 의무라 카드마다 사진 �
 | `bing-tteok.jpg` | 빙떡 | Tong-Seob Kim (Flickr) | CC BY-SA 3.0 | [보기](https://commons.wikimedia.org/wiki/File:Korean_cuisine-Jeju_Island-Bingtteok-01.jpg) |
 | `omegi-tteok.jpg` | 오메기떡 | 3hrAgency | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:%EC%98%A4%EB%A9%94%EA%B8%B0%EB%96%A1_%EC%A0%95%EB%A9%B4.jpg) |
 
+## 향토 음식 갤러리 사진 (`web/public/foreigner-foods/<음식>-<번호>.jpg`, 앱 `app/assets/foreigner/foods/`)
+
+음식 카드의 '사진 n장' 갤러리에서 대표 사진 다음으로 넘겨 보는 사진입니다(8가지 · 25장, 2026-12-04).
+- 한국관광공사 포토코리아(관광사진 정보 API, 공공누리 제1유형): 출처 표시 조건으로 변경 허용 — 가로 960px 로 줄였습니다.
+- 위키미디어 공용(CC BY · CC BY-SA): 가로 960px 썸네일을 받았습니다.
+- TourAPI 음식점 사진(공공누리 제3유형, 변경 금지): 받은 그대로 둡니다.
+- 한치물회 · 빙떡은 그 음식 사진을 더 찾지 못해(다른 음식 · 박물관 모형뿐) 갤러리가 없습니다.
+
+| 파일 | 음식 | 저작자 | 라이선스 | 원본 |
+|---|---|---|---|---|
+| `momguk-1.jpg` | 몸국 | 한국관광공사 김지호 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/70/2027470.jpg) |
+| `momguk-2.jpg` | 몸국 | 한국관광공사 김지호 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/68/2027468.jpg) |
+| `momguk-3.jpg` | 몸국 | 한국관광공사 이범수 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/64/1805764.jpg) |
+| `momguk-4.jpg` | 몸국 | 한국관광공사 이범수 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/63/1805763.jpg) |
+| `gogi-guksu-1.jpg` | 고기국수 | 황성훈 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/01/3052901.jpg) |
+| `gogi-guksu-2.jpg` | 고기국수 | 한국관광공사 이경연 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/24/2609724.jpg) |
+| `gogi-guksu-3.jpg` | 고기국수 | 한국관광공사 이범수 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/99/1861999.jpg) |
+| `gogi-guksu-4.jpg` | 고기국수 | 한국관광공사 이경연 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/25/2609725.jpg) |
+| `dombe-gogi-1.jpg` | 돔베고기 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/66/2836966_image2_1.jpg) |
+| `dombe-gogi-2.jpg` | 돔베고기 | 한국관광공사 | 공공누리 제3유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/67/2836967_image2_1.jpg) |
+| `galchi-jorim-1.jpg` | 갈치조림 | 한국관광공사 김지호 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/98/2814598.jpg) |
+| `galchi-jorim-2.jpg` | 갈치조림 | 한국관광공사 이범수 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/34/2010234.jpg) |
+| `galchi-jorim-3.jpg` | 갈치조림 | 한국관광공사 이범수 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/21/2704221.jpg) |
+| `galchi-jorim-4.jpg` | 갈치조림 | 한국관광공사 김지호 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/24/2704224.jpg) |
+| `okdom-gui-1.jpg` | 옥돔구이 | SEEMS (Flickr) | CC BY-SA 3.0 | [보기](https://commons.wikimedia.org/wiki/File:Korean_grilled_tile_fish-Okdom_gui-01.jpg) |
+| `okdom-gui-2.jpg` | 옥돔구이 | Korea.net (KOCIS) | CC BY-SA 2.0 | [보기](https://commons.wikimedia.org/wiki/File:KOCIS_Trip_to_Jeju_Island_and_Seoul_(6279277436).jpg) |
+| `jeonbok-juk-1.jpg` | 전복죽 | 한국관광공사 김지호 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/88/1923588.jpg) |
+| `jeonbok-juk-2.jpg` | 전복죽 | 한국관광공사 김지호 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/91/1012991.jpg) |
+| `jeonbok-juk-3.jpg` | 전복죽 | 한국관광공사 김지호 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/87/1923587.jpg) |
+| `jeonbok-juk-4.jpg` | 전복죽 | Sgroey | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Korean_breakfast_abalone_porridge.jpg) |
+| `jari-mulhoe-1.jpg` | 자리물회 | 김형찬 | CC BY 2.0 kr | [보기](https://commons.wikimedia.org/wiki/File:Jaridom-mulhoe.jpg) |
+| `omegi-tteok-1.jpg` | 오메기떡 | 한국관광공사 이범수 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/26/1940426.jpg) |
+| `omegi-tteok-2.jpg` | 오메기떡 | 한국관광공사 이범수 | 공공누리 제1유형 | [보기](https://tong.visitkorea.or.kr/cms2/website/24/1940424.jpg) |
+| `omegi-tteok-3.jpg` | 오메기떡 | Republic of Korea (Flickr) | CC BY-SA 2.0 | [보기](https://commons.wikimedia.org/wiki/File:Jeju_Island_20141129_11_(15741302010).jpg) |
+| `omegi-tteok-4.jpg` | 오메기떡 | Republic of Korea (Flickr) | CC BY-SA 2.0 | [보기](https://commons.wikimedia.org/wiki/File:Jeju_Island_20141129_22_(15742851197).jpg) |
+
 ## '이 나라 여행자에게 인기' 체험 · 음식 사진 (`web/public/popular-picks/`, 앱 `app/assets/foreigner/picks/`)
 
 명소 20곳에 없는 추천(애월 카페거리 · 흑돼지 거리 · 제주 승마체험)에 붙인 사진입니다(`web/src/lib/popularPicks.ts`). 모두 CC0 이고 가로 960px 로 줄이기만 했습니다.

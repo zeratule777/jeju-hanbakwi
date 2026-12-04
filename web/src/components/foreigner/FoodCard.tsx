@@ -5,9 +5,10 @@
 // 사진 폭은 폰 160 · 넓은 화면 208px — 음식이 알아볼 만큼 크되 4 권역 사진보다는 작게(글 칸이 좁아지지 않는 선).
 //   오른쪽: 도전 단계(●○○) · 식당에서 보여 줄 한글 이름(크게) · 소리 나는 대로 · 먹기 전에 알아 둘 표시 · 사진 출처
 // 뜻을 옮긴 이름(몸국 → body soup)은 오히려 헷갈리게 해서, 무엇으로 만든 음식인지는 사진을 누르면 카드 위에 덮이는 '주요 재료'로 알려 줍니다.
+// 사진이 더 있는 음식은 사진 왼쪽 위 '사진 n장' 단추로 사진 창(FoodPhotos)을 엽니다 — 사진 누르기(재료)와 따로.
 // '빼고 보기'에 걸린 카드는 숨기지 않고 흐리게만 해서 "이런 음식도 있구나"는 남깁니다.
 import { useState } from "react";
-import { Fish, Flame, Ham, Leaf, RotateCcw, Snowflake, UtensilsCrossed, type LucideIcon } from "lucide-react";
+import { Fish, Flame, Ham, Images, Leaf, RotateCcw, Snowflake, UtensilsCrossed, type LucideIcon } from "lucide-react";
 import { LocalNames } from "./LocalNames";
 import { foodIngredients, photoCredit, type FoodFlag, type JejuFood } from "@/lib/jejuFoods";
 import type { PageLang } from "@/lib/i18n/lang";
@@ -26,10 +27,23 @@ function LevelDots({ level }: { level: number }) {
   );
 }
 
-export function FoodCard({ food, lang, t, skipped }: { food: JejuFood; lang: PageLang; t: ForeignerMessages["foods"]; skipped: boolean }) {
+export function FoodCard({
+  food,
+  lang,
+  t,
+  skipped,
+  onShowPhotos,
+}: {
+  food: JejuFood;
+  lang: PageLang;
+  t: ForeignerMessages["foods"];
+  skipped: boolean;
+  onShowPhotos: () => void;
+}) {
   // 사진 ↔ 재료를 카드마다 따로 뒤집습니다(여러 음식을 나란히 비교할 수 있게).
   const [open, setOpen] = useState(false);
   const listId = `food-${food.id}-ingredients`;
+  const photoCount = 1 + (food.gallery?.length ?? 0);
 
   return (
     <li
@@ -49,6 +63,18 @@ export function FoodCard({ food, lang, t, skipped }: { food: JejuFood; lang: Pag
           <UtensilsCrossed size={12} />
         </span>
       </button>
+      {photoCount > 1 && (
+        // 사진 버튼 안에 넣으면 버튼 속 버튼이 되어, 카드(li) 기준으로 사진 왼쪽 위에 따로 띄웁니다.
+        <button
+          type="button"
+          onClick={onShowPhotos}
+          aria-label={`${food.ko} — ${t.morePhotos} (${photoCount})`}
+          className="absolute left-1.5 top-1.5 inline-flex h-8 items-center gap-1 rounded-pill bg-ink/70 px-2.5 text-xs font-semibold text-white hover:bg-ink/85"
+        >
+          <Images size={13} aria-hidden="true" />
+          {photoCount}
+        </button>
+      )}
 
       <div className="flex min-w-0 flex-1 flex-col px-3 py-2">
         <p className="flex items-center gap-1.5 text-[11px] font-semibold text-muted">

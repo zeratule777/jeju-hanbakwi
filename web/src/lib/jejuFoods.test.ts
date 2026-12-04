@@ -4,7 +4,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { FOREIGN_LANGS, type PageLang } from "./i18n/lang";
 import { messagesFor } from "./i18n/messages";
-import { FOOD_FLAGS, FOOD_WHENS, JEJU_FOODS, SKIPPABLE_FLAGS, foodIngredients, foodRows, isSkipped, photoCredit, toggleFlag, type FoodFlag, type JejuFood } from "./jejuFoods";
+import { FOOD_FLAGS, FOOD_WHENS, JEJU_FOODS, SKIPPABLE_FLAGS, foodGalleryItems, foodIngredients, foodRows, isSkipped, photoCredit, toggleFlag, type FoodFlag, type JejuFood } from "./jejuFoods";
 
 const PUBLIC = path.resolve(import.meta.dirname, "../../public");
 const ALL: PageLang[] = ["ko", ...FOREIGN_LANGS];
@@ -22,6 +22,34 @@ describe("제주 향토 음식 데이터", () => {
       expect(food.photo.author && food.photo.license, food.ko).toBeTruthy();
       expect(food.photo.sourceUrl).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
     }
+  });
+
+  it("갤러리: 대표 사진과 합쳐 2~5장, 파일 · 출처가 있고 같은 사진이 겹치지 않는다", () => {
+    const withGallery = JEJU_FOODS.filter((food) => food.gallery?.length);
+    expect(withGallery.length).toBe(8);
+    for (const food of withGallery) {
+      const photos = [food.photo, ...food.gallery!];
+      expect(photos.length, food.ko).toBeGreaterThanOrEqual(2);
+      expect(photos.length, food.ko).toBeLessThanOrEqual(5);
+      expect(new Set(photos.map((photo) => photo.src)).size, food.ko).toBe(photos.length);
+      for (const photo of food.gallery!) {
+        expect(existsSync(path.join(PUBLIC, photo.src)), photo.src).toBe(true);
+        expect(photo.src.startsWith(`/foreigner-foods/${food.id}-`), photo.src).toBe(true);
+        expect(photo.author && photo.license, photo.src).toBeTruthy();
+        expect(photo.sourceUrl).toMatch(/^https:\/\/(commons\.wikimedia\.org\/wiki\/File:|tong\.visitkorea\.or\.kr\/)/);
+      }
+    }
+  });
+
+  it("foodGalleryItems: 대표 사진이 맨 앞, 사진마다 '저작자 · 라이선스' 출처", () => {
+    const momguk = JEJU_FOODS.find((food) => food.id === "momguk")!;
+    const items = foodGalleryItems(momguk);
+    expect(items).toHaveLength(1 + momguk.gallery!.length);
+    expect(items[0]).toEqual({ src: momguk.photo.src, credit: photoCredit(momguk.photo), sourceUrl: momguk.photo.sourceUrl });
+    expect(items[1].credit).toBe("한국관광공사 김지호 · 공공누리 제1유형");
+    // 갤러리가 없는 음식은 대표 사진 한 장
+    const bing = JEJU_FOODS.find((food) => food.id === "bing-tteok")!;
+    expect(foodGalleryItems(bing)).toHaveLength(1);
   });
 
   it("이름은 뜻이 아니라 소리 나는 대로 적었다", () => {

@@ -150,6 +150,7 @@ export const ZH: ForeignerMessages = {
     tapHint: "点照片看食材",
     ingredients: "主要食材",
     backToPhoto: "返回照片",
+    morePhotos: "更多照片",
     photo: "照片",
     sound: "读音",
     kinds: { 국: "汤", 국수: "面", 고기: "猪肉", 생선: "鱼", 죽: "粥", 물회: "冷汤生鱼片", 떡: "年糕" },

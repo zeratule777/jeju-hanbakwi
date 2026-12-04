@@ -111,6 +111,7 @@ export type ForeignerMessages = {
     tapHint: string; // 사진 위 '누르면 재료' 표시
     ingredients: string;
     backToPhoto: string;
+    morePhotos: string; // 사진 위 '사진 n장' 단추(누르면 사진 창)
     photo: string;
     sound: string; // '소리 나는 대로' 줄의 이름(화면 읽기 프로그램용)
     kinds: Record<FoodKind, string>;

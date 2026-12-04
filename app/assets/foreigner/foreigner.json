@@ -294,6 +294,7 @@
         "tapHint": "누르면 사진과 재료",
         "ingredients": "주요 재료",
         "backToPhoto": "사진 다시 보기",
+        "morePhotos": "사진 더 보기",
         "photo": "사진",
         "sound": "소리 나는 대로",
         "kinds": {
@@ -613,6 +614,7 @@
         "tapHint": "Tap for photo and ingredients",
         "ingredients": "Main ingredients",
         "backToPhoto": "Back to photo",
+        "morePhotos": "More photos",
         "photo": "Photo",
         "sound": "Sounds like",
         "kinds": {
@@ -932,6 +934,7 @@
         "tapHint": "点卡片看照片和食材",
         "ingredients": "主要食材",
         "backToPhoto": "返回照片",
+        "morePhotos": "更多照片",
         "photo": "照片",
         "sound": "读音",
         "kinds": {
@@ -1251,6 +1254,7 @@
         "tapHint": "點卡片看照片和食材",
         "ingredients": "主要食材",
         "backToPhoto": "返回照片",
+        "morePhotos": "更多照片",
         "photo": "照片",
         "sound": "讀音",
         "kinds": {
@@ -1570,6 +1574,7 @@
         "tapHint": "タップで写真と材料",
         "ingredients": "主な材料",
         "backToPhoto": "写真に戻る",
+        "morePhotos": "写真をもっと見る",
         "photo": "写真",
         "sound": "読み方",
         "kinds": {
@@ -2935,7 +2940,33 @@
         "author": "공석배",
         "license": "CC BY 4.0",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EC%8B%A0%EC%84%A4%EC%98%A4%EB%A6%84_%EB%AA%B8%EA%B5%AD.jpg"
-      }
+      },
+      "gallery": [
+        {
+          "src": "assets/foreigner/foods/momguk-1.jpg",
+          "author": "한국관광공사 김지호",
+          "license": "공공누리 제1유형",
+          "sourceUrl": "https://tong.visitkorea.or.kr/cms2/website/70/2027470.jpg"
+        },
+        {
+          "src": "assets/foreigner/foods/momguk-2.jpg",
+          "author": "한국관광공사 김지호",
+          "license": "공공누리 제1유형",
+          "sourceUrl": "https://tong.visitkorea.or.kr/cms2/website/68/2027468.jpg"
+        },
+        {
+          "src": "assets/foreigner/foods/momguk-3.jpg",
+          "author": "한국관광공사 이범수",
+          "license": "공공누리 제1유형",
+          "sourceUrl": "https://tong.visitkorea.or.kr/cms2/website/64/1805764.jpg"
+        },
+        {
+          "src": "assets/foreigner/foods/momguk-4.jpg",
+          "author": "한국관광공사 이범수",
+          "license": "공공누리 제1유형",
+          "sourceUrl": "https://tong.visitkorea.or.kr/cms2/website/63/1805763.jpg"
+        }
+      ]
     },
     {
       "id": "gogi-guksu",
@@ -2989,7 +3020,33 @@
         "author": "신동혁",
         "license": "CC0",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gogi-guksu.jpg"
-      }
+      },
+      "gallery": [
+        {
+          "src": "assets/foreigner/foods/gogi-guksu-1.jpg",
+          "author": "황성훈",
+          "license": "공공누리 제1유형",
+          "sourceUrl": "https://tong.visitkorea.or.kr/cms2/website/01/3052901.jpg"
+        },
+        {
+          "src": "assets/foreigner/foods/gogi-guksu-2.jpg",
+          "author": "한국관광공사 이경연",
+          "license": "공공누리 제1유형",
+          "sourceUrl": "https://tong.visitkorea.or.kr/cms2/website/24/2609724.jpg"
+        },
+        {
+          "src": "assets/foreigner/foods/gogi-guksu-3.jpg",
+          "author": "한국관광공사 이범수",
+          "license": "공공누리 제1유형",
+          "sourceUrl": "https://tong.visitkorea.or.kr/cms2/website/99/1861999.jpg"
+        },
+        {
+          "src": "assets/foreigner/foods/gogi-guksu-4.jpg",
+          "author": "한국관광공사 이경연",
+          "license": "공공누리 제1유형",
+          "sourceUrl": "https://tong.visitkorea.or.kr/cms2/website/25/2609725.jpg"
+        }
+      ]
     },
     {
       "id": "dombe-gogi",
@@ -3038,7 +3095,21 @@
         "author": "신동혁",
         "license": "CC0",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dombe-gogi.jpg"
-      }
+      },
+      "gallery": [
+        {
+          "src": "assets/foreigner/foods/dombe-gogi-1.jpg",
+          "author": "한국관광공사",
+          "license": "공공누리 제3유형",
+          "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/66/2836966_image2_1.jpg"
+        },
+        {
+          "src": "assets/foreigner/foods/dombe-gogi-2.jpg",
+          "author": "한국관광공사",
+          "license": "공공누리 제3유형",
+          "sourceUrl": "https://tong.visitkorea.or.kr/cms/resource/67/2836967_image2_1.jpg"
+        }
+      ]
     },
     {
       "id": "galchi-jorim",
@@ -3093,7 +3164,33 @@
         "author": "세미짱",
         "license": "CC BY 4.0",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Galchi-jorim.jpg"
-      }
+      },
+      "gallery": [
+        {
+          "src": "assets/foreigner/foods/galchi-jorim-1.jpg",
+          "author": "한국관광공사 김지호",
+          "license": "공공누리 제1유형",
+          "sourceUrl": "https://tong.visitkorea.or.kr/cms2/website/98/2814598.jpg"
+        },
+        {
+          "src": "assets/foreigner/foods/galchi-jorim-2.jpg",
+          "author": "한국관광공사 이범수",
+          "license": "공공누리 제1유형",
+          "sourceUrl": "https://tong.visitkorea.or.kr/cms2/website/34/2010234.jpg"
+        },
+        {
+          "src": "assets/foreigner/foods/galchi-jorim-3.jpg",
+          "author": "한국관광공사 이범수",
+          "license": "공공누리 제1유형",
+          "sourceUrl": "https://tong.visitkorea.or.kr/cms2/website/21/2704221.jpg"
+        },
+        {
+          "src": "assets/foreigner/foods/galchi-jorim-4.jpg",
+          "author": "한국관광공사 김지호",
+          "license": "공공누리 제1유형",
+          "sourceUrl": "https://tong.visitkorea.or.kr/cms2/website/24/2704224.jpg"
+        }
+      ]
     },
     {
       "id": "okdom-gui",
@@ -3137,7 +3234,21 @@
         "author": "아침꿀물 (Flickr)",
         "license": "CC BY-SA 3.0",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Jeju_Island-Okdom_gui-Grilled_Tilefish-01.jpg"
-      }
+      },
+      "gallery": [
+        {
+          "src": "assets/foreigner/foods/okdom-gui-1.jpg",
+          "author": "SEEMS (Flickr)",
+          "license": "CC BY-SA 3.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korean_grilled_tile_fish-Okdom_gui-01.jpg"
+        },
+        {
+          "src": "assets/foreigner/foods/okdom-gui-2.jpg",
+          "author": "Korea.net (KOCIS)",
+          "license": "CC BY-SA 2.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:KOCIS_Trip_to_Jeju_Island_and_Seoul_(6279277436).jpg"
+        }
+      ]
     },
     {
       "id": "jeonbok-juk",
@@ -3191,7 +3302,33 @@
         "author": "bryan... (Flickr)",
         "license": "CC BY-SA 2.0",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jeonbok-juk.jpg"
-      }
+      },
+      "gallery": [
+        {
+          "src": "assets/foreigner/foods/jeonbok-juk-1.jpg",
+          "author": "한국관광공사 김지호",
+          "license": "공공누리 제1유형",
+          "sourceUrl": "https://tong.visitkorea.or.kr/cms2/website/88/1923588.jpg"
+        },
+        {
+          "src": "assets/foreigner/foods/jeonbok-juk-2.jpg",
+          "author": "한국관광공사 김지호",
+          "license": "공공누리 제1유형",
+          "sourceUrl": "https://tong.visitkorea.or.kr/cms2/website/91/1012991.jpg"
+        },
+        {
+          "src": "assets/foreigner/foods/jeonbok-juk-3.jpg",
+          "author": "한국관광공사 김지호",
+          "license": "공공누리 제1유형",
+          "sourceUrl": "https://tong.visitkorea.or.kr/cms2/website/87/1923587.jpg"
+        },
+        {
+          "src": "assets/foreigner/foods/jeonbok-juk-4.jpg",
+          "author": "Sgroey",
+          "license": "CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korean_breakfast_abalone_porridge.jpg"
+        }
+      ]
     },
     {
       "id": "jari-mulhoe",
@@ -3247,7 +3384,15 @@
         "author": "Tong-Seob Kim (Flickr)",
         "license": "CC BY-SA 3.0",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Jeju-Jari_mulhoe-Sliced_raw_damselfish_with_spicy_sauce-01.jpg"
-      }
+      },
+      "gallery": [
+        {
+          "src": "assets/foreigner/foods/jari-mulhoe-1.jpg",
+          "author": "김형찬",
+          "license": "CC BY 2.0 kr",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jaridom-mulhoe.jpg"
+        }
+      ]
     },
     {
       "id": "hanchi-mulhoe",
@@ -3303,7 +3448,8 @@
         "author": "SEEMS (Flickr)",
         "license": "CC BY-SA 3.0",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Hanchi_mulhoe-Sliced_raw_mitra_squid_and_vegetables_in_cold_and_spicy_soup-01.jpg"
-      }
+      },
+      "gallery": []
     },
     {
       "id": "bing-tteok",
@@ -3347,7 +3493,8 @@
         "author": "Tong-Seob Kim (Flickr)",
         "license": "CC BY-SA 3.0",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Jeju_Island-Bingtteok-01.jpg"
-      }
+      },
+      "gallery": []
     },
     {
       "id": "omegi-tteok",
@@ -3396,7 +3543,33 @@
         "author": "3hrAgency",
         "license": "CC BY-SA 4.0",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EC%98%A4%EB%A9%94%EA%B8%B0%EB%96%A1_%EC%A0%95%EB%A9%B4.jpg"
-      }
+      },
+      "gallery": [
+        {
+          "src": "assets/foreigner/foods/omegi-tteok-1.jpg",
+          "author": "한국관광공사 이범수",
+          "license": "공공누리 제1유형",
+          "sourceUrl": "https://tong.visitkorea.or.kr/cms2/website/26/1940426.jpg"
+        },
+        {
+          "src": "assets/foreigner/foods/omegi-tteok-2.jpg",
+          "author": "한국관광공사 이범수",
+          "license": "공공누리 제1유형",
+          "sourceUrl": "https://tong.visitkorea.or.kr/cms2/website/24/1940424.jpg"
+        },
+        {
+          "src": "assets/foreigner/foods/omegi-tteok-3.jpg",
+          "author": "Republic of Korea (Flickr)",
+          "license": "CC BY-SA 2.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jeju_Island_20141129_11_(15741302010).jpg"
+        },
+        {
+          "src": "assets/foreigner/foods/omegi-tteok-4.jpg",
+          "author": "Republic of Korea (Flickr)",
+          "license": "CC BY-SA 2.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jeju_Island_20141129_22_(15742851197).jpg"
+        }
+      ]
     }
   ],
   "sampleSpots": [

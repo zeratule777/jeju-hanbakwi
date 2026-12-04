@@ -106,7 +106,12 @@ export function buildAppData() {
       }),
     ),
     // 제주 향토 음식 10가지(소리 나는 대로 적은 이름 · 언어별 재료 · 사진은 앱에 함께 넣은 파일)
-    foods: JEJU_FOODS.map((food) => ({ ...food, photo: { ...food.photo, src: appImagePath(food.photo.src) } })),
+    // 갤러리 사진도 앱에 함께 넣은 파일 경로로 바꿉니다(갤러리가 없는 음식은 빈 목록).
+    foods: JEJU_FOODS.map((food) => ({
+      ...food,
+      photo: { ...food.photo, src: appImagePath(food.photo.src) },
+      gallery: (food.gallery ?? []).map((photo) => ({ ...photo, src: appImagePath(photo.src) })),
+    })),
     // 서버에 닿지 못할 때 보여 줄 명소 20곳 (서버 응답과 같은 모양)
     sampleSpots: sampleAsDto(FOREIGNER_SPOTS).map((spot) => ({ ...spot, image_url: spot.image_url ? appImagePath(spot.image_url) : null })),
   };

@@ -150,6 +150,7 @@ export const JA: ForeignerMessages = {
     tapHint: "タップで材料",
     ingredients: "主な材料",
     backToPhoto: "写真に戻る",
+    morePhotos: "写真をもっと見る",
     photo: "写真",
     sound: "読み方",
     kinds: { 국: "スープ", 국수: "麺", 고기: "豚肉", 생선: "魚", 죽: "お粥", 물회: "冷たい刺身スープ", 떡: "餅" },

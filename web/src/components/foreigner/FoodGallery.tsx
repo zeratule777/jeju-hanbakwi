@@ -10,7 +10,8 @@ import { useState } from "react";
 import { Gift, Soup, Sunrise, Users, type LucideIcon } from "lucide-react";
 import { Empty } from "@/components/States";
 import { FLAG_ICON, FoodCard } from "./FoodCard";
-import { JEJU_FOODS, SKIPPABLE_FLAGS, foodRows, isSkipped, toggleFlag, type FoodFlag, type FoodWhen } from "@/lib/jejuFoods";
+import { FoodPhotos } from "./FoodPhotos";
+import { JEJU_FOODS, SKIPPABLE_FLAGS, foodRows, isSkipped, toggleFlag, type FoodFlag, type FoodWhen, type JejuFood } from "@/lib/jejuFoods";
 import type { PageLang } from "@/lib/i18n/lang";
 import { messagesFor } from "@/lib/i18n/messages";
 
@@ -19,6 +20,8 @@ const WHEN_ICON: Record<FoodWhen, LucideIcon> = { morning: Sunrise, meal: Soup, 
 export function FoodGallery({ lang }: { lang: PageLang }) {
   const t = messagesFor(lang).foods;
   const [skipped, setSkipped] = useState<ReadonlySet<FoodFlag>>(new Set());
+  // 사진 창에 띄울 음식(창은 칸 전체에 하나만 둡니다)
+  const [photosOf, setPhotosOf] = useState<JejuFood | null>(null);
   if (JEJU_FOODS.length === 0) return <Empty title={t.title} />;
 
   return (
@@ -57,13 +60,14 @@ export function FoodGallery({ lang }: { lang: PageLang }) {
             {/* 폰에서는 옆으로 넘기는 한 줄, 넓은 화면에서는 칸으로 */}
             <ul aria-label={t.whens[row.when].title} className="no-scrollbar -mx-1 flex snap-x gap-3 overflow-x-auto px-1 pb-1 sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-3">
               {row.foods.map((food) => (
-                <FoodCard key={food.id} food={food} lang={lang} t={t} skipped={isSkipped(food, skipped)} />
+                <FoodCard key={food.id} food={food} lang={lang} t={t} skipped={isSkipped(food, skipped)} onShowPhotos={() => setPhotosOf(food)} />
               ))}
             </ul>
             {allSkipped && <p className="text-sm text-muted">{t.rowEmpty}</p>}
           </section>
         );
       })}
+      <FoodPhotos food={photosOf} lang={lang} onClose={() => setPhotosOf(null)} />
     </div>
   );
 }
