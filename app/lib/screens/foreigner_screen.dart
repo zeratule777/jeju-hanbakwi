@@ -15,6 +15,7 @@ import '../widgets/foreigner/popular_picks.dart';
 import '../widgets/foreigner/show_card_demo.dart';
 import '../widgets/foreigner/time_activities.dart';
 import '../widgets/foreigner/zone_spots.dart';
+import '../widgets/foreigner/wave_divider.dart';
 
 /// 언어별 여행자 화면 (웹 /foreigner · /en · /zh · /zht · /ja 와 같은 순서).
 /// 첫 사진 → (외국어면) 인기 추천 → 직접 체험 → 낮 · 밤 → 권역별 명소(네 권역 그림 + 명소 20) → 향토 음식 → 돌아가기.
@@ -110,12 +111,17 @@ class _ForeignerScreenState extends State<ForeignerScreen> {
     final popular = scope.content.popular(scope.lang);
 
     // 섹션마다 입국 도장 아이콘(웹 PageSection 과 같은 아이콘 뜻 · 구역마다 다른 잉크). 섹션 사이는 넉넉히 띄워 구분합니다.
-    Widget section(String id, IconData icon, String title, String lead, Widget body) => Padding(
+    // 앞에 섹션이 있으면(wave) 그 사이에 물결 경계선을 두고, 위아래를 24 씩 띄웁니다(웹과 같은 간격).
+    Widget section(String id, IconData icon, String title, String lead, Widget body, {bool wave = true}) => Padding(
           key: _keys[id],
-          padding: const EdgeInsets.fromLTRB(16, 40, 16, 0),
+          padding: EdgeInsets.fromLTRB(16, wave ? 24 : 40, 16, 0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              if (wave) ...[
+                WaveDivider(color: scope.palette.primary, animate: widget.autoPlay),
+                const SizedBox(height: 24),
+              ],
               SectionTitle(title: title, lead: lead, icon: icon, palette: scope.palette, sectionId: id),
               const SizedBox(height: 16),
               body,
@@ -147,8 +153,8 @@ class _ForeignerScreenState extends State<ForeignerScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   HeroCarousel(autoPlay: widget.autoPlay, child: _heroText(context, popular?.short)),
-                  if (popular != null) section('popular', Icons.star_rounded, popular.title, popular.lead, PopularPicks(section: popular)),
-                  section('demo', Icons.pan_tool_outlined, t.t('page.demoTitle'), t.t('page.demoLead'), const ShowCardDemo()),
+                  if (popular != null) section('popular', Icons.star_rounded, popular.title, popular.lead, PopularPicks(section: popular), wave: false),
+                  section('demo', Icons.pan_tool_outlined, t.t('page.demoTitle'), t.t('page.demoLead'), const ShowCardDemo(), wave: popular != null),
                   section('time', Icons.brightness_6_outlined, t.t('page.timeTitle'), t.t('page.timeLead'), const TimeActivities()),
                   // 권역 그림과 명소 20곳을 한 칸으로: 그림에서 권역을 고르면 그 권역의 명소 사진이 바로 아래에 나옵니다.
                   section('zones', Icons.map_outlined, t.t('page.zonesTitle'), t.t('page.zonesLead'), ZoneSpots(controller: _spots!)),

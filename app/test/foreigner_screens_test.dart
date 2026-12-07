@@ -152,6 +152,9 @@ void main() {
 
   testWidgets('한국어 견본: 인기 추천이 없고, 돌아가기는 탐색 탭으로', (tester) async {
     useTabletSize(tester);
+    // 앱 전체로 띄우면 섹션 사이 물결이 계속 흘러 '화면이 멈출 때'가 오지 않으므로, 이 시험은 동작 줄이기로 봅니다.
+    tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     await tester.pumpWidget(JejuApp(api: FakeApi(foreignerSpots: serverSpots), content: content));
     await tester.pumpAndSettle();
     await scrollTo(tester, find.text(content.hub['koreanSample']!)); // 여권 아래에 있어 내려가서 누름
@@ -285,6 +288,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(fill(ko.t('spots.swipeHint'), {'count': 7})), findsOneWidget);
     expect(tester.state<ScrollableState>(find.descendant(of: row, matching: find.byType(Scrollable))).position.pixels, 0);
+  });
+
+  testWidgets('물결 경계선: 섹션 사이마다 하나(인기 섹션이 없는 한국어 견본은 하나 적음), 시험에서는 멈춰 있다', (tester) async {
+    await pumpForeigner(tester, 'en', spots: serverSpots);
+    expect(find.byKey(const ValueKey('wave-divider'), skipOffstage: false), findsNWidgets(4));
+    await pumpForeigner(tester, 'ko');
+    expect(find.byKey(const ValueKey('wave-divider'), skipOffstage: false), findsNWidgets(3));
   });
 
   testWidgets('명소 타일: 누르면 엽서 뒷면(소개 · 자세히 보기), 뒷면을 누르면 사진으로', (tester) async {

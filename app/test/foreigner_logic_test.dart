@@ -4,6 +4,7 @@ import 'package:jeju_hanbakwi/foreigner/foreigner_content.dart';
 import 'package:jeju_hanbakwi/foreigner/foreigner_logic.dart';
 import 'package:jeju_hanbakwi/models/foreigner_spot.dart';
 import 'package:jeju_hanbakwi/widgets/foreigner/zone_map.dart';
+import 'package:jeju_hanbakwi/widgets/foreigner/wave_divider.dart';
 import 'package:jeju_hanbakwi/widgets/foreigner/zone_spots.dart';
 import 'package:jeju_hanbakwi/widgets/foreigner/time_activities.dart';
 import 'package:jeju_hanbakwi/theme.dart';
@@ -89,6 +90,27 @@ void main() {
     expect(postcardAt(0.49).back, isFalse);
     expect(postcardAt(0.5).back, isTrue);
     expect(postcardAt(1).angle, closeTo(3.14159, 0.001));
+  });
+
+  group('물결 경계선 (웹 waveDivider.test.ts 와 같은 값)', () {
+    test('한 폭이 마디로 나누어떨어지고, 뒤 줄이 더 느리다', () {
+      expect(waveWidth % waveLength, 0);
+      expect(waveSeconds.front, greaterThanOrEqualTo(10));
+      expect(waveSeconds.back, greaterThan(waveSeconds.front));
+    });
+    test('한 바퀴(154초)가 두 줄 모두의 배수라 처음 모양으로 돌아온다', () {
+      expect(waveCycle.inSeconds % waveSeconds.front, 0);
+      expect(waveCycle.inSeconds % waveSeconds.back, 0);
+      expect(waveOffsets(0).front, 0);
+      expect(waveOffsets(0).back, 0);
+      expect(waveOffsets(1).front, closeTo(0, 1e-9));
+      expect(waveOffsets(1).back, closeTo(0, 1e-9));
+    });
+    test('앞 줄 14초면 반 폭, 뒤 줄은 그보다 덜 흐른다', () {
+      final half = 7 / waveCycle.inSeconds;
+      expect(waveOffsets(half).front, closeTo(0.5, 1e-9));
+      expect(waveOffsets(half).back, closeTo(7 / 22, 1e-9));
+    });
   });
 
   group('galleryFor', () {
