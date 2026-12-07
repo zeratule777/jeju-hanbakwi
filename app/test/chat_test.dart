@@ -61,6 +61,7 @@ void main() {
       expect(chatErrorOf(402), ChatError.freeUsedUp);
       expect(chatErrorOf(400), ChatError.badKey);
       expect(chatErrorOf(429), ChatError.tooMany);
+      expect(chatErrorOf(423), ChatError.suspended); // 이용 정지 → 동의 창이 아니라 정지 안내
       expect(chatErrorOf(503), ChatError.unavailable);
       expect(chatErrorOf(502), ChatError.failed);
       expect(chatErrorOf(null), ChatError.failed);
