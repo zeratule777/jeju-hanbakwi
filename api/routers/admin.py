@@ -14,10 +14,10 @@ from fastapi import APIRouter, Depends, Query, Request
 from auth import get_admin_user
 from repo import get_repo
 from schemas import (
-    AdminForeignerSpot, AdminForeignerSpotPage, AdminSpot, AdminSpotPage, AdminUser, AdminUserPage,
+    AdminAiRequest, AdminAiResult, AdminForeignerSpot, AdminForeignerSpotPage, AdminSpot, AdminSpotPage, AdminUser, AdminUserPage,
     AdminUserPatch, ForeignerSpotCreate, ForeignerSpotPatch, SpotCreate, SpotPatch, User,
 )
-from services import admin
+from services import admin, admin_ai
 from services.photos import with_photo_address, with_photo_addresses
 
 router = APIRouter(prefix="/admin", tags=["관리자"], dependencies=[Depends(get_admin_user)])
@@ -77,3 +77,10 @@ def list_users(q: str | None = Query(default=None, max_length=50, description="�
 def set_suspended(user_id: uuid.UUID, body: AdminUserPatch,
                   me: User = Depends(get_admin_user), repo=Depends(get_repo)):
     return admin.set_suspended(repo, me, str(user_id), body.suspended)
+
+
+# ---------------------------------------------------------------- AI 도우미 (수정안만, 저장은 위 주소로)
+
+@router.post("/ai/proposals", response_model=AdminAiResult)
+def ai_proposals(body: AdminAiRequest, repo=Depends(get_repo)):
+    return admin_ai.propose(repo, body.kind, body.instruction)

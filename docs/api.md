@@ -136,6 +136,7 @@
 | PATCH | `/admin/foreigner-spots/{id}` | 관리자 | 외국인 명소 고치기 · 숨김 · 되돌리기 (보낸 칸만) |
 | GET | `/admin/users` | 관리자 | 사용자 목록 (이메일 검색 · 커서) |
 | PATCH | `/admin/users/{id}` | 관리자 | 이용 정지 · 해제 |
+| POST | `/admin/ai/proposals` | 관리자 | AI(Gemini)에게 지시해 여행지 수정안 받기 (저장은 하지 않음) |
 
 ### GET /status
 
@@ -393,6 +394,32 @@ AI(Gemini)는 서버만 부르고, 화면은 이 주소만 부릅니다.
 - `PATCH /admin/foreigner-spots/{id}` → 고친 한 곳. 보낸 칸만 고치고, 숨김 · 되돌리기도 `hidden` 으로 합니다. `slug` 는 주소에 쓰여 바꾸지 않습니다.
 - `area` 는 네 권역, `kind` 는 `바다` · `오름·산` · `폭포` · `숲` · `시장` · `역사` · `문화` · `걷기` 중 하나. 다르면 `422`.
 - `image_url` 은 웹 사진 경로(`/foreigner-spots/이름.jpg`) 또는 `https://` 주소만 됩니다.
+
+### AI 도우미 `/admin/ai/proposals`
+
+관리자가 "외국인 명소에 우도 땅콩아이스크림 가게 추가해 줘"처럼 글로 시키면, AI(Gemini, 서버 키)가 **수정안**을 만들어 돌려줍니다.
+**이 주소는 아무것도 저장하지 않습니다.** 화면이 수정안을 하나씩 보여 주고, 관리자가 [적용]을 누르면 위의 `POST` · `PATCH` 주소로 저장합니다.
+
+- `POST /admin/ai/proposals` 요청 `{ "kind": "foreigner-spots", "instruction": "사진 없는 곳 숨겨 줘" }`
+  - `kind`: `spots`(탐색 관광지) 또는 `foreigner-spots`(외국인 명소). `instruction`: 1~500자.
+- 응답 `200`:
+
+```json
+{
+  "summary": "한 곳을 추가하고 한 곳을 숨기는 안입니다.",
+  "proposals": [
+    { "op": "add", "target": null, "name": "우도 땅콩아이스크림", "fields": { "slug": "udo-peanut-icecream", "ko": "우도 땅콩아이스크림", "roman": "Udo Ttangkong Aiseukeurim", "en": "Udo Peanut Ice Cream", "area": "동부", "kind": "문화" }, "before": null, "reason": "요청한 가게 추가" },
+    { "op": "hide", "target": 7, "name": "용두암", "fields": { "hidden": true }, "before": { "hidden": false }, "reason": "사진이 없음" }
+  ],
+  "dropped": ["id 999 는 없는 곳이라 뺐습니다."]
+}
+```
+
+- `op`: `add`(추가) · `update`(고치기) · `hide`(숨김) · `restore`(되돌리기). `target` 은 고칠 곳의 `id`(추가는 `null`), `before` 는 바뀌는 칸의 지금 값(추가는 `null`).
+- 적용 방법: `add` → `POST /admin/{kind}` 에 `fields`, 나머지 → `PATCH /admin/{kind}/{target}` 에 `fields`.
+- 서버가 수정안을 거릅니다. 위 추가 · 고치기와 같은 규칙(필수 칸 · 글자 수 · 선택지 · 제주 좌표 범위 · slug 겹침)에 맞지 않거나, 없는 `id` 를 가리키거나, 바뀌는 것이 없는 안은 빼고 까닭을 `dropped` 에 적습니다. 한 번에 10개까지.
+- **사진 칸(`image_url` · `image_credit` · `image_source_url`)은 AI 가 건드리지 않습니다.** 주소 · 좌표 · 소개 글은 AI 가 쓴 것이라 틀릴 수 있어, 화면이 "확인 필요"로 표시합니다.
+- 오류: AI 키가 없으면 `503`, AI 가 답하지 못했거나 답 모양이 틀리면 `502`.
 
 ### 사용자 `/admin/users`
 

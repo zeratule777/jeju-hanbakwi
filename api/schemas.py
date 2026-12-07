@@ -299,3 +299,25 @@ class AdminUserPage(BaseModel):
 
 class AdminUserPatch(BaseModel):
     suspended: bool
+
+
+class AdminAiRequest(BaseModel):
+    """POST /admin/ai/proposals. 어느 표를 두고, 무엇을 해 달라는지(글)."""
+    kind: Literal["spots", "foreigner-spots"]
+    instruction: str = Field(min_length=1, max_length=500)
+
+
+class AdminAiProposal(BaseModel):
+    """수정안 하나. 화면은 add 면 POST, 나머지는 PATCH /admin/{kind}/{target} 에 fields 를 보냅니다."""
+    op: Literal["add", "update", "hide", "restore"]
+    target: int | None = None
+    name: str
+    fields: dict
+    before: dict | None = None
+    reason: str = ""
+
+
+class AdminAiResult(BaseModel):
+    summary: str = ""
+    proposals: list[AdminAiProposal]
+    dropped: list[str] = []   # 규칙에 맞지 않아 뺀 안의 까닭
