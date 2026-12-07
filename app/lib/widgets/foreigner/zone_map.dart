@@ -25,6 +25,22 @@ Color zoneColor(String? id, ColorScheme scheme) => switch (id) {
 const mapStampRing = (outer: 27.0, inner: 22.0);
 const mapStampTilt = <String, double>{'jeju': -8, 'east': 6, 'seogwipo': -5, 'west': 9};
 
+/// 도장 다음에 떨어지는 명소 핀(웹 lib/mapStamp.ts 의 pinDropDelayMs 와 같은 값).
+/// 도장이 찍힌 뒤(0.38초) 고른 권역의 핀이 0.09초 간격으로, 늦어도 1.1초 안에 떨어지기 시작합니다.
+const pinDropLength = Duration(milliseconds: 450);
+int pinDropDelayMs(int i) => math.min(stampThunkDuration.inMilliseconds + i * 90, 1100);
+
+/// 도장 + 핀이 모두 끝나는 시간. 핀이 없으면 도장 길이만큼.
+Duration mapStampTimeline(int dropCount) =>
+    dropCount == 0 ? stampThunkDuration : Duration(milliseconds: pinDropDelayMs(dropCount - 1) + pinDropLength.inMilliseconds);
+
+/// 핀 하나가 떨어지는 진행(0~1)에 따른 위치(그림 좌표로 위로 얼마나 떠 있나)와 불투명도.
+/// 웹과 같이 28 위에서 시작해 살짝 튕기며 내려앉습니다.
+({double dy, double opacity}) pinDropAt(double p) {
+  final t = p.clamp(0.0, 1.0);
+  return (dy: -28 * (1 - Curves.easeOutBack.transform(t)), opacity: math.min(1.0, t * 2));
+}
+
 class ZoneMap extends StatelessWidget {
   const ZoneMap({super.key, required this.selected, required this.onChoose, required this.pins, required this.counts});
 
@@ -42,6 +58,7 @@ class ZoneMap extends StatelessWidget {
     final t = scope.t;
     final map = scope.content.zoneMap;
     final scheme = Theme.of(context).colorScheme;
+    final timeline = mapStampTimeline(selected == null ? 0 : pins.where((pin) => pin.zone == selected).length);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -62,18 +79,20 @@ class ZoneMap extends StatelessWidget {
                   },
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(12),
-                    // 권역을 고를 때마다(key) 도장이 새로 '쾅' 찍힙니다. 동작 줄이기면 바로 찍힌 모습.
+                    // 권역을 고를 때마다(key) 도장이 새로 '쾅' 찍히고, 이어서 그 권역 핀이 하나씩 떨어집니다.
+                    // 동작 줄이기면 바로 다 찍힌 모습.
                     child: TweenAnimationBuilder<double>(
                       key: ValueKey('map-stamp-${selected ?? 'none'}'),
                       tween: Tween(begin: MediaQuery.disableAnimationsOf(context) ? 1 : 0, end: 1),
-                      duration: stampThunkDuration,
-                      builder: (context, stampT, _) => CustomPaint(
+                      duration: timeline,
+                      builder: (context, progress, _) => CustomPaint(
                       size: Size(box.maxWidth, box.maxHeight),
                       painter: _ZonePainter(
                         map: map,
                         scale: scale,
                         selected: selected,
-                        stampT: stampT,
+                        stampT: math.min(1.0, progress * timeline.inMilliseconds / stampThunkDuration.inMilliseconds),
+                        elapsedMs: progress * timeline.inMilliseconds,
                         scheme: scheme,
                         pins: pins,
                         pills: pills,
@@ -144,6 +163,7 @@ class _ZonePainter extends CustomPainter {
     required this.scale,
     required this.selected,
     required this.stampT,
+    required this.elapsedMs,
     required this.scheme,
     required this.pins,
     required this.pills,
@@ -154,6 +174,7 @@ class _ZonePainter extends CustomPainter {
   final double scale;
   final String? selected;
   final double stampT; // 도장 움직임 진행(0~1)
+  final double elapsedMs; // 고른 뒤 지난 시간(핀 떨어지기 차례 계산)
   final ColorScheme scheme;
   final List<MapPin> pins;
   final List<ZonePill> pills;
@@ -229,9 +250,16 @@ class _ZonePainter extends CustomPainter {
 
     // 명소 핀: 상징물 위에 그려 혹시 가까워져도 보이게. 폰에서 너무 작아지지 않게 화면에서 반지름 3 이상.
     final r = math.max(4.5, 3 / scale);
+    var order = 0; // 고른 권역 핀의 떨어지는 차례
     for (final pin in pins) {
-      final at = map.project(pin.lat, pin.lng);
-      final alpha = _dimmed(pin.zone) ? 0.2 : 1.0;
+      var at = map.project(pin.lat, pin.lng);
+      var alpha = _dimmed(pin.zone) ? 0.2 : 1.0;
+      if (selected != null && pin.zone == selected) {
+        final f = pinDropAt((elapsedMs - pinDropDelayMs(order++)) / pinDropLength.inMilliseconds);
+        if (f.opacity <= 0) continue;
+        at = at.translate(0, f.dy);
+        alpha = f.opacity;
+      }
       canvas.drawCircle(at, r, Paint()..color = zoneColor(pin.zone, scheme).withValues(alpha: alpha));
       canvas.drawCircle(at, r, Paint()
         ..style = PaintingStyle.stroke

@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jeju_hanbakwi/foreigner/foreigner_content.dart';
 import 'package:jeju_hanbakwi/foreigner/foreigner_logic.dart';
 import 'package:jeju_hanbakwi/models/foreigner_spot.dart';
+import 'package:jeju_hanbakwi/widgets/foreigner/section_stamp.dart';
 import 'package:jeju_hanbakwi/widgets/foreigner/zone_map.dart';
 import 'package:jeju_hanbakwi/widgets/foreigner/wave_divider.dart';
 import 'package:jeju_hanbakwi/widgets/foreigner/zone_spots.dart';
@@ -307,6 +308,21 @@ void main() {
         expect((pill - at).distance, greaterThan(r + 14));
       }
     }
+  });
+
+  test('지도 핀 떨어지기: 도장 뒤 0.09초 간격 · 1.1초 넘지 않음 · 위에서 내려와 자리에 (웹 mapStamp 와 같음)', () {
+    expect(pinDropDelayMs(0), stampThunkDuration.inMilliseconds);
+    for (var i = 0; i < 5; i++) {
+      expect(pinDropDelayMs(i + 1), greaterThan(pinDropDelayMs(i)));
+    }
+    expect(pinDropDelayMs(100), 1100);
+    expect(mapStampTimeline(0), stampThunkDuration); // 핀이 없으면 도장만
+    expect(mapStampTimeline(7).inMilliseconds, pinDropDelayMs(6) + pinDropLength.inMilliseconds);
+    expect(pinDropAt(0), (dy: -28.0, opacity: 0.0)); // 처음엔 위에서 안 보임
+    expect(pinDropAt(-1).opacity, 0); // 차례가 오기 전
+    expect(pinDropAt(1).dy, closeTo(0, 1e-9));
+    expect(pinDropAt(1).opacity, 1);
+    expect(pinDropAt(0.5).opacity, 1); // 반쯤 내려오면 다 보임
   });
 
   test('낮 · 밤 하늘: 낮엔 해, 밤엔 별 · 달 / 별은 띠 안 · 해 자리 밖 / 1.2초 (웹 daySky 와 같음)', () {
