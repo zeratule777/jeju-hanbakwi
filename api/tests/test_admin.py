@@ -165,7 +165,7 @@ def test_suspend_errors(as_admin):
     assert as_admin.patch("/admin/users/not-a-uuid", json={"suspended": True}).status_code == 422
 
 
-def test_suspended_user_cannot_chat_but_can_withdraw(client, repo):
+def test_suspended_user_cannot_chat_but_consent_works(client, repo):
     repo.add_consent(USER_ID, consent.CONSENT_VERSION)
     repo.set_suspended(USER_ID, True)
     login(TRAVELER)
@@ -173,6 +173,7 @@ def test_suspended_user_cannot_chat_but_can_withdraw(client, repo):
     # 403(동의 없음)과 나눠 423 — 화면이 동의 창 대신 '이용 정지' 안내를 보이게
     assert client.post("/chat", json=ask).status_code == 423
     assert client.get("/chat/usage").status_code == 423
-    assert client.post("/me/consent", json={"version": consent.CONSENT_VERSION}).status_code == 423
-    assert client.get("/me/consent").status_code == 200      # 보기와
-    assert client.delete("/me/consent").status_code == 204   # 철회는 정지돼도 됨
+    # 동의 · 보기 · 철회는 정지돼도 됨(막는 곳은 챗봇). 동의까지 막으면 화면이 '저장 실패'만 보여 줌
+    assert client.post("/me/consent", json={"version": consent.CONSENT_VERSION}).status_code == 201
+    assert client.get("/me/consent").status_code == 200
+    assert client.delete("/me/consent").status_code == 204
