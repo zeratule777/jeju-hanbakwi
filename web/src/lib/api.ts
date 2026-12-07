@@ -1,7 +1,9 @@
 // 서버(api/) 부르기. 화면과 훅은 fetch 를 직접 쓰지 않고 여기 함수만 부릅니다.
 // 서버 주소는 web/.env.local 의 NEXT_PUBLIC_API_URL (없으면 로컬 기본 주소).
 import { chatErrorKind, historyToSend, type ChatErrorKind, type ChatMessage, type ChatReply, type ChatUsage } from "./chat";
+import type { AdminKind, AdminPage, Me } from "./admin";
 import type { ConsentStatus } from "./consent";
+import { buildQuery } from "./format";
 import type { PageLang } from "./i18n/lang";
 import { pageNumbers, SPOT_PAGE_SIZE } from "./spots";
 import type { ForeignerSpotDto, Spot } from "./types";
@@ -137,4 +139,59 @@ export async function agreeConsent(token: string, version: string): Promise<Cons
 /** DELETE /me/consent — 동의 철회. */
 export async function withdrawConsent(token: string): Promise<void> {
   await consentRequest(token, { method: "DELETE" });
+}
+
+// ---------------------------------------------------------------- 내 정보 · 관리자 (/me, /admin)
+
+/** /me · /admin 이 실패했을 때. status: 서버 상태 번호(닿지 못하면 null), detail: 서버가 준 까닭. */
+export class AdminError extends Error {
+  status: number | null;
+  detail: unknown;
+  constructor(status: number | null, detail?: unknown) {
+    super(`관리자 요청 실패 ${status ?? "연결 안 됨"}`);
+    this.status = status;
+    this.detail = detail;
+  }
+}
+
+async function authedJson<T>(path: string, token: string, init: RequestInit = {}): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE}${path}`, {
+      ...init,
+      headers: chatHeaders(token, null),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+  } catch {
+    throw new AdminError(null);
+  }
+  if (!response.ok) {
+    const body = await response.json().catch(() => null);
+    throw new AdminError(response.status, body?.detail);
+  }
+  return (await response.json()) as T;
+}
+
+/** GET /me — 관리자인지 · 이용 정지인지(로그인 필요). */
+export async function fetchMe(token: string): Promise<Me> {
+  return authedJson<Me>("/me", token);
+}
+
+/** GET /admin/{spots | foreigner-spots | users} — 숨긴 곳까지, 검색 · 쪽 번호. */
+export async function fetchAdminPage<T>(
+  kind: AdminKind | "users",
+  params: { q?: string; hidden?: boolean; page: number; size: number },
+  token: string,
+): Promise<AdminPage<T>> {
+  return authedJson<AdminPage<T>>(`/admin/${kind}${buildQuery(params)}`, token);
+}
+
+/** POST /admin/{spots | foreigner-spots} — 새 여행지. */
+export async function createAdminItem<T>(kind: AdminKind, body: Record<string, unknown>, token: string): Promise<T> {
+  return authedJson<T>(`/admin/${kind}`, token, { method: "POST", body: JSON.stringify(body) });
+}
+
+/** PATCH /admin/{spots | foreigner-spots | users}/{id} — 보낸 칸만 고치기 · 숨김 · 이용 정지. */
+export async function patchAdminItem<T>(kind: AdminKind | "users", id: number | string, body: Record<string, unknown>, token: string): Promise<T> {
+  return authedJson<T>(`/admin/${kind}/${encodeURIComponent(String(id))}`, token, { method: "PATCH", body: JSON.stringify(body) });
 }
