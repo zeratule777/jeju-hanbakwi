@@ -1,10 +1,9 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
 import '../brand.dart';
 import '../foreigner/foreigner_content.dart';
 import '../theme.dart';
+import 'foreigner/section_stamp.dart';
 
 /// 홈 첫 칸: 여권 표지(제주 말 인사 '혼저옵서예!') — 웹 components/home/PassportHub.tsx 와 같은 모양.
 /// 앱은 스크롤이 편해, 아래 도장(우표 사진)은 2×2 가 아니라 위에서 아래로 한 장씩 둡니다.
@@ -89,18 +88,52 @@ class PassportCover extends StatelessWidget {
   }
 }
 
-/// 입국 도장 한 장: 우표처럼 점선 테두리 사진 + 모서리에 그 언어 대표색 도장. 누르면 그 언어 화면.
-class VisaStampTile extends StatelessWidget {
+/// 입국 도장 한 장: 우표처럼 점선 테두리 사진 + 모서리에 그 언어 대표색 도장.
+/// 누르면 도장이 '쾅' 찍힌 뒤(웹 StampLink 와 같은 0.52초) 그 언어 화면. "애니메이션 줄이기"면 바로 넘어갑니다.
+class VisaStampTile extends StatefulWidget {
   const VisaStampTile({super.key, required this.lang, required this.index, required this.content, required this.onTap});
   final String lang;
   final int index; // 도장마다 기울기 · 모양을 다르게(손으로 찍은 듯)
   final ForeignerContent content;
   final VoidCallback onTap;
 
+  /// 찍히는 움직임(0.38초) + 찍힌 도장을 잠깐 보여 주는 시간 (웹 STAMP_NAV_DELAY_MS 와 같음)
+  static const navDelay = Duration(milliseconds: 520);
+
+  @override
+  State<VisaStampTile> createState() => _VisaStampTileState();
+}
+
+class _VisaStampTileState extends State<VisaStampTile> with SingleTickerProviderStateMixin {
   static const _tilts = [-10.0, 6.0, -4.0, 8.0];
+  late final AnimationController _thunk = AnimationController(vsync: this, duration: stampThunkDuration, value: 1);
+  bool _stamping = false;
+
+  @override
+  void dispose() {
+    _thunk.dispose();
+    super.dispose();
+  }
+
+  Future<void> _tap() async {
+    if (_stamping) return; // 찍히는 중에 또 누르면 한 번만 넘어가게
+    if (MediaQuery.disableAnimationsOf(context)) {
+      widget.onTap();
+      return;
+    }
+    setState(() => _stamping = true);
+    _thunk.forward(from: 0);
+    await Future<void>.delayed(VisaStampTile.navDelay);
+    if (!mounted) return;
+    setState(() => _stamping = false);
+    widget.onTap();
+  }
 
   @override
   Widget build(BuildContext context) {
+    final lang = widget.lang;
+    final index = widget.index;
+    final content = widget.content;
     final card = content.langCard(lang);
     final color = LangPalette.of(lang).primary;
     final round = index % 4 == 0 || index % 4 == 3;
@@ -109,7 +142,7 @@ class VisaStampTile extends StatelessWidget {
       label: '${content.nativeName(lang)} · ${card.cta}',
       excludeSemantics: true,
       child: InkWell(
-        onTap: onTap,
+        onTap: _tap,
         borderRadius: BorderRadius.circular(8),
         child: AspectRatio(
           aspectRatio: 4 / 3,
@@ -132,8 +165,9 @@ class VisaStampTile extends StatelessWidget {
                 Positioned(
                   right: 12,
                   top: 12,
-                  child: Transform.rotate(
-                    angle: _tilts[index % 4] * math.pi / 180,
+                  child: StampThunk(
+                    controller: _thunk,
+                    tilt: _tilts[index % 4],
                     child: Container(
                       width: 96,
                       height: 96,

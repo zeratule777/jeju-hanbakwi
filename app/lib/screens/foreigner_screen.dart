@@ -109,14 +109,14 @@ class _ForeignerScreenState extends State<ForeignerScreen> {
     final t = scope.t;
     final popular = scope.content.popular(scope.lang);
 
-    // 섹션마다 아이콘 배지(웹 PageSection 과 같은 아이콘 뜻). 섹션 사이는 넉넉히 띄워 구분합니다.
+    // 섹션마다 입국 도장 아이콘(웹 PageSection 과 같은 아이콘 뜻 · 구역마다 다른 잉크). 섹션 사이는 넉넉히 띄워 구분합니다.
     Widget section(String id, IconData icon, String title, String lead, Widget body) => Padding(
           key: _keys[id],
           padding: const EdgeInsets.fromLTRB(16, 40, 16, 0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SectionTitle(title: title, lead: lead, icon: icon, palette: scope.palette),
+              SectionTitle(title: title, lead: lead, icon: icon, palette: scope.palette, sectionId: id),
               const SizedBox(height: 16),
               body,
             ],

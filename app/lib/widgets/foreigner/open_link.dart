@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../theme.dart';
+import 'section_stamp.dart';
 
 /// 구글 지도 · 구글 번역을 바깥 앱(또는 브라우저)으로 엽니다.
 /// 웹은 지도를 화면 안에 끼워 넣지만, 휴대폰에서는 구글 지도 앱으로 여는 편이 길찾기까지 이어져 더 쓸모 있습니다.
@@ -40,7 +41,7 @@ class LinkButton extends StatelessWidget {
 
 /// 구역 제목 + 한 줄 설명 (모든 구역이 같은 모양).
 class SectionTitle extends StatelessWidget {
-  const SectionTitle({super.key, required this.title, required this.lead, this.icon, this.palette});
+  const SectionTitle({super.key, required this.title, required this.lead, this.icon, this.palette, this.sectionId});
   final String title;
   final String lead;
 
@@ -48,6 +49,9 @@ class SectionTitle extends StatelessWidget {
   /// 둘 다 없으면(홈 화면) 예전처럼 검은 제목 + 회색 설명만.
   final IconData? icon;
   final LangPalette? palette;
+
+  /// 구역 id(popular · demo · time · zones · foods). 있으면 아이콘을 그 구역 잉크의 입국 도장(SectionStamp)으로 그립니다.
+  final String? sectionId;
 
   @override
   Widget build(BuildContext context) {
@@ -70,12 +74,15 @@ class SectionTitle extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Container(
-          width: 44,
-          height: 44,
-          decoration: BoxDecoration(color: palette.primary, borderRadius: BorderRadius.circular(12)),
-          child: Icon(icon, color: Colors.white, size: 22),
-        ),
+        if (sectionId != null)
+          SectionStamp(sectionId: sectionId!, icon: icon)
+        else
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(color: palette.primary, borderRadius: BorderRadius.circular(12)),
+            child: Icon(icon, color: Colors.white, size: 22),
+          ),
         const SizedBox(width: 14),
         Expanded(
           child: Column(

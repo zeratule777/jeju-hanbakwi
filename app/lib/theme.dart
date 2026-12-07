@@ -41,6 +41,27 @@ class MapColors {
   static const falls = Color(0xFF85B7EB); // 폭포 물
 }
 
+/// 여행자 화면 구역 머리의 '입국 도장' 잉크와 기울기 (web globals.css 의 --stamp-* · lib/sectionStamps.ts 와 같은 값).
+/// 여권을 넘기며 보는 느낌이 나게 구역마다 다른 잉크를 쓰고, 언어가 바뀌어도 그대로입니다(docs/design.md).
+class StampInks {
+  static const red = Color(0xFFC0412A); // 인기
+  static const blue = Color(0xFF1E5A9E); // 보여 주기 카드
+  static const green = Color(0xFF3D6B2A); // 낮 · 밤
+  static const violet = Color(0xFF6A3F9A); // 네 권역
+  static const brown = Color(0xFF8A4F12); // 향토 음식
+
+  /// 구역 id → (잉크, 기울기 도). 표에 없는 구역은 기본 도장.
+  static const sections = <String, (Color, double)>{
+    'popular': (red, -9),
+    'demo': (blue, 6),
+    'time': (green, -4),
+    'zones': (violet, 8),
+    'foods': (brown, -12),
+  };
+
+  static (Color, double) forSection(String id) => sections[id] ?? (blue, -6);
+}
+
 /// 언어별 여행자 화면의 색 (web/src/app/globals.css 의 [data-theme] 과 같은 값).
 /// 버튼 글자가 흰색이라 primary 는 흰 글자와 대비 4.5:1 이상인 색만 씁니다(docs/design.md).
 class LangPalette {

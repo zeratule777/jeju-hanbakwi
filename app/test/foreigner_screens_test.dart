@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jeju_hanbakwi/widgets/passport_hub.dart';
 import 'package:jeju_hanbakwi/auth/ai_key_store.dart';
 import 'package:jeju_hanbakwi/auth/auth_service.dart';
 import 'package:jeju_hanbakwi/app.dart';
@@ -103,6 +104,7 @@ void main() {
     await scrollTo(tester, ja);
     await tester.tap(ja);
     await tester.pump();
+    await tester.pump(VisaStampTile.navDelay); // 도장이 찍힌 뒤 넘어감
     await tester.pump(const Duration(seconds: 1));
     expect(find.text(t('ja').t('page.title')), findsOneWidget);
   });
@@ -114,6 +116,7 @@ void main() {
 
     await tester.tap(find.text('English'));
     await tester.pump();
+    await tester.pump(VisaStampTile.navDelay); // 도장이 찍힌 뒤 넘어감
     await tester.pump(const Duration(seconds: 1));
     expect(find.text(t('en').t('page.title')), findsOneWidget);
 
