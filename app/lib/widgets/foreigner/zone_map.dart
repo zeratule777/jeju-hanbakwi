@@ -25,6 +25,11 @@ Color zoneColor(String? id, ColorScheme scheme) => switch (id) {
 const mapStampRing = (outer: 27.0, inner: 22.0);
 const mapStampTilt = <String, double>{'jeju': -8, 'east': 6, 'seogwipo': -5, 'west': 9};
 
+/// 압정 모양 핀(웹 lib/mapStamp.ts 의 PUSHPIN 과 같은 값): 바늘 끝이 명소 자리, 오른쪽 위로 비스듬히 꽂힌 머리.
+/// 머리 크기는 예전 동그라미 핀(반지름 4.5)과 비슷하게. 값은 그림 좌표(바늘 끝 기준).
+const pushpinHead = Offset(5, -13);
+const pushpinHeadR = 5.0;
+
 /// 도장 다음에 떨어지는 명소 핀(웹 lib/mapStamp.ts 의 pinDropDelayMs 와 같은 값).
 /// 도장이 찍힌 뒤(0.38초) 고른 권역의 핀이 0.09초 간격으로, 늦어도 1.1초 안에 떨어지기 시작합니다.
 const pinDropLength = Duration(milliseconds: 450);
@@ -248,8 +253,9 @@ class _ZonePainter extends CustomPainter {
 
     _paintStamp(canvas);
 
-    // 명소 핀: 상징물 위에 그려 혹시 가까워져도 보이게. 폰에서 너무 작아지지 않게 화면에서 반지름 3 이상.
-    final r = math.max(4.5, 3 / scale);
+    // 명소 핀(압정): 상징물 위에 그려 혹시 가까워져도 보이게. 폰에서 너무 작아지지 않게 머리는 화면에서 반지름 3.3 이상,
+    // 그만큼 바늘 · 그림자도 함께 키웁니다.
+    final k = math.max(pushpinHeadR, 3.3 / scale) / pushpinHeadR;
     var order = 0; // 고른 권역 핀의 떨어지는 차례
     for (final pin in pins) {
       var at = map.project(pin.lat, pin.lng);
@@ -260,11 +266,7 @@ class _ZonePainter extends CustomPainter {
         at = at.translate(0, f.dy);
         alpha = f.opacity;
       }
-      canvas.drawCircle(at, r, Paint()..color = zoneColor(pin.zone, scheme).withValues(alpha: alpha));
-      canvas.drawCircle(at, r, Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.5
-        ..color = Colors.white.withValues(alpha: alpha));
+      _paintPushpin(canvas, at, k, zoneColor(pin.zone, scheme), alpha);
     }
 
     north.paint(canvas, Offset(map.view.right - 10 - north.width, 18 - north.height / 2));
@@ -298,6 +300,26 @@ class _ZonePainter extends CustomPainter {
     for (var d = 0.0; d < length; d += 8) {
       canvas.drawLine(from + step * d, from + step * math.min(d + 4, length), paint);
     }
+  }
+
+  /// 압정 하나: 바늘 끝(at)에 옅은 그림자, 회색 바늘, 권역 색 머리 + 작은 반짝임(웹 Pushpin 과 같은 모양).
+  void _paintPushpin(Canvas canvas, Offset at, double k, Color color, double alpha) {
+    final head = at + pushpinHead * k;
+    canvas.drawOval(Rect.fromCenter(center: at + Offset(0, k), width: 8 * k, height: 3 * k), Paint()..color = AppColors.ink.withValues(alpha: 0.18 * alpha));
+    canvas.drawLine(
+      at,
+      head + Offset(-1, 3) * k,
+      Paint()
+        ..color = AppColors.muted.withValues(alpha: alpha)
+        ..strokeWidth = 1.5 * k
+        ..strokeCap = StrokeCap.round,
+    );
+    canvas.drawCircle(head, pushpinHeadR * k, Paint()..color = color.withValues(alpha: alpha));
+    canvas.drawCircle(head, pushpinHeadR * k, Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = k
+      ..color = Colors.white.withValues(alpha: alpha));
+    canvas.drawCircle(head + Offset(-1.6, -1.6) * k, 1.5 * k, Paint()..color = Colors.white.withValues(alpha: 0.7 * alpha));
   }
 
   /// 고른 권역의 도장: 바깥 실선 · 안쪽 점선 고리, 권역 색 잉크, 구역 머리 도장과 같은 움직임(stampThunkAt).

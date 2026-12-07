@@ -325,6 +325,13 @@ void main() {
     expect(pinDropAt(0.5).opacity, 1); // 반쯤 내려오면 다 보임
   });
 
+  test('압정 핀: 머리는 예전 동그라미만 하고 바늘 끝 가까이 위에 (웹 PUSHPIN 과 같음)', () {
+    expect(pushpinHeadR, inInclusiveRange(4.5, 6));
+    expect(pushpinHead.distance, lessThan(20));
+    expect(pushpinHead.dy, lessThan(0));
+    expect(pushpinHead, const Offset(5, -13));
+  });
+
   test('낮 · 밤 하늘: 낮엔 해, 밤엔 별 · 달 / 별은 띠 안 · 해 자리 밖 / 1.2초 (웹 daySky 와 같음)', () {
     expect(skyOpacity('day'), (day: 1.0, night: 0.0));
     expect(skyOpacity('night'), (day: 0.0, night: 1.0));
