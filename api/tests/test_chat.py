@@ -4,9 +4,12 @@
 로그인은 auth.get_current_user 를 가짜 사용자로 바꿔 끼웁니다(진짜 Supabase 를 부르지 않음).
 """
 
+from datetime import datetime, timedelta, timezone
+
 import httpx
 import pytest
 
+import config
 import main
 from auth import get_current_user
 from config import settings
@@ -24,6 +27,10 @@ def gemini_text(text: str) -> dict:
 @pytest.fixture
 def with_key(monkeypatch):
     monkeypatch.setattr(settings, "gemini_api_key", "test-key")
+    # 한도는 환경변수라 테스트가 .env 에 흔들리지 않게 작은 값으로 정해 둡니다.
+    monkeypatch.setattr(settings, "chat_free_per_day", 3)
+    monkeypatch.setattr(settings, "chat_per_minute", 5)
+    monkeypatch.setattr(settings, "chat_server_per_day", 500)
 
 
 @pytest.fixture
@@ -58,15 +65,16 @@ def test_login_required(client, with_key, answers):
     assert answers == []   # 로그인 안 하면 AI 를 부르지 않음
 
 
-# ---------- 무료 3번 · 본인 키 ----------
+# ---------- 하루 무료 횟수 · 서버 전체 횟수 · 본인 키 ----------
 
-def test_free_three_then_402(logged_in, with_key, answers, repo):
+def test_free_per_day_then_402(logged_in, with_key, answers, repo):
     assert logged_in.get("/chat/usage").json() == {"free_total": 3, "free_used": 0, "free_left": 3}
     for left in (2, 1, 0):
         res = logged_in.post("/chat", json=ASK)
         assert res.json() == {"reply": "답", "key_source": "server", "free_left": left}
     res = logged_in.post("/chat", json=ASK)
     assert res.status_code == 402
+    assert "내일 다시" in res.json()["detail"]
     assert len(answers) == 3                     # 네 번째는 AI 를 부르지 않음
     assert all(c["api_key"] == "test-key" for c in answers)
     # 기록에는 "누가 · 언제 · 어떤 키로"만 — 질문 · 답 · 키는 없음
@@ -76,7 +84,6 @@ def test_free_three_then_402(logged_in, with_key, answers, repo):
 def test_user_key_after_free_is_used(logged_in, with_key, answers, repo):
     for _ in range(3):
         logged_in.post("/chat", json=ASK)
-    repo.chat_usage = [dict(r, created_at="2000-01-01T00:00:00+00:00") for r in repo.chat_usage]   # 1분 한도와 섞이지 않게
     res = logged_in.post("/chat", json=ASK, headers={"X-Gemini-Key": f"  {USER_KEY}  "})
     assert res.json() == {"reply": "답", "key_source": "user", "free_left": 0}
     assert answers[-1]["api_key"] == USER_KEY    # 본인 키로 불림(앞뒤 빈칸은 다듬음)
@@ -133,10 +140,57 @@ def test_user_key_works_without_server_key(logged_in, answers):
 
 
 def test_per_minute_limit_429(logged_in, with_key, answers):
-    for _ in range(chat_usage.PER_MINUTE):
+    for _ in range(settings.chat_per_minute):
         assert logged_in.post("/chat", json=ASK, headers={"X-Gemini-Key": USER_KEY}).status_code == 200
     assert logged_in.post("/chat", json=ASK, headers={"X-Gemini-Key": USER_KEY}).status_code == 429
-    assert len(answers) == chat_usage.PER_MINUTE
+    assert len(answers) == settings.chat_per_minute
+
+
+def yesterday(repo):
+    """지금까지의 기록을 어제(한국 시각)로 옮깁니다."""
+    old = (datetime.fromisoformat(chat_usage.today_start()) - timedelta(hours=1)).isoformat()
+    repo.chat_usage = [dict(r, created_at=old) for r in repo.chat_usage]
+
+
+def test_free_refills_next_day(logged_in, with_key, answers, repo):
+    for _ in range(3):
+        logged_in.post("/chat", json=ASK)
+    assert logged_in.post("/chat", json=ASK).status_code == 402
+    yesterday(repo)
+    assert logged_in.get("/chat/usage").json() == {"free_total": 3, "free_used": 0, "free_left": 3}
+    assert logged_in.post("/chat", json=ASK).status_code == 200
+
+
+def test_server_day_limit_stops_server_key_only(logged_in, with_key, answers, repo, monkeypatch):
+    monkeypatch.setattr(settings, "chat_server_per_day", 2)
+    main.app.dependency_overrides[get_current_user] = lambda: User(id="u2")
+    for _ in range(2):
+        assert logged_in.post("/chat", json=ASK).status_code == 200   # u2 가 서버 전체 하루 횟수를 다 씀
+    main.app.dependency_overrides[get_current_user] = lambda: User(id="u1")
+    assert logged_in.get("/chat/usage").json()["free_left"] == 0      # u1 은 한 번도 안 썼어도 0
+    assert logged_in.post("/chat", json=ASK).status_code == 402
+    # 본인 키는 서버 전체 횟수와 상관없음
+    assert logged_in.post("/chat", json=ASK, headers={"X-Gemini-Key": USER_KEY}).status_code == 200
+
+
+def test_user_key_does_not_use_free(logged_in, with_key, answers):
+    for _ in range(3):
+        assert logged_in.post("/chat", json=ASK, headers={"X-Gemini-Key": USER_KEY}).status_code == 200
+    assert logged_in.get("/chat/usage").json()["free_left"] == 3
+
+
+def test_today_starts_at_midnight_korea():
+    # 한국 12월 8일 00:30 = UTC 12월 7일 15:30 → 오늘 시작은 UTC 12월 7일 15:00
+    now = datetime(2026, 12, 7, 15, 30, tzinfo=timezone.utc)
+    assert chat_usage.today_start(now) == "2026-12-07T15:00:00+00:00"
+    # 한국 12월 7일 23:59 = UTC 14:59 → 오늘 시작은 UTC 12월 6일 15:00
+    assert chat_usage.today_start(datetime(2026, 12, 7, 14, 59, tzinfo=timezone.utc)) == "2026-12-06T15:00:00+00:00"
+
+
+@pytest.mark.parametrize("raw, expected", [("", 30), ("12", 12), ("abc", 30), ("0", 30), ("-5", 30), (" 7 ", 7)])
+def test_limit_env_falls_back_to_default(monkeypatch, raw, expected):
+    monkeypatch.setenv("CHAT_FREE_PER_DAY", raw)
+    assert config._env_int("CHAT_FREE_PER_DAY", 30) == expected
 
 
 # ---------- 답 내용 · AI 부르기 ----------

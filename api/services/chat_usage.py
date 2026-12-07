@@ -1,4 +1,6 @@
-"""챗봇 사용 한도: 계정마다 무료 3번(서버 키), 그 뒤는 본인 키. 어떤 키든 1분에 6번까지.
+"""챗봇 사용 한도(서버 키): 계정마다 하루 무료 횟수, 서버 전체 하루 횟수. 그 뒤는 본인 키. 어떤 키든 1분 횟수.
+
+세 숫자는 환경변수(config.py 의 chat_*)라 배포 설정에서만 바꿉니다. 하루는 한국 시각 0시부터 셉니다.
 
 AI 는 부를 때마다 돈이 들어서, 로그인한 사람만 · 정해진 횟수만 서버 키를 쓰게 합니다. (docs/api.md 의 POST /chat)
 DB 는 repo.py 함수로만 다루고(chat_usage 표), 주소(routers/chat.py)는 이 파일의 함수를 부르기만 합니다.
@@ -13,17 +15,33 @@ from config import settings
 from schemas import ChatRequest, User
 from services import chat, consent
 
-FREE_TOTAL = 3          # 계정마다 처음 한 번만 주는 무료 횟수(다시 채워지지 않음)
-PER_MINUTE = 6          # 어떤 키든 1분에 이만큼까지 — 마구 부르는 것을 막음
+# 여행자가 있는 곳의 하루로 셉니다. 한국은 일광절약시간이 없어 늘 UTC+9(Windows 에 없는 시간대 자료가 필요 없음).
+KST = timezone(timedelta(hours=9))
+
+# 하루 한도에 닿았을 때(개인 · 서버 전체 둘 다). 어느 쪽이든 여행자가 할 일은 같아 같은 402 로 알립니다.
+DAY_USED_UP = "오늘 쓸 수 있는 무료 질문이 끝났습니다. 내일 다시 채워지고, 본인 Gemini 키를 넣으면 바로 계속 물을 수 있습니다."
 
 # Google AI Studio 키 모양(영문 · 숫자 · - · _ · .). 새 키는 "AQ." 처럼 점이 들어 있습니다(실측에서 찾음).
 # 이상한 값은 Gemini 에 보내기 전에 막습니다.
 _KEY_SHAPE = re.compile(r"[A-Za-z0-9_.\-]{20,200}")
 
 
+def today_start(now: datetime | None = None) -> str:
+    """한국 시각 오늘 0시를 UTC ISO 시각으로(chat_usage.created_at 과 견줌)."""
+    local = (now or datetime.now(timezone.utc)).astimezone(KST)
+    return local.replace(hour=0, minute=0, second=0, microsecond=0).astimezone(timezone.utc).isoformat()
+
+
+def server_day_full(repo, since: str) -> bool:
+    return repo.count_all_chat_usage("server", since) >= settings.chat_server_per_day
+
+
 def usage(repo, user: User) -> dict:
-    used = repo.count_chat_usage(user.id, key_source="server")
-    return {"free_total": FREE_TOTAL, "free_used": used, "free_left": max(FREE_TOTAL - used, 0)}
+    since = today_start()
+    total = settings.chat_free_per_day
+    used = repo.count_chat_usage(user.id, key_source="server", since=since)
+    left = 0 if server_day_full(repo, since) else max(total - used, 0)
+    return {"free_total": total, "free_used": used, "free_left": left}
 
 
 def clean_user_key(raw: str | None) -> str | None:
@@ -44,10 +62,13 @@ def ask(repo, user: User, request: ChatRequest, user_key: str | None) -> dict:
         raise HTTPException(status_code=503, detail=chat.NO_KEY)
 
     since = (datetime.now(timezone.utc) - timedelta(minutes=1)).isoformat()
-    if repo.count_chat_usage(user.id, since=since) >= PER_MINUTE:
-        raise HTTPException(status_code=429, detail=f"1분에 {PER_MINUTE}번까지 물을 수 있습니다. 잠시 뒤에 다시 해 주세요.")
-    if key_source == "server" and repo.count_chat_usage(user.id, key_source="server") >= FREE_TOTAL:
-        raise HTTPException(status_code=402, detail=f"무료 {FREE_TOTAL}번을 모두 썼습니다. 본인 Gemini 키를 넣어 주세요.")
+    per_minute = settings.chat_per_minute
+    if repo.count_chat_usage(user.id, since=since) >= per_minute:
+        raise HTTPException(status_code=429, detail=f"1분에 {per_minute}번까지 물을 수 있습니다. 잠시 뒤에 다시 해 주세요.")
+    if key_source == "server":
+        day = today_start()
+        if repo.count_chat_usage(user.id, key_source="server", since=day) >= settings.chat_free_per_day or server_day_full(repo, day):
+            raise HTTPException(status_code=402, detail=DAY_USED_UP)
 
     # 먼저 한 줄 적어(자리 잡기) 동시에 여러 번 보내도 무료 횟수를 넘기기 어렵게 합니다.
     row_id = repo.add_chat_usage(user.id, key_source)

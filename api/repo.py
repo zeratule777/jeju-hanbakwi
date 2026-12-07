@@ -195,6 +195,14 @@ class SupabaseRepo:
             query = query.gte("created_at", since)
         return query.limit(1).execute().count or 0
 
+    def count_all_chat_usage(self, key_source: str, since: str) -> int:
+        """모든 사람의 사용 줄 수(since 뒤, 그 키로). 서버 전체 하루 한도를 보려고 개수만 셉니다 — 누가 썼는지는 돌려주지 않음."""
+        query = (
+            self.db.table("chat_usage").select("id", count="exact")
+            .eq("key_source", key_source).gte("created_at", since)
+        )
+        return query.limit(1).execute().count or 0
+
     def add_chat_usage(self, user_id: str, key_source: str) -> int:
         result = self.db.table("chat_usage").insert({"user_id": user_id, "key_source": key_source}).execute()
         return result.data[0]["id"]

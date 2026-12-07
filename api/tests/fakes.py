@@ -203,6 +203,9 @@ class FakeRepo:
             and (since is None or row["created_at"] >= since)
         )
 
+    def count_all_chat_usage(self, key_source, since):
+        return sum(1 for row in self.chat_usage if row["key_source"] == key_source and row["created_at"] >= since)
+
     def add_chat_usage(self, user_id, key_source):
         from datetime import datetime, timezone
 
