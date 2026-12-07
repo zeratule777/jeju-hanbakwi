@@ -233,6 +233,19 @@ void main() {
     expect(night.text, Colors.white);
   });
 
+  test('낮 · 밤 하늘: 낮엔 해, 밤엔 별 · 달 / 별은 띠 안 · 해 자리 밖 / 1.2초 (웹 daySky 와 같음)', () {
+    expect(skyOpacity('day'), (day: 1.0, night: 0.0));
+    expect(skyOpacity('night'), (day: 0.0, night: 1.0));
+    expect(skyStars.length, greaterThan(4));
+    for (final (x, y, _) in skyStars) {
+      expect(x, inInclusiveRange(0, 0.839));
+      expect(y, inInclusiveRange(0, 1));
+      // 글자 위에 찍혀 점처럼 읽히지 않게 위 · 아래 여백에만
+      expect(y <= 0.10 || y >= 0.88, isTrue);
+    }
+    expect(skyFade, const Duration(milliseconds: 1200));
+  });
+
   test('섹션 제목 색(primaryDark)은 언어마다 바탕(sand)과 대비 3:1 이상 (큰 글자 기준, 웹 theme.test 와 같음)', () {
     double contrast(Color a, Color b) {
       final l = [a.computeLuminance(), b.computeLuminance()]..sort();

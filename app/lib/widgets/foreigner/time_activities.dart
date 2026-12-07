@@ -15,6 +15,19 @@ import 'open_link.dart';
     ? (colors: [AppColors.ink, palette.secondary], text: Colors.white)
     : (colors: [palette.primary.withValues(alpha: 0.2), palette.sand], text: AppColors.ink);
 
+/// 낮 · 밤 하늘이 바뀌는 시간 (웹 lib/daySky.ts 의 SKY_FADE_MS 와 같음).
+const skyFade = Duration(milliseconds: 1200);
+
+/// 밤하늘 별 자리: (가로 비율, 세로 비율, 점 크기). 글자 위에 찍혀 점처럼 읽히지 않게 띠 위 · 아래 여백에만 두고,
+/// 오른쪽 해 · 달 자리(0.84 넘는 곳)도 비웁니다. 웹 SKY_STARS 와 같음.
+const skyStars = <(double, double, double)>[
+  (0.06, 0.07, 2), (0.17, 0.90, 3), (0.30, 0.06, 2), (0.42, 0.91, 2),
+  (0.53, 0.08, 3), (0.64, 0.90, 2), (0.72, 0.06, 2), (0.80, 0.89, 3),
+];
+
+/// 지금 시간대에서 낮(해) · 밤(별 · 달)이 얼마나 보일지(0 ~ 1). 웹 skyOpacity 와 같음.
+({double day, double night}) skyOpacity(String period) => period == 'night' ? (day: 0, night: 1) : (day: 1, night: 0);
+
 class TimeActivities extends StatefulWidget {
   const TimeActivities({super.key});
 
@@ -112,16 +125,52 @@ class _PeriodBand extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final band = periodBand(period, palette);
+    final sky = skyOpacity(period);
+    // 동작 줄이기면 하늘이 바로 바뀝니다.
+    final fade = MediaQuery.disableAnimationsOf(context) ? Duration.zero : skyFade;
+    // 하늘 두 색 사이는 AnimatedContainer 가 천천히 섞고, 별 · 해 · 달은 투명도만 바꿉니다.
     return AnimatedContainer(
       key: const ValueKey('time-band'),
-      duration: const Duration(milliseconds: 350),
-      curve: Curves.easeOut,
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      duration: fade,
+      curve: Curves.easeInOut,
+      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
         gradient: LinearGradient(colors: band.colors),
       ),
-      child: Column(
+      child: Stack(children: [
+        Positioned.fill(child: ExcludeSemantics(child: AnimatedOpacity(
+          key: const ValueKey('sky-stars'),
+          opacity: sky.night * 0.85,
+          duration: fade,
+          child: LayoutBuilder(builder: (context, box) => Stack(children: [
+            for (final (x, y, size) in skyStars)
+              Positioned(
+                left: box.maxWidth * x,
+                top: box.maxHeight * y,
+                child: Container(width: size, height: size, decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle)),
+              ),
+          ])),
+        ))),
+        // 해 · 달 자리: 띠 오른쪽 끝(글자 쪽은 오른쪽 64 를 비워 겹치지 않음)
+        Positioned(right: 16, top: 14, width: 34, height: 34, child: ExcludeSemantics(child: Stack(children: [
+          AnimatedOpacity(
+            key: const ValueKey('sky-sun'),
+            opacity: sky.day,
+            duration: fade,
+            child: const DecoratedBox(decoration: BoxDecoration(color: AppColors.skySun, shape: BoxShape.circle), child: SizedBox.expand()),
+          ),
+          // 달: 흰 동그라미에서 비켜 놓은 동그라미를 빼 초승달 모양만 그립니다(뒤 하늘색이 그대로 보임).
+          AnimatedOpacity(
+            key: const ValueKey('sky-moon'),
+            opacity: sky.night,
+            duration: fade,
+            child: const CustomPaint(painter: _CrescentPainter(), child: SizedBox.expand()),
+          ),
+        ]))),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 14, 64, 14),
+          child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
@@ -154,7 +203,25 @@ class _PeriodBand extends StatelessWidget {
             ),
           ),
         ],
-      ),
+          ),
+        ),
+      ]),
     );
   }
+}
+
+/// 초승달: 동그라미에서 왼쪽 위로 비켜 놓은 동그라미를 뺀 모양(웹은 안쪽 그림자로 같은 모양을 만듭니다).
+class _CrescentPainter extends CustomPainter {
+  const _CrescentPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final r = size.width / 2;
+    final moon = Path()..addOval(Rect.fromCircle(center: Offset(r, r), radius: r));
+    final bite = Path()..addOval(Rect.fromCircle(center: Offset(r - size.width * 0.32, r - size.width * 0.15), radius: r));
+    canvas.drawPath(Path.combine(PathOperation.difference, moon, bite), Paint()..color = Colors.white.withValues(alpha: 0.9));
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

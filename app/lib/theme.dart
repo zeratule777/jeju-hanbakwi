@@ -10,6 +10,8 @@ class AppColors {
   static const line = Color(0xFFE7E2DA); // 테두리
   static const sand = Color(0xFFFAF7F2); // 페이지 바탕
   static const surface = Color(0xFFFFFFFF); // 카드 바탕
+  // 낮 · 밤 하늘의 해 (web --sky-sun): 언어마다 바뀌는 primary 대신 늘 같은 귤빛
+  static const skySun = Color(0xFFF5A524);
   // 홈 여권 (web globals.css 의 .passport-* 와 같은 값)
   static const passportCover = Color(0xFF0B2545); // 표지 밤바다 네이비
   static const passportLine = Color(0xFF9CC3E6); // 표지 옅은 글자

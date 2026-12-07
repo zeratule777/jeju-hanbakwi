@@ -291,11 +291,22 @@ void main() {
 
     final palette = LangPalette.of('en');
     expect(bandColors(), periodBand('day', palette).colors);
+    double opacityOf(String key) => tester.widget<AnimatedOpacity>(find.byKey(ValueKey(key))).opacity;
+    // 낮: 해만 보이고 별 · 달은 숨김
+    expect(opacityOf('sky-sun'), 1);
+    expect(opacityOf('sky-moon'), 0);
+    expect(opacityOf('sky-stars'), 0);
 
     final night = find.text(t('en').map('time.periods')['night']!);
     await scrollTo(tester, night);
     await tester.tap(night);
+    await tester.pump();
+    // 하늘은 1.2초에 걸쳐 바뀜(누른 직후엔 아직 섞이는 중)
+    expect(tester.widget<AnimatedContainer>(find.byKey(const ValueKey('time-band'))).duration, skyFade);
     await tester.pumpAndSettle();
+    expect(opacityOf('sky-sun'), 0);
+    expect(opacityOf('sky-moon'), 1);
+    expect(opacityOf('sky-stars'), closeTo(0.85, 0.001));
     final nightFirst = content.timeActivities.where((a) => a.period == 'night').reduce((a, b) => a.order < b.order ? a : b);
     final dayFirst = content.timeActivities.where((a) => a.period == 'day').reduce((a, b) => a.order < b.order ? a : b);
     expect(find.text(nightFirst.ko), findsWidgets);
