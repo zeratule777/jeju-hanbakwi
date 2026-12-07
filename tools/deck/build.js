@@ -103,8 +103,8 @@ function feature(num, title, n, points, note, shots) {
   const s = newSlide('COVER', '표지');
   T(s, 'PORTFOLIO · 풀스택 웹 · 앱 프로젝트', { x: 0.6, y: 0.55, w: 5.6, h: 0.3, fontSize: 12, bold: true, color: SKY, charSpacing: 1 });
   T(s, '몬딱 제주', { x: 0.6, y: 0.95, w: 5.6, h: 0.85, fontSize: 44, bold: true, color: WHITE });
-  T(s, '외국인 여행자를 위한 제주 안내', { x: 0.6, y: 1.8, w: 5.6, h: 0.45, fontSize: 20, bold: true, color: CORAL });
-  T(s, '한글을 몰라도, 길을 몰라도 제주를 몬딱(모두). 다섯 언어 화면 · 보여 주기 카드 · 네 권역 명소 · 향토 음식 · 몬딱 물어봅서 챗봇을 웹과 앱이 하나의 서버로 제공하고, 관리자 모드로 운영합니다.',
+  T(s, '한글을 몰라도, 길을 몰라도 — 제주를 몬딱(모두)', { x: 0.6, y: 1.8, w: 5.6, h: 0.45, fontSize: 17, bold: true, color: CORAL });
+  T(s, '외국인 여행자를 위한 제주 안내입니다. 다섯 언어 화면 · 보여 주기 카드 · 네 권역 명소 · 향토 음식 · 몬딱 물어봅서 챗봇을 웹과 앱이 하나의 서버로 제공하고, 관리자 모드로 운영합니다.',
     { x: 0.6, y: 2.38, w: 5.3, h: 0.95, fontSize: 12.5, color: 'DCE6F2' });
   const info = [['만든 사람', '김재현'], ['제작 기간', '2026. 11. 20 ~ 12. 07'], ['구성', '웹 · 앱 · 서버 · DB'], ['저장소 (공개)', 'github.com/zeratule777/jeju-hanbakwi']];
   info.forEach(([k, v], i) => {
@@ -668,7 +668,7 @@ feature('13', "주요 기능 ⑬ 커서로 '더 보기' · 상단 관리자 칸"
 {
   const s = newSlide('END', '마무리');
   T(s, '감사합니다', { x: 0.6, y: 1.35, w: 8.8, h: 0.9, fontSize: 40, bold: true, color: WHITE });
-  T(s, '한글을 몰라도, 길을 몰라도 — 제주를 몬딱(모두)', { x: 0.6, y: 2.25, w: 8.8, h: 0.45, fontSize: 18, color: CORAL, bold: true });
+  T(s, '외국인 여행자를 위한 제주 안내', { x: 0.6, y: 2.25, w: 8.8, h: 0.45, fontSize: 18, color: CORAL, bold: true });
   const rows = [['웹', 'jeju-hanbakwi-bay.vercel.app'], ['영상', 'portfolio/jeju_intro.mp4 (2분 53초)'], ['저장소', 'github.com/zeratule777/jeju-hanbakwi'], ['문서', 'docs/architecture.md · api.md · CHECKLIST.md · privacy.md · photo-credits.md']];
   rows.forEach(([k, v], i) => { T(s, k, { x: 0.6, y: 3.1 + i * 0.38, w: 1.0, h: 0.3, fontSize: 11.5, color: SKY }); T(s, v, { x: 1.6, y: 3.1 + i * 0.38, w: 7.8, h: 0.3, fontSize: 11.5, color: WHITE }); });
   T(s, '화면 캡처는 배포 사이트 · 에뮬레이터 실제 실행 결과입니다. 사진은 공개 라이선스(공공누리 · CC) 자료이며 저작자는 각 화면과 docs/photo-credits.md 에 있습니다.',
