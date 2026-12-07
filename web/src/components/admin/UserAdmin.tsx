@@ -7,10 +7,10 @@ import { Empty, Loading } from "@/components/States";
 import { btnOutline, card } from "@/components/ui";
 import { useAdminTable } from "@/hooks/useAdmin";
 import type { AdminUser } from "@/lib/admin";
-import { Pager } from "./Pager";
 
 export function UserAdmin({ token, myId }: { token: string; myId: string }) {
   const table = useAdminTable<AdminUser>("users", token);
+  const list = table.list;
 
   async function toggle(user: AdminUser) {
     const suspending = !user.suspended;
@@ -28,22 +28,22 @@ export function UserAdmin({ token, myId }: { token: string; myId: string }) {
         </p>
       )}
 
-      {table.list.status === "loading" ? (
+      {list.status === "loading" ? (
         <Loading />
-      ) : table.list.status === "error" ? (
+      ) : list.status === "error" ? (
         <div className={`${card} space-y-3 p-5 text-center`}>
-          <p role="alert">{table.list.message}</p>
+          <p role="alert">{list.message}</p>
           <button type="button" className={btnOutline} onClick={table.reload}>
             다시 불러오기
           </button>
         </div>
-      ) : table.list.page.items.length === 0 ? (
+      ) : list.items.length === 0 ? (
         <Empty title="조건에 맞는 사용자가 없어요" hint="검색어를 바꿔 보세요." />
       ) : (
         <>
-          <p className="text-sm text-muted">총 {table.list.page.total}명 (최근 가입 순)</p>
+          <p className="text-sm text-muted">{list.items.length}명 불러옴 (최근 가입 순){list.nextCursor !== null && " · 아래에 더 있어요"}</p>
           <ul className={`${card} divide-y divide-line`}>
-            {table.list.page.items.map((user) => (
+            {list.items.map((user) => (
               <li key={user.id} className={`flex flex-wrap items-center gap-3 px-4 py-3 ${user.suspended ? "bg-sand" : ""}`}>
                 <div className="min-w-[12rem] flex-1">
                   <p className="truncate font-semibold">
@@ -65,7 +65,18 @@ export function UserAdmin({ token, myId }: { token: string; myId: string }) {
               </li>
             ))}
           </ul>
-          <Pager page={table.page} total={table.list.page.total} size={table.list.page.size} onGo={table.goPage} />
+          {list.nextCursor !== null && (
+            <div className="flex flex-col items-center gap-2">
+              {list.more === "error" && (
+                <p role="alert" className="text-sm text-primary">
+                  더 불러오지 못했어요. 다시 눌러 주세요.
+                </p>
+              )}
+              <button type="button" className={btnOutline} disabled={list.more === "loading"} onClick={table.loadMore}>
+                {list.more === "loading" ? "불러오는 중..." : "더 보기"}
+              </button>
+            </div>
+          )}
         </>
       )}
     </section>

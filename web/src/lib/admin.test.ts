@@ -1,7 +1,7 @@
 // 관리자 화면 계산: 입력 칸 ↔ 보낼 값, 보낸 칸만 고치기, 필수 칸, 쪽 수. (docs/api.md 의 /admin)
 import { describe, expect, it } from "vitest";
 import {
-  adminErrorText, badNumbers, changedBody, createBody, FOREIGNER_FIELDS, hiddenParam, missingRequired, pageCount,
+  adminErrorText, appendPage, badNumbers, changedBody, createBody, FOREIGNER_FIELDS, hiddenParam, missingRequired, replaceItem,
   SPOT_FIELDS, toDraft,
 } from "./admin";
 
@@ -88,9 +88,20 @@ describe("목록 도우미", () => {
     expect(hiddenParam("hidden")).toBe(true);
   });
 
-  it("쪽 수는 0개여도 1", () => {
-    expect(pageCount(0, 20)).toBe(1);
-    expect(pageCount(68, 20)).toBe(4);
+  it("더 보기: 받은 것 뒤에 이어 붙이고 다음 커서를 바꾼다", () => {
+    const first = appendPage([], { items: [{ id: 1 }, { id: 2 }], next_cursor: 2 });
+    expect(first).toEqual({ items: [{ id: 1 }, { id: 2 }], nextCursor: 2 });
+    const more = appendPage(first.items, { items: [{ id: 3 }], next_cursor: null });
+    expect(more).toEqual({ items: [{ id: 1 }, { id: 2 }, { id: 3 }], nextCursor: null });
+  });
+
+  it("더 보기: 그사이 바뀌어 같은 줄이 또 와도 한 번만", () => {
+    expect(appendPage([{ id: 1 }, { id: 2 }], { items: [{ id: 2 }, { id: 3 }], next_cursor: 3 }).items.map((i) => i.id)).toEqual([1, 2, 3]);
+  });
+
+  it("고친 줄만 제자리에서 바꾼다", () => {
+    const items = [{ id: 1, hidden: false }, { id: 2, hidden: false }, { id: 3, hidden: false }];
+    expect(replaceItem(items, { id: 2, hidden: true })).toEqual([{ id: 1, hidden: false }, { id: 2, hidden: true }, { id: 3, hidden: false }]);
   });
 
   it("오류 글: 서버가 준 까닭이 있으면 그 글", () => {

@@ -177,10 +177,10 @@ export async function fetchMe(token: string): Promise<Me> {
   return authedJson<Me>("/me", token);
 }
 
-/** GET /admin/{spots | foreigner-spots | users} — 숨긴 곳까지, 검색 · 쪽 번호. */
+/** GET /admin/{spots | foreigner-spots | users} — 숨긴 곳까지, 검색 · 커서(앞 응답의 next_cursor). */
 export async function fetchAdminPage<T>(
   kind: AdminKind | "users",
-  params: { q?: string; hidden?: boolean; page: number; size: number },
+  params: { q?: string; hidden?: boolean; cursor?: number; size: number },
   token: string,
 ): Promise<AdminPage<T>> {
   return authedJson<AdminPage<T>>(`/admin/${kind}${buildQuery(params)}`, token);

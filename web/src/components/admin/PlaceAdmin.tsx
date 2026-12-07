@@ -10,7 +10,6 @@ import { btnOutline, btnPrimary, card, chip } from "@/components/ui";
 import { useAdminTable } from "@/hooks/useAdmin";
 import { fieldsOf, rowName, type AdminForeignerSpot, type AdminKind, type AdminSpot, type HiddenFilter } from "@/lib/admin";
 import { AdminForm } from "./AdminForm";
-import { Pager } from "./Pager";
 
 type Row = AdminSpot | AdminForeignerSpot;
 type Editing = { mode: "create" } | { mode: "edit"; row: Row } | null;
@@ -24,6 +23,7 @@ const FILTERS: { value: HiddenFilter; label: string }[] = [
 export function PlaceAdmin({ kind, token }: { kind: AdminKind; token: string }) {
   const table = useAdminTable<Row>(kind, token);
   const [editing, setEditing] = useState<Editing>(null);
+  const list = table.list;
   const label = kind === "spots" ? "관광지" : "명소";
 
   function open(next: Editing) {
@@ -83,22 +83,22 @@ export function PlaceAdmin({ kind, token }: { kind: AdminKind; token: string }) 
         </p>
       )}
 
-      {table.list.status === "loading" ? (
+      {list.status === "loading" ? (
         <Loading />
-      ) : table.list.status === "error" ? (
+      ) : list.status === "error" ? (
         <div className={`${card} space-y-3 p-5 text-center`}>
-          <p role="alert">{table.list.message}</p>
+          <p role="alert">{list.message}</p>
           <button type="button" className={btnOutline} onClick={table.reload}>
             다시 불러오기
           </button>
         </div>
-      ) : table.list.page.items.length === 0 ? (
+      ) : list.items.length === 0 ? (
         <Empty title={`조건에 맞는 ${label}가 없어요`} hint="검색어나 거르기를 바꿔 보세요." />
       ) : (
         <>
-          <p className="text-sm text-muted">총 {table.list.page.total}곳</p>
+          <p className="text-sm text-muted">{list.items.length}곳 불러옴{list.nextCursor !== null && " · 아래에 더 있어요"}</p>
           <ul className={`${card} divide-y divide-line`}>
-            {table.list.page.items.map((row) => (
+            {list.items.map((row) => (
               <li key={row.id} className={`flex flex-wrap items-center gap-3 px-4 py-3 ${row.hidden ? "bg-sand" : ""}`}>
                 <span className="w-10 text-sm text-muted">#{row.id}</span>
                 <div className="min-w-[12rem] flex-1">
@@ -121,7 +121,18 @@ export function PlaceAdmin({ kind, token }: { kind: AdminKind; token: string }) 
               </li>
             ))}
           </ul>
-          <Pager page={table.page} total={table.list.page.total} size={table.list.page.size} onGo={table.goPage} />
+          {list.nextCursor !== null && (
+            <div className="flex flex-col items-center gap-2">
+              {list.more === "error" && (
+                <p role="alert" className="text-sm text-primary">
+                  더 불러오지 못했어요. 다시 눌러 주세요.
+                </p>
+              )}
+              <button type="button" className={btnOutline} disabled={list.more === "loading"} onClick={table.loadMore}>
+                {list.more === "loading" ? "불러오는 중..." : "더 보기"}
+              </button>
+            </div>
+          )}
         </>
       )}
     </section>

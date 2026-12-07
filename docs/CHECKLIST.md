@@ -321,6 +321,7 @@ my-jeju 서버에 없는 주소(날씨 · AI 플래너 · 내 여행 · 기업 �
 | **정지된 계정의 챗봇 안내** — 정지는 403(동의 없음) 대신 423 으로 나눔(서버), 웹 `chatErrorKind` 에 `suspended`, 다섯 언어 문구 `chat.suspended`, 앱용 `foreigner.json` 재생성. 정지돼도 동의 · 철회는 됨 | ✅ 로컬 웹 | vitest 212건(423 → suspended) · tsc · eslint 통과. 로컬 웹 영어 화면에서 정지한 시험 계정으로 동의 창 → 동의 → 질문 → "This account has been suspended…" 안내, 동의 창 다시 안 뜸. ⏳ 배포 전이라 배포 서버는 아직 정지 기능 없음 |
 | **앱: 정지된 계정의 챗봇 안내** — `ChatError.suspended`(423) → 문구 `chat.suspended`(웹에서 재생성한 foreigner.json) | ⏳ 테스트만 | flutter test 152건 통과(423 → suspended, 모든 오류에 다섯 언어 문구 있음) · analyze 오류 · 경고 0. ⏳ 에뮬레이터 확인은 못 함 — 앱은 배포 서버를 쓰는데, 배포 서버에 아직 정지 기능(013 · 서버 배포)이 없음 |
 | **서버: 관리자 목록을 커서 방식으로** — `/admin/spots` · `/admin/foreigner-spots`(커서 = id, 작은 순) · `/admin/users`(커서 = 가입 순서 번호, 최근 순), 응답 `{ items, next_cursor }`(쪽 번호 · 전체 개수 뺌), size + 1 개 받아 다음 유무 판단(`services/paging.py`) | ✅ 로컬 | pytest 104건(커서 이어 받기 · 끝이면 null · 응답 칸이 둘뿐). 로컬 서버: 탐색 관광지 size 30 → 30(커서 30) · 30(커서 60) · 8(null) = 68곳, 외국인 명소 15 → 커서 15, 사용자 size 1 → 커서 2 → 다음 null |
+| **웹: 관리자 목록 더 보기** — 쪽 넘기기(Pager) 대신 '더 보기' 단추(next_cursor 가 null 이면 숨김), 받은 줄 뒤에 이어 붙임(`appendPage`, 같은 id 는 한 번만), 고치기 · 숨김 · 정지는 그 줄만 제자리에서 바꿈(`replaceItem`, 더 보기로 받은 자리를 잃지 않게), 추가는 처음부터 다시 받음. "n곳 불러옴" 표시 | ✅ 로컬 | vitest 214건(appendPage · replaceItem) · tsc · eslint · build 통과. 로컬 개발 서버: 탐색 관광지 20 → 40 → 60 → 68곳, 끝에서 단추 사라짐, 65번째 줄 숨기기 → 68곳 · 같은 자리에 "숨김" → 되돌리기, 외국인 명소 20곳 · 사용자 2명은 한 묶음이라 단추 없음 |
 
 ## 확인하다 찾아 고친 것
 

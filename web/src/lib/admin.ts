@@ -9,7 +9,8 @@ export type AdminKind = "spots" | "foreigner-spots";
 export type AdminSpot = Spot & { hidden: boolean; source: string };
 export type AdminForeignerSpot = Omit<ForeignerSpotDto, "gallery"> & { hidden: boolean };
 export type AdminUser = { id: string; email: string | null; suspended: boolean; created_at: string; chat_count: number };
-export type AdminPage<T> = { items: T[]; total: number; page: number; size: number };
+/** 관리자 목록 응답(커서 방식). next_cursor 가 null 이면 끝 — '더 보기' 단추를 숨깁니다. */
+export type AdminPage<T> = { items: T[]; next_cursor: number | null };
 export type Me = { id: string; email: string | null; is_admin: boolean; suspended: boolean };
 
 /** 서버(constants.py · services/admin.py)와 같은 선택지. 다르면 서버가 422 로 막습니다. */
@@ -158,9 +159,15 @@ export function hiddenParam(filter: HiddenFilter): boolean | undefined {
   return filter === "all" ? undefined : filter === "hidden";
 }
 
-/** 전체 개수로 쪽 수를 셉니다. 0개여도 1쪽. */
-export function pageCount(total: number, size: number): number {
-  return Math.max(1, Math.ceil(total / size));
+/** 받은 목록 뒤에 다음 묶음을 이어 붙입니다. 같은 id 가 또 오면(그사이 추가 · 숨김) 한 번만 둡니다. */
+export function appendPage<T extends { id: number | string }>(items: T[], page: AdminPage<T>): { items: T[]; nextCursor: number | null } {
+  const seen = new Set(items.map((item) => item.id));
+  return { items: [...items, ...page.items.filter((item) => !seen.has(item.id))], nextCursor: page.next_cursor };
+}
+
+/** 목록에서 같은 id 의 줄만 새 값으로 바꿉니다(고치기 · 숨김 · 정지 뒤). 자리와 나머지 줄은 그대로. */
+export function replaceItem<T extends { id: number | string }>(items: T[], updated: T): T[] {
+  return items.map((item) => (item.id === updated.id ? updated : item));
 }
 
 /** 목록에 보여 줄 이름(외국인 명소는 한글 · 영어 이름을 함께). */
