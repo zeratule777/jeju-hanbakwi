@@ -6,6 +6,7 @@ import '../../foreigner/foreigner_logic.dart';
 import '../../foreigner/jeju_map.dart';
 import '../../theme.dart';
 import 'foreigner_scope.dart';
+import 'section_stamp.dart';
 import 'zone_symbols.dart';
 
 /// 권역 색: 그림 조각 · 이름표 · 핀 · 명소 타일 윗선에 같은 색을 써서 어느 권역인지 맞춰 보게 합니다.
@@ -19,6 +20,11 @@ Color zoneColor(String? id, ColorScheme scheme) => switch (id) {
 /// 제주를 네 권역으로 나눈 그림(웹 ZoneMap 과 같은 모양). 실제 해안선을 줄인 곡선 위에
 /// 권역 면 · 명소 핀 · 권역 상징물 · 바다 쪽 이름표(이름 + 곳 수)를 그립니다.
 /// 무엇을 골랐는지는 부르는 쪽(ZoneSpots)이 갖고 있어, 칩 · 아래 명소 줄과 같은 선택을 함께 씁니다.
+/// 지도 위 도장: 고른 권역의 상징물을 두 겹 고리로 둘러쌉니다(웹 lib/mapStamp.ts 와 같은 값).
+/// 상징물 둘레는 핀이 들어오지 않게 비운 자리라 핀 · 이름표를 가리지 않습니다.
+const mapStampRing = (outer: 27.0, inner: 22.0);
+const mapStampTilt = <String, double>{'jeju': -8, 'east': 6, 'seogwipo': -5, 'west': 9};
+
 class ZoneMap extends StatelessWidget {
   const ZoneMap({super.key, required this.selected, required this.onChoose, required this.pins, required this.counts});
 
@@ -56,18 +62,25 @@ class ZoneMap extends StatelessWidget {
                   },
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(12),
-                    child: CustomPaint(
+                    // 권역을 고를 때마다(key) 도장이 새로 '쾅' 찍힙니다. 동작 줄이기면 바로 찍힌 모습.
+                    child: TweenAnimationBuilder<double>(
+                      key: ValueKey('map-stamp-${selected ?? 'none'}'),
+                      tween: Tween(begin: MediaQuery.disableAnimationsOf(context) ? 1 : 0, end: 1),
+                      duration: stampThunkDuration,
+                      builder: (context, stampT, _) => CustomPaint(
                       size: Size(box.maxWidth, box.maxHeight),
                       painter: _ZonePainter(
                         map: map,
                         scale: scale,
                         selected: selected,
+                        stampT: stampT,
                         scheme: scheme,
                         pins: pins,
                         pills: pills,
                         hallasan: _text(t.t('zones.hallasan'), 11, scale, AppColors.ink),
                         north: _text(t.t('zones.north'), 12, scale, AppColors.muted),
                       ),
+                    ),
                     ),
                   ),
                 ),
@@ -130,6 +143,7 @@ class _ZonePainter extends CustomPainter {
     required this.map,
     required this.scale,
     required this.selected,
+    required this.stampT,
     required this.scheme,
     required this.pins,
     required this.pills,
@@ -139,6 +153,7 @@ class _ZonePainter extends CustomPainter {
   final JejuMap map;
   final double scale;
   final String? selected;
+  final double stampT; // 도장 움직임 진행(0~1)
   final ColorScheme scheme;
   final List<MapPin> pins;
   final List<ZonePill> pills;
@@ -210,6 +225,8 @@ class _ZonePainter extends CustomPainter {
       canvas.restore();
     });
 
+    _paintStamp(canvas);
+
     // 명소 핀: 상징물 위에 그려 혹시 가까워져도 보이게. 폰에서 너무 작아지지 않게 화면에서 반지름 3 이상.
     final r = math.max(4.5, 3 / scale);
     for (final pin in pins) {
@@ -253,6 +270,30 @@ class _ZonePainter extends CustomPainter {
     for (var d = 0.0; d < length; d += 8) {
       canvas.drawLine(from + step * d, from + step * math.min(d + 4, length), paint);
     }
+  }
+
+  /// 고른 권역의 도장: 바깥 실선 · 안쪽 점선 고리, 권역 색 잉크, 구역 머리 도장과 같은 움직임(stampThunkAt).
+  void _paintStamp(Canvas canvas) {
+    final id = selected;
+    final at = id == null ? null : map.symbols[id];
+    if (id == null || at == null) return;
+    final f = stampThunkAt(stampT);
+    final ink = Paint()
+      ..style = PaintingStyle.stroke
+      ..color = zoneColor(id, scheme).withValues(alpha: f.opacity.clamp(0.0, 1.0));
+    canvas.save();
+    canvas.translate(at.dx, at.dy);
+    canvas.rotate(((mapStampTilt[id] ?? -6) + f.extraTilt) * math.pi / 180);
+    canvas.scale(f.scale);
+    canvas.drawCircle(Offset.zero, mapStampRing.outer, ink..strokeWidth = 2.5);
+    // 안쪽 점선: 짧은 호를 돌아가며 그립니다(웹 strokeDasharray 3 3 과 비슷한 간격).
+    ink.strokeWidth = 1;
+    final rect = Rect.fromCircle(center: Offset.zero, radius: mapStampRing.inner);
+    const dashes = 23;
+    for (var i = 0; i < dashes; i++) {
+      canvas.drawArc(rect, i * 2 * math.pi / dashes, math.pi / dashes, false, ink);
+    }
+    canvas.restore();
   }
 
   @override

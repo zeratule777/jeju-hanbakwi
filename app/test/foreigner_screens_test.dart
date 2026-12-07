@@ -242,12 +242,15 @@ void main() {
     Offset at(Offset p) => box.topLeft + (p - shape.view.topLeft) * scale;
     bool chipOn(String label) => tester.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, label)).selected;
 
+    expect(find.byKey(const ValueKey('map-stamp-none')), findsOneWidget); // 처음엔 도장 없음
     await tester.tapAt(at(const Offset(520, 150))); // 동쪽 땅
     await tester.pumpAndSettle();
     expect(chipOn('동부 7'), isTrue);
+    expect(find.byKey(const ValueKey('map-stamp-east')), findsOneWidget); // 동부에 도장
     await tester.tapAt(at(const Offset(520, 150))); // 같은 권역 다시 → 전체
     await tester.pumpAndSettle();
     expect(chipOn('전체 20'), isTrue);
+    expect(find.byKey(const ValueKey('map-stamp-none')), findsOneWidget); // 전체면 도장 없음
     await tester.tapAt(at(shape.pills['seogwipo']!)); // 바다 쪽 이름표
     await tester.pumpAndSettle();
     expect(chipOn('서귀포시 5'), isTrue);

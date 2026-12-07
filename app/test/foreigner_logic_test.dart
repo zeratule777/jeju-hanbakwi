@@ -233,6 +233,20 @@ void main() {
     expect(night.text, Colors.white);
   });
 
+  test('지도 위 도장: 네 권역마다 다른 기울기 · 두 겹 고리 · 고리가 상징물보다 크고 그림 안 (웹 mapStamp 와 같음)', () {
+    final map = loadTestContent().zoneMap;
+    expect(mapStampTilt.keys.toSet(), map.symbols.keys.toSet());
+    expect(mapStampTilt.values.toSet().length, 4);
+    expect(mapStampRing.inner, lessThan(mapStampRing.outer));
+    for (final at in map.symbols.values) {
+      final r = mapStampRing.outer;
+      expect(map.view.contains(at - Offset(r, r)) && map.view.contains(at + Offset(r, r)), isTrue);
+      for (final pill in map.pills.values) {
+        expect((pill - at).distance, greaterThan(r + 14));
+      }
+    }
+  });
+
   test('낮 · 밤 하늘: 낮엔 해, 밤엔 별 · 달 / 별은 띠 안 · 해 자리 밖 / 1.2초 (웹 daySky 와 같음)', () {
     expect(skyOpacity('day'), (day: 1.0, night: 0.0));
     expect(skyOpacity('night'), (day: 0.0, night: 1.0));
