@@ -338,10 +338,25 @@ body {
   transform: rotateY(180deg);
 }
 
+/* 물결 경계선: 두 폭으로 그린 물결을 한 폭(480 = lib/waveDivider.ts 의 WAVE_WIDTH)만큼 흘리고 되풀이.
+   SVG 안의 px 는 viewBox 단위라 화면 폭과 상관없이 정확히 한 폭입니다. 빠르기는 화면에서 animation-duration 으로 줍니다. */
+.wave-drift {
+  animation: wave-drift 14s linear infinite;
+}
+@keyframes wave-drift {
+  to {
+    transform: translateX(-480px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .night-fade,
   .sky-fade {
     transition: none;
+  }
+  /* 물결은 멈춘 선으로 */
+  .wave-drift {
+    animation: none;
   }
   /* 돌지 않고 바로 바뀝니다 */
   .postcard-card {

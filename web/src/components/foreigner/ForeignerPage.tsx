@@ -8,6 +8,7 @@ import { ChatHelper } from "./ChatHelper";
 import { FoodGallery } from "./FoodGallery";
 import { HeroCarousel } from "./HeroCarousel";
 import { PageSection } from "./PageSection";
+import { WaveDivider } from "./WaveDivider";
 import { PopularPicks } from "./PopularPicks";
 import { ShowCardDemo } from "./ShowCardDemo";
 import { TimeActivities } from "./TimeActivities";
@@ -76,19 +77,23 @@ export function ForeignerPage({ lang }: { lang: PageLang }) {
           <PopularPicks lang={lang} />
         </PageSection>
       )}
+      {popular && lang !== "ko" && <WaveDivider />}
 
       <PageSection id="demo" icon={Hand} title={t.demoTitle} lead={t.demoLead}>
         <ShowCardDemo lang={lang} />
       </PageSection>
+      <WaveDivider />
 
       <PageSection id="time" icon={SunMoon} title={t.timeTitle} lead={t.timeLead}>
         <TimeActivities lang={lang} />
       </PageSection>
+      <WaveDivider />
 
       {/* 권역 그림과 명소 20곳을 한 칸으로: 그림에서 권역을 고르면 그 권역의 명소 사진이 바로 아래에 나옵니다. */}
       <PageSection id="zones" icon={MapIcon} title={t.zonesTitle} lead={t.zonesLead}>
         <ZoneSpots lang={lang} />
       </PageSection>
+      <WaveDivider />
 
       <PageSection id="foods" icon={UtensilsCrossed} title={foods.title} lead={foods.lead}>
         <FoodGallery lang={lang} />
