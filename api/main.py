@@ -24,7 +24,10 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.allowed_origins,
     # 개발 중에는 localhost 의 어떤 포트든 허용 (Flutter 웹은 실행할 때마다 포트가 바뀝니다)
-    allow_origin_regex=r"http://(localhost|127\.0\.0\.1)(:\d+)?",
+    # Vercel 이 배포마다 새로 만드는 미리보기 주소(jeju-hanbakwi-<배포번호>-zeratule777-3547.vercel.app)도 허용합니다.
+    # 배포번호 자리에 '-' 를 받지 않아, 이 프로젝트 · 이 팀의 배포 주소 모양만 맞습니다.
+    allow_origin_regex=r"http://(localhost|127\.0\.0\.1)(:\d+)?"
+    r"|https://jeju-hanbakwi-[a-z0-9]+-zeratule777-3547\.vercel\.app",
     allow_methods=["*"],
     allow_headers=["*"],
 )
