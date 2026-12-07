@@ -250,6 +250,13 @@ body {
   animation: stamp-thunk 0.38s cubic-bezier(0.3, 1.4, 0.5, 1) both;
 }
 
+/* 네 권역 지도의 도장(SVG 고리 묶음): 자기 가운데를 기준으로 기울고, 고를 때 .is-stamping 으로 찍힘 */
+.map-stamp {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(var(--tilt, -8deg));
+}
+
 /* 낮 · 밤 하늘이 1.2초에 걸쳐 바뀜(lib/daySky.ts 의 SKY_FADE_MS 와 같은 값) */
 .sky-fade {
   transition:

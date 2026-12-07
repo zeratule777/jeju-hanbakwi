@@ -4,7 +4,8 @@
 // 무엇을 골랐는지는 부르는 쪽(ZoneSpots)이 갖고 있어, 그림 옆 칩과 아래 명소 타일이 같은 선택을 함께 씁니다.
 // 실제 해안선을 줄인 곡선 위에 권역 면 · 명소 핀 · 권역 상징물 · 바다 쪽 이름표(이름 + 곳 수)를 그립니다.
 // 모양 숫자는 lib/jejuMap.ts 에 있고(앱도 같은 숫자), 이 파일은 그리기만 합니다.
-import { useId } from "react";
+import { useId, type CSSProperties } from "react";
+import { MAP_STAMP_RING, mapStampFor } from "@/lib/mapStamp";
 import { ZONES, type Zone, type ZoneId } from "@/lib/jejuZones";
 import { BOUNDARY_ENDS, HALLASAN, MAP_VIEW, PILLS, SECTORS, SYMBOLS, SYMBOL_SCALE, UDO, coastPath, pillCenter, pillWidth, project } from "@/lib/jejuMap";
 import type { MapPin } from "@/lib/foreignerSpots";
@@ -37,6 +38,7 @@ export function ZoneMap({
   const uid = useId(); // 같은 화면에 그림이 둘 있어도 id 가 겹치지 않게
   const clipId = `${uid}-coast`;
   const dimmed = (id: ZoneId) => selectedId !== null && selectedId !== id;
+  const selectedZone = ZONES.find((zone) => zone.id === selectedId);
 
   return (
     <figure className="space-y-2">
@@ -92,6 +94,9 @@ export function ZoneMap({
             </g>
           ))}
 
+          {/* 고른 권역에 찍히는 입국 도장(상징물 둘레). key 로 고를 때마다 새로 찍히고, 핀은 그 위에 그립니다. */}
+          {selectedZone && <MapStamp key={selectedZone.id} zone={selectedZone} />}
+
           {/* 핀은 상징물 위에 그려, 혹시 가까워져도 핀이 보이게 */}
           {pins.map((pin) => {
             const [x, y] = project(pin.lat, pin.lng);
@@ -146,6 +151,19 @@ function ZoneArea({ zone, label, active, dimmed, onChoose }: { zone: Zone; label
       fillOpacity={active ? 0.28 : dimmed ? 0.06 : 0.16}
       className="cursor-pointer outline-none transition-[fill-opacity] duration-200 hover:[fill-opacity:0.24] focus-visible:[fill-opacity:0.24]"
     />
+  );
+}
+
+/** 지도 위 도장: 바깥 실선 · 안쪽 점선 두 고리, 권역 색 잉크, 구역 머리 도장과 같은 '쾅' 움직임(.map-stamp). */
+function MapStamp({ zone }: { zone: Zone }) {
+  const { center, tilt } = mapStampFor(zone.id);
+  return (
+    <g transform={`translate(${center.join(",")})`} aria-hidden="true">
+      <g className="map-stamp is-stamping" style={{ "--tilt": `${tilt}deg` } as CSSProperties} stroke={zone.color} fill="none">
+        <circle r={MAP_STAMP_RING.outer} strokeWidth="2.5" />
+        <circle r={MAP_STAMP_RING.inner} strokeWidth="1" strokeDasharray="3 3" />
+      </g>
+    </g>
   );
 }
 
