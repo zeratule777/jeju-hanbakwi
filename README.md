@@ -40,10 +40,10 @@
 
 | 번호 | 무엇 | 어디 |
 |---|---|---|
-| 1 | 기능 구현 · 소개 영상 (2분 8초, 음성 해설 · 자막) | [portfolio/jeju_intro.mp4](portfolio/jeju_intro.mp4) |
-| 2 | 포트폴리오 (PDF 38쪽) | [portfolio/jeju_portfolio.pdf](portfolio/jeju_portfolio.pdf) |
+| 1 | 기능 구현 · 소개 영상 (2분 53초, 음성 해설 · 자막) | [portfolio/jeju_intro.mp4](portfolio/jeju_intro.mp4) |
+| 2 | 포트폴리오 (PDF 50쪽) | [portfolio/jeju_portfolio.pdf](portfolio/jeju_portfolio.pdf) |
 | 3 | Vercel 배포 주소와 QR 코드 | 웹 <https://jeju-hanbakwi-bay.vercel.app> · 서버 <https://jeju-hanbakwi-api-xi.vercel.app/docs> · [QR 그림](portfolio/qr_web.png) |
-| 4 | 포트폴리오 pptx (38장) | [portfolio/jeju_portfolio.pptx](portfolio/jeju_portfolio.pptx) |
+| 4 | 포트폴리오 pptx (50장) | [portfolio/jeju_portfolio.pptx](portfolio/jeju_portfolio.pptx) |
 | 5 | GitHub 코드 | <https://github.com/zeratule777/jeju-hanbakwi/tree/my-jeju> |
 
 <img src="portfolio/qr_web.png" alt="웹으로 가는 QR 코드" width="240">
@@ -57,7 +57,7 @@ python tools/make_video.py
 python tools/make_qr.py
 ```
 
-영상은 `tmp_video/jeju_intro.mp4`(git 에 안 올림)에 생기니 `portfolio/` 로 옮깁니다. QR 은 바로 `portfolio/qr_web.png` 에 생깁니다. 해설 문구와 장면 순서는 `tools/make_video.py` 위쪽의 `SCENES` 에서 고칩니다.
+관리자 장면까지 넣으려면 `$env:VIDEO_PROFILE` 에 관리자 계정으로 로그인해 둔 크롬 프로필 폴더를 주고 실행합니다(쓰는 법은 `make_video.py` 맨 위). 영상은 `tmp_video/jeju_intro.mp4`(git 에 안 올림)에 생기니 `portfolio/` 로 옮깁니다. QR 은 바로 `portfolio/qr_web.png` 에 생깁니다. 해설 문구와 장면 순서는 `tools/make_video.py` 위쪽의 `SCENES` 에서 고칩니다.
 
 포트폴리오 PPT 는 `tools/deck/build.js`(pptxgenjs)로 만듭니다. 화면 캡처는 `tools/deck/img/` 에 있고, 영상은 `portfolio/jeju_intro.mp4` 를 그대로 넣습니다.
 
