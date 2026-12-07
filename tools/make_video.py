@@ -4,6 +4,10 @@
 쓰는 법 (저장소 맨 위 폴더에서):
     python tools/make_video.py                      # 배포 주소로
     python tools/make_video.py http://localhost:3000
+    $env:VIDEO_PROFILE = "<크롬 프로필 폴더>"; python tools/make_video.py   # 관리자 장면까지
+
+관리자 장면은 진짜 구글 로그인이 필요해, 사람이 먼저 크롬을 --user-data-dir=<그 폴더> 로 열어 관리자 계정으로 로그인하고 창을 닫아 둡니다.
+VIDEO_PROFILE 이 있으면 그 프로필로 녹화하고(화면의 이메일은 가림), 없으면 관리자 장면을 빼고 만듭니다. AI 수정안은 [버리기]만 눌러 저장하지 않습니다.
 
 필요한 것: pip install playwright edge-tts pillow, playwright install chromium, ffmpeg(PATH · C:/ffmpeg/bin · winget 설치 폴더)
 결과: tmp_video/jeju_intro.mp4  (작업 파일은 tmp_video/work/ — git 에 올리지 않습니다)
@@ -44,7 +48,7 @@ FFMPEG, FFPROBE = tool("ffmpeg"), tool("ffprobe")
 
 # 장면: (이름, 해설). 화면 조작은 아래 record() 에서 이름으로 고릅니다.
 SCENES = [
-    ("home", "몬딱 제주는 한글도 길도 모르는 외국인 여행자를 위한 제주 안내입니다. 첫 화면은 여권 모양으로, 제주 말 인사 혼저옵서예로 맞이하고, 영어, 중국어 간체와 번체, 일본어 입국 도장 가운데 안내 언어를 고릅니다."),
+    ("home", "몬딱 제주는 한글도 길도 모르는 외국인 여행자를 위한 제주 안내입니다. 여권 모양 첫 화면에서 입국 도장을 눌러 안내 언어를 고릅니다."),
     ("hero", "영어를 고르면 화면 문구가 모두 영어로 바뀝니다. 장소와 음식의 한글 이름은 그대로 두어, 간판이나 메뉴판과 맞춰 볼 수 있습니다."),
     ("popular", "맨 위에는 이 나라 여행자에게 인기 있는 명소를 먼저 보여 줍니다."),
     ("demo", "보여 주기 카드는 택시 기사님에게 휴대폰을 내밀기만 하면 되도록, 목적지를 큰 한글로 띄우고 지도도 함께 보여 줍니다."),
@@ -52,10 +56,34 @@ SCENES = [
     ("zones", "한라산을 가운데 두고 제주를 네 권역으로 나눠 명소 스무 곳을 보여 줍니다. 명소를 누르면 사진과 소개, 요금과 머무는 시간이 열립니다."),
     ("foods", "향토 음식 열네 가지는 언제 먹으면 좋은지에 따라 나누고, 맵거나 날것인 음식은 빼고 볼 수 있습니다."),
     ("photos", "음식 사진을 누르면 여러 장을 넘겨 보고, 사진마다 출처와 라이선스를 밝힙니다."),
-    ("chat", "모르는 한국어는 도우미 챗봇 몬딱 물어봅서에게 묻습니다. 구글 로그인과 개인정보 동의를 거치면 무료로 세 번 물을 수 있습니다."),
+    ("chat", "모르는 한국어는 도우미 챗봇 몬딱 물어봅서에게 묻습니다. 로그인과 동의를 거치면 하루 서른 번 무료이고, 자정에 다시 채워집니다."),
     ("ja", "같은 화면이 일본어와 중국어로도 똑같이 나옵니다. 문구는 웹에 한 번만 쓰고, 안드로이드 앱도 같은 원본과 같은 서버를 씁니다."),
-    ("privacy", "개인정보 처리방침은 로그인 없이 언제든 볼 수 있습니다. 코드는 깃허브에 공개되어 있습니다."),
+    ("privacy", "개인정보 처리방침은 로그인 없이 언제든 볼 수 있습니다."),
+    # 아래는 관리자 장면 (VIDEO_PROFILE 이 있을 때만)
+    ("explore", "탐색 목록은 서버가 스무 곳씩 나눠 주고 더 보기로 이어 받습니다. 상단 메뉴 끝에는 관리자 칸이 있습니다."),
+    ("admin", "관리자는 여행지를 추가하고 고치고 숨깁니다. 지우지 않아 되돌릴 수 있고, 권한은 서버가 확인합니다."),
+    ("ai_ask", "AI 도우미에게 하고 싶은 일을 글로 쓰면, 서버가 Gemini 에게 수정안을 받아 옵니다."),
+    ("ai_cards", "서버가 규칙으로 거른 안을 관리자가 카드마다 적용하거나 버립니다. AI 는 저장도, 사진 수정도 못 합니다."),
+    ("users", "사용자를 이메일로 찾아 이용을 정지하면 챗봇만 막힙니다. 코드는 깃허브에 공개되어 있습니다."),
 ]
+PROFILE = os.environ.get("VIDEO_PROFILE", "")
+ADMIN = {"explore", "admin", "ai_ask", "ai_cards", "users"}
+if not PROFILE:
+    SCENES = [x for x in SCENES if x[0] not in ADMIN]
+    SCENES[-1] = ("privacy", SCENES[-1][1] + " 코드는 깃허브에 공개되어 있습니다.")
+
+# 관리자 화면의 이메일을 녹화 전에 가립니다(글자가 바뀔 때마다 다시).
+MASK_JS = r"""
+(() => {
+  const re = /[\w.+-]+@[\w-]+(\.[\w-]+)+/g;
+  const fix = (root) => {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let n; while ((n = w.nextNode())) { if (re.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(re, '●●●●●@●●●●.com'); re.lastIndex = 0; }
+  };
+  const start = () => { fix(document.body); new MutationObserver(() => fix(document.body)).observe(document.body, {subtree: true, childList: true, characterData: true}); };
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();
+"""
 
 CAPTION_JS = """
 (() => {
@@ -100,10 +128,18 @@ async def speak():
 def record(lengths):
     marks = []  # (이름, 영상 시작부터의 초)
     with sync_playwright() as p:
-        browser = p.chromium.launch()
-        ctx = browser.new_context(viewport={"width": W, "height": H}, record_video_dir=str(WORK), record_video_size={"width": W, "height": H})
+        size = {"width": W, "height": H}
+        if PROFILE:
+            # 사람이 로그인해 둔 크롬 프로필 그대로(로그인 상태가 들어 있음)
+            browser = None
+            ctx = p.chromium.launch_persistent_context(PROFILE, channel="chrome", headless=True, viewport=size, locale="ko-KR",
+                                                       record_video_dir=str(WORK), record_video_size=size)
+            ctx.add_init_script(MASK_JS)
+        else:
+            browser = p.chromium.launch()
+            ctx = browser.new_context(viewport=size, record_video_dir=str(WORK), record_video_size=size)
         ctx.add_init_script(CAPTION_JS)
-        page = ctx.new_page()
+        page = ctx.pages[0] if ctx.pages else ctx.new_page()
         t0 = time.time()
 
         def caption(text):
@@ -216,13 +252,64 @@ def record(lengths):
         # 11. 처리방침
         go("/foreigner/en/privacy", 2500)
         end = begin("privacy"); page.wait_for_timeout(1500); scroll(500, steps=30, pause=110); hold(end + 1.0)
+
+        if PROFILE:
+            # 12. 탐색 목록 더 보기 → 상단 관리자 칸
+            go("/explore", 4000)
+            end = begin("explore")
+            page.wait_for_timeout(1200)
+            more = page.get_by_role("button", name="더 보기").first
+            page.evaluate("() => { const b = [...document.querySelectorAll('button')].find(x => x.innerText.trim() === '더 보기'); if (b) scrollTo({top: b.getBoundingClientRect().top + scrollY - 520, behavior: 'smooth'}); }")
+            page.wait_for_timeout(2500)
+            more.click(); page.wait_for_timeout(2000); scroll(500, steps=20)
+            hold(end - 2.5)
+            page.evaluate("() => scrollTo({top: 0, behavior: 'smooth'})"); page.wait_for_timeout(1200)
+            page.get_by_role("link", name="관리자").first.hover()
+            hold(end)
+            page.get_by_role("link", name="관리자").first.click()
+            page.wait_for_timeout(6000)
+
+            # 13. 관리자 화면 — 외국인 명소 탭
+            end = begin("admin")
+            page.wait_for_timeout(2000); scroll(420, steps=24)
+            page.get_by_role("button", name="숨긴 곳").first.click(); page.wait_for_timeout(2200)
+            page.get_by_role("button", name="전부").first.click(); page.wait_for_timeout(1000)
+            page.evaluate("() => scrollTo({top: 0, behavior: 'smooth'})")
+            hold(end)
+
+            # 14. AI 도우미 — 지시 쓰기 (답을 기다리는 동안은 tighten 이 잘라 냄)
+            page.get_by_role("tab", name="탐색 관광지").click(); page.wait_for_timeout(2500)
+            end = begin("ai_ask")
+            page.click("#ai-spots"); page.type("#ai-spots", "만장굴 한 줄 소개를 더 생생하게 고쳐 줘", delay=70)
+            page.wait_for_timeout(500)
+            page.get_by_role("button", name="수정안 받기").click()
+            hold(end)
+            caption("")
+            page.get_by_role("button", name="버리기").first.wait_for(timeout=120000)
+            page.wait_for_timeout(800)
+
+            # 15. 수정안 카드 → [버리기] (저장하지 않음)
+            end = begin("ai_cards")
+            page.wait_for_timeout(max(0, int((lengths["ai_cards"] - 2.5) * 1000)))
+            for b in page.get_by_role("button", name="버리기").all():
+                b.click(); page.wait_for_timeout(400)
+            hold(end)
+
+            # 16. 사용자 탭 — 이메일 검색 (이메일은 가려짐)
+            page.evaluate("() => scrollTo({top: 0, behavior: 'smooth'})")
+            page.get_by_role("tab", name="사용자").click(); page.wait_for_timeout(2500)
+            end = begin("users")
+            box = page.get_by_placeholder("이메일 일부로 찾기 (예: gmail)")
+            box.click(); box.type("gmail", delay=120); page.keyboard.press("Enter")
+            hold(end + 1.0)
         caption("")
         page.wait_for_timeout(600)
 
         video = page.video
         ctx.close()
         raw = Path(video.path())
-        browser.close()
+        if browser:
+            browser.close()
     return raw, marks
 
 
@@ -243,7 +330,7 @@ def mux(raw, marks):
 
 def tighten(lengths, marks):
     """화면이 뜨기를 기다리는 무음 구간을 잘라 냅니다. 해설 앞 1.2초 ~ 해설 뒤 1.4초만 남깁니다."""
-    extra = {"zones": 2.0, "photos": 1.8, "privacy": 2.0}          # 화면 변화를 더 보여 줄 장면
+    extra = {"zones": 2.0, "photos": 1.8, "privacy": 2.0, "ai_cards": 1.8, "users": 2.2}          # 화면 변화를 더 보여 줄 장면
     keep = []
     for name, at in marks:
         a, b = max(0, at - 1.2), at + lengths[name] + extra.get(name, 1.4)
