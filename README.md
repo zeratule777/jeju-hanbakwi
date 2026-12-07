@@ -22,7 +22,7 @@
 | `supabase/` | DB 테이블 정의 (SQL) |
 | `docs/` | 문서 (아래 "문서" 표) |
 | `dev/` | (강사용) Docker 로 띄우는 로컬 DB |
-| `tools/` | 제출물 만들기 — 소개 영상(`make_video.py`) · QR 코드(`make_qr.py`) |
+| `tools/` | 제출물 만들기 — 소개 영상(`make_video.py`) · QR 코드(`make_qr.py`) · 포트폴리오 PPT(`deck/`) |
 
 ## 배포 주소
 
@@ -58,6 +58,14 @@ python tools/make_qr.py
 ```
 
 영상은 `tmp_video/jeju_intro.mp4`(git 에 안 올림)에 생기니 `portfolio/` 로 옮깁니다. QR 은 바로 `portfolio/qr_web.png` 에 생깁니다. 해설 문구와 장면 순서는 `tools/make_video.py` 위쪽의 `SCENES` 에서 고칩니다.
+
+포트폴리오 PPT 는 `tools/deck/build.js`(pptxgenjs)로 만듭니다. 화면 캡처는 `tools/deck/img/` 에 있고, 영상은 `portfolio/jeju_intro.mp4` 를 그대로 넣습니다.
+
+```powershell
+cd tools/deck; npm install; node build.js
+```
+
+`portfolio/jeju_portfolio.pptx` 가 바로 바뀝니다. PDF 는 영상 대신 첫 장면 그림만 넣은 사본(`$env:NOVIDEO=1; node build.js <다른 경로>.pptx`)을 LibreOffice 로 PDF 로 바꿔 `portfolio/jeju_portfolio.pdf` 에 둡니다.
 
 ## 주요 기능 (내 주제)
 
