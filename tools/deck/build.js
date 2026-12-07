@@ -104,9 +104,9 @@ function feature(num, title, n, points, note, shots) {
   T(s, 'PORTFOLIO · 풀스택 웹 · 앱 프로젝트', { x: 0.6, y: 0.55, w: 5.6, h: 0.3, fontSize: 12, bold: true, color: SKY, charSpacing: 1 });
   T(s, '몬딱 제주', { x: 0.6, y: 0.95, w: 5.6, h: 0.85, fontSize: 44, bold: true, color: WHITE });
   T(s, '외국인 여행자를 위한 제주 안내', { x: 0.6, y: 1.8, w: 5.6, h: 0.45, fontSize: 20, bold: true, color: CORAL });
-  T(s, '한글을 몰라도, 길을 몰라도 제주를 몬딱(모두). 다섯 언어 화면 · 보여 주기 카드 · 네 권역 명소 · 향토 음식 · 몬딱 물어봅서 챗봇을 웹과 앱이 하나의 서버로 제공합니다.',
+  T(s, '한글을 몰라도, 길을 몰라도 제주를 몬딱(모두). 다섯 언어 화면 · 보여 주기 카드 · 네 권역 명소 · 향토 음식 · 몬딱 물어봅서 챗봇을 웹과 앱이 하나의 서버로 제공하고, 관리자 모드로 운영합니다.',
     { x: 0.6, y: 2.38, w: 5.3, h: 0.95, fontSize: 12.5, color: 'DCE6F2' });
-  const info = [['만든 사람', '김재현'], ['제작 기간', '2026. 11. 20 ~ 12. 04'], ['구성', '웹 · 앱 · 서버 · DB'], ['저장소 (공개)', 'github.com/zeratule777/jeju-hanbakwi']];
+  const info = [['만든 사람', '김재현'], ['제작 기간', '2026. 11. 20 ~ 12. 07'], ['구성', '웹 · 앱 · 서버 · DB'], ['저장소 (공개)', 'github.com/zeratule777/jeju-hanbakwi']];
   info.forEach(([k, v], i) => {
     const y = 3.55 + i * 0.36;
     T(s, k, { x: 0.6, y, w: 1.3, h: 0.3, fontSize: 11, color: SKY });
@@ -122,11 +122,12 @@ function feature(num, title, n, points, note, shots) {
   const s = content('01', '개요 — 무엇을 만들었나', '개요');
   T(s, '한글을 모르는 외국인 여행자가 제주에서 겪는 두 불편, 언어 장벽과 낯선 지리를 줄이는 여행 안내 서비스입니다. 수업 샘플 「제주 한 바퀴」의 구조(웹 · 앱 · 서버 · DB) 위에 내 주제를 더했습니다.',
     { x: 0.5, y: 1.0, w: 9, h: 0.62, fontSize: 12.5 });
-  [['5', '안내 언어 (영어 · 간체 · 번체 · 일본어 + 한국어 견본)'], ['20', '명소 — 네 권역, 사진 갤러리 · 출처 표시'], ['14', '향토 음식 — 사진 49장, 언어별 재료'], ['416', '자동 테스트 (서버 72 · 웹 194 · 앱 150)']]
+  [['5', '안내 언어 (영어 · 간체 · 번체 · 일본어 + 한국어 견본)'], ['20', '명소 — 네 권역, 사진 갤러리 · 출처 표시'], ['14', '향토 음식 — 사진 49장, 언어별 재료'], ['502', '자동 테스트 (서버 131 · 웹 219 · 앱 152)']]
     .forEach(([n, l], i) => stat(s, 0.5 + i * 2.3, 1.75, 2.1, n, l));
   table(s, [
     ['항목', '내용'],
     ['서비스', '언어 고르기 · 보여 주기 카드 · 낮밤 활동 · 네 권역 명소 · 나라별 인기 · 향토 음식 · 몬딱 물어봅서 챗봇 · 개인정보 동의'],
+    ['운영', '관리자 모드 /admin — 여행지 추가 · 고치기 · 숨김, 사용자 이용 정지, AI 도우미 수정안'],
     ['사용자 화면', '웹(Next.js, 휴대폰 · PC) · 앱(Flutter, 안드로이드 에뮬레이터에서 확인)'],
     ['서버 · DB · AI', 'FastAPI(Python) · Supabase(PostgreSQL · 구글 로그인) · Google Gemini(서버만 호출)'],
     ['배포', '웹 jeju-hanbakwi-bay.vercel.app · 서버 jeju-hanbakwi-api-xi.vercel.app (Vercel 서울)'],
@@ -136,7 +137,7 @@ function feature(num, title, n, points, note, shots) {
 // ---------- 3 목차 ----------
 {
   const s = content('02', '목차', '개요');
-  const items = ['개요', '목적', '도입 배경', '아키텍처 구조', '사용한 도구와 환경', '유스케이스', '기능 흐름도', '기능 명세서', '화면 명세서', '데이터베이스 구조도', '스키마 · API 명세', '주요 기능 소개 (실측 화면)', '테스트와 품질', '배포 · 운영 · 수정', '한계와 다음 단계'];
+  const items = ['개요', '목적', '도입 배경', '아키텍처 구조', '사용한 도구와 환경', '유스케이스', '기능 흐름도', '기능 명세서', '화면 명세서', '데이터베이스 구조도', '스키마 · API 명세', '주요 기능 · 관리자 모드', '테스트와 품질', '배포 · 운영 · 수정', '한계와 다음 단계'];
   const nums = ['01', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16'];
   items.forEach((t, i) => {
     const col = Math.floor(i / 5), row = i % 5;
@@ -236,9 +237,9 @@ function feature(num, title, n, points, note, shots) {
   img(s, 'w_api_docs', 0.5, 1.0, 5.4, 3.4, 'FastAPI 가 자동으로 만드는 API 문서 (배포 서버 /docs)');
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 6.15, y: 1.0, w: 3.35, h: 3.85, rectRadius: 0.06, fill: { color: NAVY }, line: { color: NAVY } });
   const lines = [
-    ['$ python -m pytest -q', SKY], ['72 passed', WHITE], ['', WHITE],
-    ['$ npm test', SKY], ['Tests  194 passed (194)', WHITE], ['', WHITE],
-    ['$ flutter test', SKY], ['+150: All tests passed!', WHITE], ['', WHITE],
+    ['$ python -m pytest -q', SKY], ['131 passed', WHITE], ['', WHITE],
+    ['$ npm test', SKY], ['Tests  219 passed (219)', WHITE], ['', WHITE],
+    ['$ flutter test', SKY], ['+152: All tests passed!', WHITE], ['', WHITE],
     ['$ flutter analyze', SKY], ['오류 · 경고 0', WHITE], ['', WHITE],
     ['$ curl …/health', SKY], ['{"status":"ok"}', WHITE],
   ];
@@ -258,7 +259,7 @@ function feature(num, title, n, points, note, shots) {
   const uc = (x, y, t, hi) => box(s, x, y, 2.05, 0.46, t, { fill: hi ? 'FFF1EC' : ICE, line: hi ? CORAL : ICE, size: 10 });
   ['언어 고르기', '보여 주기 카드', '낮 · 밤 활동', '권역별 명소 · 갤러리', '향토 음식 · 사진', '처리방침 보기'].forEach((t, i) => uc(2.15 + (i % 2) * 2.2, 1.1 + Math.floor(i / 2) * 0.58, t));
   ['구글 로그인 · 동의', '몬딱 물어봅서 챗봇 묻기', '본인 키 넣기', '동의 철회'].forEach((t, i) => uc(2.15 + (i % 2) * 2.2, 3.15 + Math.floor(i / 2) * 0.58, t, true));
-  T(s, '명소 데이터 넣기 (SQL)\n배포 · 상태 확인', { x: 6.6, y: 1.25, w: 1.6, h: 0.7, fontSize: 10, color: MUTED });
+  T(s, '관리자 모드 /admin\n여행지 · 사용자 관리', { x: 6.6, y: 1.25, w: 1.6, h: 0.7, fontSize: 10, color: MUTED });
   T(s, '로그인 · 답 만들기', { x: 6.6, y: 3.45, w: 1.6, h: 0.4, fontSize: 10, color: MUTED });
   T(s, '주홍 테두리 = 로그인이 필요한 유스케이스', { x: 2.15, y: 4.45, w: 4.3, h: 0.3, fontSize: 9.5, color: CORAL });
 }
@@ -275,8 +276,9 @@ function feature(num, title, n, points, note, shots) {
     ['UC-05', '향토 음식', '방문자', '네 줄 · 단계 · 빼고 보기 → 재료 · 사진', '줄이 다 흐려지면 안내'],
     ['UC-06', '처리방침 보기', '방문자', '언어별 처리방침 화면 (로그인 없이)', '—'],
     ['UC-07', '로그인 · 동의', '로그인 사용자', '구글 로그인 → 필수 2칸 동의 → 기록', '동의 안 함 → 로그아웃'],
-    ['UC-08', '몬딱 물어봅서 챗봇', '로그인 사용자', '질문 → 뜻 · 실제 · 보여 줄 문장', '무료 소진 402 · 1분 초과 429 · 붐빔 → 대체 모델'],
+    ['UC-08', '몬딱 물어봅서 챗봇', '로그인 사용자', '질문 → 뜻 · 실제 · 보여 줄 문장', '하루 무료 소진 402 · 1분 5번 429 · 정지 423'],
     ['UC-09', '동의 철회', '로그인 사용자', '철회 → 챗봇 잠김, 기록은 남김', '—'],
+    ['UC-10', '여행지 · 사용자 관리', '운영자(관리자)', '/admin → 추가 · 고치기 · 숨김 · 정지, AI 수정안 [적용]', '관리자 아님 403 · 로그인 풀림 401'],
   ], { x: 0.5, y: 1.0, w: 9, colW: [0.7, 1.5, 1.25, 3.0, 2.55], size: 9.5, headSize: 10 });
 }
 
@@ -297,13 +299,13 @@ function feature(num, title, n, points, note, shots) {
 }
 {
   const s = content('08', '기능 흐름 ② 몬딱 물어봅서 챗봇 — 로그인 · 동의 · 한도 · 대체 모델', '흐름');
-  const steps = ['구글 로그인\n(화면 → Supabase)', '동의했나?\nGET /me/consent', '질문\nPOST /chat', '서버 검사\n동의 · 1분 6번 · 무료 3번', 'Gemini\n답 만들기', '답 + 남은 횟수'];
+  const steps = ['구글 로그인\n(화면 → Supabase)', '동의했나?\nGET /me/consent', '질문\nPOST /chat', '서버 검사\n동의 · 정지\n1분 5 · 하루 30', 'Gemini\n답 만들기', '답 + 남은 횟수'];
   steps.forEach((t, i) => {
     const x = 0.5 + i * 1.53;
     box(s, x, 1.3, 1.35, 1.0, t, { fill: i === 3 ? NAVY : ICE, color: i === 3 ? WHITE : INK, size: 10.5, bold: i === 3 });
     if (i < steps.length - 1) arrow(s, x + 1.35, 1.78, x + 1.53, 1.78);
   });
-  const fail = [['동의 없음', '403 → 동의 카드'], ['1분 6번 넘음', '429 → 잠시 뒤'], ['무료 3번 다 씀', '402 → 본인 키 넣기'], ['큰 모델 붐빔 · 시간 초과', '가벼운 모델로 한 번 더']];
+  const fail = [['동의 없음 · 이용 정지', '403 동의 카드 · 423 정지 안내'], ['1분 5번 넘음', '429 → 잠시 뒤'], ['오늘 무료 다 씀', '402 → 본인 키 · 내일 다시'], ['큰 모델 붐빔 · 시간 초과', '가벼운 모델로 한 번 더']];
   fail.forEach(([a, b], i) => {
     const x = 0.5 + i * 2.27;
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 2.75, w: 2.1, h: 0.85, rectRadius: 0.06, fill: { color: 'FFF1EC' }, line: { color: CORAL, width: 1 } });
@@ -325,10 +327,26 @@ function feature(num, title, n, points, note, shots) {
   T(s, '웹을 고치고 JSON 을 다시 만들지 않으면 테스트가 실패 — 앱이 뒤처지지 않게', { x: 0.5, y: 4.55, w: 9, h: 0.3, fontSize: 10.5, italic: true, color: MUTED });
 }
 
+{
+  const s = content('08', '기능 흐름 ④ 관리자 모드 — 권한은 서버가, AI 는 수정안만', '흐름');
+  T(s, '권한 확인', { x: 0.5, y: 1.0, w: 3, h: 0.3, fontSize: 12, bold: true, color: CORAL });
+  const row = (y, items, hiIdx, w = 1.6, gap = 1.85) => items.forEach((t, i) => {
+    const x = 0.5 + i * gap;
+    box(s, x, y, w, 0.7, t, { fill: i === hiIdx ? NAVY : ICE, color: i === hiIdx ? WHITE : INK, size: 10, bold: i === hiIdx });
+    if (i < items.length - 1) arrow(s, x + w, y + 0.35, x + gap, y + 0.35);
+  });
+  row(1.35, ['상단 🔒 관리자\n(누구에게나 보임)', '/admin\n구글 로그인', 'GET /me\nis_admin ?', '서버가 확인\nADMIN_EMAILS', '관리 화면\n탭 셋'], 3);
+  T(s, '401 → 다시 로그인 · 관리자 아님 → 403 안내', { x: 0.5, y: 2.1, w: 9, h: 0.25, fontSize: 9.5, color: CORAL });
+  T(s, 'AI 도우미', { x: 0.5, y: 2.45, w: 3, h: 0.3, fontSize: 12, bold: true, color: CORAL });
+  row(2.8, ['관리자가 글로 지시', 'POST /admin/ai\n/proposals', 'Gemini (서버 키)\n수정안 JSON', '서버 규칙으로 거름\n(못 쓰는 안은 dropped)', '카드마다\n[적용] · [버리기]'], 3);
+  box(s, 0.5, 3.8, 4.35, 0.95, '[적용]을 누를 때만 기존 POST · PATCH /admin/… 로 저장\nAI 는 저장하지 않고, 사진 칸 · 숨김 칸을 건드리지 못함', { fill: 'FFF1EC', line: CORAL, size: 10 });
+  box(s, 5.15, 3.8, 4.35, 0.95, '지우는 주소는 없음 — 여행지는 숨김, 사용자는 이용 정지\n둘 다 되돌릴 수 있음 (찜 · 일정 · 챗봇 기록이 가리키고 있어서)', { fill: ICE, size: 10 });
+}
+
 // ---------- 15~16 기능 명세 ----------
 const FH = ['번호', '기능', '입력', '처리', '출력'];
 {
-  const s = content('09', '기능 명세서 (1/2)', '명세');
+  const s = content('09', '기능 명세서 (1/3)', '명세');
   table(s, [FH,
     ['F-01', '언어별 여행자 화면', '언어 코드', '다섯 언어 문구 · 사진 · 구역 순서', '그 언어의 화면'],
     ['F-02', '보여 주기 카드', '목적지 · 문장', '큰 한글 · 한국어로 읽기 · 지도', '화면 가득 카드'],
@@ -341,16 +359,29 @@ const FH = ['번호', '기능', '입력', '처리', '출력'];
   ], { x: 0.5, y: 1.0, w: 9, colW: [0.7, 1.75, 1.3, 3.6, 1.65], size: 10 });
 }
 {
-  const s = content('09', '기능 명세서 (2/2)', '명세');
+  const s = content('09', '기능 명세서 (2/3)', '명세');
   table(s, [FH,
     ['F-09', '구글 로그인', '구글 계정', 'Supabase Auth, 서버가 토큰 주인 확인', '로그인 상태'],
     ['F-10', '개인정보 동의', '필수 동의 2칸', '버전과 함께 기록, 철회 시각 남김', 'GET · POST · DELETE /me/consent'],
     ['F-11', '몬딱 물어봅서 챗봇', '질문 · 지난 대화 · 언어', '동의 → 한도 → Gemini → 대체 모델', '뜻 · 실제 · 보여 줄 문장'],
-    ['F-12', '무료 횟수 · 본인 키', '토큰 (+ 본인 키)', '무료 3번, 1분 6번, 본인 키는 기기에만', 'GET /chat/usage'],
+    ['F-12', '무료 횟수 · 본인 키', '토큰 (+ 본인 키)', '하루 30번(한국 0시) · 1분 5번 · 서버 하루 500, 숫자는 환경변수', 'GET /chat/usage'],
     ['F-13', '처리방침 화면', '언어', '로그인 없이, 서버 안 부름', '/foreigner/{lang}/privacy'],
     ['F-14', '앱 데이터 내보내기', '웹 원본', 'appData.ts → foreigner.json, 테스트가 최신 확인', '앱 문구 · 음식 · 그림'],
     ['F-15', '사진 출처 표시', '—', '사진마다 저작자 · 라이선스, 누르면 원본', '사진 아래 한 줄'],
   ], { x: 0.5, y: 1.0, w: 9, colW: [0.7, 1.75, 1.55, 3.1, 1.9], size: 10 });
+}
+
+{
+  const s = content('09', '기능 명세서 (3/3) — 관리자 모드 · 운영 (12-07)', '명세');
+  table(s, [FH,
+    ['F-16', '여행지 관리', '외국인 명소 · 탐색 관광지', '추가(필수 칸 · 선택지 · slug 겹치면 409) · 고치기(보낸 칸만) · 숨김 · 되돌리기', 'POST · PATCH /admin/…'],
+    ['F-17', '사용자 이용 정지', '이메일 일부', '검색 · 정지 · 해제, 정지 계정은 챗봇만 423 (자기 자신 정지 400)', 'GET · PATCH /admin/users'],
+    ['F-18', '관리자 AI 도우미', '글 지시 (500자)', 'Gemini 수정안 → 서버 규칙으로 거름, 저장 안 함, 사진 칸 못 건드림', '수정안 카드 · 확인 필요'],
+    ['F-19', '커서 더 보기', 'next_cursor', '관리자 목록 · 탐색 목록/검색을 20개씩, 겹침 · 빠짐 없이', "{ items, next_cursor } · '더 보기'"],
+    ['F-20', '관리자 메뉴 칸', '—', '넓은 화면 한국어 상단 메뉴 끝, 권한은 서버, 401 이면 다시 로그인', '🔒 관리자 → /admin'],
+    ['F-21', '챗봇 하루 한도', '서버 환경변수', 'CHAT_FREE_PER_DAY 30 · CHAT_PER_MINUTE 5 · CHAT_SERVER_PER_DAY 500', '화면 문구엔 숫자 없음'],
+  ], { x: 0.5, y: 1.0, w: 9, colW: [0.7, 1.55, 1.55, 3.4, 1.8], size: 10 });
+  T(s, '관리자는 서버 환경변수 ADMIN_EMAILS 에 적힌 구글 계정 — 화면은 칸을 보여 주기만, 막는 것은 서버', { x: 0.5, y: 4.6, w: 9, h: 0.3, fontSize: 10, italic: true, color: MUTED });
 }
 
 // ---------- 17 화면 명세 ----------
@@ -365,7 +396,8 @@ const FH = ['번호', '기능', '입력', '처리', '출력'];
     ['S-05', '몬딱 물어봅서', '떠 있는 단추 → 창', '로그인 · 동의 카드 · 무료 횟수 · 본인 키 · 대화', '보기 질문 · 이어 묻기'],
     ['S-06', '처리방침', '/foreigner/{lang}/privacy', '수집 항목 · 목적 · 기간 · 위탁 · 문의처', '로그인 없이 보기'],
     ['S-07', '한국어 견본', '/foreigner', '불편 · 아이디어 보드 + 같은 여행자 화면', '갈래 고르기 · 카드 넘기기'],
-  ], { x: 0.5, y: 1.0, w: 9, colW: [0.65, 1.45, 1.8, 3.3, 1.8], size: 9.5, headSize: 10 });
+    ['S-08', '관리자 (웹만)', '/admin · 상단 🔒 관리자', '탭 셋 · AI 도우미 · 검색 · 숨김 거르기 · 더 보기', '추가 · 고치기 · 숨김 · 정지'],
+  ], { x: 0.5, y: 1.0, w: 9, colW: [0.65, 1.45, 1.8, 3.3, 1.8], size: 9, headSize: 10 });
 }
 
 // ---------- 18~20 화면 캡처 ----------
@@ -385,6 +417,12 @@ const FH = ['번호', '기능', '입력', '처리', '출력'];
   list.forEach(([n, c], i) => img(s, n, 0.5 + i * 1.84, 1.0, 1.66, 3.75, c));
 }
 
+{
+  const s = content('10', '화면 — 관리자 모드 (배포 사이트 · 이메일 가림)', '화면');
+  const list = [['w_admin', 'S-08 외국인 명소 탭 · AI 도우미'], ['w_admin_users', '사용자 탭 — 이메일 검색 · 이용 정지'], ['w_explore_menu', '상단 메뉴 끝 🔒 관리자'], ['w_admin_more', "탐색 관광지 탭 — '더 보기'"]];
+  list.forEach(([n, c], i) => img(s, n, 0.5 + (i % 2) * 4.6, 1.0 + Math.floor(i / 2) * 2.08, 4.4, 1.72, c));
+}
+
 // ---------- 21 DB 구조도 ----------
 {
   const s = content('11', '데이터베이스 구조도 — 내 주제의 표 셋, 보안은 두 겹', 'DB');
@@ -399,10 +437,29 @@ const FH = ['번호', '기능', '입력', '처리', '출력'];
   tbl(3.2, 2.6, 2.3, 'privacy_consents', ['id', 'user_id → users', 'version', 'agreed_at', 'withdrawn_at'], true);
   tbl(0.5, 2.6, 2.2, 'foreigner_spots', ['slug (유일)', 'ko · roman · en', 'zh · zht · ja', 'area · kind · gallery', '…']);
   arrow(s, 2.7, 1.35, 3.2, 1.35, CORAL); arrow(s, 2.7, 1.55, 3.2, 2.95, CORAL);
-  T(s, '수업 원본 표 spots · favorites · trips 는 그대로 둠', { x: 0.5, y: 4.55, w: 5, h: 0.3, fontSize: 9.5, color: MUTED });
+  T(s, '수업 원본 표 spots · favorites · trips 는 그대로 (관리자용 표는 다음 장)', { x: 0.5, y: 4.55, w: 5, h: 0.3, fontSize: 9.5, color: MUTED });
   card(s, 6.0, 1.05, 3.5, 1.15, 'RLS 로 화면 접근 막기', ['공개 키로는 못 읽음 — 서버(비밀 키)만'], { size: 10.5 });
   card(s, 6.0, 2.35, 3.5, 1.15, '모든 질의에 user_id', ['토큰으로 확인한 사람의 기록만'], { size: 10.5 });
   card(s, 6.0, 3.65, 3.5, 1.15, '지우지 않고 남기는 동의', ['철회는 시각만 적고, 계정 지우면 함께 삭제'], { size: 10.5 });
+}
+
+{
+  const s = content('11', '데이터베이스 — 관리자 모드 (013_admin.sql)', 'DB');
+  const tbl = (x, y, w, name, cols, hi) => {
+    s.addShape(pres.shapes.RECTANGLE, { x, y, w, h: 0.36, fill: { color: hi ? CORAL : NAVY }, line: { color: hi ? CORAL : NAVY } });
+    T(s, name, { x: x + 0.1, y, w: w - 0.2, h: 0.36, fontSize: 11, bold: true, color: WHITE, valign: 'middle' });
+    s.addShape(pres.shapes.RECTANGLE, { x, y: y + 0.36, w, h: cols.length * 0.24 + 0.12, fill: { color: ICE }, line: { color: LINE } });
+    T(s, cols.join('\n'), { x: x + 0.1, y: y + 0.42, w: w - 0.2, h: cols.length * 0.24, fontSize: 9.5, fontFace: 'Courier New', color: INK });
+  };
+  tbl(0.5, 1.05, 2.2, 'auth.users', ['id (uuid)', 'email']);
+  tbl(3.2, 1.05, 2.5, 'profiles (새 표)', ['no  가입 순서 (커서)', 'id → users (유일)', 'email', 'suspended  이용 정지', 'created_at'], true);
+  tbl(3.2, 2.95, 2.5, 'admin_users (보기)', ['profiles 의 칸 +', 'chat_count (chat_usage 수)'], true);
+  tbl(0.5, 2.95, 2.2, 'spots · foreigner_spots', ['… 그대로', '+ hidden (bool)']);
+  arrow(s, 2.7, 1.4, 3.2, 1.4, CORAL);
+  T(s, '가입하면 트리거(handle_new_user)가 profiles 에 한 줄 — 이미 가입한 사람도 한 번에 채움', { x: 0.5, y: 4.2, w: 5.3, h: 0.5, fontSize: 9.5, color: MUTED });
+  card(s, 6.0, 1.05, 3.5, 1.15, '숨김 = 지우지 않기', ['공개 주소는 hidden 인 곳을 빼고 줌'], { size: 10.5 });
+  card(s, 6.0, 2.35, 3.5, 1.15, '화면은 못 읽는 표', ['RLS · 권한 회수 — 서버(비밀 키)만'], { size: 10.5 });
+  card(s, 6.0, 3.65, 3.5, 1.15, '관리자 목록은 DB 밖', ['서버 환경변수 ADMIN_EMAILS'], { size: 10.5 });
 }
 
 // ---------- 22 스키마 ----------
@@ -417,31 +474,47 @@ const FH = ['번호', '기능', '입력', '처리', '출력'];
     ['lat · lng · map_query', 'double · text', '지도 핀 · 지도 검색어'],
     ['free · indoor · stay_minutes', 'bool · int', '입장료 · 실내 · 머무는 시간 (샘플 값)'],
     ['image_* · gallery', 'text · jsonb', '대표 사진 · 갤러리(저작자 · 원본 포함)'],
+    ['hidden (013)', 'bool', '관리자가 숨긴 곳 — 공개 목록에서 빠짐'],
   ], { x: 0.5, y: 1.0, w: 5.25, colW: [1.95, 1.05, 2.25], size: 8.5, headSize: 9.5 });
   table(s, [
     ['표 · 칸', '설명'],
     ['chat_usage.key_source', "'server'(무료 횟수) · 'user'(본인 키)"],
-    ['chat_usage.created_at', '1분 6번 · 무료 3번을 셈 (색인)'],
+    ['chat_usage.created_at', '1분 5번 · 하루 30번 · 서버 하루 500 을 셈 (색인)'],
     ['privacy_consents.version', '동의서 버전 2026-12-04'],
     ['privacy_consents.withdrawn_at', '비어 있으면 유효한 동의'],
   ], { x: 5.95, y: 1.0, w: 3.55, colW: [2.05, 1.5], size: 8.5, headSize: 9.5 });
-  T(s, '마이그레이션 001 ~ 012 를 번호 순서대로 SQL Editor 에서 실행 (003 ~ 012 가 내 주제)', { x: 5.95, y: 3.75, w: 3.55, h: 0.7, fontSize: 10, italic: true, color: MUTED });
+  T(s, '마이그레이션 001 ~ 013 을 번호 순서대로 SQL Editor 에서 실행 (003 ~ 013 이 내 주제)', { x: 5.95, y: 3.75, w: 3.55, h: 0.7, fontSize: 10, italic: true, color: MUTED });
 }
 
 // ---------- 23 API 명세 ----------
 {
-  const s = content('12', 'API 명세 — 웹과 앱이 함께 쓰는 약속', 'DB');
+  const s = content('12', 'API 명세 ① 웹과 앱이 함께 쓰는 약속', 'DB');
   table(s, [
     ['방법', '주소', '로그인', '설명', '주요 응답'],
     ['GET', '/health', '—', '살아 있는지', '{ status }'],
     ['GET', '/foreigner-spots', '—', '외국인 여행자용 명소 20곳', '{ items, total }'],
-    ['GET', '/foreigner-spots/{slug}', '—', '명소 한 곳', 'ForeignerSpot · 없으면 404'],
-    ['POST', '/chat', '필요 + 동의', '몬딱 물어봅서 (본인 키는 머리글)', '{ reply, key_source, free_left }'],
-    ['GET', '/chat/usage', '필요', '무료 횟수', '{ free_total, free_used, free_left }'],
-    ['GET · POST · DELETE', '/me/consent', '필요', '동의 확인 · 기록 · 철회', '{ version, agreed, agreed_at }'],
-    ['GET', '/meta · /spots · /spots/{id}', '—', '수업 원본 관광지 (그대로 둠)', '{ items, total, page, size }'],
-  ], { x: 0.5, y: 1.0, w: 9, colW: [1.35, 2.2, 1.1, 2.3, 2.05], size: 9.5, headSize: 10 });
-  T(s, '주소 · 응답 모양을 바꿀 때는 docs/api.md 를 먼저 고치고 웹과 앱을 함께 맞춤', { x: 0.5, y: 4.55, w: 9, h: 0.3, fontSize: 10, italic: true, color: MUTED });
+    ['GET', '/foreigner-spots/{slug}', '—', '명소 한 곳', 'ForeignerSpot · 404'],
+    ['POST', '/chat', '필요 + 동의', '몬딱 물어봅서 (본인 키 머리글)', '{ reply, free_left }'],
+    ['GET', '/chat/usage', '필요', '오늘 남은 무료 횟수', '{ free_total, free_left }'],
+    ['GET', '/me', '필요', '로그인 · 관리자 · 정지 여부', '{ is_admin, suspended }'],
+    ['GET · POST · DEL', '/me/consent', '필요', '동의 확인 · 기록 · 철회', '{ version, agreed }'],
+    ['GET', '/meta · /spots · /spots/{id}', '—', '탐색 관광지 (검색 · 커서)', '{ items, next_cursor }'],
+  ], { x: 0.5, y: 1.0, w: 9, colW: [1.35, 2.2, 1.1, 2.3, 2.05], size: 9, headSize: 10 });
+  T(s, '주소 · 응답 모양을 바꿀 때는 docs/api.md 를 먼저 고치고 웹과 앱을 함께 맞춤', { x: 0.5, y: 4.75, w: 9, h: 0.3, fontSize: 10, italic: true, color: MUTED });
+}
+
+{
+  const s = content('12', 'API 명세 ② 관리자 /admin — 지우는 주소는 없음', 'DB');
+  table(s, [
+    ['방법', '주소', '설명', '주요 응답'],
+    ['GET', '/admin/spots · /admin/foreigner-spots', '목록 (숨긴 곳 포함, q · hidden · cursor · size)', '{ items, next_cursor }'],
+    ['POST', '/admin/spots · /admin/foreigner-spots', '추가 (같은 slug 는 409)', '201 만든 한 곳'],
+    ['PATCH', '/admin/spots/{id} · /admin/foreigner-spots/{id}', '고치기 · 숨김 · 되돌리기 (보낸 칸만)', '고친 한 곳 · 없으면 404'],
+    ['GET', '/admin/users', '이메일 일부로 검색, 최근 가입 순', '{ items, next_cursor }'],
+    ['PATCH', '/admin/users/{id}', '이용 정지 · 해제 { suspended }', '고친 한 명 · 자기 자신 400'],
+    ['POST', '/admin/ai/proposals', 'AI 수정안 받기 { kind, instruction } — 저장 안 함', '{ summary, proposals, dropped }'],
+  ], { x: 0.5, y: 1.0, w: 9, colW: [0.8, 3.1, 3.0, 2.1], size: 9.5, headSize: 10 });
+  bullets(s, ['모두 관리자만: 로그인 안 함 401 · 관리자 아님 403', '커서: 처음엔 cursor 없이, 다음부터 앞 응답의 next_cursor — 쪽 번호와 달리 숨기거나 더하는 사이에도 겹치거나 빠지지 않음'], { x: 0.5, y: 3.95, w: 9, h: 0.9, fontSize: 10.5 });
 }
 
 // ---------- 24~33 주요 기능 ----------
@@ -484,21 +557,42 @@ feature('13', '주요 기능 ⑦ 음식 사진 갤러리 — 출처까지', 7,
   ['12가지 음식에 대표 + 최대 4장', '한국관광공사 포토코리아 API(공공누리 1유형) · 위키미디어 · TourAPI', '사진마다 저작자 · 라이선스 · 원본 링크', '음식 사진 49장, 출처는 docs/photo-credits.md'],
   '변경 금지(공공누리 3유형) 사진은 받은 그대로', (s) => { img(s, 'w_en_foodphotos', 3.85, 1.0, 4.0, 3.75, '고등어회 사진 창 1 / 5'); img(s, 'p_ja_foodphotos', 8.0, 1.0, 1.5, 3.75, '일본어 · 해물뚝배기'); });
 feature('13', '주요 기능 ⑧ 몬딱 물어봅서 챗봇', 8,
-  ['글자 그대로 옮기지 않고: 한글 · 로마자 → 뜻 → 실제로 무엇인지 → 보여 줄 한국어 한 문장', '답 언어 en · zh · zht · ja · ko', 'Gemini 는 서버만, 붐비면 가벼운 모델로', '구글 로그인 후 무료 3번, 그 뒤 본인 키'],
-  '실측: 몸국 · 한라산 · 오메기떡 답 3~8초. AI 답은 틀릴 수 있다고 화면에 안내', (s) => { img(s, 'w_en_chat', 3.85, 1.0, 4.0, 3.75, '영어 · 로그인 전'); img(s, 'p_zht_chat', 8.0, 1.0, 1.5, 3.75, '번체 · 휴대폰 폭'); });
+  ['글자 그대로 옮기지 않고: 한글 · 로마자 → 뜻 → 실제로 무엇인지 → 보여 줄 한국어 한 문장', '답 언어 en · zh · zht · ja · ko', 'Gemini 는 서버만, 붐비면 가벼운 모델로', '구글 로그인 후 하루 30번 무료(한국 0시에 다시), 그 뒤 본인 키'],
+  '실측: 몸국 · 한라산 · 오메기떡 답 3~8초. AI 답은 틀릴 수 있다고 화면에 안내', (s) => { img(s, 'w_en_chat_daily', 3.85, 1.0, 4.0, 3.75, '영어 · 로그인 뒤 — 오늘 남은 무료 30'); img(s, 'p_zht_chat', 8.0, 1.0, 1.5, 3.75, '번체 · 휴대폰 폭'); });
 feature('13', '주요 기능 ⑨ 개인정보 처리방침 · 동의', 9,
-  ['처리방침 다섯 언어 (로그인 없이)', '첫 로그인 뒤 필수 2칸 동의 — 안 하면 로그아웃', '동의는 버전 · 시각과 함께 DB, 철회해도 기록', '동의가 없으면 서버가 /chat 을 403 으로 막음'],
+  ['처리방침 다섯 언어 (로그인 없이)', '첫 로그인 뒤 필수 2칸 동의 — 안 하면 로그아웃', '동의는 버전 · 시각과 함께 DB, 철회해도 기록', '동의가 없으면 403, 이용 정지 계정은 423 으로 막음'],
   '진짜 구글 로그인으로 철회 → 동의 → 질문 흐름 확인 (앱)', (s) => { img(s, 'w_en_privacy', 3.85, 1.0, 4.0, 3.75, '영어 처리방침'); img(s, 'app_en_chat', 8.0, 1.0, 1.5, 3.75, '앱 · 몬딱 물어봅서 창'); });
 feature('13', '주요 기능 ⑩ 같은 서버 · 같은 원본을 쓰는 앱', 10,
-  ['서버 주소를 그대로 — 서버 코드는 하나', '문구 · 음식 · 권역 그림은 웹 원본 JSON', '상태는 컨트롤러로 나눠 화면 없이 테스트', '넓은 화면에서는 옆 메뉴로'],
+  ['서버 주소를 그대로 — 서버 코드는 하나', '문구 · 음식 · 권역 그림은 웹 원본 JSON', '정지 계정은 웹과 같은 안내(423), 로그인 때마다 계정 고르기', '상태는 컨트롤러로 나눠 화면 없이 테스트'],
   '배포 서버용으로 빌드해 에뮬레이터에서 확인', (s) => { img(s, 'app_en_top', 3.85, 1.0, 1.75, 3.75, '여행자 화면'); img(s, 'app_en_zones', 5.75, 1.0, 1.75, 3.75, '네 권역'); img(s, 'app_newfoods2', 7.65, 1.0, 1.75, 3.75, '음식 아래 창'); });
+
+feature('13', '주요 기능 ⑪ 관리자 모드 — 여행지와 사용자를 화면에서', 11,
+  ['탭 셋: 외국인 명소 · 탐색 관광지 · 사용자', '추가 · 고치기(바뀐 칸만) · 숨김 · 되돌리기 — 지우지 않음', '사용자 이메일 검색 · 이용 정지 / 해제 — 정지는 챗봇만 막음(423)', '관리자는 서버 환경변수 ADMIN_EMAILS (웹만)'],
+  '실측: 배포 사이트에 관리자 구글 계정으로 로그인해 캡처, 이메일은 가림', (s) => img(s, 'w_admin', 3.85, 1.0, 5.65, 3.75, '외국인 명소 탭 — 고치기 · 숨기기 · 새 명소'));
+feature('13', '주요 기능 ⑫ 관리자 AI 도우미 — 고르는 것은 사람', 12,
+  ['글로 지시 → Gemini(서버 키)가 수정안', '서버가 추가 · 고치기와 같은 규칙으로 거름 — 없는 곳 · 틀린 선택지는 뺌', '카드마다 바뀌기 전 → 후, [적용] · [버리기]', "AI 는 저장 안 함 · 사진 칸 못 건드림 · 주소 · 좌표 · 소개는 '확인 필요'"],
+  "실측: '만장굴 한 줄 소개를 더 생생하게' → 고치기 안 1개 ([버리기]를 눌러 저장하지 않음)", (s) => img(s, 'w_admin_ai', 3.85, 1.0, 5.65, 3.75, '탐색 관광지 탭 — 수정안 카드'));
+feature('13', "주요 기능 ⑬ 커서로 '더 보기' · 상단 관리자 칸", 13,
+  ['관리자 목록 · 탐색 목록/검색이 { items, next_cursor }', "20개씩 받고 '더 보기'로 이어 받기 — 끝이면 단추가 사라짐", '검색어 · 테마는 서버가 거름 (전에는 68곳을 다 받아 화면에서)', '넓은 화면 상단 메뉴 끝 🔒 관리자 — 휴대폰 하단 탭 · 외국어 화면엔 없음'],
+  '실측: 배포 /explore 총 68곳 중 20 → 40곳, 관리자 탐색 관광지 20곳 + 더 보기', (s) => img(s, 'w_explore_more', 3.85, 1.0, 5.65, 3.75, "배포 /explore — 끝에 '더 보기', 위쪽 메뉴 끝 🔒 관리자"));
+{
+  const s = content('13', '주요 기능 ⑭ 챗봇 무료 횟수 — 평생 3번에서 하루 30번으로', '주요 기능');
+  table(s, [
+    ['한도', '전 (12-04)', '지금 (12-07)', '환경변수'],
+    ['계정마다 무료', '평생 3번', '하루 30번 · 한국 0시에 다시', 'CHAT_FREE_PER_DAY'],
+    ['1분에', '6번', '5번 (본인 키도)', 'CHAT_PER_MINUTE'],
+    ['서버 전체', '—', '하루 500번 (비용 안전장치)', 'CHAT_SERVER_PER_DAY'],
+  ], { x: 0.5, y: 1.0, w: 5.0, colW: [0.95, 0.75, 1.55, 1.75], size: 8.5, headSize: 9 });
+  bullets(s, ['화면 문구에서 숫자를 빼고 서버가 준 남은 횟수만 표시 — 숫자는 서버 설정만으로 바꿈', '다 쓰면 402 → 본인 키 넣기 · 내일 다시 채워진다는 안내', '실측: 배포 사이트 · 앱 에뮬레이터에서 Free questions left today: 30'], { x: 0.5, y: 2.75, w: 5.0, h: 2.0, fontSize: 11 });
+  img(s, 'w_en_chat_daily', 5.75, 1.0, 3.75, 3.75, '영어 화면 · 로그인 뒤 도우미 창');
+}
 
 // ---------- 시연 영상 (12-07 새 이름 · 여권 홈으로 다시 녹화) ----------
 {
-  const s = content('13', '시연 영상 — 배포 사이트를 그대로 녹화 (2분 8초)', '주요 기능');
+  const s = content('13', '시연 영상 — 배포 사이트를 그대로 녹화 (2분 53초)', '주요 기능');
   T(s, '장면 순서', { x: 0.5, y: 1.05, w: 3.1, h: 0.3, fontSize: 12, bold: true, color: CORAL });
-  bullets(s, ['여권 표지 · 입국 도장으로 언어 고르기', '영어 화면 → 이 나라 여행자에게 인기', '보여 주기 카드 크게 → 낮 · 밤', '네 권역 · 성산일출봉 → 향토 음식 · 사진', '몬딱 물어봅서 → 일본어 → 처리방침'], { x: 0.5, y: 1.42, w: 3.1, h: 2.8, fontSize: 11.5 });
-  T(s, '해설 음성 · 자막 포함. PDF 에서는 첫 장면만 보이니 portfolio/jeju_intro.mp4 를 여세요.', { x: 0.5, y: 4.3, w: 3.1, h: 0.75, fontSize: 10, italic: true, color: MUTED });
+  bullets(s, ['여권 표지 · 입국 도장으로 언어 고르기', '영어 화면 → 인기 · 보여 주기 카드 · 낮밤', '네 권역 · 성산일출봉 → 향토 음식 · 사진', '몬딱 물어봅서(하루 30번) → 일본어 → 처리방침', "탐색 '더 보기' → 관리자 화면 → AI 도우미 → 사용자 검색"], { x: 0.5, y: 1.42, w: 3.1, h: 2.8, fontSize: 11 });
+  T(s, '해설 음성 · 자막 포함, 관리자 장면은 이메일을 가리고 [버리기]만 누름. PDF 에서는 첫 장면만 보이니 portfolio/jeju_intro.mp4 를 여세요.', { x: 0.5, y: 4.3, w: 3.1, h: 0.75, fontSize: 10, italic: true, color: MUTED });
   const cover = 'data:image/jpeg;base64,' + fs.readFileSync(IMG + 'video_cover.jpg').toString('base64');
   // PDF 용(NOVIDEO=1)은 표지 그림만 — PDF 에 영상 15MB 가 통째로 들어가지 않게
   if (process.env.NOVIDEO) s.addImage({ path: IMG + 'video_cover.jpg', x: 3.85, y: 1.0, w: 5.65, h: 3.18, altText: '시연 영상 첫 장면' });
@@ -516,7 +610,8 @@ feature('13', '주요 기능 ⑩ 같은 서버 · 같은 원본을 쓰는 앱', 
     ['배포 웹', '실제 브라우저 폭 375 · 1280, 다섯 언어 화면', '사진 200, 갤러리 · 음식 · 처리방침 표시, 가로 넘침 없음'],
     ['진짜 로그인', '새 구글 계정으로 웹 · 앱', '무료 3 → 2 → 1, 동의 · 철회 · 다시 동의, 본인 키 질문'],
     ['앱', '배포 서버용 빌드를 에뮬레이터에 설치', '명소 · 음식 갤러리, 몬딱 물어봅서 · 동의 카드 동작'],
-  ], { x: 0.5, y: 1.0, w: 5.8, colW: [1.15, 2.2, 2.45], size: 9.5, headSize: 10 });
+    ['관리자 (12-07)', '배포 사이트에 관리자 구글 계정으로', 'AI 수정안 · 적용 · 숨김 · 되돌리기, 정지 계정은 앱에서도 정지 안내, 하루 30번 표시'],
+  ], { x: 0.5, y: 1.0, w: 5.8, colW: [1.15, 2.2, 2.45], size: 9, headSize: 10 });
   img(s, 'p_zh_zones', 6.55, 1.0, 1.4, 3.3, '배포 웹 · 간체');
   img(s, 'app_en_spot', 8.1, 1.0, 1.4, 3.3, '앱 · 명소 창');
   T(s, '확인하지 못한 것: 실제 안드로이드 폰, 일부 언어(zh · zht · ko) 화면, 원어민 검토', { x: 0.5, y: 4.4, w: 5.8, h: 0.5, fontSize: 10, italic: true, color: CORAL });
@@ -525,15 +620,16 @@ feature('13', '주요 기능 ⑩ 같은 서버 · 같은 원본을 쓰는 앱', 
 // ---------- 35 테스트와 품질 ----------
 {
   const s = content('14', '테스트와 품질', '품질');
-  [['72', '서버 테스트 (pytest)'], ['194', '웹 테스트 + lint · 타입'], ['150', '앱 테스트 + analyze 오류 0']].forEach(([n, l], i) => stat(s, 0.5 + i * 2.0, 1.0, 1.9, n, l));
+  [['131', '서버 테스트 (pytest)'], ['219', '웹 테스트 + lint · 타입'], ['152', '앱 테스트 + analyze 오류 0']].forEach(([n, l], i) => stat(s, 0.5 + i * 2.0, 1.0, 1.9, n, l));
   T(s, '기능마다: 단위 테스트 → 로컬 실행 → 화면 확인 → CHECKLIST ✅ / ⏳ → 커밋 · 푸시', { x: 0.5, y: 2.25, w: 5.6, h: 0.5, fontSize: 11, bold: true, color: NAVY });
   table(s, [
     ['실측에서 찾은 문제', '원인과 수정'],
     ['이어 묻기가 422 로 막힘', '지난 답 길이 제한 → 질문 500자 · 지난 답 4000자'],
     ['새 AI Studio 키가 거절됨', '키에 점(.)이 들어감 → 키 규칙에 . 허용 (서버 · 웹)'],
-    ['큰 모델이 503 · 시간 초과', '가벼운 모델로 한 번 더 (대체 모델)'],
-    ['일본어 · 중국어 문장이 폰에서 가로 넘침', '줄바꿈 규칙을 언어별로 고침'],
-  ], { x: 0.5, y: 2.8, w: 6.0, colW: [2.5, 3.5], size: 9.5, headSize: 10 });
+    ['정지 계정에 동의 창이 뜸', '정지를 403 대신 423 으로 나눔 (서버 · 웹 · 앱)'],
+    ['관리자 화면 401 이 되풀이됨', "로그인이 풀리면 '다시 로그인' 단추로"],
+    ['이메일 검색에서 _ 가 아무 글자로', '_ 를 글자 그대로 찾게 바꿈'],
+  ], { x: 0.5, y: 2.8, w: 6.0, colW: [2.5, 3.5], size: 9, headSize: 10 });
   card(s, 6.8, 1.0, 2.7, 3.85, '지킨 규칙', ['비밀 키는 api/.env 에만', '확인 안 한 것은 ✅ 대신 ⏳', '데이터 분류가 틀리면 예외표 한 줄', '새 패키지는 먼저 말하고 설치', '화면은 불러오는 중 · 없음 · 오류를 항상'], { size: 10.5 });
 }
 
@@ -542,22 +638,22 @@ feature('13', '주요 기능 ⑩ 같은 서버 · 같은 원본을 쓰는 앱', 
   const s = content('15', '배포 · 운영 · 수정', '운영');
   card(s, 0.5, 1.0, 2.9, 2.2, '배포', ['웹 jeju-hanbakwi-bay.vercel.app', '서버 …-api-xi.vercel.app/docs', 'Vercel 서울(icn1) · Supabase 서울', '배포는 확인 뒤 사람이 지시할 때만'], { size: 10 });
   card(s, 3.55, 1.0, 2.9, 2.2, '로컬 운영', ['start.ps1 — 처음이면 설치, 서버 · 웹 켜기', 'stop.ps1 — 끄기 (저장소 폴더에서)', '로그는 .run 폴더 (git 에 안 올림)'], { size: 10 });
-  card(s, 6.6, 1.0, 2.9, 2.2, '수정 — 바꾸는 곳', ['이름 · 문구 brand.ts · i18n/', '향토 음식 jejuFoods.ts', '챗봇 규칙 api/services/chat.py', '색 globals.css · theme.dart'], { size: 10 });
+  card(s, 6.6, 1.0, 2.9, 2.2, '수정 — 바꾸는 곳', ['이름 · 문구 brand.ts · i18n/', '명소 · 관광지는 관리자 화면 /admin', '관리자 ADMIN_EMAILS · 챗봇 횟수 CHAT_* (서버 환경변수)', '색 globals.css · theme.dart'], { size: 10 });
   T(s, '만든 순서', { x: 0.5, y: 3.45, w: 3, h: 0.3, fontSize: 12, bold: true, color: CORAL });
-  const tl = [['11-20', '수업 샘플\nstep-1 ~ 7'], ['11-30', '외국인 여행자\n아이디어 화면'], ['12-01 ~ 02', '다섯 언어 · 권역\n· 향토 음식 · 앱'], ['12-03', '몬딱 물어봅서 챗봇\n· 무료 3번 · 본인 키'], ['12-04', '갤러리 · 음식 14\n· 개인정보 동의']];
+  const tl = [['11-20', '수업 샘플\nstep-1 ~ 7'], ['11-30', '외국인 여행자\n아이디어 화면'], ['12-01 ~ 02', '다섯 언어 · 권역\n· 향토 음식 · 앱'], ['12-03', '몬딱 물어봅서 챗봇\n· 무료 3번 · 본인 키'], ['12-04', '갤러리 · 음식 14\n· 개인정보 동의'], ['12-07', '관리자 모드 · AI 도우미\n· 챗봇 하루 30번']];
   s.addShape(pres.shapes.LINE, { x: 0.7, y: 4.0, w: 8.6, h: 0.001, line: { color: PALE, width: 2 } });
   tl.forEach(([d, t], i) => {
-    const x = 0.5 + i * 1.82;
-    s.addShape(pres.shapes.OVAL, { x: x + 0.15, y: 3.88, w: 0.24, h: 0.24, fill: { color: i === 4 ? CORAL : NAVY }, line: { color: WHITE, width: 1.5 } });
-    T(s, d, { x, y: 4.17, w: 1.75, h: 0.25, fontSize: 10, bold: true, color: NAVY });
-    T(s, t, { x, y: 4.42, w: 1.75, h: 0.55, fontSize: 9.5, color: MUTED });
+    const x = 0.5 + i * 1.52;
+    s.addShape(pres.shapes.OVAL, { x: x + 0.15, y: 3.88, w: 0.24, h: 0.24, fill: { color: i === 5 ? CORAL : NAVY }, line: { color: WHITE, width: 1.5 } });
+    T(s, d, { x, y: 4.17, w: 1.48, h: 0.25, fontSize: 10, bold: true, color: NAVY });
+    T(s, t, { x, y: 4.42, w: 1.48, h: 0.55, fontSize: 9, color: MUTED });
   });
 }
 
 // ---------- 37 한계와 다음 단계 ----------
 {
   const s = content('16', '한계와 다음 단계', '마무리');
-  card(s, 0.5, 1.0, 4.4, 1.75, '확인한 것', ['배포 서버 · 웹, 진짜 구글 로그인 흐름', '자동 테스트 416건', '다섯 언어 화면 (폭 375 · 1280), 에뮬레이터 앱'], { size: 10.5 });
+  card(s, 0.5, 1.0, 4.4, 1.75, '확인한 것', ['배포 서버 · 웹, 진짜 구글 로그인 · 관리자 화면', '자동 테스트 502건', '다섯 언어 화면 (폭 375 · 1280), 에뮬레이터 앱'], { size: 10.5 });
   card(s, 5.1, 1.0, 4.4, 1.75, '아직 못 한 것', ['원어민 검토 (음식 이름 · 재료 · 안내 문장)', '실제 안드로이드 폰, 일부 언어 화면', '명소 요금 · 시간은 샘플 값, 처리방침 법률 검토'], { fill: 'FFF1EC', titleColor: CORAL, size: 10.5 });
   table(s, [
     ['순서', '다음에 할 일', '기대 효과'],
@@ -573,7 +669,7 @@ feature('13', '주요 기능 ⑩ 같은 서버 · 같은 원본을 쓰는 앱', 
   const s = newSlide('END', '마무리');
   T(s, '감사합니다', { x: 0.6, y: 1.35, w: 8.8, h: 0.9, fontSize: 40, bold: true, color: WHITE });
   T(s, '한글을 몰라도, 길을 몰라도 — 제주를 몬딱(모두)', { x: 0.6, y: 2.25, w: 8.8, h: 0.45, fontSize: 18, color: CORAL, bold: true });
-  const rows = [['웹', 'jeju-hanbakwi-bay.vercel.app'], ['영상', 'portfolio/jeju_intro.mp4 (2분 8초)'], ['저장소', 'github.com/zeratule777/jeju-hanbakwi'], ['문서', 'docs/architecture.md · api.md · CHECKLIST.md · privacy.md · photo-credits.md']];
+  const rows = [['웹', 'jeju-hanbakwi-bay.vercel.app'], ['영상', 'portfolio/jeju_intro.mp4 (2분 53초)'], ['저장소', 'github.com/zeratule777/jeju-hanbakwi'], ['문서', 'docs/architecture.md · api.md · CHECKLIST.md · privacy.md · photo-credits.md']];
   rows.forEach(([k, v], i) => { T(s, k, { x: 0.6, y: 3.1 + i * 0.38, w: 1.0, h: 0.3, fontSize: 11.5, color: SKY }); T(s, v, { x: 1.6, y: 3.1 + i * 0.38, w: 7.8, h: 0.3, fontSize: 11.5, color: WHITE }); });
   T(s, '화면 캡처는 배포 사이트 · 에뮬레이터 실제 실행 결과입니다. 사진은 공개 라이선스(공공누리 · CC) 자료이며 저작자는 각 화면과 docs/photo-credits.md 에 있습니다.',
     { x: 0.6, y: 4.68, w: 8.8, h: 0.5, fontSize: 9.5, color: 'B8C7DA' });
