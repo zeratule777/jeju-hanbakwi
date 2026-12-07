@@ -51,6 +51,12 @@ def clean_email_word(q: str) -> str:
     return re.sub(r"[^0-9A-Za-z@._+\-]", "", q).strip()[:50]
 
 
+def email_like(word: str) -> str:
+    """이메일 일부 검색(ilike) 모양. LIKE 에서 _ 는 '아무 한 글자'라, 글자 그대로 찾도록 \\_ 로 바꿉니다.
+    (안 바꾸면 ex_mple 로 example 이 찾아짐)"""
+    return "*" + word.replace("_", "\\_") + "*"
+
+
 def now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
 
@@ -166,7 +172,7 @@ class SupabaseRepo:
         query = self.db.table("admin_users").select("no,id,email,suspended,created_at,chat_count")
         word = clean_email_word(q) if q else ""
         if word:
-            query = query.ilike("email", f"*{word}*")
+            query = query.ilike("email", email_like(word))
         if before_no is not None:
             query = query.lt("no", before_no)
         return query.order("no", desc=True).limit(limit).execute().data

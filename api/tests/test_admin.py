@@ -172,6 +172,13 @@ def test_users_newest_first_and_search(as_admin, repo):
     assert [u["email"] for u in found["items"]] == ["traveler@gmail.com"]
 
 
+def test_email_search_treats_underscore_as_letter():
+    # LIKE 의 _ (아무 한 글자)를 글자 그대로 찾게 바꿉니다. 로컬 서버에서 ex_mple → 0건 확인.
+    from repo import clean_email_word, email_like
+    assert email_like(clean_email_word("ex_mple")) == "*ex\\_mple*"
+    assert email_like(clean_email_word("a%b,c")) == "*abc*"   # 필터 문법 기호는 지움
+
+
 def test_suspend_and_release(as_admin):
     response = as_admin.patch(f"/admin/users/{USER_ID}", json={"suspended": True})
     assert response.status_code == 200 and response.json()["suspended"] is True
