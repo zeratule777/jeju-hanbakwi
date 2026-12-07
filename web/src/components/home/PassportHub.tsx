@@ -1,11 +1,12 @@
 // 홈 첫 칸: 여권 모양으로 안내 언어 고르기.
 // 위는 여권 표지(제주 말 인사 "혼저옵서예!"), 아래는 입국 도장 면 — 우표 사진 위에 언어별 도장.
 // 도장 색은 그 언어 화면의 대표색(data-theme)이라, 들어가기 전에 화면 색을 미리 보여 줍니다.
+// 도장을 누르면 '쾅' 찍힌 뒤 넘어갑니다(StampLink).
 import Image from "next/image";
-import Link from "next/link";
 import type { CSSProperties } from "react";
 import { BRAND, HOME_HUB, LANG_CARDS } from "@/lib/brand";
 import { FOREIGN_LANGS, LANG_META } from "@/lib/i18n/lang";
+import { StampLink } from "./StampLink";
 
 // 손으로 찍은 듯 도장마다 기울기 · 모양을 조금씩 다르게
 const STAMP_STYLE = [
@@ -93,7 +94,7 @@ export function PassportHub() {
             const stamp = STAMP_STYLE[i % STAMP_STYLE.length];
             return (
               <li key={lang} data-theme={lang}>
-                <Link
+                <StampLink
                   href={meta.path}
                   className="group relative block aspect-4/3 overflow-hidden rounded-lg bg-ink text-white outline-offset-4 lg:aspect-16/10"
                 >
@@ -126,7 +127,7 @@ export function PassportHub() {
                       {card.cta}
                     </span>
                   </span>
-                </Link>
+                </StampLink>
               </li>
             );
           })}

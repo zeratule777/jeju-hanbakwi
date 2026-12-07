@@ -91,3 +91,23 @@ describe("섹션 제목 색(primary-dark)", () => {
     });
   }
 });
+
+// 구역 머리 도장(SectionStamp)의 잉크: 언어와 상관없이 같은 색이라, 어느 화면 바탕(sand)에서도 또렷해야 합니다.
+describe("구역 도장 잉크(--stamp-*)", () => {
+  const inks = Object.fromEntries(
+    [...(css.match(/:root\s*\{([^}]*--stamp-[^}]*)\}/)?.[1] ?? "").matchAll(/--stamp-([\w-]+):\s*(#[0-9a-f]{6})/gi)].map((m) => [m[1], m[2]]),
+  );
+  const root = Object.fromEntries(
+    [...(css.match(/@theme\s*\{([^}]*)\}/)?.[1] ?? "").matchAll(/--color-([\w-]+):\s*(#[0-9a-f]{6})/gi)].map((m) => [m[1], m[2]]),
+  );
+  const sands = [root["sand"], ...FOREIGN_LANGS.map((lang) => themeTokens(lang)["sand"])];
+
+  it("다섯 잉크가 모두 있다 (lib/sectionStamps.ts 와 같은 이름)", () => {
+    expect(Object.keys(inks).sort()).toEqual(["blue", "brown", "green", "red", "violet"]);
+  });
+  for (const [name, ink] of Object.entries(inks)) {
+    it(`${name}: 모든 바탕과 4.5:1 이상`, () => {
+      for (const sand of sands) expect(contrast(ink, sand), sand).toBeGreaterThanOrEqual(4.5);
+    });
+  }
+});
