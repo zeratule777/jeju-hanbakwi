@@ -160,6 +160,7 @@ export type ForeignerMessages = {
     freeUsedUp: string; // 402
     badKey: string; // 400
     tooMany: string; // 429
+    suspended: string; // 423 관리자가 이용 정지
   };
   // 개인정보 처리방침 화면 · 챗봇 첫 로그인 때의 동의 창 · 챗봇 안의 동의 안내 (원본 문서는 docs/privacy.md)
   // {v} 는 화면이 동의서 버전(lib/consent.ts 의 CONSENT_VERSION)으로 채움 — 앱도 같은 문구를 씀

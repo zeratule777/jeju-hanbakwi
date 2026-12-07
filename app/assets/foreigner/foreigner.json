@@ -377,7 +377,8 @@
         "needLogin": "로그인이 필요해요. 다시 로그인해 주세요.",
         "freeUsedUp": "무료 3번을 모두 썼어요. 아래에 본인 Gemini 키를 넣으면 계속 물어볼 수 있어요.",
         "badKey": "넣은 키를 Gemini 가 받지 않았어요. 키를 다시 확인해 주세요.",
-        "tooMany": "너무 빨리 물었어요. 1분쯤 뒤에 다시 해 보세요."
+        "tooMany": "너무 빨리 물었어요. 1분쯤 뒤에 다시 해 보세요.",
+        "suspended": "이 계정은 이용이 정지되어 도우미를 쓸 수 없어요. 관리자에게 문의해 주세요."
       },
       "privacy": {
         "link": "개인정보 처리방침",
@@ -818,7 +819,8 @@
         "needLogin": "Please sign in again.",
         "freeUsedUp": "You've used your 3 free questions. Add your own Gemini key below to keep asking.",
         "badKey": "Gemini didn't accept that key. Please check it again.",
-        "tooMany": "That was a bit fast. Please try again in about a minute."
+        "tooMany": "That was a bit fast. Please try again in about a minute.",
+        "suspended": "This account has been suspended, so the helper is not available. Please contact the administrator."
       },
       "privacy": {
         "link": "Privacy Policy",
@@ -1259,7 +1261,8 @@
         "needLogin": "请重新登录。",
         "freeUsedUp": "3 次免费提问已用完。在下方填入自己的 Gemini 密钥即可继续提问。",
         "badKey": "Gemini 没有接受这个密钥，请再检查一下。",
-        "tooMany": "提问太快了，请过一分钟左右再试。"
+        "tooMany": "提问太快了，请过一分钟左右再试。",
+        "suspended": "此账号已被停用，无法使用助手。请联系管理员。"
       },
       "privacy": {
         "link": "隐私政策",
@@ -1700,7 +1703,8 @@
         "needLogin": "請重新登入。",
         "freeUsedUp": "3 次免費提問已用完。在下方填入自己的 Gemini 金鑰即可繼續提問。",
         "badKey": "Gemini 沒有接受這個金鑰，請再確認一下。",
-        "tooMany": "提問太快了，請過一分鐘左右再試。"
+        "tooMany": "提問太快了，請過一分鐘左右再試。",
+        "suspended": "此帳號已被停用，無法使用助手。請聯絡管理員。"
       },
       "privacy": {
         "link": "隱私權政策",
@@ -2141,7 +2145,8 @@
         "needLogin": "もう一度ログインしてください。",
         "freeUsedUp": "無料の 3 回を使い切りました。下にご自身の Gemini キーを入れると続けて質問できます。",
         "badKey": "Gemini がこのキーを受け付けませんでした。キーをもう一度確認してください。",
-        "tooMany": "少し速すぎました。1 分ほどしてからもう一度お試しください。"
+        "tooMany": "少し速すぎました。1 分ほどしてからもう一度お試しください。",
+        "suspended": "このアカウントは利用が停止されているため、ヘルパーを使えません。管理者にお問い合わせください。"
       },
       "privacy": {
         "link": "プライバシーポリシー",

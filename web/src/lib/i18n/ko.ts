@@ -169,6 +169,7 @@ export const KO: ForeignerMessages = {
     freeUsedUp: "무료 3번을 모두 썼어요. 아래에 본인 Gemini 키를 넣으면 계속 물어볼 수 있어요.",
     badKey: "넣은 키를 Gemini 가 받지 않았어요. 키를 다시 확인해 주세요.",
     tooMany: "너무 빨리 물었어요. 1분쯤 뒤에 다시 해 보세요.",
+    suspended: "이 계정은 이용이 정지되어 도우미를 쓸 수 없어요. 관리자에게 문의해 주세요.",
   },
   privacy: {
     link: "개인정보 처리방침",

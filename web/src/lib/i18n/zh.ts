@@ -199,6 +199,7 @@ export const ZH: ForeignerMessages = {
     freeUsedUp: "3 次免费提问已用完。在下方填入自己的 Gemini 密钥即可继续提问。",
     badKey: "Gemini 没有接受这个密钥，请再检查一下。",
     tooMany: "提问太快了，请过一分钟左右再试。",
+    suspended: "此账号已被停用，无法使用助手。请联系管理员。",
   },
   privacy: {
     link: "隐私政策",

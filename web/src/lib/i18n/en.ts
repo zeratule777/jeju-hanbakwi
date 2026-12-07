@@ -199,6 +199,7 @@ export const EN: ForeignerMessages = {
     freeUsedUp: "You've used your 3 free questions. Add your own Gemini key below to keep asking.",
     badKey: "Gemini didn't accept that key. Please check it again.",
     tooMany: "That was a bit fast. Please try again in about a minute.",
+    suspended: "This account has been suspended, so the helper is not available. Please contact the administrator.",
   },
   privacy: {
     link: "Privacy Policy",

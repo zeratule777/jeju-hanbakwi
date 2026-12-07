@@ -200,6 +200,7 @@ export const ZHT: ForeignerMessages = {
     freeUsedUp: "3 次免費提問已用完。在下方填入自己的 Gemini 金鑰即可繼續提問。",
     badKey: "Gemini 沒有接受這個金鑰，請再確認一下。",
     tooMany: "提問太快了，請過一分鐘左右再試。",
+    suspended: "此帳號已被停用，無法使用助手。請聯絡管理員。",
   },
   privacy: {
     link: "隱私權政策",

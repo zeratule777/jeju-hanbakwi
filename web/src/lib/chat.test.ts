@@ -54,6 +54,7 @@ describe("chatErrorKind", () => {
     expect(chatErrorKind(402)).toBe("freeUsedUp");
     expect(chatErrorKind(400)).toBe("badKey");
     expect(chatErrorKind(429)).toBe("tooMany");
+    expect(chatErrorKind(423)).toBe("suspended"); // 관리자가 이용 정지 → 동의 창이 아니라 정지 안내
   });
 
   it("503 은 쉬는 중, 나머지는 잠깐 실패", () => {

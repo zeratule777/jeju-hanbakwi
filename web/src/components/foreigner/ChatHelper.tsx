@@ -25,6 +25,7 @@ function errorText(t: ChatTexts, needConsent: string, kind: ChatErrorKind): stri
     freeUsedUp: t.freeUsedUp,
     badKey: t.badKey,
     tooMany: t.tooMany,
+    suspended: t.suspended,
     unavailable: t.unavailable,
     failed: t.failed,
   };
