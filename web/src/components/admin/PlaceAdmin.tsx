@@ -10,6 +10,7 @@ import { btnOutline, btnPrimary, card, chip } from "@/components/ui";
 import { useAdminTable } from "@/hooks/useAdmin";
 import { fieldsOf, rowName, type AdminForeignerSpot, type AdminKind, type AdminSpot, type HiddenFilter } from "@/lib/admin";
 import { AdminForm } from "./AdminForm";
+import { AiHelper } from "./AiHelper";
 
 type Row = AdminSpot | AdminForeignerSpot;
 type Editing = { mode: "create" } | { mode: "edit"; row: Row } | null;
@@ -45,6 +46,8 @@ export function PlaceAdmin({ kind, token }: { kind: AdminKind; token: string }) 
 
   return (
     <section className="space-y-4">
+      {/* AI 가 만든 수정안을 적용하면 표를 처음부터 다시 받습니다(추가된 줄의 자리를 몰라서). */}
+      <AiHelper kind={kind} token={token} onApplied={table.reload} />
       <SearchBar
         onSearch={table.search}
         label={`${label} 검색`}

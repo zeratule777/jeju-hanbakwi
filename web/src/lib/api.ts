@@ -2,6 +2,7 @@
 // 서버 주소는 web/.env.local 의 NEXT_PUBLIC_API_URL (없으면 로컬 기본 주소).
 import { chatErrorKind, historyToSend, type ChatErrorKind, type ChatMessage, type ChatReply, type ChatUsage } from "./chat";
 import type { AdminKind, AdminPage, Me } from "./admin";
+import type { AiResult } from "./adminAi";
 import type { ConsentStatus } from "./consent";
 import { buildQuery } from "./format";
 import type { PageLang } from "./i18n/lang";
@@ -151,13 +152,13 @@ export class AdminError extends Error {
   }
 }
 
-async function authedJson<T>(path: string, token: string, init: RequestInit = {}): Promise<T> {
+async function authedJson<T>(path: string, token: string, init: RequestInit = {}, timeoutMs = TIMEOUT_MS): Promise<T> {
   let response: Response;
   try {
     response = await fetch(`${API_BASE}${path}`, {
       ...init,
       headers: chatHeaders(token, null),
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     });
   } catch {
     throw new AdminError(null);
@@ -191,4 +192,9 @@ export async function createAdminItem<T>(kind: AdminKind, body: Record<string, u
 /** PATCH /admin/{spots | foreigner-spots | users}/{id} — 보낸 칸만 고치기 · 숨김 · 이용 정지. */
 export async function patchAdminItem<T>(kind: AdminKind | "users", id: number | string, body: Record<string, unknown>, token: string): Promise<T> {
   return authedJson<T>(`/admin/${kind}/${encodeURIComponent(String(id))}`, token, { method: "PATCH", body: JSON.stringify(body) });
+}
+
+/** POST /admin/ai/proposals — AI 에게 지시해 수정안만 받습니다(저장은 위 create · patch 로). AI 가 길게 생각해 오래 기다립니다. */
+export async function askAdminAi(kind: AdminKind, instruction: string, token: string): Promise<AiResult> {
+  return authedJson<AiResult>("/admin/ai/proposals", token, { method: "POST", body: JSON.stringify({ kind, instruction }) }, 60_000);
 }
