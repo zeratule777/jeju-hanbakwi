@@ -67,3 +67,7 @@ export const NAV_ITEMS = [
   { href: "/", label: "홈", icon: "home" },
   { href: "/explore", label: "탐색", icon: "compass" },
 ] as const;
+
+// 넓은 화면의 상단 메뉴 끝에만 붙는 관리자 칸. 누구에게나 보이고, 권한 확인은 /admin 화면과 서버가 합니다.
+// 관리 작업은 데스크톱에서 하므로 휴대폰 하단 탭에는 넣지 않습니다(필요하면 주소창에 /admin).
+export const ADMIN_NAV_ITEM = { href: "/admin", label: "관리자", icon: "lock" } as const;

@@ -1,6 +1,6 @@
 // 홈 여권(PassportHub)에 쓰는 문구가 언어마다 빠짐없이 있는지 확인합니다.
 import { describe, expect, it } from "vitest";
-import { HOME_HUB, LANG_CARDS } from "./brand";
+import { ADMIN_NAV_ITEM, HOME_HUB, LANG_CARDS, NAV_ITEMS } from "./brand";
 import { FOREIGN_LANGS } from "./i18n/lang";
 
 const HANGUL = /[가-힣]/;
@@ -29,5 +29,13 @@ describe("홈 여권 문구", () => {
     expect(HOME_HUB.mrz).toHaveLength(2);
     for (const line of HOME_HUB.mrz) expect(line).toMatch(/^[A-Z0-9<]+$/);
     expect(HOME_HUB.mrz[0].length).toBe(HOME_HUB.mrz[1].length);
+  });
+});
+
+describe("관리자 메뉴 칸", () => {
+  it("/admin 으로 가고, 하단 탭 목록(NAV_ITEMS)은 2칸 그대로다", () => {
+    expect(ADMIN_NAV_ITEM.href).toBe("/admin");
+    expect(NAV_ITEMS).toHaveLength(2);
+    expect(NAV_ITEMS.map((item) => item.href as string)).not.toContain("/admin");
   });
 });
