@@ -31,7 +31,7 @@ List<ChatMessage> historyToSend(List<ChatMessage> messages) {
   ];
 }
 
-/// 실패 까닭(웹 chatErrorKind 와 같음): 401 다시 로그인 · 403 개인정보 동의 없음 · 402 무료 3번 다 씀 · 400 본인 키 틀림 ·
+/// 실패 까닭(웹 chatErrorKind 와 같음): 401 다시 로그인 · 403 개인정보 동의 없음 · 402 오늘 무료 횟수 다 씀 · 400 본인 키 틀림 ·
 /// 429 너무 빠름 · 423 관리자가 이용 정지(동의 창 대신 정지 안내) · 503 서버에 AI 키 없음(쉬는 중) · 그 밖(502 · 연결 실패 · 시간 초과)은 잠깐 실패.
 enum ChatError { login, consent, freeUsedUp, badKey, tooMany, suspended, unavailable, failed }
 

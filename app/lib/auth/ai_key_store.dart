@@ -38,7 +38,7 @@ class MemoryKeyVault implements KeyVault {
 }
 
 /// 사용자가 챗봇 창에 넣은 자기 AI(Gemini) 키. (main 브랜치에서 가져옴)
-/// 키는 이 기기에만 두고, 무료 3번을 다 쓴 뒤 챗봇 질문 때 X-Gemini-Key 헤더로 서버에 보냅니다(ApiClient.chat).
+/// 키는 이 기기에만 두고, 오늘 무료 횟수를 다 쓴 뒤 챗봇 질문 때 X-Gemini-Key 헤더로 서버에 보냅니다(ApiClient.chat).
 /// 서버는 그 요청에만 쓰고 저장하지 않습니다(docs/api.md).
 class AiKeyStore extends ChangeNotifier {
   AiKeyStore(this._vault);

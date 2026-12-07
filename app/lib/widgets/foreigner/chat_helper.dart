@@ -271,7 +271,7 @@ class _Notice extends StatelessWidget {
   }
 }
 
-/// 로그인 전: 무료 3번 안내 + 구글 로그인 버튼. 로그인은 브라우저에서 하고 앱으로 돌아옵니다(딥링크).
+/// 로그인 전: 하루 무료 안내 + 구글 로그인 버튼. 로그인은 브라우저에서 하고 앱으로 돌아옵니다(딥링크).
 class _SignInCard extends StatelessWidget {
   const _SignInCard({required this.onSignIn});
 

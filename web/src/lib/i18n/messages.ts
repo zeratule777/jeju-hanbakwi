@@ -142,7 +142,7 @@ export type ForeignerMessages = {
     unavailable: string; // 서버에 AI 키가 없음(503)
     failed: string; // 잠깐 실패(502 · 연결 실패 · 시간 초과)
     disclaimer: string; // AI 답은 틀릴 수 있다는 안내
-    // 로그인 · 무료 3번 · 본인 키 ({n} 은 화면이 숫자로 채움 — 앱도 같은 문구를 씀)
+    // 로그인 · 하루 무료 횟수 · 본인 키 ({n} 은 화면이 숫자로 채움 — 앱도 같은 문구를 씀)
     signInLead: string;
     signIn: string;
     signOut: string;

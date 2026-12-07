@@ -1,7 +1,7 @@
 "use client";
 
 // 한국어 도우미 챗봇: 오른쪽 아래 떠 있는 버튼 → 대화 창. 장소 · 음식 이름을 물으면 서버(/chat)의 AI 가 풀어 알려 줍니다.
-// 구글 로그인(useLogin) 뒤 처음 3번은 무료, 그 뒤에는 이 브라우저에만 저장한 본인 Gemini 키로 묻습니다(ChatKeyPanel).
+// 구글 로그인(useLogin) 뒤 하루 무료 횟수(서버가 정함)만큼 무료, 그 뒤에는 이 브라우저에만 저장한 본인 Gemini 키로 묻습니다(ChatKeyPanel).
 // 로그인한 사람은 개인정보 수집 · 이용에 동의해야 쓸 수 있습니다(useConsent → 동의 창 ConsentDialog, 서버도 403 으로 막음).
 // 상태는 useChat, 문구는 화면 언어의 chat 묶음. 좁은 화면에서는 화면 전체를 덮는 창, 넓은 화면에서는 오른쪽 아래 작은 창.
 import { useEffect, useRef, useState } from "react";
@@ -147,7 +147,7 @@ export function ChatHelper({ lang }: { lang: PageLang }) {
             </p>
           )}
           {login.configured && !login.loading && !signedIn && (
-            // 로그인 전: 무료 3번 안내 + 구글 로그인
+            // 로그인 전: 하루 무료 안내 + 구글 로그인
             <div className="space-y-3 rounded-card border border-line bg-sand px-4 py-4">
               <p className="break-keep text-sm text-ink">{t.signInLead}</p>
               <button

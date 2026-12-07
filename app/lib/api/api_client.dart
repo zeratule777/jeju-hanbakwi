@@ -68,7 +68,7 @@ class ApiClient {
   }
 
   /// POST /chat — 한국어 도우미의 답 한 개(docs/api.md). 로그인 필요: [token] 은 구글 로그인 토큰,
-  /// [userKey] 는 무료 3번 뒤 쓰는 본인 Gemini 키(있을 때만 X-Gemini-Key 로 보냄 — 서버는 저장하지 않음).
+  /// [userKey] 는 오늘 무료 횟수를 다 쓴 뒤 쓰는 본인 Gemini 키(있을 때만 X-Gemini-Key 로 보냄 — 서버는 저장하지 않음).
   /// AI 는 몇 초에서 30초까지 걸려 따로 넉넉히 기다립니다.
   /// 실패하면 [ApiException] — 401 로그인 · 402 무료 다 씀 · 400 키 틀림 · 429 너무 빠름 · 503 서버 AI 키 없음.
   Future<ChatAnswer> chat(String lang, List<ChatMessage> messages, {required String token, String? userKey}) async {
