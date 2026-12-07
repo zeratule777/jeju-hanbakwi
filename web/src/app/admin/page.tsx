@@ -45,9 +45,23 @@ export default function AdminPage() {
     body = (
       <Notice>
         <p role="alert">{me.message}</p>
-        <button type="button" className={btnOutline} onClick={() => window.location.reload()}>
-          다시 확인
-        </button>
+        {me.relogin ? (
+          // 만료된 로그인을 이 기기에서 지우고 구글 로그인을 새로 받습니다(새로 고침은 같은 토큰이라 되풀이됨).
+          <button
+            type="button"
+            className={btnPrimary}
+            onClick={async () => {
+              await login.signOut();
+              await login.signIn();
+            }}
+          >
+            다시 로그인
+          </button>
+        ) : (
+          <button type="button" className={btnOutline} onClick={() => window.location.reload()}>
+            다시 확인
+          </button>
+        )}
       </Notice>
     );
   } else if (me.status === "checking") {

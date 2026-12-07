@@ -4,13 +4,17 @@
 // 서버 부르기는 lib/api.ts, 계산은 lib/admin.ts. 막는 일은 서버가 하고, 화면은 보여 줄지만 정합니다.
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AdminError, createAdminItem, fetchAdminPage, fetchMe, patchAdminItem } from "@/lib/api";
-import { ADMIN_PAGE_SIZE, adminErrorText, appendPage, hiddenParam, replaceItem, type AdminKind, type HiddenFilter, type Me } from "@/lib/admin";
+import { ADMIN_PAGE_SIZE, adminErrorText, appendPage, hiddenParam, needsRelogin, replaceItem, type AdminKind, type HiddenFilter, type Me } from "@/lib/admin";
 
 function errorText(caught: unknown): string {
   return caught instanceof AdminError ? adminErrorText(caught.status, caught.detail) : adminErrorText(null);
 }
 
-export type MeState = { status: "signedOut" } | { status: "checking" } | { status: "ready"; me: Me } | { status: "error"; message: string };
+export type MeState =
+  | { status: "signedOut" }
+  | { status: "checking" }
+  | { status: "ready"; me: Me }
+  | { status: "error"; message: string; relogin: boolean };
 
 /** 로그인 토큰으로 /me 를 물어 관리자인지 봅니다. 서버가 꺼져 있으면 error. */
 export function useMe(token: string | null): MeState {
@@ -22,7 +26,14 @@ export function useMe(token: string | null): MeState {
     let alive = true;
     fetchMe(token)
       .then((me) => alive && setResult({ token, state: { status: "ready", me } }))
-      .catch((caught) => alive && setResult({ token, state: { status: "error", message: errorText(caught) } }));
+      .catch(
+        (caught) =>
+          alive &&
+          setResult({
+            token,
+            state: { status: "error", message: errorText(caught), relogin: caught instanceof AdminError && needsRelogin(caught.status) },
+          }),
+      );
     return () => {
       alive = false;
     };

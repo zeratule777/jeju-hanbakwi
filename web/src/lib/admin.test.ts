@@ -1,7 +1,7 @@
 // 관리자 화면 계산: 입력 칸 ↔ 보낼 값, 보낸 칸만 고치기, 필수 칸, 쪽 수. (docs/api.md 의 /admin)
 import { describe, expect, it } from "vitest";
 import {
-  adminErrorText, appendPage, badNumbers, changedBody, createBody, FOREIGNER_FIELDS, hiddenParam, missingRequired, replaceItem,
+  adminErrorText, appendPage, badNumbers, changedBody, createBody, FOREIGNER_FIELDS, hiddenParam, missingRequired, needsRelogin, replaceItem,
   SPOT_FIELDS, toDraft,
 } from "./admin";
 
@@ -108,5 +108,12 @@ describe("목록 도우미", () => {
     expect(adminErrorText(409, "같은 slug 의 명소가 이미 있습니다.")).toBe("같은 slug 의 명소가 이미 있습니다.");
     expect(adminErrorText(403, "무엇이든")).toBe("관리자만 쓸 수 있어요.");
     expect(adminErrorText(null)).toContain("서버에 연결하지 못했어요");
+  });
+
+  it("401 만 다시 로그인으로 푼다(새로 고침으로는 같은 토큰이라 되풀이됨)", () => {
+    expect(needsRelogin(401)).toBe(true);
+    expect(needsRelogin(403)).toBe(false);
+    expect(needsRelogin(500)).toBe(false);
+    expect(needsRelogin(null)).toBe(false);
   });
 });

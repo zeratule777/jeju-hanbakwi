@@ -172,6 +172,14 @@ export function rowName(kind: AdminKind, row: AdminSpot | AdminForeignerSpot): s
   return kind === "spots" ? (row as AdminSpot).title : `${(row as AdminForeignerSpot).ko} · ${(row as AdminForeignerSpot).en}`;
 }
 
+/**
+ * 401(토큰이 만료 · 무효)은 새로 고쳐도 같은 토큰을 다시 보내 같은 오류가 납니다.
+ * 이때는 '다시 확인'이 아니라 로그아웃 뒤 다시 로그인해야 새 토큰을 받습니다.
+ */
+export function needsRelogin(status: number | null): boolean {
+  return status === 401;
+}
+
 /** 서버 오류 번호를 관리자에게 보일 말로. 서버가 글로 까닭을 주면(detail) 400 · 409 · 422 에는 그 글을 씁니다. */
 export function adminErrorText(status: number | null, detail?: unknown): string {
   if (typeof detail === "string" && (status === 400 || status === 409 || status === 422)) return detail;
