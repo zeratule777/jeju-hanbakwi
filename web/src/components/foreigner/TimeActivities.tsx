@@ -36,7 +36,9 @@ export function TimeActivities({ lang }: { lang: PageLang }) {
   const areaName = (zone: string) => areas[zone as keyof typeof areas] ?? zone;
 
   return (
-    <div className="overflow-hidden rounded-card border border-line bg-surface shadow-sm">
+    // 밤이면 아래 일정 칸도 어두워집니다(A안). 색은 globals.css 의 --night-*, 바뀌는 속도는 .night-fade.
+    // data-period 를 달아 두고, 안쪽은 group-data-[period=night]: 로 밤 색을 고릅니다.
+    <div data-period={period} className="night-fade group overflow-hidden rounded-card border border-line bg-surface shadow-sm data-[period=night]:border-(--night-line) data-[period=night]:bg-(--night-panel)">
       {/* 오른쪽 pr-16 은 해 · 달 자리 — 글자 · 단추와 겹치지 않게 비워 둡니다. */}
       <div
         className={`sky-fade relative isolate flex flex-wrap items-center justify-between gap-3 overflow-hidden py-4 pl-5 pr-16 ${BAND_TEXT[period]}`}
@@ -85,47 +87,52 @@ export function TimeActivities({ lang }: { lang: PageLang }) {
       </div>
 
       {list.length === 0 || !selected ? (
-        <p className="p-8 text-center text-muted">{t.empty}</p>
+        <p className="night-fade p-8 text-center text-muted group-data-[period=night]:text-(--night-muted)">{t.empty}</p>
       ) : (
         <div className="grid gap-5 p-5 md:grid-cols-[1fr_1.1fr]">
           {/* 시간 순서 타임라인: 왼쪽 세로줄 + 동그라미 */}
-          <ol className="relative space-y-3 border-l-2 border-line pl-5">
+          <ol className="night-fade relative space-y-3 border-l-2 border-line pl-5 group-data-[period=night]:border-(--night-line)">
             {list.map((activity) => {
               const active = activity.id === selected.id;
               const text = t.items[activity.id];
               return (
                 <li key={activity.id} className="relative">
                   <span
-                    className={`absolute -left-[27px] top-4 h-3 w-3 rounded-full ring-4 ring-surface ${active ? "bg-primary" : "bg-line"}`}
+                    className={`night-fade absolute -left-[27px] top-4 h-3 w-3 rounded-full ring-4 ring-surface group-data-[period=night]:ring-(--night-panel) ${
+                      active ? "bg-primary group-data-[period=night]:bg-(--sky-sun)" : "bg-line group-data-[period=night]:bg-(--night-line)"
+                    }`}
                     aria-hidden="true"
                   />
                   <button
                     type="button"
                     aria-pressed={active}
                     onClick={() => setSelectedId(activity.id)}
-                    className={`w-full rounded-xl border p-3 text-left transition-colors ${
-                      active ? "border-primary bg-primary/5" : "border-line hover:border-primary"
+                    className={`night-fade w-full rounded-xl border p-3 text-left ${
+                      active
+                        ? "border-primary bg-primary/5 group-data-[period=night]:border-(--sky-sun) group-data-[period=night]:bg-(--night-card-on)"
+                        : "border-line hover:border-primary group-data-[period=night]:border-(--night-line) group-data-[period=night]:bg-(--night-card) group-data-[period=night]:hover:border-(--sky-sun)"
                     }`}
                   >
-                    <p className="text-xs font-semibold text-muted">
+                    <p className="night-fade text-xs font-semibold text-muted group-data-[period=night]:text-(--night-muted)">
                       {text.slot} · {text.hours}
                     </p>
-                    <p lang="ko" className="mt-0.5 font-bold">
+                    <p lang="ko" className="night-fade mt-0.5 font-bold group-data-[period=night]:text-(--night-ink)">
                       {activity.ko}
                     </p>
-                    <LocalNames item={activity} lang={lang} className="text-sm text-muted" />
-                    <span className="mt-2 inline-flex rounded-pill bg-secondary/10 px-2.5 py-0.5 text-xs font-medium text-secondary">
+                    <LocalNames item={activity} lang={lang} className="night-fade text-sm text-muted group-data-[period=night]:text-(--night-muted)" />
+                    <span className="night-fade mt-2 inline-flex rounded-pill bg-secondary/10 px-2.5 py-0.5 text-xs font-medium text-secondary group-data-[period=night]:bg-(--night-chip) group-data-[period=night]:text-(--night-chip-ink)">
                       {areaName(activity.zone)}
                     </span>
-                    {active && <p className="mt-2 break-keep border-t border-line pt-2 text-sm">💡 {text.tip}</p>}
+                    {active && <p className="night-fade mt-2 break-keep border-t border-line pt-2 text-sm group-data-[period=night]:border-(--night-line) group-data-[period=night]:text-(--night-ink)">💡 {text.tip}</p>}
                   </button>
                 </li>
               );
             })}
           </ol>
 
-          {/* 좁은 화면에서는 지도를 목록 위로 올려, 활동을 누르면 바로 보이게 합니다. */}
-          <div className="order-first space-y-2 md:sticky md:top-4 md:order-none md:self-start">
+          {/* 좁은 화면에서는 지도를 목록 위로 올려, 활동을 누르면 바로 보이게 합니다.
+              지도와 그 링크 · 단추는 밤에도 밝은 색 그대로라, 밤엔 밝은 판(불 켜진 창)에 얹어 읽기 쉽게 둡니다. */}
+          <div className="night-fade order-first space-y-2 rounded-xl md:sticky md:top-4 md:order-none md:self-start group-data-[period=night]:bg-surface group-data-[period=night]:p-3">
             <p className="text-sm font-semibold">
               <span lang="ko">{selected.ko}</span> <span className="font-normal text-muted">· {areaName(selected.zone)}</span>
             </p>
@@ -133,7 +140,7 @@ export function TimeActivities({ lang }: { lang: PageLang }) {
           </div>
         </div>
       )}
-      <p className="px-5 pb-4 text-xs text-muted">{t.note}</p>
+      <p className="night-fade px-5 pb-4 text-xs text-muted group-data-[period=night]:text-(--night-muted)">{t.note}</p>
     </div>
   );
 }

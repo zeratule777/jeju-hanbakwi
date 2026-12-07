@@ -58,6 +58,15 @@
   --stamp-brown: #8a4f12; /* 향토 음식 */
   /* 낮 · 밤 하늘의 해: 언어마다 바뀌는 primary 대신 늘 같은 귤빛(글자 없는 꾸밈) */
   --sky-sun: #f5a524;
+  /* 밤을 고르면 낮 · 밤 일정 칸이 밤 색으로(언어와 상관없음, 대비는 lib/theme.test.ts 가 검사). 앱은 theme.dart NightColors */
+  --night-panel: #121a28; /* 일정 칸 전체 바탕 */
+  --night-card: #1b2638; /* 일정 칸 */
+  --night-card-on: #22314a; /* 고른 칸 */
+  --night-line: #2b3a55; /* 테두리 · 시간 줄 */
+  --night-ink: #f3f5f9; /* 이름 · 팁 */
+  --night-muted: #b8c2d6; /* 시간 · 뜻 · 안내 */
+  --night-chip: #173b44; /* 권역 칩 바탕 */
+  --night-chip-ink: #9fe1d6; /* 권역 칩 글자 */
 }
 
 body {
@@ -269,7 +278,16 @@ body {
   mask: radial-gradient(circle at 18% 36%, transparent 49%, #000 51%);
 }
 
+/* 밤 일정 칸: 바탕 · 글자는 하늘과 같이 1.2초에 걸쳐, 테두리는 누를 때 바로 보이게 짧게 */
+.night-fade {
+  transition:
+    background-color 1.2s ease,
+    color 1.2s ease,
+    border-color 0.15s ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .night-fade,
   .sky-fade {
     transition: none;
   }

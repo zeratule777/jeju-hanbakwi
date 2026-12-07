@@ -111,3 +111,27 @@ describe("구역 도장 잉크(--stamp-*)", () => {
     });
   }
 });
+
+// 밤을 고르면 낮 · 밤 일정 칸이 어두워집니다(--night-*). 글자는 어두운 칸 어디서나 4.5:1, 고른 칸 테두리(등불 귤빛)는 3:1 이상.
+describe("밤 일정 칸(--night-*)", () => {
+  const vars = Object.fromEntries([...css.matchAll(/--(night-[\w-]+|sky-sun):\s*(#[0-9a-f]{6})/gi)].map((m) => [m[1], m[2]]));
+  const grounds = ["night-panel", "night-card", "night-card-on"].map((k) => vars[k]);
+
+  it("밤 색이 모두 있다", () => {
+    for (const k of ["night-panel", "night-card", "night-card-on", "night-line", "night-ink", "night-muted", "night-chip", "night-chip-ink", "sky-sun"]) {
+      expect(vars[k], k).toMatch(/^#[0-9a-f]{6}$/i);
+    }
+  });
+  it("이름 · 팁(night-ink) · 시간 · 뜻(night-muted)이 어두운 바탕 셋 모두와 4.5:1 이상", () => {
+    for (const ground of grounds) {
+      expect(contrast(vars["night-ink"], ground)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(vars["night-muted"], ground)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+  it("권역 칩 글자가 칩 바탕과 4.5:1 이상", () => {
+    expect(contrast(vars["night-chip-ink"], vars["night-chip"])).toBeGreaterThanOrEqual(4.5);
+  });
+  it("고른 칸 테두리 · 등불(sky-sun)이 칸 바탕과 3:1 이상", () => {
+    for (const ground of grounds) expect(contrast(vars["sky-sun"], ground)).toBeGreaterThanOrEqual(3);
+  });
+});
