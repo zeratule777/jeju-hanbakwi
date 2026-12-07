@@ -4,6 +4,7 @@ import 'package:jeju_hanbakwi/foreigner/foreigner_content.dart';
 import 'package:jeju_hanbakwi/foreigner/foreigner_logic.dart';
 import 'package:jeju_hanbakwi/models/foreigner_spot.dart';
 import 'package:jeju_hanbakwi/widgets/foreigner/zone_map.dart';
+import 'package:jeju_hanbakwi/widgets/foreigner/zone_spots.dart';
 import 'package:jeju_hanbakwi/widgets/foreigner/time_activities.dart';
 import 'package:jeju_hanbakwi/theme.dart';
 
@@ -64,6 +65,30 @@ void main() {
     expect(spotBlurb(spot, 'ko'), '해 뜨기 한 시간 전에 출발하세요.');
     expect(spotBlurb(spot, 'ja'), '海からそびえる火山の噴火口。');
     expect(spotBlurb(spot, 'zh'), 'A volcanic crater rising from the sea.'); // 중국어 소개가 비어 영어로
+  });
+
+  group('엽서 소인 (웹 postcard.test.ts 와 같은 규칙)', () {
+    test('로마자 첫 낱말을 대문자로, 10자까지', () {
+      expect(postmarkText('Seongsan Ilchulbong'), 'SEONGSAN');
+      expect(postmarkText('  Udo '), 'UDO');
+      expect(postmarkText('Cheonjiyeonpokpo Falls'), hasLength(10));
+      expect(postmarkText(''), '');
+    });
+    test('기울기는 -12 ~ 12도, 같은 명소는 늘 같은 각도', () {
+      for (final slug in ['seongsan', 'udo', 'hallasan', 'a', '']) {
+        expect(postmarkTilt(slug), inInclusiveRange(-12, 12));
+        expect(postmarkTilt(slug), postmarkTilt(slug));
+      }
+      expect(postmarkTilt('seongsan'), isNot(postmarkTilt('udo')));
+    });
+  });
+
+  test('엽서 뒤집기: 0.7초, 절반을 넘으면 뒷면', () {
+    expect(postcardFlip, const Duration(milliseconds: 700));
+    expect(postcardAt(0).back, isFalse);
+    expect(postcardAt(0.49).back, isFalse);
+    expect(postcardAt(0.5).back, isTrue);
+    expect(postcardAt(1).angle, closeTo(3.14159, 0.001));
   });
 
   group('galleryFor', () {

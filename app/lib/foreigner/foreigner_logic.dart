@@ -125,6 +125,22 @@ String spotBlurb(ForeignerSpot spot, String lang) {
   return spot.blurbEn.isNotEmpty ? spot.blurbEn : spot.tipKo;
 }
 
+/// 엽서 뒷면 소인 글씨: 로마자 이름의 첫 낱말을 대문자로, 10자까지(웹 lib/postcard.ts 와 같은 규칙).
+String postmarkText(String roman) {
+  final words = roman.trim().split(RegExp(r'\s+'));
+  final first = words.isEmpty ? '' : words.first.toUpperCase();
+  return first.length > 10 ? first.substring(0, 10) : first;
+}
+
+/// 소인 기울기(-12 ~ 12도). 엽서마다 다르되 늘 같은 각도가 나오도록 slug 로 정합니다(웹과 같은 계산).
+int postmarkTilt(String slug) {
+  var sum = 0;
+  for (final code in slug.codeUnits) {
+    sum = (sum * 31 + code) % 997;
+  }
+  return sum % 25 - 12;
+}
+
 /// 아이디어 분류 거르기. 'all' 이면 모두.
 List<Idea> filterIdeas(List<Idea> ideas, String filter) =>
     filter == 'all' ? ideas : ideas.where((idea) => idea.category == filter).toList();

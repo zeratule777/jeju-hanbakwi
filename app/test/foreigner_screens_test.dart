@@ -216,7 +216,9 @@ void main() {
     final tile = find.widgetWithText(InkWell, '성산일출봉');
     await tester.ensureVisible(tile);
     await tester.pumpAndSettle();
-    await tester.tap(tile);
+    await tester.tap(tile); // 엽서 뒷면으로 뒤집힘 → 뒷면의 '자세히 보기'로 창
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('postcard-details')));
     await tester.pumpAndSettle();
     expect(find.byType(BottomSheet), findsOneWidget);
     // 같은 '구글 지도' 글이 화면 다른 곳에도 있어 창 안에서만 찾습니다.
@@ -283,6 +285,34 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(fill(ko.t('spots.swipeHint'), {'count': 7})), findsOneWidget);
     expect(tester.state<ScrollableState>(find.descendant(of: row, matching: find.byType(Scrollable))).position.pixels, 0);
+  });
+
+  testWidgets('명소 타일: 누르면 엽서 뒷면(소개 · 자세히 보기), 뒷면을 누르면 사진으로', (tester) async {
+    await pumpForeigner(tester, 'en', spots: serverSpots);
+    final en = t('en');
+    final first = find.byType(SpotTile).first;
+    await scrollTo(tester, first);
+    expect(find.descendant(of: first, matching: find.byKey(const ValueKey('postcard-front'))), findsOneWidget);
+
+    await tester.tap(first);
+    await tester.pump(const Duration(milliseconds: 200)); // 돌아가는 중: 아직 앞면
+    expect(find.descendant(of: first, matching: find.byKey(const ValueKey('postcard-front'))), findsOneWidget);
+    await tester.pumpAndSettle();
+    final back = find.descendant(of: first, matching: find.byKey(const ValueKey('postcard-back')));
+    expect(back, findsOneWidget);
+    expect(find.descendant(of: back, matching: find.text(en.t('foods.backToPhoto'))), findsOneWidget);
+
+    // 자세히 보기 → 아래에서 창
+    await tester.tap(find.descendant(of: first, matching: find.byKey(const ValueKey('postcard-details'))));
+    await tester.pumpAndSettle();
+    expect(find.byType(SpotDetailSheet), findsOneWidget);
+    Navigator.of(tester.element(find.byType(SpotDetailSheet))).pop();
+    await tester.pumpAndSettle();
+
+    // 뒷면(단추 밖)을 누르면 다시 사진
+    await tester.tapAt(tester.getTopLeft(back) + const Offset(20, 30));
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: first, matching: find.byKey(const ValueKey('postcard-front'))), findsOneWidget);
   });
 
   testWidgets('낮 · 밤: 밤을 고르면 밤 활동만, 머리 띠가 밤 색(차콜 → 틸)으로 바뀐다', (tester) async {

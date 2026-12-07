@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../controllers/foreigner_spots_controller.dart';
@@ -132,12 +134,58 @@ class ZoneSpots extends StatelessWidget {
   }
 }
 
+/// 엽서 뒤집기 시간(웹 .postcard-card 와 같은 0.7초)
+const postcardFlip = Duration(milliseconds: 700);
+
+/// 뒤집기 진행(0 → 1)에 따른 Y축 회전 각도와 보이는 면. 절반을 넘으면 뒷면입니다.
+({double angle, bool back}) postcardAt(double t) => (angle: t * math.pi, back: t >= 0.5);
+
 /// 작은 사진 타일: 사진 · 분류, 기사님께 보여 줄 한글 이름, 그 언어 이름, 머무는 시간만.
-/// 나머지(소개 · 요금 · 지도)는 누르면 열리는 자세히 보기 창에 있습니다.
-class SpotTile extends StatelessWidget {
+/// 누르면 엽서처럼 뒤집혀(웹과 같은 모양) 뒷면에 한 줄 소개 · 우표(권역 색) · 소인이 보이고,
+/// 나머지(요금 · 지도)는 뒷면의 '자세히 보기'로 여는 창에 있습니다. 뒷면 아무 데나 누르면 앞면으로.
+class SpotTile extends StatefulWidget {
   const SpotTile({super.key, required this.spot, required this.color});
   final ForeignerSpot spot;
   final Color color; // 권역 색(그림과 같은 색으로 윗선)
+
+  @override
+  State<SpotTile> createState() => _SpotTileState();
+}
+
+class _SpotTileState extends State<SpotTile> {
+  bool _flipped = false;
+
+  @override
+  Widget build(BuildContext context) {
+    // 동작 줄이기를 켠 사람에게는 돌지 않고 바로 바뀝니다.
+    final duration = MediaQuery.disableAnimationsOf(context) ? Duration.zero : postcardFlip;
+    return TweenAnimationBuilder<double>(
+      key: ValueKey('postcard-${widget.spot.slug}'),
+      tween: Tween(end: _flipped ? 1 : 0),
+      duration: duration,
+      curve: Curves.easeOutCubic,
+      builder: (context, t, _) {
+        final f = postcardAt(t);
+        // 뒷면은 한 번 더 180도 돌려 두어 글자가 거울처럼 뒤집히지 않게 합니다.
+        return Transform(
+          alignment: Alignment.center,
+          transform: Matrix4.identity()
+            ..setEntry(3, 2, 0.0012)
+            ..rotateY(f.back ? f.angle - math.pi : f.angle),
+          child: f.back
+              ? _PostcardBack(spot: widget.spot, color: widget.color, onFlipBack: () => setState(() => _flipped = false))
+              : _PhotoFront(spot: widget.spot, color: widget.color, onTap: () => setState(() => _flipped = true)),
+        );
+      },
+    );
+  }
+}
+
+class _PhotoFront extends StatelessWidget {
+  const _PhotoFront({required this.spot, required this.color, required this.onTap});
+  final ForeignerSpot spot;
+  final Color color;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -147,10 +195,11 @@ class SpotTile extends StatelessWidget {
     final image = spot.imageAsset;
 
     return Card(
+      key: const ValueKey('postcard-front'),
       clipBehavior: Clip.antiAlias,
       margin: EdgeInsets.zero,
       child: InkWell(
-        onTap: () => showSpotDetail(context, spot),
+        onTap: onTap,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -212,6 +261,141 @@ class SpotTile extends StatelessWidget {
       ),
     );
   }
+}
+
+/// 엽서 뒷면: 한글 이름 · 우표(권역 색 테두리 + 분류) · 한 줄 소개 · 소인 · '사진 다시 보기' · [자세히 보기]
+class _PostcardBack extends StatelessWidget {
+  const _PostcardBack({required this.spot, required this.color, required this.onFlipBack});
+  final ForeignerSpot spot;
+  final Color color;
+  final VoidCallback onFlipBack;
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = ForeignerScope.of(context);
+    final t = scope.t;
+    final scheme = Theme.of(context).colorScheme;
+    final kind = t.map('spots.kinds')[spot.kind] ?? spot.kind;
+
+    return Card(
+      key: const ValueKey('postcard-back'),
+      clipBehavior: Clip.antiAlias,
+      margin: EdgeInsets.zero,
+      child: InkWell(
+        onTap: onFlipBack,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(height: 4, color: color),
+            Expanded(
+              child: Stack(
+                children: [
+                  // 소인: 꾸밈이라 화면 읽기 프로그램에는 숨깁니다(이름은 위에 이미 있음).
+                  Positioned(
+                    right: 8,
+                    bottom: 2,
+                    child: ExcludeSemantics(
+                      child: Opacity(
+                        opacity: 0.6,
+                        child: Transform.rotate(
+                          angle: postmarkTilt(spot.slug) * math.pi / 180,
+                          child: CustomPaint(size: const Size(52, 52), painter: _PostmarkPainter(text: postmarkText(spot.roman), color: color)),
+                        ),
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(10, 8, 10, 0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: Text(spot.ko, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.ink)),
+                            ),
+                            const SizedBox(width: 6),
+                            // 우표: 권역 색 테두리
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 3),
+                              decoration: BoxDecoration(border: Border.all(color: color, width: 1.5), borderRadius: BorderRadius.circular(3)),
+                              child: Text(kind, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: color, height: 1)),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          spotBlurb(spot, scope.lang),
+                          maxLines: 4,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(fontSize: 12, height: 1.4, color: AppColors.ink),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(10, 4, 8, 8),
+              child: Row(
+                children: [
+                  Icon(Icons.replay, size: 12, color: scheme.onSurfaceVariant),
+                  const SizedBox(width: 3),
+                  Expanded(
+                    child: Text(t.t('foods.backToPhoto'), maxLines: 2, style: TextStyle(fontSize: 11, height: 1.2, color: scheme.onSurfaceVariant)),
+                  ),
+                  FilledButton(
+                    key: const ValueKey('postcard-details'),
+                    onPressed: () => showSpotDetail(context, spot),
+                    style: FilledButton.styleFrom(
+                      visualDensity: VisualDensity.compact,
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      textStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+                    ),
+                    child: Text(t.t('spots.details')),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 소인: 두 겹 동그라미 + 가운데 로마자 이름. 긴 이름은 안쪽 원에 들어가게 글자 폭을 줄입니다.
+class _PostmarkPainter extends CustomPainter {
+  _PostmarkPainter({required this.text, required this.color});
+  final String text;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = size.center(Offset.zero);
+    final r = size.shortestSide / 2 - 1;
+    final line = Paint()
+      ..style = PaintingStyle.stroke
+      ..color = color;
+    canvas.drawCircle(center, r, line..strokeWidth = 1.3);
+    canvas.drawCircle(center, r * 0.78, line..strokeWidth = 0.9);
+    final painter = TextPainter(
+      text: TextSpan(text: text, style: TextStyle(fontSize: 8, fontWeight: FontWeight.w800, color: color)),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    final maxWidth = r * 1.4;
+    final scale = painter.width > maxWidth ? maxWidth / painter.width : 1.0;
+    canvas.save();
+    canvas.translate(center.dx, center.dy);
+    canvas.scale(scale, 1);
+    painter.paint(canvas, Offset(-painter.width / 2, -painter.height / 2));
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_PostmarkPainter old) => old.text != text || old.color != color;
 }
 
 /// 한국어 견본은 여러 언어 이름을 함께, 외국어 화면은 그 언어 이름 하나.
