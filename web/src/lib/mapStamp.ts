@@ -21,3 +21,17 @@ export function stampFits(id: ZoneId): boolean {
   const awayFromPills = Object.values(PILLS).every(([px, py]) => Math.hypot(px - x, py - y) > r + 14);
   return inView && awayFromPills && r >= Math.max(...SYMBOL_HALF);
 }
+
+// ---------- 도장 다음에 떨어지는 명소 핀 ----------
+// 도장이 '쾅' 찍힌 뒤(0.38초) 고른 권역의 핀이 위에서 하나씩 톡 떨어져 꽂힙니다.
+/** 도장 움직임 길이(globals.css 의 stamp-thunk 0.38s) — 핀은 이 뒤에 떨어지기 시작 */
+export const PIN_DROP_START_MS = 380;
+/** 핀 사이 간격 */
+export const PIN_DROP_GAP_MS = 90;
+/** 마지막 핀이 늦어도 이때는 떨어지기 시작하게(권역에 핀이 많아도 기다리지 않게) */
+export const PIN_DROP_MAX_DELAY_MS = 1100;
+
+/** i 번째 핀(0부터)이 떨어지기 시작하는 때(밀리초) */
+export function pinDropDelayMs(i: number): number {
+  return Math.min(PIN_DROP_START_MS + i * PIN_DROP_GAP_MS, PIN_DROP_MAX_DELAY_MS);
+}

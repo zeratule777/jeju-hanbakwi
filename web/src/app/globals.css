@@ -266,6 +266,27 @@ body {
   transform: rotate(var(--tilt, -8deg));
 }
 
+/* 도장 다음에 고른 권역의 핀이 위에서 톡 떨어져 꽂힘(시작 때는 lib/mapStamp.ts 의 pinDropDelayMs).
+   both: 떨어지기 전에는 안 보이다가 떨어진 뒤 그대로 남습니다. */
+.map-pin-drop {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: pin-drop 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) var(--pin-delay, 0ms) both;
+}
+@keyframes pin-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /*
   홈 여권 표지 넘기기(처음 온 사람만, lib/passportIntro.ts): 도장 면을 덮은 표지가 왼쪽을 축으로 1.1초에 넘어가고,
   넘어가는 동안 도장은 숨겨 두었다가 --stamp-delay 순서대로 '쾅' 찍힙니다. 다시 온 사람 · 동작 줄이기는 data-skip.
@@ -366,6 +387,7 @@ body {
     transition: none;
   }
   .is-stamping,
+  .map-pin-drop,
   [data-stamping] .ink-stamp {
     animation: none;
   }
