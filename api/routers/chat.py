@@ -1,4 +1,4 @@
-"""한국어 도우미 챗봇 주소(내 주제). 로그인이 필요하고, 이용 정지된 계정은 403 입니다(get_active_user).
+"""한국어 도우미 챗봇 주소(내 주제). 로그인이 필요하고, 이용 정지된 계정은 423 입니다(get_active_user).
 
 받아 넘기고 돌려주기만 합니다. 무료 횟수 · 1분 한도 · 본인 키는 services/chat_usage.py,
 AI 를 부르는 일은 services/chat.py, DB 는 repo.py 에 있습니다.

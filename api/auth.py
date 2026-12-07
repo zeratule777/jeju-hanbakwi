@@ -51,9 +51,13 @@ def is_admin(user: User) -> bool:
 
 
 def get_active_user(user: User = Depends(get_current_user), repo=Depends(get_repo)) -> User:
-    """로그인했고 이용 정지가 아닌 사람. 챗봇처럼 로그인이 필요한 일에 붙입니다. 정지면 403."""
+    """로그인했고 이용 정지가 아닌 사람. 챗봇처럼 로그인이 필요한 일에 붙입니다. 정지면 423.
+
+    403 이 아니라 423(잠김)인 까닭: /chat 의 403 은 "개인정보 동의 없음"이라 화면이 동의 창을 띄웁니다.
+    정지를 403 으로 주면 동의한 사람에게도 동의 창이 뜨므로, 번호를 나눠 화면이 '이용 정지' 안내를 고르게 합니다.
+    """
     if repo.is_suspended(user.id):
-        raise HTTPException(status_code=403, detail="이용이 정지된 계정입니다. 관리자에게 문의해 주세요.")
+        raise HTTPException(status_code=423, detail="이용이 정지된 계정입니다. 관리자에게 문의해 주세요.")
     return user
 
 

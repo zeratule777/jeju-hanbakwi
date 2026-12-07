@@ -170,8 +170,9 @@ def test_suspended_user_cannot_chat_but_can_withdraw(client, repo):
     repo.set_suspended(USER_ID, True)
     login(TRAVELER)
     ask = {"lang": "en", "messages": [{"role": "user", "text": "Hi"}]}
-    assert client.post("/chat", json=ask).status_code == 403
-    assert client.get("/chat/usage").status_code == 403
-    assert client.post("/me/consent", json={"version": consent.CONSENT_VERSION}).status_code == 403
+    # 403(동의 없음)과 나눠 423 — 화면이 동의 창 대신 '이용 정지' 안내를 보이게
+    assert client.post("/chat", json=ask).status_code == 423
+    assert client.get("/chat/usage").status_code == 423
+    assert client.post("/me/consent", json={"version": consent.CONSENT_VERSION}).status_code == 423
     assert client.get("/me/consent").status_code == 200      # 보기와
     assert client.delete("/me/consent").status_code == 204   # 철회는 정지돼도 됨
