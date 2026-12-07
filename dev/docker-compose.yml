@@ -10,6 +10,7 @@
 #   docker compose -f dev/docker-compose.yml exec -T db psql -U postgres < supabase/migrations/005_foreigner_spots_ja.sql
 #   docker compose -f dev/docker-compose.yml exec -T db psql -U postgres < supabase/migrations/006_foreigner_spots_zht.sql
 #   docker compose -f dev/docker-compose.yml exec -T db psql -U postgres < supabase/seed_foreigner_spots.sql
+#   docker compose -f dev/docker-compose.yml exec -T db psql -U postgres < supabase/migrations/013_admin.sql   (관리자 모드)
 # 로그인(구글)은 로컬 DB 로는 확인할 수 없습니다. 진짜 Supabase 프로젝트가 필요합니다.
 name: jeju-hanbakwi-dev
 

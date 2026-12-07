@@ -4,10 +4,18 @@
 => DB 가 바뀌어도 이 파일만 고치면 되고, 테스트에서는 가짜(tests/fakes.py)로 바꿔 끼울 수 있습니다.
 
 다른 파일이 기대하는 함수는 아래가 전부입니다. 가짜 DB 도 이 이름과 모양만 맞추면 됩니다.
-  list_spots(q, theme, area, category, indoor, offset, after_id, limit) → (목록, 조건에 맞는 전체 개수)
-  get_spot(spot_id) → 한 곳 또는 None
-  list_foreigner_spots(area, indoor) → 목록 (id 순)
-  get_foreigner_spot(slug) → 한 곳 또는 None
+  list_spots(q, theme, area, category, indoor, offset, after_id, limit, hidden) → (목록, 조건에 맞는 전체 개수)
+  get_spot(spot_id, include_hidden) → 한 곳 또는 None
+  add_spot(row) → 만든 한 곳
+  update_spot(spot_id, changes) → 고친 한 곳 또는 None
+  list_foreigner_spots(area, indoor) → 목록 (id 순, 숨긴 곳 빼고)
+  get_foreigner_spot(slug, include_hidden) → 한 곳 또는 None
+  admin_list_foreigner_spots(q, hidden, offset, limit) → (목록, 전체 개수)
+  add_foreigner_spot(row) → 만든 한 곳
+  update_foreigner_spot(spot_id, changes) → 고친 한 곳 또는 None
+  is_suspended(user_id) → 이용 정지인지
+  list_users(q, offset, limit) → (목록, 전체 개수)
+  set_suspended(user_id, suspended) → 고친 한 명 또는 None
   count_chat_usage(user_id, key_source, since) → 이 사람의 챗봇 사용 줄 수
   add_chat_usage(user_id, key_source) → 새 줄의 id
   delete_chat_usage(row_id, user_id) → 없음
@@ -38,18 +46,28 @@ def clean_search_word(q: str) -> str:
     return re.sub(r"[^0-9A-Za-z가-힣ㄱ-ㅎ·\- ]", "", q).strip()[:30]
 
 
+def clean_email_word(q: str) -> str:
+    """이메일 검색어. 이메일에 쓰이는 @ . _ + 만 더 남깁니다. (or_ 문법이 아닌 ilike 한 칸에만 넣으므로 안전)"""
+    return re.sub(r"[^0-9A-Za-z@._+\-]", "", q).strip()[:50]
+
+
+def now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
 class SupabaseRepo:
     def __init__(self, client: Client):
         self.db = client
 
     # ---------- 관광지 ----------
     def list_spots(self, q=None, theme=None, area=None, category=None, indoor=None,
-                   offset=0, after_id=None, limit=20):
+                   offset=0, after_id=None, limit=20, hidden: bool | None = False):
         """조건에 맞는 관광지를 id 순서로 돌려줍니다. → (목록, 조건에 맞는 전체 개수)
 
         after_id(커서)를 주면 "그 번호 다음부터" limit 개, 없으면 앞의 offset 개를 건너뛴 limit 개입니다.
         웹은 쪽 번호로, 앱의 '더 보기'는 커서로 받습니다.
         전체 개수는 커서 없이 받을 때만 셉니다. 커서로 이어 받을 때는 None 입니다(앱은 첫 묶음의 값을 기억).
+        hidden: 기본 False(숨긴 곳 빼기 — 일반 화면). 관리자는 None(전부) 또는 True(숨긴 곳만)를 씁니다.
         """
         first = after_id is None
         query = self.db.table("spots").select("*", count="exact" if first else None)
@@ -65,14 +83,27 @@ class SupabaseRepo:
             query = query.eq("category", category)
         if indoor is not None:
             query = query.eq("indoor", indoor)
+        if hidden is not None:
+            query = query.eq("hidden", hidden)
         if first:
             result = query.order("id").range(offset, offset + limit - 1).execute()
             return result.data, result.count or 0
         result = query.gt("id", after_id).order("id").limit(limit).execute()
         return result.data, None
 
-    def get_spot(self, spot_id: int):
-        result = self.db.table("spots").select("*").eq("id", spot_id).limit(1).execute()
+    def get_spot(self, spot_id: int, include_hidden: bool = False):
+        query = self.db.table("spots").select("*").eq("id", spot_id)
+        if not include_hidden:
+            query = query.eq("hidden", False)
+        result = query.limit(1).execute()
+        return result.data[0] if result.data else None
+
+    def add_spot(self, row: dict) -> dict:
+        return self.db.table("spots").insert(row).execute().data[0]
+
+    def update_spot(self, spot_id: int, changes: dict):
+        """보낸 칸만 고칩니다. 없는 곳이면 None."""
+        result = self.db.table("spots").update({**changes, "updated_at": now_iso()}).eq("id", spot_id).execute()
         return result.data[0] if result.data else None
 
     # ---------- 외국인 여행자용 명소 (내 주제) ----------
@@ -80,19 +111,70 @@ class SupabaseRepo:
         "id,slug,ko,roman,en,zh,ja,zht,area,kind,address,lat,lng,map_query,blurb_en,blurb_zh,blurb_ja,blurb_zht,tip_ko,"
         "free,indoor,stay_minutes,english_sign,image_url,image_credit,image_source_url,gallery"
     )
+    # 관리자 목록은 갤러리 대신 숨김 여부를 받습니다.
+    _ADMIN_FOREIGNER_COLUMNS = _FOREIGNER_COLUMNS.replace(",gallery", ",hidden")
 
     def list_foreigner_spots(self, area: str | None = None, indoor: bool | None = None):
         """권역 · 실내 여부로 거른 명소 목록. 둘 다 None 이면 전부. (20곳뿐이라 쪽을 나누지 않음)"""
-        query = self.db.table("foreigner_spots").select(self._FOREIGNER_COLUMNS)
+        query = self.db.table("foreigner_spots").select(self._FOREIGNER_COLUMNS).eq("hidden", False)
         if area is not None:
             query = query.eq("area", area)
         if indoor is not None:
             query = query.eq("indoor", indoor)
         return query.order("id").execute().data
 
-    def get_foreigner_spot(self, slug: str):
-        result = self.db.table("foreigner_spots").select(self._FOREIGNER_COLUMNS).eq("slug", slug).limit(1).execute()
+    def get_foreigner_spot(self, slug: str, include_hidden: bool = False):
+        query = self.db.table("foreigner_spots").select(self._FOREIGNER_COLUMNS).eq("slug", slug)
+        if not include_hidden:
+            query = query.eq("hidden", False)
+        result = query.limit(1).execute()
         return result.data[0] if result.data else None
+
+    def admin_list_foreigner_spots(self, q=None, hidden: bool | None = None, offset=0, limit=20):
+        """관리자 목록: 숨긴 곳까지, 한글 · 영어 이름 · slug 로 찾기, 쪽 번호. → (목록, 전체 개수)"""
+        query = self.db.table("foreigner_spots").select(self._ADMIN_FOREIGNER_COLUMNS, count="exact")
+        word = clean_search_word(q) if q else ""
+        if word:
+            query = query.or_(f"ko.ilike.*{word}*,en.ilike.*{word}*,slug.ilike.*{word}*")
+        if hidden is not None:
+            query = query.eq("hidden", hidden)
+        result = query.order("id").range(offset, offset + limit - 1).execute()
+        return result.data, result.count or 0
+
+    def add_foreigner_spot(self, row: dict) -> dict:
+        result = self.db.table("foreigner_spots").insert(row).execute()
+        return self._admin_foreigner_row(result.data[0]["id"])
+
+    def update_foreigner_spot(self, spot_id: int, changes: dict):
+        result = self.db.table("foreigner_spots").update({**changes, "updated_at": now_iso()}).eq("id", spot_id).execute()
+        return self._admin_foreigner_row(spot_id) if result.data else None
+
+    def _admin_foreigner_row(self, spot_id: int) -> dict:
+        """쓰고 난 뒤 관리자 목록과 같은 칸으로 다시 읽습니다(insert · update 는 모든 칸을 돌려주므로)."""
+        result = self.db.table("foreigner_spots").select(self._ADMIN_FOREIGNER_COLUMNS).eq("id", spot_id).execute()
+        return result.data[0]
+
+    # ---------- 사용자 (013_admin.sql) ----------
+    def is_suspended(self, user_id: str) -> bool:
+        """profiles 에 줄이 없으면(가입 직후 등) 정지가 아닌 것으로 봅니다."""
+        result = self.db.table("profiles").select("suspended").eq("id", user_id).limit(1).execute()
+        return bool(result.data and result.data[0]["suspended"])
+
+    def list_users(self, q=None, offset=0, limit=20):
+        """최근 가입한 순. q 는 이메일 일부. → (목록, 전체 개수)"""
+        query = self.db.table("admin_users").select("id,email,suspended,created_at,chat_count", count="exact")
+        word = clean_email_word(q) if q else ""
+        if word:
+            query = query.ilike("email", f"*{word}*")
+        result = query.order("no", desc=True).range(offset, offset + limit - 1).execute()
+        return result.data, result.count or 0
+
+    def set_suspended(self, user_id: str, suspended: bool):
+        result = self.db.table("profiles").update({"suspended": suspended}).eq("id", user_id).execute()
+        if not result.data:
+            return None
+        row = self.db.table("admin_users").select("id,email,suspended,created_at,chat_count").eq("id", user_id).execute()
+        return row.data[0]
 
     # ---------- 챗봇 사용 기록 (009_chat_usage.sql) ----------
     # 질문 · 답 · 키는 적지 않고 "누가 · 언제 · 어떤 키로"만. 항상 user_id 조건을 붙입니다.

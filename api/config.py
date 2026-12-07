@@ -32,5 +32,9 @@ class Settings:
     gemini_api_key = _env("GEMINI_API_KEY")
     gemini_model = _env("GEMINI_MODEL") or "gemini-3.8-flash"
 
+    # 관리자 이메일(쉼표로 구분). 이 이메일로 구글 로그인한 사람만 /admin 주소를 쓸 수 있습니다.
+    # 관리자 표를 DB 에 따로 두지 않은 까닭: 관리자는 몇 명뿐이고, 서버 설정에서만 바꿀 수 있어야 안전합니다.
+    admin_emails = [e.strip().lower() for e in _env("ADMIN_EMAILS").split(",") if e.strip()]
+
 
 settings = Settings()

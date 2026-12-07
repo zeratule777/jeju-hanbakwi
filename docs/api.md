@@ -128,6 +128,14 @@
 | GET | `/me/trips` | 필요 | 저장한 일정 목록 |
 | POST | `/me/trips` | 필요 | 일정 저장 |
 | DELETE | `/me/trips/{id}` | 필요 | 일정 삭제 |
+| GET | `/admin/spots` | 관리자 | 탐색 관광지 목록 (숨긴 곳 포함, 검색 · 쪽) |
+| POST | `/admin/spots` | 관리자 | 관광지 추가 |
+| PATCH | `/admin/spots/{id}` | 관리자 | 관광지 고치기 · 숨김 · 되돌리기 (보낸 칸만) |
+| GET | `/admin/foreigner-spots` | 관리자 | 외국인 명소 목록 (숨긴 곳 포함, 검색 · 쪽) |
+| POST | `/admin/foreigner-spots` | 관리자 | 외국인 명소 추가 |
+| PATCH | `/admin/foreigner-spots/{id}` | 관리자 | 외국인 명소 고치기 · 숨김 · 되돌리기 (보낸 칸만) |
+| GET | `/admin/users` | 관리자 | 사용자 목록 (이메일 검색 · 쪽) |
+| PATCH | `/admin/users/{id}` | 관리자 | 이용 정지 · 해제 |
 
 ### GET /status
 
@@ -327,8 +335,11 @@ AI(Gemini)는 서버만 부르고, 화면은 이 주소만 부릅니다.
 ### GET /me
 
 ```json
-{ "id": "사용자 UUID", "email": "user@example.com" }
+{ "id": "사용자 UUID", "email": "user@example.com", "is_admin": false, "suspended": false }
 ```
+
+- `is_admin`: 관리자 메뉴를 보일지. 관리자는 서버 환경변수 `ADMIN_EMAILS` 에 적힌 이메일로 로그인한 사람입니다. 메뉴를 숨기는 것은 편의일 뿐이고, 막는 일은 서버의 `/admin` 주소가 합니다.
+- `suspended`: 이용이 정지된 계정인지. 정지되면 `/chat`, `/chat/usage`, `POST /me/consent` 가 `403` 입니다. (동의 보기 · 철회는 정지돼도 됩니다)
 
 ### 찜
 
@@ -341,3 +352,52 @@ AI(Gemini)는 서버만 부르고, 화면은 이 주소만 부릅니다.
 - `GET /me/trips` → `[ { "id": 3, "title": "부모님과 제주", "itinerary": [ ... ], "created_at": "2026-12-01T03:00:00+00:00" } ]`
 - `POST /me/trips` 요청 `{ "title": "부모님과 제주", "itinerary": [ ... ] }` → `201` 저장된 일정
 - `DELETE /me/trips/3` → `204` (내 일정이 아니면 404)
+
+## 관리자 `/admin`
+
+관리자만 씁니다. 로그인하지 않았으면 `401`, 관리자가 아니면 `403` 입니다.
+관리자는 서버 환경변수 `ADMIN_EMAILS`(쉼표로 구분)에 적힌 이메일로 구글 로그인한 사람입니다.
+
+**지우는 주소는 없습니다.** 여행지는 "숨김", 사용자는 "이용 정지"로 대신하며 둘 다 되돌릴 수 있습니다.
+찜 · 일정 · 챗봇 기록이 여행지와 사용자를 가리키고 있어서, 지우면 그 기록이 깨지기 때문입니다.
+
+- 숨긴 여행지는 일반 주소(`/spots`, `/spots/{id}`, `/foreigner-spots`, `/foreigner-spots/{slug}`)에 나오지 않습니다(상세는 `404`).
+- 목록은 쪽 번호로 나눠 받습니다: `page`(1부터), `size`(1~50, 기본 20). 응답 `{ "items": [...], "total": 42, "page": 1, "size": 20 }`.
+- 검색어(`q`)의 기호는 지우고 씁니다(30자까지).
+
+### 탐색 관광지 `/admin/spots`
+
+- `GET /admin/spots?q=폭포&hidden=false&page=1&size=20` → 목록. `hidden`: `true` 숨긴 곳만, `false` 보이는 곳만, 없으면 전부. `q` 는 이름 · 한 줄 소개에서 찾습니다.
+  - `items` 는 `Spot` 에 `hidden`(숨김 여부) · `source`(`sample` · `tourapi` · `admin`)가 더해진 모양입니다.
+- `POST /admin/spots` → `201` 만든 한 곳. 필수: `title`(1~60자), `category`, `area`. 선택: `address`, `one_liner`, `overview`, `theme_tags`(5개까지), `indoor`, `lat`, `lng`, `image_url`, `image_credit`, `image_source_url`.
+
+```json
+{ "title": "새 오름", "category": "관광지", "area": "동부", "one_liner": "해 뜨는 오름", "theme_tags": ["오름"] }
+```
+
+- `PATCH /admin/spots/{id}` → 고친 한 곳. **보낸 칸만** 고칩니다. 숨기기 `{ "hidden": true }`, 되돌리기 `{ "hidden": false }`. 없는 곳이면 `404`.
+- `category` · `area` · `theme_tags` 는 `/meta` 의 선택지만 됩니다. 다르면 `422`.
+
+### 외국인 명소 `/admin/foreigner-spots`
+
+- `GET /admin/foreigner-spots?q=폭포&hidden=false&page=1&size=20` → 목록. `q` 는 한글 · 영어 이름 · slug 에서 찾습니다. `items` 는 `ForeignerSpot` 에 `hidden` 이 더해진 모양입니다(`gallery` 는 빠짐).
+- `POST /admin/foreigner-spots` → `201` 만든 한 곳. 필수: `slug`(영문 소문자 · 숫자 · `-`, 2~40자), `ko`, `roman`, `en`, `area`, `kind`. 나머지 칸(`zh` · `ja` · `zht` · `blurb_*` · `tip_ko` · `address` · `lat` · `lng` · `map_query` · `free` · `indoor` · `stay_minutes` · `english_sign` · `image_url` · `image_credit` · `image_source_url`)은 선택입니다. 같은 `slug` 가 있으면(숨긴 곳 포함) `409`.
+
+```json
+{ "slug": "hallasan", "ko": "한라산", "roman": "Hallasan", "en": "Hallasan Mountain", "area": "제주시", "kind": "오름·산" }
+```
+
+- `PATCH /admin/foreigner-spots/{id}` → 고친 한 곳. 보낸 칸만 고치고, 숨김 · 되돌리기도 `hidden` 으로 합니다. `slug` 는 주소에 쓰여 바꾸지 않습니다.
+- `area` 는 네 권역, `kind` 는 `바다` · `오름·산` · `폭포` · `숲` · `시장` · `역사` · `문화` · `걷기` 중 하나. 다르면 `422`.
+- `image_url` 은 웹 사진 경로(`/foreigner-spots/이름.jpg`) 또는 `https://` 주소만 됩니다.
+
+### 사용자 `/admin/users`
+
+- `GET /admin/users?q=gmail&page=1&size=20` → 가입한 순서(최근 먼저). `q` 는 이메일 일부.
+
+```json
+{ "items": [ { "id": "UUID", "email": "user@example.com", "suspended": false, "created_at": "2026-12-01T03:00:00+00:00", "chat_count": 3 } ], "total": 1, "page": 1, "size": 20 }
+```
+
+- `chat_count` 는 챗봇을 쓴 횟수입니다(질문 내용은 남기지 않음).
+- `PATCH /admin/users/{id}` 요청 `{ "suspended": true }` → 고친 한 명. 해제는 `{ "suspended": false }`. 없는 사용자면 `404`, 관리자가 자기 자신을 정지하면 `400`.

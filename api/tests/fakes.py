@@ -18,6 +18,8 @@ def make_spot(spot_id: int, title: str, category: str, area: str, theme_tags: li
         "one_liner": f"{title} 한 줄 소개입니다.",
         "theme_tags": theme_tags,
         "indoor": indoor,
+        "hidden": False,
+        "source": "sample",
     }
 
 
@@ -72,6 +74,7 @@ def make_foreigner_spot(spot_id: int, slug: str, ko: str, area: str, indoor: boo
             {"image_url": f"/gallery/{slug}-1.jpg", "image_credit": "한국관광공사 · 공공누리 제1유형 · TourAPI", "image_source_url": "https://tong.visitkorea.or.kr/a.jpg"},
             {"image_url": f"/gallery/{slug}-2.jpg", "image_credit": "한국관광공사 · 공공누리 제3유형 · TourAPI", "image_source_url": "https://tong.visitkorea.or.kr/b.jpg"},
         ],
+        "hidden": False,
     }
 
 
@@ -84,19 +87,32 @@ FOREIGNER_SPOTS = [
 ]
 
 
+# 가입한 사용자 3명 (가입 순). 테스트의 토큰 → 사용자는 test_admin.py 가 정합니다.
+ADMIN_ID = "00000000-0000-0000-0000-00000000000a"
+USER_ID = "00000000-0000-0000-0000-00000000000b"
+OTHER_ID = "00000000-0000-0000-0000-00000000000c"
+PROFILES = [
+    {"id": ADMIN_ID, "email": "boss@example.com", "suspended": False, "created_at": "2026-12-01T00:00:00+00:00"},
+    {"id": USER_ID, "email": "traveler@gmail.com", "suspended": False, "created_at": "2026-12-02T00:00:00+00:00"},
+    {"id": OTHER_ID, "email": "guest@naver.com", "suspended": False, "created_at": "2026-12-03T00:00:00+00:00"},
+]
+
+
 class FakeRepo:
     def __init__(self):
         self.spots = [dict(spot) for spot in SPOTS]
         self.foreigner_spots = [dict(spot) for spot in FOREIGNER_SPOTS]
         self.chat_usage = []   # 챗봇 사용 기록: {"id", "user_id", "key_source", "created_at"(ISO)}
         self.consents = []     # 개인정보 동의 기록: {"user_id", "version", "agreed_at", "withdrawn_at"}
+        self.profiles = [dict(p) for p in PROFILES]   # 사용자 목록 (013_admin.sql 의 profiles)
 
     def list_spots(self, q=None, theme=None, area=None, category=None, indoor=None,
-                   offset=0, after_id=None, limit=20):
+                   offset=0, after_id=None, limit=20, hidden=False):
         word = (q or "").strip()
         found = [
             s for s in self.spots
-            if (not word or word in s["title"] or word in s["one_liner"])
+            if (hidden is None or s["hidden"] == hidden)
+            and (not word or word in s["title"] or word in s["one_liner"])
             and (not theme or theme in s["theme_tags"])
             and (not area or s["area"] == area)
             and (not category or s["category"] == category)
@@ -106,17 +122,73 @@ class FakeRepo:
             return [s for s in found if s["id"] > after_id][:limit], None
         return found[offset : offset + limit], len(found)
 
-    def get_spot(self, spot_id):
-        return next((s for s in self.spots if s["id"] == spot_id), None)
+    def get_spot(self, spot_id, include_hidden=False):
+        return next((s for s in self.spots if s["id"] == spot_id and (include_hidden or not s["hidden"])), None)
+
+    def add_spot(self, row):
+        new = {"id": max(s["id"] for s in self.spots) + 1, "lat": None, "lng": None, "image_url": None,
+               "image_credit": None, "image_source_url": None, "hidden": False, **row}
+        self.spots.append(new)
+        return new
+
+    def update_spot(self, spot_id, changes):
+        spot = self.get_spot(spot_id, include_hidden=True)
+        if spot is None:
+            return None
+        spot.update(changes)
+        return spot
 
     def list_foreigner_spots(self, area=None, indoor=None):
         return [
             s for s in self.foreigner_spots
-            if (area is None or s["area"] == area) and (indoor is None or s["indoor"] == indoor)
+            if not s["hidden"]
+            and (area is None or s["area"] == area) and (indoor is None or s["indoor"] == indoor)
         ]
 
-    def get_foreigner_spot(self, slug):
-        return next((s for s in self.foreigner_spots if s["slug"] == slug), None)
+    def get_foreigner_spot(self, slug, include_hidden=False):
+        return next((s for s in self.foreigner_spots if s["slug"] == slug and (include_hidden or not s["hidden"])), None)
+
+    def admin_list_foreigner_spots(self, q=None, hidden=None, offset=0, limit=20):
+        word = (q or "").strip().lower()
+        found = [
+            {k: v for k, v in s.items() if k != "gallery"} for s in self.foreigner_spots
+            if (hidden is None or s["hidden"] == hidden)
+            and (not word or word in s["ko"] or word in s["en"].lower() or word in s["slug"])
+        ]
+        return found[offset : offset + limit], len(found)
+
+    def add_foreigner_spot(self, row):
+        new = {**make_foreigner_spot(max(s["id"] for s in self.foreigner_spots) + 1, row["slug"], row["ko"], row["area"], False),
+               "gallery": [], **row}
+        self.foreigner_spots.append(new)
+        return {k: v for k, v in new.items() if k != "gallery"}
+
+    def update_foreigner_spot(self, spot_id, changes):
+        spot = next((s for s in self.foreigner_spots if s["id"] == spot_id), None)
+        if spot is None:
+            return None
+        spot.update(changes)
+        return {k: v for k, v in spot.items() if k != "gallery"}
+
+    # ---------- 사용자 ----------
+    def is_suspended(self, user_id):
+        return any(p["id"] == user_id and p["suspended"] for p in self.profiles)
+
+    def list_users(self, q=None, offset=0, limit=20):
+        word = (q or "").strip().lower()
+        found = [self._admin_user(p) for p in reversed(self.profiles) if not word or word in (p["email"] or "").lower()]
+        return found[offset : offset + limit], len(found)
+
+    def set_suspended(self, user_id, suspended):
+        profile = next((p for p in self.profiles if p["id"] == user_id), None)
+        if profile is None:
+            return None
+        profile["suspended"] = suspended
+        return self._admin_user(profile)
+
+    def _admin_user(self, profile):
+        chat_count = sum(1 for row in self.chat_usage if row["user_id"] == profile["id"])
+        return {**profile, "chat_count": chat_count}
 
     # ---------- 챗봇 사용 기록 (진짜 repo 와 같은 모양) ----------
     def count_chat_usage(self, user_id, key_source=None, since=None):

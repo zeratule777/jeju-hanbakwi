@@ -312,6 +312,12 @@ my-jeju 서버에 없는 주소(날씨 · AI 플래너 · 내 여행 · 기업 �
 | **README 제출물 칸** — 저장소 README 에 제출물 표 · QR · 다시 만드는 법, portfolio/README.md 의 "준비 중" 을 채움 (2026-12-04) | ✅ | 링크한 파일이 모두 있음 |
 | **PPT 만들기 스크립트를 저장소로** — 임시 작업 폴더에 있던 `build.js` 를 `tools/deck/` 로(경로를 저장소 기준으로), 화면 캡처 30장 `tools/deck/img/`, 테마 색 도구 `apply_theme.js`(Anthropic pptx 스킬, Apache 2.0), `node_modules` 는 .gitignore. README 에 다시 만드는 법 (2026-12-07) | ✅ | 저장소에서 `npm install` → `node build.js` 로 다시 만든 pptx 를 풀어 올린 것과 비교: 41장 · 그림 · 영상이 같고, 다른 것은 만든 시각 · 구역 ID(만들 때마다 새로 생김)뿐 |
 
+## 관리자 모드 (2026-12-07)
+
+| 항목 | 확인 | 근거 |
+|---|---|---|
+| **서버: 관리자 주소** — `013_admin.sql`(spots · foreigner_spots `hidden`, `profiles`(가입 때 자동 한 줄) · `suspended`, `admin_users` 보기 — 챗봇 횟수), 관리자는 `ADMIN_EMAILS`. `/admin/spots` · `/admin/foreigner-spots` 목록(검색 · 쪽 · 숨김 거르기) · 추가(필수 칸 · 선택지 · 사진 경로 검사, slug 겹치면 409) · 수정(보낸 칸만, 숨김 · 되돌리기), `/admin/users` 이메일 검색 · 정지 · 해제(자기 자신 정지 400). 지우는 주소 없음. 숨긴 곳은 `/spots` · `/foreigner-spots` 목록 · 상세에서 빠짐. `GET /me` 에 `is_admin` · `suspended`, 정지면 `/chat` · `/chat/usage` · `POST /me/consent` 403(동의 보기 · 철회는 됨) | ✅ 로컬 | pytest 102건(새 `test_admin.py` 23건). 로컬 DB 에 013 실행 → 로컬 서버(로컬 시험 계정을 로컬 `.env` 의 ADMIN_EMAILS 에): /me is_admin, 관리자 목록 · 검색, 외국인 명소 추가 201 → 공개 목록 21 → 같은 slug 409 → 숨김 → 공개 20 · 상세 404, spots 추가(source admin) · 수정 · 숨김 → 공개 67, 정지(DB) → /chat/usage 403 · /me/consent 200 → 해제 200. ⏳ 클라우드 Supabase 에 013 실행 · 서버 배포는 사용자 지시 때 (SQL 먼저, 배포 서버 `ADMIN_EMAILS` 설정 필요) |
+
 ## 확인하다 찾아 고친 것
 
 | 날짜 | 문제 | 원인과 수정 |

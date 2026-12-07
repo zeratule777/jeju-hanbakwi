@@ -140,3 +140,168 @@ class User(BaseModel):
     """로그인한 사람. id 는 Supabase 가 확인해 준 값만 씁니다(화면이 보낸 값은 믿지 않음)."""
     id: str
     email: str | None = None
+
+
+class Me(User):
+    """GET /me 응답. 화면이 관리자 메뉴와 이용 정지 안내를 보여 줄지 정하는 데 씁니다."""
+    is_admin: bool = False
+    suspended: bool = False
+
+
+# ── 관리자 (/admin) ──
+# 지우는 주소는 없습니다. 여행지는 hidden(숨김), 사용자는 suspended(이용 정지)로 대신합니다.
+
+class AdminSpot(Spot):
+    hidden: bool = False
+    source: str = ""
+
+
+class AdminSpotPage(BaseModel):
+    items: list[AdminSpot]
+    total: int
+    page: int
+    size: int
+
+
+# 사진 주소: 바깥 사진(https://...) 이거나 이 서버의 사진 폴더 안 파일(/photos/S001.jpg)만 받습니다.
+# 이름 칸에 점(.)을 못 쓰게 해서 /photos/../ 처럼 폴더 밖으로 나가는 주소를 막습니다.
+SPOT_PHOTO_URL = r"^(https://\S+|/photos/[\w-]+\.(jpg|jpeg|png|webp))$"
+# 외국인 명소 사진은 웹(web/public/foreigner-spots) 경로입니다.
+FOREIGNER_PHOTO_URL = r"^(https://\S+|/foreigner-spots/[\w-]+\.(jpg|jpeg|png|webp))$"
+LAT = {"ge": 32.5, "le": 34.5}     # 제주 근처만
+LNG = {"ge": 125.5, "le": 127.5}
+
+
+class SpotCreate(BaseModel):
+    """POST /admin/spots. 분류 · 지역 · 테마가 정해 둔 선택지인지는 services/admin.py 가 봅니다."""
+    title: str = Field(min_length=1, max_length=60)
+    category: str
+    area: str
+    address: str = Field(default="", max_length=120)
+    one_liner: str = Field(default="", max_length=120)
+    overview: str = Field(default="", max_length=2000)
+    theme_tags: list[str] = Field(default=[], max_length=5)
+    indoor: bool = False
+    lat: float | None = Field(default=None, **LAT)
+    lng: float | None = Field(default=None, **LNG)
+    image_url: str | None = Field(default=None, max_length=300, pattern=SPOT_PHOTO_URL)
+    image_credit: str | None = Field(default=None, max_length=200)
+    image_source_url: str | None = Field(default=None, max_length=300, pattern=r"^https://\S+$")
+
+
+class SpotPatch(BaseModel):
+    """PATCH /admin/spots/{id}. 보낸 칸만 고칩니다. 숨김(hidden)도 여기로 바꿉니다."""
+    title: str | None = Field(default=None, min_length=1, max_length=60)
+    category: str | None = None
+    area: str | None = None
+    address: str | None = Field(default=None, max_length=120)
+    one_liner: str | None = Field(default=None, max_length=120)
+    overview: str | None = Field(default=None, max_length=2000)
+    theme_tags: list[str] | None = Field(default=None, max_length=5)
+    indoor: bool | None = None
+    lat: float | None = Field(default=None, **LAT)
+    lng: float | None = Field(default=None, **LNG)
+    image_url: str | None = Field(default=None, max_length=300, pattern=SPOT_PHOTO_URL)
+    image_credit: str | None = Field(default=None, max_length=200)
+    image_source_url: str | None = Field(default=None, max_length=300, pattern=r"^(https://\S+)?$")
+    hidden: bool | None = None
+
+
+class AdminForeignerSpot(BaseModel):
+    """관리자 목록의 외국인 명소 한 곳. ForeignerSpot 에서 gallery 를 빼고 hidden 을 더했습니다."""
+    id: int
+    slug: str
+    ko: str
+    roman: str
+    en: str
+    zh: str = ""
+    ja: str = ""
+    zht: str = ""
+    area: str
+    kind: str
+    address: str = ""
+    lat: float | None = None
+    lng: float | None = None
+    map_query: str = ""
+    blurb_en: str = ""
+    blurb_zh: str = ""
+    blurb_ja: str = ""
+    blurb_zht: str = ""
+    tip_ko: str = ""
+    free: bool = False
+    indoor: bool = False
+    stay_minutes: int = 60
+    english_sign: bool = False
+    image_url: str | None = None
+    image_credit: str | None = None
+    image_source_url: str | None = None
+    hidden: bool = False
+
+
+class AdminForeignerSpotPage(BaseModel):
+    items: list[AdminForeignerSpot]
+    total: int
+    page: int
+    size: int
+
+
+class ForeignerSpotFields(BaseModel):
+    """외국인 명소에서 관리자가 고칠 수 있는 칸. 추가(필수 칸이 더 있음)와 수정이 함께 씁니다."""
+    ko: str | None = Field(default=None, min_length=1, max_length=40)
+    roman: str | None = Field(default=None, min_length=1, max_length=60)
+    en: str | None = Field(default=None, min_length=1, max_length=80)
+    zh: str | None = Field(default=None, max_length=40)
+    ja: str | None = Field(default=None, max_length=40)
+    zht: str | None = Field(default=None, max_length=40)
+    area: str | None = None
+    kind: str | None = None
+    address: str | None = Field(default=None, max_length=120)
+    lat: float | None = Field(default=None, **LAT)
+    lng: float | None = Field(default=None, **LNG)
+    map_query: str | None = Field(default=None, max_length=80)
+    blurb_en: str | None = Field(default=None, max_length=300)
+    blurb_zh: str | None = Field(default=None, max_length=300)
+    blurb_ja: str | None = Field(default=None, max_length=300)
+    blurb_zht: str | None = Field(default=None, max_length=300)
+    tip_ko: str | None = Field(default=None, max_length=300)
+    free: bool | None = None
+    indoor: bool | None = None
+    stay_minutes: int | None = Field(default=None, ge=10, le=600)
+    english_sign: bool | None = None
+    image_url: str | None = Field(default=None, max_length=300, pattern=FOREIGNER_PHOTO_URL)
+    image_credit: str | None = Field(default=None, max_length=200)
+    image_source_url: str | None = Field(default=None, max_length=300, pattern=r"^(https://\S+)?$")
+
+
+class ForeignerSpotCreate(ForeignerSpotFields):
+    """POST /admin/foreigner-spots. slug 와 이름 세 가지 · 권역 · 종류는 꼭 있어야 합니다."""
+    slug: str = Field(pattern=r"^[a-z0-9][a-z0-9-]{1,39}$")
+    ko: str = Field(min_length=1, max_length=40)
+    roman: str = Field(min_length=1, max_length=60)
+    en: str = Field(min_length=1, max_length=80)
+    area: str
+    kind: str
+
+
+class ForeignerSpotPatch(ForeignerSpotFields):
+    """PATCH /admin/foreigner-spots/{id}. 보낸 칸만 고칩니다. slug 는 주소에 쓰여 바꾸지 않습니다."""
+    hidden: bool | None = None
+
+
+class AdminUser(BaseModel):
+    id: str
+    email: str | None = None
+    suspended: bool
+    created_at: str
+    chat_count: int = 0
+
+
+class AdminUserPage(BaseModel):
+    items: list[AdminUser]
+    total: int
+    page: int
+    size: int
+
+
+class AdminUserPatch(BaseModel):
+    suspended: bool
