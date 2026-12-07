@@ -52,13 +52,13 @@ export function TimeActivities({ lang }: { lang: PageLang }) {
               style={{ left: `${star.x}%`, top: `${star.y}%`, width: star.size, height: star.size, opacity: sky.night * 0.85 }}
             />
           ))}
-          {/* 해: 귤빛 동그라미, 달: 흰 동그라미에 밤하늘 색 그림자를 얹어 초승달 */}
+          {/* 해: 귤빛 동그라미, 달: 흰 동그라미에서 한쪽을 도려낸 초승달(.sky-moon) */}
           <span
             className="sky-fade absolute right-5 top-1/2 h-9 w-9 -translate-y-1/2 rounded-full bg-(--sky-sun)"
             style={{ opacity: sky.day }}
           />
           <span
-            className="sky-fade absolute right-5 top-1/2 h-9 w-9 -translate-y-1/2 rounded-full bg-white/90 shadow-[inset_-11px_-5px_0_0_var(--color-secondary)]"
+            className="sky-fade absolute right-5 top-1/2 h-9 w-9 -translate-y-1/2 sky-moon rounded-full bg-white/90"
             style={{ opacity: sky.night }}
           />
         </span>

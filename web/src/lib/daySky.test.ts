@@ -7,6 +7,10 @@ describe("낮 · 밤 하늘", () => {
     expect(skyOpacity("night")).toEqual({ day: 0, night: 1 });
   });
 
+  it("별은 글자 줄을 피해 띠 위 · 아래 여백(10% 이하 · 88% 이상)에만", () => {
+    for (const star of SKY_STARS) expect(star.y <= 10 || star.y >= 88).toBe(true);
+  });
+
   it("별은 띠 안에 있고 오른쪽 해 · 달 자리를 비운다", () => {
     expect(SKY_STARS.length).toBeGreaterThan(4);
     for (const star of SKY_STARS) {

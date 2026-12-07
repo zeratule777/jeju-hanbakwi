@@ -257,6 +257,11 @@ body {
     color 1.2s ease;
 }
 
+/* 초승달: 동그라미의 왼쪽 위를 동그랗게 도려내(투명) 뒤 하늘색이 그대로 보이게 */
+.sky-moon {
+  mask: radial-gradient(circle at 18% 36%, transparent 49%, #000 51%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sky-fade {
     transition: none;
