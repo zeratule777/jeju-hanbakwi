@@ -315,9 +315,36 @@ body {
     border-color 0.15s ease;
 }
 
+/* 엽서 뒤집기(명소 타일): 앞면(사진)이 자리 높이를 정하고, 뒷면은 그 위에 겹쳐 놓고 180도 돌려 둡니다.
+   0.7초 = lib/postcard.ts 의 POSTCARD_FLIP_MS */
+.postcard {
+  perspective: 1000px;
+}
+.postcard-card {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.postcard[data-flipped] .postcard-card {
+  transform: rotateY(180deg);
+}
+.postcard-face {
+  backface-visibility: hidden;
+}
+.postcard-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .night-fade,
   .sky-fade {
+    transition: none;
+  }
+  /* 돌지 않고 바로 바뀝니다 */
+  .postcard-card {
     transition: none;
   }
   .ink-stamp {

@@ -95,7 +95,7 @@ export function ZoneSpots({ lang }: { lang: PageLang }) {
       ) : (
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {shown.map((spot) => (
-            <SpotTile key={spot.slug} spot={spot} lang={lang} t={t} color={areaColor(spot.area)} onOpen={setOpened} />
+            <SpotTile key={spot.slug} spot={spot} lang={lang} t={t} color={areaColor(spot.area)} backLabel={all.foods.backToPhoto} onOpen={setOpened} />
           ))}
         </ul>
       )}
