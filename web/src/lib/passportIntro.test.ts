@@ -22,5 +22,8 @@ describe("여권 표지 넘기기", () => {
     expect(INTRO_SKIP_SCRIPT).toContain(INTRO_SEEN_KEY);
     expect(INTRO_SKIP_SCRIPT).toContain("prefers-reduced-motion: reduce");
     expect(INTRO_SKIP_SCRIPT.startsWith("try{")).toBe(true);
+    // 새로 열 때마다 보이도록, 탭을 닫으면 지워지는 저장소만 봅니다.
+    expect(INTRO_SKIP_SCRIPT).toContain("sessionStorage");
+    expect(INTRO_SKIP_SCRIPT).not.toContain("localStorage");
   });
 });

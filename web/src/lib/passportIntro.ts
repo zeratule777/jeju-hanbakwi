@@ -1,7 +1,8 @@
-// 홈 여권: 처음 온 사람에게만 입국 도장 면을 덮은 표지가 책장처럼 넘어가고, 언어 도장이 차례로 찍힙니다.
-// 한 번 본 사람 · 기기에서 '동작 줄이기'를 켠 사람은 처음부터 열린 모습입니다.
+// 홈 여권: 사이트를 새로 열 때마다(새 탭 · 새 창) 입국 도장 면을 덮은 표지가 책장처럼 넘어가고, 언어 도장이 차례로 찍힙니다.
+// 같은 탭에서 다른 화면에 갔다가 홈으로 돌아오면 · 기기에서 '동작 줄이기'를 켠 사람은 처음부터 열린 모습입니다.
+// (처음엔 브라우저에 한 번만 보이게 했더니, 다시 온 사람은 효과를 다시 볼 수 없어 탭마다로 바꿨습니다.)
 
-// 본 적이 있는지 브라우저에 남기는 이름(값은 "1").
+// 이 탭에서 이미 봤는지 남기는 이름(값은 "1"). 탭을 닫으면 지워지는 sessionStorage 에 둡니다.
 export const INTRO_SEEN_KEY = "jeju:passport-opened";
 
 // 화면이 뜬 뒤 표지가 넘어가기 시작할 때까지 · 넘어가는 시간 (globals.css 의 .passport-intro 와 같은 값)
@@ -26,6 +27,6 @@ export function shouldPlayIntro({ seen, reducedMotion }: { seen: boolean; reduce
   return !seen && !reducedMotion;
 }
 
-// 페이지를 그리기 전에(React 가 붙기 전) 실행되는 짧은 글: 본 적이 있거나 동작 줄이기면 표지를 바로 숨겨
-// 다시 온 사람에게 닫힌 표지가 잠깐 보였다 사라지는 일이 없게 합니다. 바로 앞 형제 요소가 표지입니다.
-export const INTRO_SKIP_SCRIPT = `try{var c=document.currentScript.previousElementSibling;if(c&&(localStorage.getItem("${INTRO_SEEN_KEY}")||matchMedia("(prefers-reduced-motion: reduce)").matches))c.setAttribute("data-skip","")}catch(e){}`;
+// 페이지를 그리기 전에(React 가 붙기 전) 실행되는 짧은 글: 이 탭에서 본 적이 있거나 동작 줄이기면 표지를 바로 숨겨
+// 홈으로 돌아온 사람에게 닫힌 표지가 잠깐 보였다 사라지는 일이 없게 합니다. 바로 앞 형제 요소가 표지입니다.
+export const INTRO_SKIP_SCRIPT = `try{var c=document.currentScript.previousElementSibling;if(c&&(sessionStorage.getItem("${INTRO_SEEN_KEY}")||matchMedia("(prefers-reduced-motion: reduce)").matches))c.setAttribute("data-skip","")}catch(e){}`;

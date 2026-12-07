@@ -1,7 +1,7 @@
 "use client";
 
-// 처음 온 사람에게 입국 도장 면을 덮은 여권 표지. 잠시 뒤 왼쪽으로 넘어가고, 그 사이 도장이 차례로 찍힙니다(globals.css).
-// 다시 온 사람 · 동작 줄이기는 바로 뒤 짧은 글(INTRO_SKIP_SCRIPT)이 그리기 전에 숨기고, 여기서도 곧바로 치웁니다.
+// 사이트를 새로 열 때마다(탭마다) 입국 도장 면을 덮은 여권 표지. 잠시 뒤 왼쪽으로 넘어가고, 그 사이 도장이 차례로 찍힙니다(globals.css).
+// 이 탭에서 이미 본 사람 · 동작 줄이기는 바로 뒤 짧은 글(INTRO_SKIP_SCRIPT)이 그리기 전에 숨기고, 여기서도 곧바로 치웁니다.
 // 누르면 기다리지 않고 바로 열립니다.
 import { useEffect, useState } from "react";
 import { BRAND, HOME_HUB } from "@/lib/brand";
@@ -20,7 +20,7 @@ export function PassportIntro({ stampCount }: { stampCount: number }) {
   useEffect(() => {
     let seen = false;
     try {
-      seen = localStorage.getItem(INTRO_SEEN_KEY) !== null;
+      seen = sessionStorage.getItem(INTRO_SEEN_KEY) !== null;
     } catch {
       seen = true; // 저장소를 못 쓰면 매번 보이지 않게 건너뜀
     }
@@ -35,11 +35,11 @@ export function PassportIntro({ stampCount }: { stampCount: number }) {
     };
   }, [stampCount]);
 
-  // 다 열리면(또는 건너뛰면) 다음부터 보이지 않게 남깁니다.
+  // 다 열리면(또는 건너뛰면) 이 탭에서는 다시 보이지 않게 남깁니다(새 탭에서는 다시 보임).
   useEffect(() => {
     if (phase !== "done") return;
     try {
-      localStorage.setItem(INTRO_SEEN_KEY, "1");
+      sessionStorage.setItem(INTRO_SEEN_KEY, "1");
     } catch {
       // 저장소를 못 써도 화면은 그대로 씁니다.
     }
