@@ -233,6 +233,21 @@ void main() {
     expect(night.text, Colors.white);
   });
 
+  test('밤 일정 칸: 글자가 어두운 바탕(패널 · 칸)과 4.5:1, 칩 4.5:1, 전구 아이콘 3:1 (웹 --night-* 와 같은 값)', () {
+    double contrast(Color a, Color b) {
+      final l = [a.computeLuminance(), b.computeLuminance()]..sort();
+      return (l[1] + 0.05) / (l[0] + 0.05);
+    }
+
+    for (final ground in [NightColors.panel, NightColors.card]) {
+      expect(contrast(NightColors.ink, ground), greaterThanOrEqualTo(4.5));
+      expect(contrast(NightColors.muted, ground), greaterThanOrEqualTo(4.5));
+      expect(contrast(NightColors.chipInk, ground), greaterThanOrEqualTo(4.5)); // 지도 링크 글자
+      expect(contrast(AppColors.skySun, ground), greaterThanOrEqualTo(3));
+    }
+    expect(contrast(NightColors.chipInk, NightColors.chip), greaterThanOrEqualTo(4.5));
+  });
+
   test('지도 위 도장: 네 권역마다 다른 기울기 · 두 겹 고리 · 고리가 상징물보다 크고 그림 안 (웹 mapStamp 와 같음)', () {
     final map = loadTestContent().zoneMap;
     expect(mapStampTilt.keys.toSet(), map.symbols.keys.toSet());

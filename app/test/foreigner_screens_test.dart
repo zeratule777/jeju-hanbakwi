@@ -310,6 +310,13 @@ void main() {
     expect(opacityOf('sky-sun'), 0);
     expect(opacityOf('sky-moon'), 1);
     expect(opacityOf('sky-stars'), closeTo(0.85, 0.001));
+    // 아래 일정 칸도 밤 색: 칸 바탕 · 이름 글자
+    final nightPanel = find.byKey(const ValueKey('time-night'));
+    final firstCard = tester.widget<Card>(find.descendant(of: nightPanel, matching: find.byType(Card)).first);
+    expect(firstCard.color, NightColors.card);
+    final name = tester.widget<Text>(find.descendant(of: nightPanel, matching: find.text(
+        content.timeActivities.where((a) => a.period == 'night').reduce((a, b) => a.order < b.order ? a : b).ko)).first);
+    expect(name.style?.color, NightColors.ink);
     final nightFirst = content.timeActivities.where((a) => a.period == 'night').reduce((a, b) => a.order < b.order ? a : b);
     final dayFirst = content.timeActivities.where((a) => a.period == 'day').reduce((a, b) => a.order < b.order ? a : b);
     expect(find.text(nightFirst.ko), findsWidgets);

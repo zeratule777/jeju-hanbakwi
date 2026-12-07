@@ -22,14 +22,17 @@ Future<void> openLink(BuildContext context, Uri uri) async {
 
 /// 작은 글자 링크 버튼 (아이콘 + 글).
 class LinkButton extends StatelessWidget {
-  const LinkButton({super.key, required this.label, required this.uri, this.icon = Icons.open_in_new});
+  const LinkButton({super.key, required this.label, required this.uri, this.icon = Icons.open_in_new, this.color});
   final String label;
   final Uri uri;
   final IconData icon;
 
+  /// 글자 · 아이콘 색. 비우면 바다 틸(secondary). 밤 일정 칸처럼 어두운 바탕에서만 바꿉니다.
+  final Color? color;
+
   @override
   Widget build(BuildContext context) {
-    final color = Theme.of(context).colorScheme.secondary;
+    final color = this.color ?? Theme.of(context).colorScheme.secondary;
     return TextButton.icon(
       onPressed: () => openLink(context, uri),
       icon: Icon(icon, size: 16, color: color),

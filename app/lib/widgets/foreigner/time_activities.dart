@@ -59,46 +59,79 @@ class _TimeActivitiesState extends State<TimeActivities> {
           onChanged: (value) => setState(() => _period = value),
         ),
         const SizedBox(height: 12),
-        if (items.isEmpty) Text(t.t('time.empty')),
-        for (final a in items)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: Card(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(14, 12, 6, 4),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('${t.activity(a.id)['slot']} · ${t.activity(a.id)['hours']}',
-                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: scheme.primary)),
-                    const SizedBox(height: 4),
-                    Text(a.ko, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.ink)),
-                    for (final l in scope.shows)
-                      if ((a.names[l] ?? '').isNotEmpty) Text(a.names[l]!, style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant)),
-                    const SizedBox(height: 6),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Icon(Icons.lightbulb_outline, size: 16, color: scheme.secondary),
-                        const SizedBox(width: 6),
-                        Expanded(child: Text(t.activity(a.id)['tip']!, style: const TextStyle(fontSize: 13, height: 1.4))),
-                      ],
+        // 밤이면 아래 일정 칸도 어두워집니다(웹 A안과 같음). 낮 색 → 밤 색을 하늘과 같은 1.2초에 걸쳐 섞습니다.
+        TweenAnimationBuilder<double>(
+          key: const ValueKey('time-night'),
+          tween: Tween(end: _period == 'night' ? 1 : 0),
+          duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : skyFade,
+          builder: (context, n, _) {
+            Color mix(Color day, Color night) => Color.lerp(day, night, n)!;
+            final muted = mix(scheme.onSurfaceVariant, NightColors.muted);
+            final ink = mix(AppColors.ink, NightColors.ink);
+            final link = mix(scheme.secondary, NightColors.chipInk);
+            return Container(
+              padding: EdgeInsets.all(10 * n),
+              decoration: BoxDecoration(color: NightColors.panel.withValues(alpha: n), borderRadius: BorderRadius.circular(16)),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (items.isEmpty) Text(t.t('time.empty'), style: TextStyle(color: muted)),
+                  for (final a in items)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: Card(
+                        color: mix(AppColors.surface, NightColors.card),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(AppRadius.card),
+                          side: BorderSide(color: mix(scope.palette.line, NightColors.line)),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(14, 12, 6, 4),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              // 시간 글자는 낮엔 강조색, 밤엔 옅은 회청색(어두운 칸에서 4.5:1 이상)
+                              Text('${t.activity(a.id)['slot']} · ${t.activity(a.id)['hours']}',
+                                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: mix(scheme.primary, NightColors.muted))),
+                              const SizedBox(height: 4),
+                              Text(a.ko, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: ink)),
+                              for (final l in scope.shows)
+                                if ((a.names[l] ?? '').isNotEmpty) Text(a.names[l]!, style: TextStyle(fontSize: 13, color: muted)),
+                              const SizedBox(height: 6),
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Icon(Icons.lightbulb_outline, size: 16, color: mix(scheme.secondary, AppColors.skySun)),
+                                  const SizedBox(width: 6),
+                                  Expanded(child: Text(t.activity(a.id)['tip']!, style: TextStyle(fontSize: 13, height: 1.4, color: ink))),
+                                ],
+                              ),
+                              // 좁은 폰에서 권역 칩과 지도 버튼이 한 줄에 안 들어가면 아랫줄로 내립니다.
+                              Wrap(
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                spacing: 8,
+                                children: [
+                                  Chip(
+                                    label: Text(areas[a.zone] ?? a.zone,
+                                        style: TextStyle(fontFamily: 'Pretendard', fontSize: 14, color: mix(AppColors.ink, NightColors.chipInk))),
+                                    backgroundColor: mix(AppColors.surface, NightColors.chip),
+                                    side: BorderSide(color: mix(scope.palette.line, NightColors.chip)),
+                                    visualDensity: VisualDensity.compact,
+                                  ),
+                                  LinkButton(label: t.t('map.open'), uri: googleMapUri(a.mapQuery), icon: Icons.map_outlined, color: link),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                     ),
-                    // 좁은 폰에서 권역 칩과 지도 버튼이 한 줄에 안 들어가면 아랫줄로 내립니다.
-                    Wrap(
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      spacing: 8,
-                      children: [
-                        Chip(label: Text(areas[a.zone] ?? a.zone), visualDensity: VisualDensity.compact),
-                        LinkButton(label: t.t('map.open'), uri: googleMapUri(a.mapQuery), icon: Icons.map_outlined),
-                      ],
-                    ),
-                  ],
-                ),
+                  Text(t.t('time.note'), style: TextStyle(fontSize: 12, color: muted)),
+                ],
               ),
-            ),
-          ),
-        Text(t.t('time.note'), style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant)),
+            );
+          },
+        ),
       ],
     );
   }

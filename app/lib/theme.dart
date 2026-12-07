@@ -43,6 +43,18 @@ class MapColors {
   static const falls = Color(0xFF85B7EB); // 폭포 물
 }
 
+/// 밤을 고르면 낮 · 밤 일정 칸이 밤 색으로 (web globals.css 의 --night-* 와 같은 값, 언어와 상관없음).
+/// 글자는 어두운 바탕 어디서나 대비 4.5:1 이상(test/foreigner_logic_test.dart).
+class NightColors {
+  static const panel = Color(0xFF121A28); // 일정 칸 전체 바탕
+  static const card = Color(0xFF1B2638); // 일정 칸
+  static const line = Color(0xFF2B3A55); // 테두리
+  static const ink = Color(0xFFF3F5F9); // 이름 · 팁
+  static const muted = Color(0xFFB8C2D6); // 시간 · 뜻 · 안내
+  static const chip = Color(0xFF173B44); // 권역 칩 바탕
+  static const chipInk = Color(0xFF9FE1D6); // 권역 칩 · 지도 링크 글자
+}
+
 /// 여행자 화면 구역 머리의 '입국 도장' 잉크와 기울기 (web globals.css 의 --stamp-* · lib/sectionStamps.ts 와 같은 값).
 /// 여권을 넘기며 보는 느낌이 나게 구역마다 다른 잉크를 쓰고, 언어가 바뀌어도 그대로입니다(docs/design.md).
 class StampInks {
