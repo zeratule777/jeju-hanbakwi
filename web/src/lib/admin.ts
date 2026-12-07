@@ -159,11 +159,8 @@ export function hiddenParam(filter: HiddenFilter): boolean | undefined {
   return filter === "all" ? undefined : filter === "hidden";
 }
 
-/** 받은 목록 뒤에 다음 묶음을 이어 붙입니다. 같은 id 가 또 오면(그사이 추가 · 숨김) 한 번만 둡니다. */
-export function appendPage<T extends { id: number | string }>(items: T[], page: AdminPage<T>): { items: T[]; nextCursor: number | null } {
-  const seen = new Set(items.map((item) => item.id));
-  return { items: [...items, ...page.items.filter((item) => !seen.has(item.id))], nextCursor: page.next_cursor };
-}
+// 이어 붙이기는 탐색 화면과 함께 쓰므로 lib/paging.ts 에 있습니다.
+export { appendPage } from "./paging";
 
 /** 목록에서 같은 id 의 줄만 새 값으로 바꿉니다(고치기 · 숨김 · 정지 뒤). 자리와 나머지 줄은 그대로. */
 export function replaceItem<T extends { id: number | string }>(items: T[], updated: T): T[] {

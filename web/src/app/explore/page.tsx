@@ -10,7 +10,8 @@ import { Empty, Loading, OfflineNotice } from "@/components/States";
 import { ThemeChips } from "@/components/ThemeChips";
 import { useSpots } from "@/hooks/useSpots";
 import { buildQuery } from "@/lib/format";
-import { findSpots, THEMES } from "@/lib/spots";
+import { btnOutline } from "@/components/ui";
+import { THEMES } from "@/lib/spots";
 
 // useSearchParams 를 쓰는 화면은 Suspense 로 감싸야 빌드가 통과합니다.
 export default function ExplorePage() {
@@ -35,9 +36,9 @@ function Explore() {
     router.replace(`${pathname}${buildQuery({ q, theme, ...changes })}`, { scroll: false });
   }
 
-  // 3) 서버에서 받은 관광지(68곳)를 화면 안에서 거릅니다. 서버가 꺼지면 내장 샘플 12곳.
-  const { status, spots: all, source } = useSpots();
-  const spots = findSpots({ q, theme }, all);
+  // 3) 검색어 · 테마로 서버가 거른 관광지를 20곳씩 받고, '더 보기'로 이어 받습니다(커서 방식). 서버가 꺼지면 내장 샘플 12곳.
+  const list = useSpots({ q, theme });
+  const { status, spots, source } = list;
 
   return (
     <div className="space-y-5">
@@ -56,12 +57,26 @@ function Explore() {
         <Empty title="조건에 맞는 장소가 없어요" hint="검색어나 테마를 바꿔 보세요." />
       ) : (
         <>
-          <p className="text-sm text-muted">총 {spots.length}곳</p>
+          <p className="text-sm text-muted">
+            총 {list.total}곳{list.nextCursor !== null && ` 중 ${spots.length}곳`}
+          </p>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {spots.map((spot) => (
               <SpotCard key={spot.id} spot={spot} />
             ))}
           </div>
+          {list.nextCursor !== null && (
+            <div className="flex flex-col items-center gap-2">
+              {list.moreFailed && (
+                <p role="alert" className="text-sm text-primary">
+                  더 불러오지 못했어요. 다시 눌러 주세요.
+                </p>
+              )}
+              <button type="button" className={btnOutline} disabled={list.loadingMore} onClick={list.loadMore}>
+                {list.loadingMore ? "불러오는 중..." : "더 보기"}
+              </button>
+            </div>
+          )}
         </>
       )}
     </div>

@@ -3,31 +3,69 @@
 // 탐색 · 상세 화면의 관광지 불러오기 상태. 서버(/spots, /spots/{id})에서 받아 옵니다.
 // 서버가 꺼져 있으면 화면이 비지 않도록 내장 샘플 12건으로 바꿔 보여 주고, source 를 "sample" 로 알려
 // 화면이 그 사실을 표시하게 합니다. (외국인 화면의 useForeignerSpots 와 같은 방식)
-import { useEffect, useState } from "react";
-import { fetchAllSpots, fetchSpot } from "@/lib/api";
-import { getSpot, SPOTS } from "@/lib/spots";
+import { useCallback, useEffect, useState } from "react";
+import { fetchSpot, fetchSpotPage } from "@/lib/api";
+import { appendPage } from "@/lib/paging";
+import { findSpots, getSpot, SPOTS } from "@/lib/spots";
 import type { Spot } from "@/lib/types";
 
 type Source = "server" | "sample";
 
 type ListState =
-  | { status: "loading"; spots: Spot[]; source: null }
-  | { status: "ready"; spots: Spot[]; source: Source };
+  | { status: "loading"; spots: Spot[]; source: null; total: null; nextCursor: null }
+  | { status: "ready"; spots: Spot[]; source: Source; total: number; nextCursor: number | null };
 
-export function useSpots(): ListState {
-  const [state, setState] = useState<ListState>({ status: "loading", spots: [], source: null });
+const LOADING: ListState = { status: "loading", spots: [], source: null, total: null, nextCursor: null };
+
+/**
+ * 탐색 목록: 검색어 · 테마를 서버(/spots)에 보내 거른 첫 묶음을 받고, loadMore 로 next_cursor 다음 묶음을 이어 붙입니다.
+ * 조건이 바뀌면 처음부터 다시 받습니다. 서버가 꺼져 있으면 내장 샘플을 화면에서 걸러 보여 줍니다(더 보기 없음).
+ */
+export function useSpots({ q, theme }: { q: string; theme: string }) {
+  const key = `${q}|${theme}`;
+  // 받은 결과에 조건을 함께 적어, 조건이 바뀌면 바로 '불러오는 중'으로 보이게 합니다(늦게 온 옛 응답도 버림).
+  const [result, setResult] = useState<{ key: string; state: ListState } | null>(null);
+  const [more, setMore] = useState<"idle" | "loading" | "error">("idle");
 
   useEffect(() => {
     let alive = true; // 화면을 떠난 뒤 늦게 온 응답으로 상태를 바꾸지 않으려고
-    fetchAllSpots()
-      .then((spots) => alive && setState({ status: "ready", spots, source: "server" }))
-      .catch(() => alive && setState({ status: "ready", spots: SPOTS, source: "sample" }));
+    fetchSpotPage({ q, theme }, null)
+      .then((page) => {
+        if (!alive) return;
+        const { items, nextCursor } = appendPage([], page);
+        setResult({ key, state: { status: "ready", spots: items, source: "server", total: page.total ?? items.length, nextCursor } });
+        setMore("idle");
+      })
+      .catch(() => {
+        if (!alive) return;
+        const spots = findSpots({ q, theme }, SPOTS);
+        setResult({ key, state: { status: "ready", spots, source: "sample", total: spots.length, nextCursor: null } });
+      });
     return () => {
       alive = false;
     };
-  }, []);
+  }, [q, theme, key]);
 
-  return state;
+  const state = result?.key === key ? result.state : LOADING;
+
+  /** '더 보기': 다음 묶음을 받아 뒤에 붙입니다. 실패하면 목록은 그대로 두고 moreFailed 로 알립니다. */
+  const loadMore = useCallback(async () => {
+    if (state.status !== "ready" || state.nextCursor === null || more === "loading") return;
+    const forKey = key;
+    setMore("loading");
+    try {
+      const page = await fetchSpotPage({ q, theme }, state.nextCursor);
+      setResult((prev) => {
+        if (prev?.key !== forKey || prev.state.status !== "ready") return prev; // 그사이 조건이 바뀌었으면 버림
+        return { key: forKey, state: { ...prev.state, spots: appendPage(prev.state.spots, page).items, nextCursor: page.next_cursor } };
+      });
+      setMore("idle");
+    } catch {
+      setMore("error");
+    }
+  }, [state, more, key, q, theme]);
+
+  return { ...state, loadingMore: more === "loading", moreFailed: more === "error", loadMore };
 }
 
 type OneState =

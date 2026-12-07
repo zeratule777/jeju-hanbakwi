@@ -5,7 +5,7 @@ import type { AdminKind, AdminPage, Me } from "./admin";
 import type { ConsentStatus } from "./consent";
 import { buildQuery } from "./format";
 import type { PageLang } from "./i18n/lang";
-import { pageNumbers, SPOT_PAGE_SIZE } from "./spots";
+import { SPOT_PAGE_SIZE } from "./spots";
 import type { ForeignerSpotDto, Spot } from "./types";
 
 const API_BASE = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/$/, "");
@@ -19,18 +19,15 @@ async function getJson<T>(path: string): Promise<T> {
   return (await response.json()) as T;
 }
 
-type SpotPage = { items: Spot[]; total: number; page: number; size: number };
+/** GET /spots 의 응답. total 은 커서 없이 받은 첫 묶음에만 있고, 이어 받을 때는 null. */
+export type SpotPage = { items: Spot[]; total: number | null; next_cursor: number | null };
 
 /**
- * GET /spots — 관광지 전부. 서버는 한 번에 50곳까지만 주므로 첫 쪽으로 전체 수를 알아낸 뒤 나머지 쪽을 함께 받습니다.
- * (68곳뿐이라 검색어 · 테마 거르기는 화면 쪽에서 합니다. 이 서버는 q · theme 을 받지 않습니다)
+ * GET /spots — 검색어(q) · 테마로 서버가 거른 관광지 한 묶음(커서 방식).
+ * 처음에는 cursor 없이, '더 보기'에서는 앞 응답의 next_cursor 를 보냅니다.
  */
-export async function fetchAllSpots(): Promise<Spot[]> {
-  const first = await getJson<SpotPage>(`/spots?page=1&size=${SPOT_PAGE_SIZE}`);
-  const rest = await Promise.all(
-    pageNumbers(first.total, SPOT_PAGE_SIZE).slice(1).map((page) => getJson<SpotPage>(`/spots?page=${page}&size=${SPOT_PAGE_SIZE}`)),
-  );
-  return [first, ...rest].flatMap((body) => body.items);
+export async function fetchSpotPage(filter: { q?: string; theme?: string }, cursor: number | null): Promise<SpotPage> {
+  return getJson<SpotPage>(`/spots${buildQuery({ q: filter.q, theme: filter.theme, cursor, size: SPOT_PAGE_SIZE })}`);
 }
 
 /** GET /spots/{id} — 관광지 하나. 없는 번호면 null (서버 404). */
