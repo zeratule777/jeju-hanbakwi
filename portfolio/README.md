@@ -7,7 +7,7 @@
 | 1 | 기능 구현 · 소개 영상 | [jeju_intro.mp4](jeju_intro.mp4) | 2분 8초. 배포된 웹의 외국인 여행자 화면을 실제 브라우저로 조작하며 녹화하고, 무료 음성 합성으로 해설과 자막을 붙임 |
 | 2 | 포트폴리오 | [jeju_portfolio.pdf](jeju_portfolio.pdf) | 16:9, 40쪽. 아래 pptx 를 PDF 로 바꾼 것 |
 | 3 | Vercel 배포 주소와 QR 코드 | 웹 <https://jeju-hanbakwi-bay.vercel.app> · 서버 <https://jeju-hanbakwi-api-xi.vercel.app/docs> · [qr_web.png](qr_web.png) | QR 을 휴대폰 카메라로 찍으면 웹의 언어 고르기 화면이 열림(로그인 없이 둘러보기 가능) |
-| 4 | 포트폴리오 pptx | [jeju_portfolio.pptx](jeju_portfolio.pptx) | 16:9, 40장. 교본 순서에 이름 바꾸기 · 여권 모양 홈 두 장을 더함, 발표할 때 화면에 띄우는 자료 |
+| 4 | 포트폴리오 pptx | [jeju_portfolio.pptx](jeju_portfolio.pptx) | 16:9, 41장. 교본 순서에 이름 바꾸기 · 여권 모양 홈 두 장 · 시연 영상 한 장(영상을 넣어 PowerPoint 에서 재생)을 더함, 발표할 때 화면에 띄우는 자료 |
 | 5 | GitHub 코드 | <https://github.com/zeratule777/jeju-hanbakwi/tree/my-jeju> | 이 저장소의 `my-jeju` 브랜치 |
 
 ![웹으로 가는 QR 코드](qr_web.png)
