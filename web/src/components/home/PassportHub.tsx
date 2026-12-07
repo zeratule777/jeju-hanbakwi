@@ -6,6 +6,8 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { BRAND, HOME_HUB, LANG_CARDS } from "@/lib/brand";
 import { FOREIGN_LANGS, LANG_META } from "@/lib/i18n/lang";
+import { INTRO_SKIP_SCRIPT, stampDelayMs } from "@/lib/passportIntro";
+import { PassportIntro } from "./PassportIntro";
 import { StampLink } from "./StampLink";
 
 // 손으로 찍은 듯 도장마다 기울기 · 모양을 조금씩 다르게
@@ -83,7 +85,7 @@ export function PassportHub() {
         </p>
       </div>
 
-      <div className="passport-page space-y-4 px-5 py-6 md:px-8">
+      <div className="passport-page relative space-y-4 px-5 py-6 md:px-8">
         <h2 id="langs-title" className="text-xs font-semibold tracking-widest text-muted">
           {HOME_HUB.visasTitle}
         </h2>
@@ -112,7 +114,8 @@ export function PassportHub() {
                     className={`ink-stamp absolute right-3 top-3 flex h-24 w-24 lg:right-5 lg:top-5 lg:h-36 lg:w-36 flex-col items-center justify-center text-center leading-tight ${
                       stamp.round ? "rounded-full" : "rounded-xl"
                     }`}
-                    style={{ "--tilt": stamp.tilt } as CSSProperties}
+                    // --stamp-delay: 처음 온 사람에게 표지가 넘어간 뒤 도장이 하나씩 찍히는 순서(PassportIntro)
+                    style={{ "--tilt": stamp.tilt, "--stamp-delay": `${stampDelayMs(i)}ms` } as CSSProperties}
                   >
                     <span className="text-sm font-extrabold lg:text-xl">{meta.native}</span>
                     <span className="text-xs font-semibold lg:text-base">{card.stamp}</span>
@@ -132,6 +135,9 @@ export function PassportHub() {
             );
           })}
         </ul>
+        {/* 처음 온 사람에게만 도장 면을 덮은 표지. 바로 뒤 짧은 글이 다시 온 사람에겐 그리기 전에 숨깁니다. */}
+        <PassportIntro stampCount={FOREIGN_LANGS.length} />
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SKIP_SCRIPT }} />
       </div>
     </section>
   );

@@ -266,6 +266,35 @@ body {
   transform: rotate(var(--tilt, -8deg));
 }
 
+/*
+  홈 여권 표지 넘기기(처음 온 사람만, lib/passportIntro.ts): 도장 면을 덮은 표지가 왼쪽을 축으로 1.1초에 넘어가고,
+  넘어가는 동안 도장은 숨겨 두었다가 --stamp-delay 순서대로 '쾅' 찍힙니다. 다시 온 사람 · 동작 줄이기는 data-skip.
+*/
+.passport-intro {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  transition:
+    transform 1.1s cubic-bezier(0.6, 0.05, 0.25, 1),
+    opacity 0.3s ease 0.8s;
+}
+.passport-intro.is-open {
+  transform: perspective(1600px) rotateY(-160deg);
+  opacity: 0;
+  pointer-events: none;
+}
+.passport-intro[data-skip] {
+  display: none;
+}
+.passport-page:has(> .passport-intro:not([data-skip])) .ink-stamp {
+  opacity: 0;
+}
+.passport-page:has(> .passport-intro.is-open) .ink-stamp {
+  animation: stamp-thunk 0.38s cubic-bezier(0.3, 1.4, 0.5, 1) var(--stamp-delay, 0ms) both;
+}
+
 /* 낮 · 밤 하늘이 1.2초에 걸쳐 바뀜(lib/daySky.ts 의 SKY_FADE_MS 와 같은 값) */
 .sky-fade {
   transition:
