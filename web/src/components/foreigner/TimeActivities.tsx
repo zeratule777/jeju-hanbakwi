@@ -7,17 +7,19 @@ import { Moon, Sun } from "lucide-react";
 import { chip } from "@/components/ui";
 import { GoogleMapFrame } from "./GoogleMapFrame";
 import { LocalNames } from "./LocalNames";
+import { SKY_STARS, skyOpacity } from "@/lib/daySky";
 import { TIME_ACTIVITIES, activitiesFor, type DayPeriod } from "@/lib/foreignerIdeas";
 import type { PageLang } from "@/lib/i18n/lang";
 import { messagesFor } from "@/lib/i18n/messages";
 
 const PERIODS: DayPeriod[] = ["day", "night"];
 const PERIOD_ICON = { day: Sun, night: Moon };
-// 낮은 감귤빛 아침 하늘, 밤은 현무암 차콜 하늘처럼 머리 띠 색만 바꿉니다(색 값은 토큰 그대로).
-const PERIOD_BAND: Record<DayPeriod, string> = {
-  day: "bg-linear-to-r from-primary/20 to-sand text-ink",
-  night: "bg-linear-to-r from-ink to-secondary text-white",
+// 낮은 감귤빛 아침 하늘, 밤은 현무암 차콜 하늘(색 값은 토큰 그대로). 두 층을 겹쳐 두고 투명도만 바꿉니다.
+const SKY_LAYER: Record<DayPeriod, string> = {
+  day: "bg-linear-to-r from-primary/20 to-sand",
+  night: "bg-linear-to-r from-ink to-secondary",
 };
+const BAND_TEXT: Record<DayPeriod, string> = { day: "text-ink", night: "text-white" };
 
 export function TimeActivities({ lang }: { lang: PageLang }) {
   const messages = messagesFor(lang);
@@ -29,12 +31,37 @@ export function TimeActivities({ lang }: { lang: PageLang }) {
   // 고른 것이 없거나 낮↔밤을 바꿔 목록에 없으면 첫 활동을 보여 줍니다.
   const selected = list.find((activity) => activity.id === selectedId) ?? list[0];
   const Icon = PERIOD_ICON[period];
+  const sky = skyOpacity(period);
   // 활동의 권역은 서버와 같은 한글 이름(동부 …)이라 화면 언어로 바꿔 보여 줍니다.
   const areaName = (zone: string) => areas[zone as keyof typeof areas] ?? zone;
 
   return (
     <div className="overflow-hidden rounded-card border border-line bg-surface shadow-sm">
-      <div className={`flex flex-wrap items-center justify-between gap-3 px-5 py-4 ${PERIOD_BAND[period]}`}>
+      {/* 오른쪽 pr-16 은 해 · 달 자리 — 글자 · 단추와 겹치지 않게 비워 둡니다. */}
+      <div
+        className={`sky-fade relative isolate flex flex-wrap items-center justify-between gap-3 overflow-hidden py-4 pl-5 pr-16 ${BAND_TEXT[period]}`}
+      >
+        <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          {PERIODS.map((key) => (
+            <span key={key} className={`sky-fade absolute inset-0 ${SKY_LAYER[key]}`} style={{ opacity: sky[key] }} />
+          ))}
+          {SKY_STARS.map((star) => (
+            <span
+              key={`${star.x}-${star.y}`}
+              className="sky-fade absolute rounded-full bg-white"
+              style={{ left: `${star.x}%`, top: `${star.y}%`, width: star.size, height: star.size, opacity: sky.night * 0.85 }}
+            />
+          ))}
+          {/* 해: 귤빛 동그라미, 달: 흰 동그라미에 밤하늘 색 그림자를 얹어 초승달 */}
+          <span
+            className="sky-fade absolute right-5 top-1/2 h-9 w-9 -translate-y-1/2 rounded-full bg-(--sky-sun)"
+            style={{ opacity: sky.day }}
+          />
+          <span
+            className="sky-fade absolute right-5 top-1/2 h-9 w-9 -translate-y-1/2 rounded-full bg-white/90 shadow-[inset_-11px_-5px_0_0_var(--color-secondary)]"
+            style={{ opacity: sky.night }}
+          />
+        </span>
         <p className="flex items-center gap-2 font-semibold">
           <Icon size={20} aria-hidden="true" />
           {t.leads[period]}
