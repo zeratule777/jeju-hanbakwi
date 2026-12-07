@@ -10,11 +10,11 @@
   update_spot(spot_id, changes) → 고친 한 곳 또는 None
   list_foreigner_spots(area, indoor) → 목록 (id 순, 숨긴 곳 빼고)
   get_foreigner_spot(slug, include_hidden) → 한 곳 또는 None
-  admin_list_foreigner_spots(q, hidden, offset, limit) → (목록, 전체 개수)
+  admin_list_foreigner_spots(q, hidden, after_id, limit) → 목록 (id 순, after_id 다음부터)
   add_foreigner_spot(row) → 만든 한 곳
   update_foreigner_spot(spot_id, changes) → 고친 한 곳 또는 None
   is_suspended(user_id) → 이용 정지인지
-  list_users(q, offset, limit) → (목록, 전체 개수)
+  list_users(q, before_no, limit) → 목록 (최근 가입 순, 가입 번호 before_no 앞부터)
   set_suspended(user_id, suspended) → 고친 한 명 또는 None
   count_chat_usage(user_id, key_source, since) → 이 사람의 챗봇 사용 줄 수
   add_chat_usage(user_id, key_source) → 새 줄의 id
@@ -130,16 +130,17 @@ class SupabaseRepo:
         result = query.limit(1).execute()
         return result.data[0] if result.data else None
 
-    def admin_list_foreigner_spots(self, q=None, hidden: bool | None = None, offset=0, limit=20):
-        """관리자 목록: 숨긴 곳까지, 한글 · 영어 이름 · slug 로 찾기, 쪽 번호. → (목록, 전체 개수)"""
-        query = self.db.table("foreigner_spots").select(self._ADMIN_FOREIGNER_COLUMNS, count="exact")
+    def admin_list_foreigner_spots(self, q=None, hidden: bool | None = None, after_id: int | None = None, limit=20):
+        """관리자 목록: 숨긴 곳까지, 한글 · 영어 이름 · slug 로 찾기. id 순으로 after_id(커서) 다음부터 limit 개."""
+        query = self.db.table("foreigner_spots").select(self._ADMIN_FOREIGNER_COLUMNS)
         word = clean_search_word(q) if q else ""
         if word:
             query = query.or_(f"ko.ilike.*{word}*,en.ilike.*{word}*,slug.ilike.*{word}*")
         if hidden is not None:
             query = query.eq("hidden", hidden)
-        result = query.order("id").range(offset, offset + limit - 1).execute()
-        return result.data, result.count or 0
+        if after_id is not None:
+            query = query.gt("id", after_id)
+        return query.order("id").limit(limit).execute().data
 
     def add_foreigner_spot(self, row: dict) -> dict:
         result = self.db.table("foreigner_spots").insert(row).execute()
@@ -160,14 +161,15 @@ class SupabaseRepo:
         result = self.db.table("profiles").select("suspended").eq("id", user_id).limit(1).execute()
         return bool(result.data and result.data[0]["suspended"])
 
-    def list_users(self, q=None, offset=0, limit=20):
-        """최근 가입한 순. q 는 이메일 일부. → (목록, 전체 개수)"""
-        query = self.db.table("admin_users").select("id,email,suspended,created_at,chat_count", count="exact")
+    def list_users(self, q=None, before_no: int | None = None, limit=20):
+        """최근 가입한 순. q 는 이메일 일부. 커서는 가입 순서 번호(no) — before_no 보다 작은 것부터 limit 개."""
+        query = self.db.table("admin_users").select("no,id,email,suspended,created_at,chat_count")
         word = clean_email_word(q) if q else ""
         if word:
             query = query.ilike("email", f"*{word}*")
-        result = query.order("no", desc=True).range(offset, offset + limit - 1).execute()
-        return result.data, result.count or 0
+        if before_no is not None:
+            query = query.lt("no", before_no)
+        return query.order("no", desc=True).limit(limit).execute().data
 
     def set_suspended(self, user_id: str, suspended: bool):
         result = self.db.table("profiles").update({"suspended": suspended}).eq("id", user_id).execute()

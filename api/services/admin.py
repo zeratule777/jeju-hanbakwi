@@ -10,13 +10,16 @@ from fastapi import HTTPException
 
 from constants import AREAS, CATEGORIES, THEMES
 from schemas import User
+from services.paging import cut_page
 
 # 외국인 명소 종류. 웹 · 앱의 아이콘과 거르기가 이 이름을 쓰므로 정해 둔 것만 받습니다.
 FOREIGNER_KINDS = ["바다", "오름·산", "폭포", "숲", "시장", "역사", "문화", "걷기"]
 
 
-def page_of(rows: list, total: int, page: int, size: int) -> dict:
-    return {"items": rows, "total": total, "page": page, "size": size}
+def page_of(rows: list, size: int, cursor_key: str) -> dict:
+    """size + 1 개 받은 것을 → { items, next_cursor }. (services/paging.py 의 '하나 더 받기')"""
+    items, next_cursor = cut_page(rows, size, lambda row: row[cursor_key])
+    return {"items": items, "next_cursor": next_cursor}
 
 
 def check_choice(value, choices: list[str], name: str) -> None:
@@ -48,9 +51,9 @@ def check_spot_choices(category=None, area=None, theme_tags=None) -> None:
         check_choice(tag, THEMES, "테마")
 
 
-def list_spots(repo, q, hidden, page: int, size: int) -> dict:
-    rows, total = repo.list_spots(q=q, hidden=hidden, offset=(page - 1) * size, limit=size)
-    return page_of(rows, total, page, size)
+def list_spots(repo, q, hidden, cursor: int | None, size: int) -> dict:
+    rows, _ = repo.list_spots(q=q, hidden=hidden, after_id=cursor, limit=size + 1)
+    return page_of(rows, size, "id")
 
 
 def add_spot(repo, body) -> dict:
@@ -77,9 +80,9 @@ def check_foreigner_choices(area=None, kind=None) -> None:
     check_choice(kind, FOREIGNER_KINDS, "종류")
 
 
-def list_foreigner_spots(repo, q, hidden, page: int, size: int) -> dict:
-    rows, total = repo.admin_list_foreigner_spots(q=q, hidden=hidden, offset=(page - 1) * size, limit=size)
-    return page_of(rows, total, page, size)
+def list_foreigner_spots(repo, q, hidden, cursor: int | None, size: int) -> dict:
+    rows = repo.admin_list_foreigner_spots(q=q, hidden=hidden, after_id=cursor, limit=size + 1)
+    return page_of(rows, size, "id")
 
 
 def add_foreigner_spot(repo, body) -> dict:
@@ -104,9 +107,9 @@ def update_foreigner_spot(repo, spot_id: int, body) -> dict:
 
 # ---------------------------------------------------------------- 사용자
 
-def list_users(repo, q, page: int, size: int) -> dict:
-    rows, total = repo.list_users(q=q, offset=(page - 1) * size, limit=size)
-    return page_of(rows, total, page, size)
+def list_users(repo, q, cursor: int | None, size: int) -> dict:
+    rows = repo.list_users(q=q, before_no=cursor, limit=size + 1)
+    return page_of(rows, size, "no")   # 사용자 id(UUID)는 순서가 없어 가입 순서 번호로 이어 받음
 
 
 def set_suspended(repo, admin: User, user_id: str, suspended: bool) -> dict:

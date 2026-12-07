@@ -128,13 +128,13 @@
 | GET | `/me/trips` | 필요 | 저장한 일정 목록 |
 | POST | `/me/trips` | 필요 | 일정 저장 |
 | DELETE | `/me/trips/{id}` | 필요 | 일정 삭제 |
-| GET | `/admin/spots` | 관리자 | 탐색 관광지 목록 (숨긴 곳 포함, 검색 · 쪽) |
+| GET | `/admin/spots` | 관리자 | 탐색 관광지 목록 (숨긴 곳 포함, 검색 · 커서) |
 | POST | `/admin/spots` | 관리자 | 관광지 추가 |
 | PATCH | `/admin/spots/{id}` | 관리자 | 관광지 고치기 · 숨김 · 되돌리기 (보낸 칸만) |
-| GET | `/admin/foreigner-spots` | 관리자 | 외국인 명소 목록 (숨긴 곳 포함, 검색 · 쪽) |
+| GET | `/admin/foreigner-spots` | 관리자 | 외국인 명소 목록 (숨긴 곳 포함, 검색 · 커서) |
 | POST | `/admin/foreigner-spots` | 관리자 | 외국인 명소 추가 |
 | PATCH | `/admin/foreigner-spots/{id}` | 관리자 | 외국인 명소 고치기 · 숨김 · 되돌리기 (보낸 칸만) |
-| GET | `/admin/users` | 관리자 | 사용자 목록 (이메일 검색 · 쪽) |
+| GET | `/admin/users` | 관리자 | 사용자 목록 (이메일 검색 · 커서) |
 | PATCH | `/admin/users/{id}` | 관리자 | 이용 정지 · 해제 |
 
 ### GET /status
@@ -363,12 +363,14 @@ AI(Gemini)는 서버만 부르고, 화면은 이 주소만 부릅니다.
 찜 · 일정 · 챗봇 기록이 여행지와 사용자를 가리키고 있어서, 지우면 그 기록이 깨지기 때문입니다.
 
 - 숨긴 여행지는 일반 주소(`/spots`, `/spots/{id}`, `/foreigner-spots`, `/foreigner-spots/{slug}`)에 나오지 않습니다(상세는 `404`).
-- 목록은 쪽 번호로 나눠 받습니다: `page`(1부터), `size`(1~50, 기본 20). 응답 `{ "items": [...], "total": 42, "page": 1, "size": 20 }`.
+- 목록은 커서 방식으로 나눠 받습니다: 처음에는 `cursor` 없이, 다음부터는 앞 응답의 `next_cursor` 를 `cursor` 로 보냅니다. `size`(1~50, 기본 20).
+  응답 `{ "items": [...], "next_cursor": 20 }` — `next_cursor` 는 뒤에 더 있으면 이번 묶음 마지막 줄의 번호, 끝이면 `null`. 화면은 `null` 이 아니면 '더 보기' 단추를 보입니다.
+  - 쪽 번호 대신 커서를 쓰는 까닭: 관리자가 숨기거나 추가하는 사이에도 "마지막으로 받은 번호 다음부터"라 겹치거나 빠지는 줄이 없습니다. 전체 개수도 세지 않아 빠릅니다.
 - 검색어(`q`)의 기호는 지우고 씁니다(30자까지).
 
 ### 탐색 관광지 `/admin/spots`
 
-- `GET /admin/spots?q=폭포&hidden=false&page=1&size=20` → 목록. `hidden`: `true` 숨긴 곳만, `false` 보이는 곳만, 없으면 전부. `q` 는 이름 · 한 줄 소개에서 찾습니다.
+- `GET /admin/spots?q=폭포&hidden=false&cursor=20&size=20` → 목록(`id` 작은 순, 커서는 `id`). `hidden`: `true` 숨긴 곳만, `false` 보이는 곳만, 없으면 전부. `q` 는 이름 · 한 줄 소개에서 찾습니다.
   - `items` 는 `Spot` 에 `hidden`(숨김 여부) · `source`(`sample` · `tourapi` · `admin`)가 더해진 모양입니다.
 - `POST /admin/spots` → `201` 만든 한 곳. 필수: `title`(1~60자), `category`, `area`. 선택: `address`, `one_liner`, `overview`, `theme_tags`(5개까지), `indoor`, `lat`, `lng`, `image_url`, `image_credit`, `image_source_url`.
 
@@ -381,7 +383,7 @@ AI(Gemini)는 서버만 부르고, 화면은 이 주소만 부릅니다.
 
 ### 외국인 명소 `/admin/foreigner-spots`
 
-- `GET /admin/foreigner-spots?q=폭포&hidden=false&page=1&size=20` → 목록. `q` 는 한글 · 영어 이름 · slug 에서 찾습니다. `items` 는 `ForeignerSpot` 에 `hidden` 이 더해진 모양입니다(`gallery` 는 빠짐).
+- `GET /admin/foreigner-spots?q=폭포&hidden=false&cursor=20&size=20` → 목록(`id` 작은 순, 커서는 `id`). `q` 는 한글 · 영어 이름 · slug 에서 찾습니다. `items` 는 `ForeignerSpot` 에 `hidden` 이 더해진 모양입니다(`gallery` 는 빠짐).
 - `POST /admin/foreigner-spots` → `201` 만든 한 곳. 필수: `slug`(영문 소문자 · 숫자 · `-`, 2~40자), `ko`, `roman`, `en`, `area`, `kind`. 나머지 칸(`zh` · `ja` · `zht` · `blurb_*` · `tip_ko` · `address` · `lat` · `lng` · `map_query` · `free` · `indoor` · `stay_minutes` · `english_sign` · `image_url` · `image_credit` · `image_source_url`)은 선택입니다. 같은 `slug` 가 있으면(숨긴 곳 포함) `409`.
 
 ```json
@@ -394,10 +396,10 @@ AI(Gemini)는 서버만 부르고, 화면은 이 주소만 부릅니다.
 
 ### 사용자 `/admin/users`
 
-- `GET /admin/users?q=gmail&page=1&size=20` → 가입한 순서(최근 먼저). `q` 는 이메일 일부.
+- `GET /admin/users?q=gmail&cursor=15&size=20` → 최근 가입한 순. 커서는 가입 순서 번호(사용자 `id` 와 다름). `q` 는 이메일 일부.
 
 ```json
-{ "items": [ { "id": "UUID", "email": "user@example.com", "suspended": false, "created_at": "2026-12-01T03:00:00+00:00", "chat_count": 3 } ], "total": 1, "page": 1, "size": 20 }
+{ "items": [ { "id": "UUID", "email": "user@example.com", "suspended": false, "created_at": "2026-12-01T03:00:00+00:00", "chat_count": 3 } ], "next_cursor": null }
 ```
 
 - `chat_count` 는 챗봇을 쓴 횟수입니다(질문 내용은 남기지 않음).

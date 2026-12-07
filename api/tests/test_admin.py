@@ -54,12 +54,16 @@ def test_me_tells_admin_and_suspended(client, repo):
 
 # ---------------------------------------------------------------- 탐색 관광지
 
-def test_admin_spots_search_and_page(as_admin):
-    body = as_admin.get("/admin/spots", params={"size": 5, "page": 2}).json()
-    assert [s["id"] for s in body["items"]] == [6, 7, 8, 9, 10]
-    assert (body["total"], body["page"], body["size"]) == (12, 2, 5)
+def test_admin_spots_cursor_and_search(as_admin):
+    first = as_admin.get("/admin/spots", params={"size": 5}).json()
+    assert [s["id"] for s in first["items"]] == [1, 2, 3, 4, 5] and first["next_cursor"] == 5
+    assert set(first) == {"items", "next_cursor"}   # 쪽 번호 · 전체 개수는 주지 않음
+    second = as_admin.get("/admin/spots", params={"size": 5, "cursor": 5}).json()
+    assert [s["id"] for s in second["items"]] == [6, 7, 8, 9, 10] and second["next_cursor"] == 10
+    last = as_admin.get("/admin/spots", params={"size": 5, "cursor": 10}).json()
+    assert [s["id"] for s in last["items"]] == [11, 12] and last["next_cursor"] is None   # 끝
     found = as_admin.get("/admin/spots", params={"q": "폭포"}).json()
-    assert [s["title"] for s in found["items"]] == ["천지연폭포"] and found["total"] == 1
+    assert [s["title"] for s in found["items"]] == ["천지연폭포"] and found["next_cursor"] is None
 
 
 def test_add_spot_checks_required_and_choices(as_admin):
@@ -102,9 +106,24 @@ NEW_FOREIGNER = {"slug": "hallasan", "ko": "한라산", "roman": "Hallasan", "en
                  "area": "제주시", "kind": "오름·산"}
 
 
+def test_admin_foreigner_list_cursor(as_admin):
+    first = as_admin.get("/admin/foreigner-spots", params={"size": 3}).json()
+    assert [s["id"] for s in first["items"]] == [1, 2, 3] and first["next_cursor"] == 3
+    rest = as_admin.get("/admin/foreigner-spots", params={"size": 3, "cursor": 3}).json()
+    assert [s["id"] for s in rest["items"]] == [4] and rest["next_cursor"] is None
+
+
+def test_users_cursor_is_signup_number(as_admin):
+    # 최근 가입 순(3, 2, 1번). 커서는 사용자 id(UUID)가 아니라 가입 순서 번호
+    first = as_admin.get("/admin/users", params={"size": 2}).json()
+    assert [u["id"] for u in first["items"]] == [OTHER_ID, USER_ID] and first["next_cursor"] == 2
+    rest = as_admin.get("/admin/users", params={"size": 2, "cursor": 2}).json()
+    assert [u["id"] for u in rest["items"]] == [ADMIN_ID] and rest["next_cursor"] is None
+
+
 def test_admin_foreigner_list_search(as_admin):
     body = as_admin.get("/admin/foreigner-spots", params={"q": "seong"}).json()
-    assert [s["slug"] for s in body["items"]] == ["seongsan"] and body["total"] == 1
+    assert [s["slug"] for s in body["items"]] == ["seongsan"] and body["next_cursor"] is None
     assert "gallery" not in body["items"][0] and body["items"][0]["hidden"] is False
 
 
@@ -147,7 +166,7 @@ def test_foreigner_slug_cannot_be_changed(as_admin, repo):
 def test_users_newest_first_and_search(as_admin, repo):
     repo.add_chat_usage(USER_ID, "server")
     body = as_admin.get("/admin/users").json()
-    assert [u["id"] for u in body["items"]] == [OTHER_ID, USER_ID, ADMIN_ID] and body["total"] == 3
+    assert [u["id"] for u in body["items"]] == [OTHER_ID, USER_ID, ADMIN_ID] and body["next_cursor"] is None
     assert body["items"][1]["chat_count"] == 1
     found = as_admin.get("/admin/users", params={"q": "gmail"}).json()
     assert [u["email"] for u in found["items"]] == ["traveler@gmail.com"]

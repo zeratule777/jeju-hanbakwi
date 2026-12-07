@@ -1,4 +1,5 @@
 """관리자만 쓰는 주소: 여행지 두 표의 목록 · 추가 · 수정 · 숨김, 사용자 목록 · 이용 정지.
+목록은 커서 방식입니다(응답 items · next_cursor, docs/api.md).
 
 모든 주소에 get_admin_user 를 붙입니다(아래 router 의 dependencies).
 관리자인지는 서버가 정합니다 — 환경변수 ADMIN_EMAILS 에 적힌 이메일로 로그인한 사람만 통과합니다.
@@ -23,7 +24,7 @@ router = APIRouter(prefix="/admin", tags=["관리자"], dependencies=[Depends(ge
 
 Q = Query(default=None, max_length=50)
 HIDDEN = Query(default=None, description="true = 숨긴 곳만, false = 보이는 곳만, 없으면 전부")
-PAGE = Query(default=1, ge=1)
+CURSOR = Query(default=None, ge=0, description="앞 응답의 next_cursor. 처음에는 비움")
 SIZE = Query(default=20, ge=1, le=50)
 
 
@@ -31,8 +32,8 @@ SIZE = Query(default=20, ge=1, le=50)
 
 @router.get("/spots", response_model=AdminSpotPage)
 def list_spots(request: Request, q: str | None = Q, hidden: bool | None = HIDDEN,
-               page: int = PAGE, size: int = SIZE, repo=Depends(get_repo)):
-    result = admin.list_spots(repo, q, hidden, page, size)
+               cursor: int | None = CURSOR, size: int = SIZE, repo=Depends(get_repo)):
+    result = admin.list_spots(repo, q, hidden, cursor, size)
     return {**result, "items": with_photo_addresses(result["items"], request)}
 
 
@@ -50,8 +51,8 @@ def update_spot(spot_id: int, body: SpotPatch, request: Request, repo=Depends(ge
 
 @router.get("/foreigner-spots", response_model=AdminForeignerSpotPage)
 def list_foreigner_spots(q: str | None = Q, hidden: bool | None = HIDDEN,
-                         page: int = PAGE, size: int = SIZE, repo=Depends(get_repo)):
-    return admin.list_foreigner_spots(repo, q, hidden, page, size)
+                         cursor: int | None = CURSOR, size: int = SIZE, repo=Depends(get_repo)):
+    return admin.list_foreigner_spots(repo, q, hidden, cursor, size)
 
 
 @router.post("/foreigner-spots", response_model=AdminForeignerSpot, status_code=201)
@@ -68,8 +69,8 @@ def update_foreigner_spot(spot_id: int, body: ForeignerSpotPatch, repo=Depends(g
 
 @router.get("/users", response_model=AdminUserPage)
 def list_users(q: str | None = Query(default=None, max_length=50, description="이메일 일부"),
-               page: int = PAGE, size: int = SIZE, repo=Depends(get_repo)):
-    return admin.list_users(repo, q, page, size)
+               cursor: int | None = CURSOR, size: int = SIZE, repo=Depends(get_repo)):
+    return admin.list_users(repo, q, cursor, size)
 
 
 @router.patch("/users/{user_id}", response_model=AdminUser)

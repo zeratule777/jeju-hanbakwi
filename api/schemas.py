@@ -158,9 +158,7 @@ class AdminSpot(Spot):
 
 class AdminSpotPage(BaseModel):
     items: list[AdminSpot]
-    total: int
-    page: int
-    size: int
+    next_cursor: int | None = None   # 뒤에 더 있으면 다음 cursor, 끝이면 None
 
 
 # 사진 주소: 바깥 사진(https://...) 이거나 이 서버의 사진 폴더 안 파일(/photos/S001.jpg)만 받습니다.
@@ -240,9 +238,7 @@ class AdminForeignerSpot(BaseModel):
 
 class AdminForeignerSpotPage(BaseModel):
     items: list[AdminForeignerSpot]
-    total: int
-    page: int
-    size: int
+    next_cursor: int | None = None   # 뒤에 더 있으면 다음 cursor, 끝이면 None
 
 
 class ForeignerSpotFields(BaseModel):
@@ -298,9 +294,7 @@ class AdminUser(BaseModel):
 
 class AdminUserPage(BaseModel):
     items: list[AdminUser]
-    total: int
-    page: int
-    size: int
+    next_cursor: int | None = None   # 뒤에 더 있으면 다음 cursor, 끝이면 None
 
 
 class AdminUserPatch(BaseModel):

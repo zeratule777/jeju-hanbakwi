@@ -92,9 +92,9 @@ ADMIN_ID = "00000000-0000-0000-0000-00000000000a"
 USER_ID = "00000000-0000-0000-0000-00000000000b"
 OTHER_ID = "00000000-0000-0000-0000-00000000000c"
 PROFILES = [
-    {"id": ADMIN_ID, "email": "boss@example.com", "suspended": False, "created_at": "2026-12-01T00:00:00+00:00"},
-    {"id": USER_ID, "email": "traveler@gmail.com", "suspended": False, "created_at": "2026-12-02T00:00:00+00:00"},
-    {"id": OTHER_ID, "email": "guest@naver.com", "suspended": False, "created_at": "2026-12-03T00:00:00+00:00"},
+    {"no": 1, "id": ADMIN_ID, "email": "boss@example.com", "suspended": False, "created_at": "2026-12-01T00:00:00+00:00"},
+    {"no": 2, "id": USER_ID, "email": "traveler@gmail.com", "suspended": False, "created_at": "2026-12-02T00:00:00+00:00"},
+    {"no": 3, "id": OTHER_ID, "email": "guest@naver.com", "suspended": False, "created_at": "2026-12-03T00:00:00+00:00"},
 ]
 
 
@@ -148,14 +148,15 @@ class FakeRepo:
     def get_foreigner_spot(self, slug, include_hidden=False):
         return next((s for s in self.foreigner_spots if s["slug"] == slug and (include_hidden or not s["hidden"])), None)
 
-    def admin_list_foreigner_spots(self, q=None, hidden=None, offset=0, limit=20):
+    def admin_list_foreigner_spots(self, q=None, hidden=None, after_id=None, limit=20):
         word = (q or "").strip().lower()
         found = [
             {k: v for k, v in s.items() if k != "gallery"} for s in self.foreigner_spots
             if (hidden is None or s["hidden"] == hidden)
             and (not word or word in s["ko"] or word in s["en"].lower() or word in s["slug"])
+            and (after_id is None or s["id"] > after_id)
         ]
-        return found[offset : offset + limit], len(found)
+        return found[:limit]
 
     def add_foreigner_spot(self, row):
         new = {**make_foreigner_spot(max(s["id"] for s in self.foreigner_spots) + 1, row["slug"], row["ko"], row["area"], False),
@@ -174,10 +175,13 @@ class FakeRepo:
     def is_suspended(self, user_id):
         return any(p["id"] == user_id and p["suspended"] for p in self.profiles)
 
-    def list_users(self, q=None, offset=0, limit=20):
+    def list_users(self, q=None, before_no=None, limit=20):
         word = (q or "").strip().lower()
-        found = [self._admin_user(p) for p in reversed(self.profiles) if not word or word in (p["email"] or "").lower()]
-        return found[offset : offset + limit], len(found)
+        found = [
+            self._admin_user(p) for p in reversed(self.profiles)
+            if (not word or word in (p["email"] or "").lower()) and (before_no is None or p["no"] < before_no)
+        ]
+        return found[:limit]
 
     def set_suspended(self, user_id, suspended):
         profile = next((p for p in self.profiles if p["id"] == user_id), None)
