@@ -58,6 +58,8 @@ class AuthService extends ChangeNotifier {
     await Supabase.instance.client.auth.signInWithOAuth(
       OAuthProvider.google,
       redirectTo: loginRedirectUrl(isWeb: kIsWeb, base: Uri.base),
+      // 구글은 이 기기에서 쓴 계정으로 바로 들어가 버립니다. 로그아웃 뒤 다른 계정으로 바꿀 수 있게 매번 계정 고르기를 띄웁니다.
+      queryParams: const {'prompt': 'select_account'},
     );
   }
 
