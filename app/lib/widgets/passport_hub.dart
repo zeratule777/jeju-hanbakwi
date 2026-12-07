@@ -234,6 +234,16 @@ class _WavePainter extends CustomPainter {
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
+/// 금빛 한라산 문장 그림(첫 실행 표지 PassportIntro 에서도 씁니다).
+class PassportEmblem extends StatelessWidget {
+  const PassportEmblem({super.key, this.size = 80});
+  final double size;
+
+  @override
+  Widget build(BuildContext context) =>
+      ExcludeSemantics(child: SizedBox(width: size, height: size, child: const CustomPaint(painter: _EmblemPainter())));
+}
+
 /// 금빛 한라산 문장: 둥근 테 두 겹 + 능선 + 백록담 + 땅 선 (웹 SVG 와 같은 비율)
 class _EmblemPainter extends CustomPainter {
   const _EmblemPainter();

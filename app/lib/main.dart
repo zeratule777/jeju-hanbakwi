@@ -23,8 +23,18 @@ Future<void> main() async {
   final aiKey = AiKeyStore(SecureKeyVault());
   await aiKey.load();
 
+  // 처음 켠 것인지: 켜기 전에 확인해 두어야 홈이 먼저 보였다가 표지가 덮이는 일이 없습니다.
+  // 저장소를 못 읽으면 처음이 아닌 것으로 보고 표지 없이 켭니다.
+  const introSeen = SecureKeyVault('jeju_hanbakwi_passport_opened');
+  bool firstRun;
+  try {
+    firstRun = await introSeen.read() == null;
+  } catch (_) {
+    firstRun = false;
+  }
+
   // 3) API 클라이언트. 주소는 env.json 의 API_URL (없으면 에뮬레이터 기본 주소).
-  runApp(JejuApp(api: ApiClient(), content: content, auth: auth, aiKey: aiKey));
+  runApp(JejuApp(api: ApiClient(), content: content, auth: auth, aiKey: aiKey, firstRun: firstRun ? introSeen : null));
 }
 
 Future<void> _loadFonts() async {

@@ -9,8 +9,10 @@ abstract class KeyVault {
 }
 
 /// 기기 보안 저장소(안드로이드 Keystore · iOS Keychain)에 키를 둡니다.
+/// 이름을 주면 같은 저장소에 다른 값 하나를 둡니다(예: 첫 실행 표지를 본 적 있는지).
 class SecureKeyVault implements KeyVault {
-  static const _name = 'jeju_hanbakwi_ai_key';
+  const SecureKeyVault([this._name = 'jeju_hanbakwi_ai_key']);
+  final String _name;
   final FlutterSecureStorage _storage = const FlutterSecureStorage();
 
   @override
