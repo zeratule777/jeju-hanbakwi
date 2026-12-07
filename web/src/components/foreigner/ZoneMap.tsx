@@ -5,7 +5,7 @@
 // 실제 해안선을 줄인 곡선 위에 권역 면 · 명소 핀 · 권역 상징물 · 바다 쪽 이름표(이름 + 곳 수)를 그립니다.
 // 모양 숫자는 lib/jejuMap.ts 에 있고(앱도 같은 숫자), 이 파일은 그리기만 합니다.
 import { useId, type CSSProperties } from "react";
-import { MAP_STAMP_RING, mapStampFor, pinDropDelayMs } from "@/lib/mapStamp";
+import { MAP_STAMP_RING, PUSHPIN, mapStampFor, pinDropDelayMs } from "@/lib/mapStamp";
 import { ZONES, type Zone, type ZoneId } from "@/lib/jejuZones";
 import { BOUNDARY_ENDS, HALLASAN, MAP_VIEW, PILLS, SECTORS, SYMBOLS, SYMBOL_SCALE, UDO, coastPath, pillCenter, pillWidth, project } from "@/lib/jejuMap";
 import type { MapPin } from "@/lib/foreignerSpots";
@@ -107,18 +107,14 @@ export function ZoneMap({
             const order = dropOrder.get(pin.key);
             const drop = order !== undefined;
             return (
-              <circle
+              <g
                 key={drop ? `${pin.key}-${selectedId}` : pin.key}
-                cx={x}
-                cy={y}
-                r="4.5"
-                fill={zone?.color ?? "var(--color-muted)"}
-                stroke="white"
-                strokeWidth="1.5"
                 opacity={dimmed(pin.zone) ? 0.2 : 1}
                 className={drop ? "map-pin-drop" : "transition-opacity duration-200"}
                 style={drop ? ({ "--pin-delay": `${pinDropDelayMs(order ?? 0)}ms` } as CSSProperties) : undefined}
-              />
+              >
+                <Pushpin x={x} y={y} color={zone?.color ?? "var(--color-muted)"} />
+              </g>
             );
           })}
 
@@ -157,6 +153,19 @@ function ZoneArea({ zone, label, active, dimmed, onChoose }: { zone: Zone; label
       fillOpacity={active ? 0.28 : dimmed ? 0.06 : 0.16}
       className="cursor-pointer outline-none transition-[fill-opacity] duration-200 hover:[fill-opacity:0.24] focus-visible:[fill-opacity:0.24]"
     />
+  );
+}
+
+/** 압정 핀: 바늘 끝(x, y)이 명소 자리. 끝에 옅은 그림자, 회색 바늘, 권역 색 머리 + 작은 반짝임. */
+function Pushpin({ x, y, color }: { x: number; y: number; color: string }) {
+  const [hx, hy] = [x + PUSHPIN.head[0], y + PUSHPIN.head[1]];
+  return (
+    <>
+      <ellipse cx={x} cy={y + 1} rx={PUSHPIN.shadow.rx} ry={PUSHPIN.shadow.ry} fill="var(--color-ink)" opacity="0.18" />
+      <line x1={x} y1={y} x2={hx - 1} y2={hy + 3} stroke="var(--color-muted)" strokeWidth="1.5" strokeLinecap="round" />
+      <circle cx={hx} cy={hy} r={PUSHPIN.headR} fill={color} stroke="white" strokeWidth="1" />
+      <circle cx={hx - 1.6} cy={hy - 1.6} r="1.5" fill="white" opacity="0.7" />
+    </>
   );
 }
 

@@ -35,3 +35,8 @@ export const PIN_DROP_MAX_DELAY_MS = 1100;
 export function pinDropDelayMs(i: number): number {
   return Math.min(PIN_DROP_START_MS + i * PIN_DROP_GAP_MS, PIN_DROP_MAX_DELAY_MS);
 }
+
+// ---------- 압정 모양 핀 ----------
+// 명소 자리(바늘 끝)에서 오른쪽 위로 비스듬히 꽂힌 압정. 머리는 권역 색, 바늘은 회색, 끝에 옅은 그림자.
+// 머리 크기는 예전 동그라미 핀(반지름 4.5)과 비슷하게 두어 지도가 복잡해지지 않게 합니다. 값은 그림 좌표(바늘 끝 기준).
+export const PUSHPIN = { head: [5, -13] as const, headR: 5, shadow: { rx: 4, ry: 1.5 } } as const;
