@@ -126,6 +126,12 @@ function arrow(s, x1, y1, x2, y2, color = MUTED) {
   img(s, 'w_en_demo', 0.5, 1.15, 5.6, 3.5, '보여 주기 카드 — 한국어 목적지 · 소리 · 지도');
   img(s, 'w_en_chat', 6.4, 1.15, 3.1, 1.95, '몬딱 물어봅서 — 이름의 뜻 · 보여 줄 한 문장');
   box(s, 6.4, 3.5, 3.1, 1.15, `▶ 지금 시연\n${WEB}`, { fill: NAVY, color: WHITE, bold: true, size: 13 });
+  // 슬라이드쇼에서 누르면 배포 웹이 열리는 버튼(대비책). 글자에 링크를 걸면 밑줄이 생겨서,
+  // 버튼 위에 투명한 판을 얹고 판에 링크를 겁니다(완전 투명이어도 채우기가 있어야 눌림)
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
+    x: 6.4, y: 3.5, w: 3.1, h: 1.15, rectRadius: 0.08, fill: { color: NAVY, transparency: 100 }, line: { type: 'none' },
+    hyperlink: { url: `https://${WEB}`, tooltip: '배포 웹 열기' },
+  });
   T(s, '안 열리면 portfolio/jeju_intro.mp4 (2분 53초)', { x: 6.3, y: 4.72, w: 3.3, h: 0.28, fontSize: 10, color: MUTED, align: 'center' });
 }
 
