@@ -10,7 +10,7 @@
 | 4 | 포트폴리오 pptx | [jeju_portfolio.pptx](jeju_portfolio.pptx) | 16:9, 50장. 교본 순서에 이름 바꾸기 · 여권 모양 홈 · 관리자 모드(흐름 · 명세 · DB · API · 화면 · 주요 기능) · 시연 영상 한 장(영상을 넣어 PowerPoint 에서 재생)을 더함, 발표할 때 화면에 띄우는 자료 |
 | 5 | GitHub 코드 | <https://github.com/zeratule777/jeju-hanbakwi/tree/my-jeju> | 이 저장소의 `my-jeju` 브랜치 |
 | 6 | 발표용 짧은 판 | [jeju_presentation.pptx](jeju_presentation.pptx) | 16:9, 8장. 한 줄 소개 · 풀려는 문제 · 네 나라 여행자 모두(핵심) · 시연 · 구조 · 내가 한 일 · 막힌 것과 해결 · 다음 계획. 발표 때 띄우는 것(제출용은 4번 50장) |
-| 7 | 발표 대본 · 시간 배분 | [presentation.md](presentation.md) | 3분 발표용. 8장마다 대본 · 초, 시연 대사 |
+| 7 | 발표 대본 · 시연 순서 | [presentation.md](presentation.md) | 3분 발표용. 8장마다 대본 · 초, 시연 누르는 순서와 안 될 때 대비책 |
 
 ![웹으로 가는 QR 코드](qr_web.png)
 
