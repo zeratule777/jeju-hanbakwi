@@ -11,6 +11,7 @@
 | 5 | GitHub 코드 | <https://github.com/zeratule777/jeju-hanbakwi/tree/my-jeju> | 이 저장소의 `my-jeju` 브랜치 |
 | 6 | 발표용 짧은 판 | [jeju_presentation.pptx](jeju_presentation.pptx) | 16:9, 8장. 한 줄 소개 · 풀려는 문제 · 네 나라 여행자 모두(핵심) · 시연 · 구조 · 내가 한 일 · 막힌 것과 해결 · 다음 계획. 발표 때 띄우는 것(제출용은 4번 50장) |
 | 7 | 발표 대본 · 시연 순서 | [presentation.md](presentation.md) | 3분 발표용. 8장마다 대본 · 초, 시연 누르는 순서와 안 될 때 대비책, 예상 질문 3개와 답 |
+| 8 | 노션 글 초고 | [notion.md](notion.md) | 왜 → 무엇 → 어떻게 → 결과 → 배운 점, 링크 모음. 노션에 붙여 넣는 마크다운(사진은 GitHub 주소) |
 
 ![웹으로 가는 QR 코드](qr_web.png)
 
