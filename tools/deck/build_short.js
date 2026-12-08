@@ -162,12 +162,11 @@ function arrow(s, x1, y1, x2, y2, color = MUTED) {
 {
   const s = pres.addSlide({ masterName: 'DARK' });
   T(s, '다음 계획', { x: 0.6, y: 0.55, w: 8.8, h: 0.7, fontSize: 32, bold: true, color: WHITE });
-  [['원어민 검토', '음식 이름 · 번역 문장을 여행자가 믿고 보여 줄 수 있게'],
-    ['실제 요금 · 운영 시간', 'TourAPI 데이터로 샘플 값 없이'],
+  [['실제 요금 · 운영 시간', 'TourAPI 데이터로 샘플 값 없이'],
     ['앱 배포 · 실제 폰', 'APK 로 여행자 손에서 바로'],
     ['오프라인 저장', '데이터가 약한 섬 · 산에서도'],
   ].forEach(([a, b], i) => {
-    const y = 1.45 + i * 0.72;
+    const y = 1.6 + i * 0.85;
     T(s, String(i + 1), { x: 0.6, y, w: 0.45, h: 0.5, fontSize: 22, bold: true, color: CORAL });
     T(s, a, { x: 1.15, y: y + 0.03, w: 3.0, h: 0.45, fontSize: 18, bold: true, color: WHITE });
     T(s, b, { x: 4.2, y: y + 0.07, w: 5.3, h: 0.4, fontSize: 14, color: 'DCE6F2' });
