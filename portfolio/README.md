@@ -9,7 +9,7 @@
 | 3 | Vercel 배포 주소와 QR 코드 | 웹 <https://jeju-hanbakwi-bay.vercel.app> · 서버 <https://jeju-hanbakwi-api-xi.vercel.app/docs> · [qr_web.png](qr_web.png) | QR 을 휴대폰 카메라로 찍으면 웹의 언어 고르기 화면이 열림(로그인 없이 둘러보기 가능) |
 | 4 | 포트폴리오 pptx | [jeju_portfolio.pptx](jeju_portfolio.pptx) | 16:9, 50장. 교본 순서에 이름 바꾸기 · 여권 모양 홈 · 관리자 모드(흐름 · 명세 · DB · API · 화면 · 주요 기능) · 시연 영상 한 장(영상을 넣어 PowerPoint 에서 재생)을 더함, 발표할 때 화면에 띄우는 자료 |
 | 5 | GitHub 코드 | <https://github.com/zeratule777/jeju-hanbakwi/tree/my-jeju> | 이 저장소의 `my-jeju` 브랜치 |
-| 6 | 발표용 짧은 판 | [jeju_presentation.pptx](jeju_presentation.pptx) | 16:9, 7장. 한 줄 소개 · 풀려는 문제 · 시연 · 구조 · 내가 한 일 · 막힌 것과 해결 · 다음 계획. 발표 때 띄우는 것(제출용은 4번 50장) |
+| 6 | 발표용 짧은 판 | [jeju_presentation.pptx](jeju_presentation.pptx) | 16:9, 8장. 한 줄 소개 · 풀려는 문제 · 네 나라 여행자 모두(핵심) · 시연 · 구조 · 내가 한 일 · 막힌 것과 해결 · 다음 계획. 발표 때 띄우는 것(제출용은 4번 50장) |
 
 ![웹으로 가는 QR 코드](qr_web.png)
 

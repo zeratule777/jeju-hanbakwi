@@ -77,7 +77,7 @@ python tools/make_qr.py
 cd tools/deck; npm install; node build.js
 ```
 
-`portfolio/jeju_portfolio.pptx` 가 바로 바뀝니다. 발표용 7장 짧은 판은 같은 폴더에서 `node build_short.js` → `portfolio/jeju_presentation.pptx`. PDF 는 영상 대신 첫 장면 그림만 넣은 사본(`$env:NOVIDEO=1; node build.js <다른 경로>.pptx`)을 LibreOffice 로 PDF 로 바꿔 `portfolio/jeju_portfolio.pdf` 에 둡니다.
+`portfolio/jeju_portfolio.pptx` 가 바로 바뀝니다. 발표용 8장 짧은 판은 같은 폴더에서 `node build_short.js` → `portfolio/jeju_presentation.pptx`. PDF 는 영상 대신 첫 장면 그림만 넣은 사본(`$env:NOVIDEO=1; node build.js <다른 경로>.pptx`)을 LibreOffice 로 PDF 로 바꿔 `portfolio/jeju_portfolio.pdf` 에 둡니다.
 
 ## 주요 기능 (내 주제)
 

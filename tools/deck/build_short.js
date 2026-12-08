@@ -1,5 +1,5 @@
-// 「몬딱 제주」 발표용 짧은 판 — 7장. 제출용 50장(build.js)은 그대로 두고, 발표 때 띄우는 것만 따로 만듭니다.
-// 교안 순서: ① 한 줄 소개 ② 풀려는 문제 ③ 시연 화면 ④ 구조 ⑤ 내가 한 일 ⑥ 막힌 것과 해결 ⑦ 다음 계획
+// 「몬딱 제주」 발표용 짧은 판 — 8장. 제출용 50장(build.js)은 그대로 두고, 발표 때 띄우는 것만 따로 만듭니다.
+// 교안 순서(5~7장)에 핵심 한 장을 더함: ① 한 줄 소개 ② 풀려는 문제 ③ 네 나라 여행자 모두(핵심) ④ 시연 화면 ⑤ 구조 ⑥ 내가 한 일 ⑦ 막힌 것과 해결 ⑧ 다음 계획
 // 원칙: 한 장에 한 가지, 글보다 화면. 색 · 글꼴은 build.js 와 같은 값(밤바다 네이비 + 해녀 주홍)
 // 저장소 맨 위 폴더에서: cd tools/deck && npm install && node build_short.js
 //   결과: portfolio/jeju_presentation.pptx
@@ -42,7 +42,7 @@ function content(num, title) {
   return s;
 }
 const DIM = { w_: [1280, 800], p_: [700, 1515], a: [540, 1200] };
-function dims(name) { return name.startsWith('w_') ? DIM.w_ : name.startsWith('p_') ? DIM.p_ : DIM.a; }
+function dims(name) { return name === 'w_home_stamps' ? [1280, 760] : name.startsWith('w_') ? DIM.w_ : name.startsWith('p_') ? DIM.p_ : DIM.a; }
 function img(s, name, x, y, w, h, caption) {
   const [iw, ih] = dims(name);
   const r = Math.min(w / iw, h / ih); const dw = iw * r, dh = ih * r;
@@ -94,18 +94,44 @@ function arrow(s, x1, y1, x2, y2, color = MUTED) {
   });
 }
 
-// ---------- ③ 시연 화면 ----------
+// ---------- ③ 네 나라 여행자 모두 (핵심) ----------
+// 이 작업의 핵심: 도장 하나만 고르면 그 나라 말 · 그 나라 여행자가 좋아하는 것으로 바뀐다
 {
-  const s = content('3', '휴대폰을 기사님께 내밀기만 하면 됩니다');
+  const s = content('3', '고르기만 하면 — 네 나라 여행자 모두, 그 나라 말로');
+  img(s, 'w_home_stamps', 0.5, 1.1, 4.4, 2.7, '여권 홈 — 입국 도장을 고르면 그 언어 화면으로');
+  // 나라별 인기 추천은 web/src/lib/popularPicks.ts 의 내용을 한국어로 줄인 것
+  [['English', '영미권', '올레길 · 오름 · 한라산 걷기'],
+    ['简体中文', '중국 본토 70.2%', '사진 명소 · 시장 · 동네 가게'],
+    ['繁體中文', '대만 · 홍콩 10.4%', '해녀 · 제주 생활 · 카페 · 귤'],
+    ['日本語', '일본 3.7%', '승마 체험 · 방송 맛집'],
+  ].forEach(([lang, who, pick], i) => {
+    const x = 5.15 + (i % 2) * 2.2, y = 1.1 + Math.floor(i / 2) * 1.42;
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w: 2.1, h: 1.3, rectRadius: 0.08, fill: { color: ICE }, line: { color: i === 1 ? CORAL : ICE, width: 1.25 } });
+    T(s, lang, { x: x + 0.15, y: y + 0.12, w: 1.8, h: 0.36, fontSize: 15, bold: true, color: NAVY });
+    T(s, who, { x: x + 0.15, y: y + 0.48, w: 1.8, h: 0.28, fontSize: 10.5, color: CORAL, bold: true });
+    T(s, pick, { x: x + 0.15, y: y + 0.8, w: 1.85, h: 0.42, fontSize: 10.5, color: INK });
+  });
+  T(s, '나라마다 다른 인기 추천', { x: 5.15, y: 3.88, w: 4.3, h: 0.26, fontSize: 10.5, color: MUTED, align: 'center' });
+  [['로그인 없이 바로', '도장만 누르면 시작'], ['간체 · 번체를 나눔', '중국 본토와 대만 · 홍콩은 글자가 다름'], ['한글 이름이 늘 함께', '어느 언어든 기사님께 그대로 보여 줌']].forEach(([a, b], i) => {
+    const x = 0.5 + i * 3.02;
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 4.3, w: 2.88, h: 0.78, rectRadius: 0.06, fill: { color: NAVY }, line: { color: NAVY } });
+    T(s, a, { x: x + 0.15, y: 4.38, w: 2.6, h: 0.32, fontSize: 13, bold: true, color: WHITE });
+    T(s, b, { x: x + 0.15, y: 4.72, w: 2.6, h: 0.3, fontSize: 10, color: PALE });
+  });
+}
+
+// ---------- ④ 시연 화면 ----------
+{
+  const s = content('4', '휴대폰을 기사님께 내밀기만 하면 됩니다');
   img(s, 'w_en_demo', 0.5, 1.15, 5.6, 3.5, '보여 주기 카드 — 한국어 목적지 · 소리 · 지도');
   img(s, 'w_en_chat', 6.4, 1.15, 3.1, 1.95, '몬딱 물어봅서 — 이름의 뜻 · 보여 줄 한 문장');
   box(s, 6.4, 3.5, 3.1, 1.15, `▶ 지금 시연\n${WEB}`, { fill: NAVY, color: WHITE, bold: true, size: 13 });
   T(s, '안 열리면 portfolio/jeju_intro.mp4 (2분 53초)', { x: 6.3, y: 4.72, w: 3.3, h: 0.28, fontSize: 10, color: MUTED, align: 'center' });
 }
 
-// ---------- ④ 구조 ----------
+// ---------- ⑤ 구조 ----------
 {
-  const s = content('4', '웹과 앱은 같은 서버 하나만 부릅니다');
+  const s = content('5', '웹과 앱은 같은 서버 하나만 부릅니다');
   box(s, 0.6, 1.35, 2.0, 0.95, '웹\nNext.js', { bold: true, size: 15 });
   box(s, 0.6, 3.0, 2.0, 0.95, '앱\nFlutter', { bold: true, size: 15 });
   box(s, 3.6, 2.0, 2.3, 1.3, '서버\nFastAPI', { fill: NAVY, color: WHITE, bold: true, size: 17 });
@@ -117,9 +143,9 @@ function arrow(s, x1, y1, x2, y2, color = MUTED) {
   box(s, 0.6, 4.3, 8.9, 0.6, '비밀 키는 서버에만 · 기능은 서버에 한 번 만들면 웹과 앱이 함께 씀 · 서버가 꺼져도 화면은 안 죽음', { fill: 'FFF1EC', line: CORAL, size: 12.5 });
 }
 
-// ---------- ⑤ 내가 한 일 ----------
+// ---------- ⑥ 내가 한 일 ----------
 {
-  const s = content('5', '무엇을 만들지 정하고, 직접 확인했습니다');
+  const s = content('6', '무엇을 만들지 정하고, 직접 확인했습니다');
   const col = (x, title, fill, color, items) => {
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 1.15, w: 4.35, h: 3.75, rectRadius: 0.08, fill: { color: fill }, line: { color: fill } });
     T(s, title, { x: x + 0.25, y: 1.3, w: 3.9, h: 0.42, fontSize: 17, bold: true, color });
@@ -141,9 +167,9 @@ function arrow(s, x1, y1, x2, y2, color = MUTED) {
   ]);
 }
 
-// ---------- ⑥ 막힌 것과 해결 ----------
+// ---------- ⑦ 막힌 것과 해결 ----------
 {
-  const s = content('6', '막힌 것과 해결 — 원인을 찾아 한 곳만 고쳤습니다');
+  const s = content('7', '막힌 것과 해결 — 원인을 찾아 한 곳만 고쳤습니다');
   const row = (y, problem, cause, fix) => {
     box(s, 0.5, y, 2.85, 1.55, problem, { fill: 'FFF1EC', line: CORAL, size: 13.5, bold: true });
     arrow(s, 3.35, y + 0.78, 3.65, y + 0.78);
@@ -158,7 +184,7 @@ function arrow(s, x1, y1, x2, y2, color = MUTED) {
   row(3.15, '일본어 · 중국어 문장이\n폰 화면 밖으로 나감', '한국어용 줄바꿈 설정이\n띄어쓰기 없는 문장을 한 덩어리로', '두 언어에서만 설정을 풀고\n폭 375px 화면 넘침 0 확인');
 }
 
-// ---------- ⑦ 다음 계획 ----------
+// ---------- ⑧ 다음 계획 ----------
 {
   const s = pres.addSlide({ masterName: 'DARK' });
   T(s, '다음 계획', { x: 0.6, y: 0.55, w: 8.8, h: 0.7, fontSize: 32, bold: true, color: WHITE });
