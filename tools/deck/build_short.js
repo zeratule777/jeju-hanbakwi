@@ -132,7 +132,7 @@ function arrow(s, x1, y1, x2, y2, color = MUTED) {
     x: 6.4, y: 3.5, w: 3.1, h: 1.15, rectRadius: 0.08, fill: { color: NAVY, transparency: 100 }, line: { type: 'none' },
     hyperlink: { url: `https://${WEB}`, tooltip: '배포 웹 열기' },
   });
-  T(s, '안 열리면 portfolio/jeju_intro.mp4 (2분 56초)', { x: 6.3, y: 4.72, w: 3.3, h: 0.28, fontSize: 10, color: MUTED, align: 'center' });
+  T(s, '안 열리면 portfolio/jeju_intro.mp4 (2분 55초)', { x: 6.3, y: 4.72, w: 3.3, h: 0.28, fontSize: 10, color: MUTED, align: 'center' });
 }
 
 // ---------- ⑤ 구조 ----------

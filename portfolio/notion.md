@@ -10,7 +10,7 @@
 
 - 웹 (바로 써 보기): https://jeju-hanbakwi-bay.vercel.app
 - GitHub: https://github.com/zeratule777/jeju-hanbakwi
-- 시연 영상 (2분 56초): https://github.com/zeratule777/jeju-hanbakwi/blob/my-jeju/portfolio/jeju_intro.mp4
+- 시연 영상 (2분 55초): https://github.com/zeratule777/jeju-hanbakwi/blob/my-jeju/portfolio/jeju_intro.mp4
 - 포트폴리오 PDF: https://github.com/zeratule777/jeju-hanbakwi/blob/my-jeju/portfolio/jeju_portfolio.pdf
 - 서버 API 문서: https://jeju-hanbakwi-api-xi.vercel.app/docs
 

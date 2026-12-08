@@ -4,7 +4,7 @@
 
 | 번호 | 제출 항목 | 파일 · 주소 | 설명 |
 |---|---|---|---|
-| 1 | 기능 구현 · 소개 영상 | [jeju_intro.mp4](jeju_intro.mp4) | 2분 56초. 첫 3초는 홈 여권 표지가 넘어가며 입국 도장이 찍히는 장면. 배포된 웹의 외국인 여행자 화면과 관리자 화면을 실제 브라우저로 조작하며 녹화하고, 무료 음성 합성으로 해설과 자막을 붙임 |
+| 1 | 기능 구현 · 소개 영상 | [jeju_intro.mp4](jeju_intro.mp4) | 2분 55초. 12-08 최종 웹 화면으로 다시 녹화(여권 표지 넘김 · 낮밤 하늘 · 권역 도장 · 엽서 뒤집기 포함, 장면 사이는 부드럽게 겹쳐 넘김). 배포된 웹의 외국인 여행자 화면과 관리자 화면을 실제 브라우저로 조작하며 녹화하고, 무료 음성 합성으로 해설과 자막을 붙임 |
 | 2 | 포트폴리오 | [jeju_portfolio.pdf](jeju_portfolio.pdf) | 16:9, 50쪽. 아래 pptx 를 PDF 로 바꾼 것 |
 | 3 | Vercel 배포 주소와 QR 코드 | 웹 <https://jeju-hanbakwi-bay.vercel.app> · 서버 <https://jeju-hanbakwi-api-xi.vercel.app/docs> · [qr_web.png](qr_web.png) | QR 을 휴대폰 카메라로 찍으면 웹의 언어 고르기 화면이 열림(로그인 없이 둘러보기 가능) |
 | 4 | 포트폴리오 pptx | [jeju_portfolio.pptx](jeju_portfolio.pptx) | 16:9, 50장. 교본 순서에 이름 바꾸기 · 여권 모양 홈 · 관리자 모드(흐름 · 명세 · DB · API · 화면 · 주요 기능) · 시연 영상 한 장(영상을 넣어 PowerPoint 에서 재생)을 더함, 발표할 때 화면에 띄우는 자료 |

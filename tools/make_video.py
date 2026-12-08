@@ -53,11 +53,11 @@ SCENES = [
     ("popular", "맨 위에는 이 나라 여행자에게 인기 있는 명소를 먼저 보여 줍니다."),
     ("demo", "보여 주기 카드는 택시 기사님에게 휴대폰을 내밀기만 하면 되도록, 목적지를 큰 한글로 띄우고 지도도 함께 보여 줍니다."),
     ("time", "낮과 밤 가운데 하나를 고르면 시간대별 즐길 거리가 나오고, 활동을 누르면 지도가 그곳으로 움직입니다."),
-    ("zones", "한라산을 가운데 두고 제주를 네 권역으로 나눠 명소 스무 곳을 보여 줍니다. 명소를 누르면 사진과 소개, 요금과 머무는 시간이 열립니다."),
+    ("zones", "한라산을 가운데 두고 제주를 네 권역으로 나눠 명소 스무 곳을 보여 줍니다. 권역을 고르면 입국 도장이 찍히고, 명소 사진을 누르면 엽서처럼 뒤집혀 소개가 보입니다."),
     ("foods", "향토 음식 열네 가지는 언제 먹으면 좋은지에 따라 나누고, 맵거나 날것인 음식은 빼고 볼 수 있습니다."),
     ("photos", "음식 사진을 누르면 여러 장을 넘겨 보고, 사진마다 출처와 라이선스를 밝힙니다."),
     ("chat", "모르는 한국어는 도우미 챗봇 몬딱 물어봅서에게 묻습니다. 로그인과 동의를 거치면 하루 서른 번 무료이고, 자정에 다시 채워집니다."),
-    ("ja", "같은 화면이 일본어와 중국어로도 똑같이 나옵니다. 문구는 웹에 한 번만 쓰고, 안드로이드 앱도 같은 원본과 같은 서버를 씁니다."),
+    ("ja", "일본어를 고르면 같은 화면이 일본어로 나옵니다. 중국어 간체와 번체도 같고, 문구는 웹에 한 번만 쓰며 안드로이드 앱도 같은 원본과 같은 서버를 씁니다."),
     ("privacy", "개인정보 처리방침은 로그인 없이 언제든 볼 수 있습니다."),
     # 아래는 관리자 장면 (VIDEO_PROFILE 이 있을 때만)
     ("explore", "탐색 목록은 서버가 스무 곳씩 나눠 주고 더 보기로 이어 받습니다. 상단 메뉴 끝에는 관리자 칸이 있습니다."),
@@ -164,7 +164,7 @@ def record(lengths):
             page.goto(WEB + path)
             page.wait_for_timeout(settle)
             page.evaluate(WAKE_JS)
-            page.wait_for_timeout(600)
+            page.wait_for_timeout(1600)
 
         def to_section(sid):
             """구역 머리로 부드럽게 옮깁니다(위쪽 고정 메뉴 높이만큼 덜 내림)."""
@@ -181,15 +181,16 @@ def record(lengths):
                 print(f"! 단추를 못 찾음: {text}")
             return ok
 
-        # 1. 홈 — 언어 고르기
-        go("/", 3000)
+        # 1. 홈 — 여권 표지가 넘어가고 입국 도장이 찍히는 것부터 보여 준 뒤 언어 고르기
+        #    (깨우는 스크롤을 하면 표지가 가려지므로 홈에서는 하지 않음)
+        page.goto(WEB + "/")
+        page.wait_for_timeout(150)
         end = begin("home")
-        # 여권 표지를 보여 준 뒤 아래 입국 도장 면까지 내려갑니다.
-        page.wait_for_timeout(3500); scroll(560, steps=30); page.wait_for_timeout(2500)
+        page.wait_for_timeout(4200); scroll(560, steps=30); page.wait_for_timeout(2500)
         hold(end)
         click_text("a", "Start in English")
         page.wait_for_timeout(3500)
-        page.evaluate(WAKE_JS); page.wait_for_timeout(600)
+        page.evaluate(WAKE_JS); page.wait_for_timeout(1600)
 
         # 2. 영어 화면 첫머리
         end = begin("hero"); hold(end)
@@ -210,16 +211,24 @@ def record(lengths):
         # 5. 낮과 밤
         to_section("time")
         end = begin("time")
-        page.wait_for_timeout(2000)
+        # 낮을 충분히 보여 준 뒤 밤으로(하늘이 1.2초에 걸쳐 바뀌고 별 · 초승달), 활동 하나를 눌러 지도가 움직이는 것까지
+        page.wait_for_timeout(3500)
         click_text("#time button", "Night")
-        page.wait_for_timeout(2500); scroll(260); hold(end)
+        page.wait_for_timeout(3000)
+        page.evaluate("() => { const b = [...document.querySelectorAll('#time li button')]; if (b[1]) b[1].click(); }")
+        page.wait_for_timeout(2500); scroll(200); hold(end + 1.5)
 
         # 6. 네 권역 명소 → 성산일출봉 자세히
         to_section("zones")
         end = begin("zones")
+        # 동부를 고르면 도장 · 핀이 떨어지고, 성산일출봉 사진을 누르면 엽서로 뒤집힌 뒤 '자세히'로 창이 열림
+        page.wait_for_timeout(1800)
+        click_text("#zones button", "East")
         page.wait_for_timeout(3000)
         if click_text("#zones button", "성산일출봉"):
-            page.wait_for_timeout(3500); scroll(300)
+            page.wait_for_timeout(3000)
+            if click_text("#zones button", "Details"):
+                page.wait_for_timeout(3000); scroll(300)
         hold(end + 1.0)
         page.keyboard.press("Escape"); page.wait_for_timeout(600)
 
@@ -285,15 +294,22 @@ def record(lengths):
             page.get_by_role("button", name="수정안 받기").click()
             hold(end)
             caption("")
-            page.get_by_role("button", name="버리기").first.wait_for(timeout=120000)
+            try:
+                page.get_by_role("button", name="버리기").first.wait_for(timeout=120000)
+                got = True
+            except Exception:
+                # AI 답이 끝내 안 오면 이 장면만 빼고 녹화는 이어 갑니다(앞 장면을 버리지 않도록).
+                print("! AI 수정안이 2분 안에 오지 않아 ai_cards 장면을 뺌")
+                got = False
             page.wait_for_timeout(800)
 
             # 15. 수정안 카드 → [버리기] (저장하지 않음)
-            end = begin("ai_cards")
-            page.wait_for_timeout(max(0, int((lengths["ai_cards"] - 2.5) * 1000)))
-            for b in page.get_by_role("button", name="버리기").all():
-                b.click(); page.wait_for_timeout(400)
-            hold(end)
+            if got:
+                end = begin("ai_cards")
+                page.wait_for_timeout(max(0, int((lengths["ai_cards"] - 2.5) * 1000)))
+                for b in page.get_by_role("button", name="버리기").all():
+                    b.click(); page.wait_for_timeout(400)
+                hold(end)
 
             # 16. 사용자 탭 — 이메일 검색 (이메일은 가려짐)
             page.evaluate("() => scrollTo({top: 0, behavior: 'smooth'})")
@@ -330,16 +346,24 @@ def mux(raw, marks):
 
 def tighten(lengths, marks):
     """화면이 뜨기를 기다리는 무음 구간을 잘라 냅니다. 해설 앞 1.2초 ~ 해설 뒤 1.4초만 남깁니다."""
-    extra = {"zones": 2.0, "photos": 1.8, "privacy": 2.0, "ai_cards": 1.8, "users": 2.2}          # 화면 변화를 더 보여 줄 장면
+    extra = {"time": 2.5, "zones": 3.0, "photos": 1.8, "privacy": 2.0, "ai_cards": 1.8, "users": 2.2}  # 화면 변화를 더 보여 줄 장면
+    lead = {"home": 0.1}
     keep = []
     for name, at in marks:
-        a, b = max(0, at - 1.2), at + lengths[name] + extra.get(name, 1.4)
+        a, b = max(0, at - lead.get(name, 1.2)), at + lengths[name] + extra.get(name, 1.4)
         if keep and a <= keep[-1][1]:
             keep[-1][1] = max(keep[-1][1], b)
         else:
             keep.append([a, b])
     v = "".join(f"[0:v]trim={a:.2f}:{b:.2f},setpts=PTS-STARTPTS[v{i}];[0:a]atrim={a:.2f}:{b:.2f},asetpts=PTS-STARTPTS[a{i}];" for i, (a, b) in enumerate(keep))
-    graph = v + "".join(f"[v{i}][a{i}]" for i in range(len(keep))) + f"concat=n={len(keep)}:v=1:a=1[v][a]"
+    # 조각을 0.4초씩 겹쳐 잇기: 화면은 xfade, 소리는 acrossfade(이음새는 해설 앞뒤의 조용한 구간)
+    X = 0.4
+    vl, al, acc = "v0", "a0", keep[0][1] - keep[0][0]
+    for i in range(1, len(keep)):
+        v += f"[{vl}][v{i}]xfade=transition=fade:duration={X}:offset={acc - X:.2f}[vx{i}];[{al}][a{i}]acrossfade=d={X}[ax{i}];"
+        vl, al = f"vx{i}", f"ax{i}"
+        acc += keep[i][1] - keep[i][0] - X
+    graph = v + f"[{vl}]null[v];[{al}]anull[a]"
     full = WORK / "full.mp4"
     OUT.replace(full)
     subprocess.run([FFMPEG, "-y", "-v", "error", "-i", str(full), "-filter_complex", graph, "-map", "[v]", "-map", "[a]",
