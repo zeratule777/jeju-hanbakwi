@@ -409,7 +409,7 @@ my-jeju 서버에 없는 주소(날씨 · AI 플래너 · 내 여행 · 기업 �
 - [x] Google Cloud OAuth 클라이언트 → Supabase 구글 로그인 켜기 (2026-12-03)
 - [x] Vercel 프로젝트 연결 — web · api 둘 (앱 웹 빌드는 안 함)
 - [ ] GitHub 프로필 첫 화면에 저장소 고정(Pin)
-- [ ] 노션: `portfolio/notion.md` 붙여 넣기 · 배운 점 내 말로 · 시크릿 창에서 공개 링크 열어 보기
+- [ ] (일단 제외 — 12-08 사용자 결정, 제출물 목록에 없음) 노션: `portfolio/notion.md` 붙여 넣기 · 배운 점 내 말로 · 시크릿 창에서 공개 링크 열어 보기
 - [ ] 발표: 소리 내어 시간 재며 2번 연습(`portfolio/presentation.md` 연습 기록 칸)
 - [x] `jeju_presentation.pptx` 를 PowerPoint 로 열고 4장 링크 버튼 눌러 보기 (2026-12-08, 사용자 확인)
 - [x] QR 을 휴대폰으로 찍어 웹 열기 (2026-12-08, 사용자 확인)

@@ -56,7 +56,8 @@
 | 2 | 포트폴리오 (PDF 50쪽) | [portfolio/jeju_portfolio.pdf](portfolio/jeju_portfolio.pdf) |
 | 3 | Vercel 배포 주소와 QR 코드 | 웹 <https://jeju-hanbakwi-bay.vercel.app> · 서버 <https://jeju-hanbakwi-api-xi.vercel.app/docs> · [QR 그림](portfolio/qr_web.png) |
 | 4 | 포트폴리오 pptx (50장) | [portfolio/jeju_portfolio.pptx](portfolio/jeju_portfolio.pptx) |
-| 5 | GitHub 코드 | <https://github.com/zeratule777/jeju-hanbakwi/tree/my-jeju> |
+| 5 | 발표용 PPT (8장, 3분 발표) · 대본 | [portfolio/jeju_presentation.pptx](portfolio/jeju_presentation.pptx) · [대본 · 시연 순서 · 예상 질문](portfolio/presentation.md) |
+| 6 | GitHub 코드 | <https://github.com/zeratule777/jeju-hanbakwi/tree/my-jeju> |
 
 <img src="portfolio/qr_web.png" alt="웹으로 가는 QR 코드" width="240">
 
