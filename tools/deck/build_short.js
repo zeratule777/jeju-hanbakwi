@@ -1,0 +1,182 @@
+// 「몬딱 제주」 발표용 짧은 판 — 7장. 제출용 50장(build.js)은 그대로 두고, 발표 때 띄우는 것만 따로 만듭니다.
+// 교안 순서: ① 한 줄 소개 ② 풀려는 문제 ③ 시연 화면 ④ 구조 ⑤ 내가 한 일 ⑥ 막힌 것과 해결 ⑦ 다음 계획
+// 원칙: 한 장에 한 가지, 글보다 화면. 색 · 글꼴은 build.js 와 같은 값(밤바다 네이비 + 해녀 주홍)
+// 저장소 맨 위 폴더에서: cd tools/deck && npm install && node build_short.js
+//   결과: portfolio/jeju_presentation.pptx
+const path = require('path');
+const pptxgen = require('pptxgenjs');
+const { applyTheme } = require('./apply_theme.js');
+
+const ROOT = path.resolve(__dirname, '..', '..');
+const IMG = path.join(__dirname, 'img') + path.sep;
+const OUT = process.argv[2] || path.join(ROOT, 'portfolio', 'jeju_presentation.pptx');
+const FONT = 'Malgun Gothic';
+const NAVY = '0B2545', NAVY2 = '13315C', CORAL = 'E8572A', SKY = '8DB8E0', ICE = 'EEF3F9', INK = '1B2A3A', MUTED = '5B6B7D', WHITE = 'FFFFFF', PALE = 'C9D8EA';
+const THEME = {
+  name: 'Jeju Night Sea', headFontFace: FONT, bodyFontFace: FONT,
+  colors: { dk1: INK, lt1: WHITE, dk2: NAVY, lt2: ICE, accent1: CORAL, accent2: SKY, accent3: NAVY2, accent4: '3F7CAC', accent5: MUTED, accent6: 'F2A541', hlink: '3F7CAC', folHlink: MUTED },
+};
+const WEB = 'jeju-hanbakwi-bay.vercel.app';
+
+const pres = new pptxgen();
+pres.layout = 'LAYOUT_16x9'; // 10 x 5.625
+pres.theme = { headFontFace: FONT, bodyFontFace: FONT };
+pres.author = '김재현';
+pres.title = '몬딱 제주 — 발표';
+
+pres.defineSlideMaster({ title: 'DARK', background: { color: NAVY } });
+pres.defineSlideMaster({
+  title: 'CONTENT', background: { color: WHITE },
+  objects: [{ text: { text: '몬딱 제주 · 외국인 여행자 안내', options: { x: 0.5, y: 5.24, w: 6, h: 0.25, fontSize: 9, color: MUTED, fontFace: FONT, margin: 0 } } }],
+  slideNumber: { x: 9.0, y: 5.2, w: 0.5, h: 0.3, fontSize: 9, color: MUTED, fontFace: FONT, align: 'right' },
+});
+
+// ---------- 도움 함수 (build.js 와 같은 모양, 이 판에 필요한 것만) ----------
+const T = (s, text, o) => s.addText(text, { isTextBox: true, fontFace: FONT, margin: 0, color: INK, fontSize: 14, valign: 'top', ...o });
+// 장마다 '이 장에서 말할 한 가지'를 제목 한 줄로 크게
+function content(num, title) {
+  const s = pres.addSlide({ masterName: 'CONTENT' });
+  s.addShape(pres.shapes.OVAL, { x: 0.5, y: 0.34, w: 0.5, h: 0.5, fill: { color: CORAL }, line: { color: CORAL } });
+  T(s, num, { x: 0.5, y: 0.34, w: 0.5, h: 0.5, fontSize: 14, bold: true, color: WHITE, align: 'center', valign: 'middle' });
+  T(s, title, { x: 1.15, y: 0.3, w: 8.4, h: 0.6, fontSize: 24, bold: true, color: NAVY, valign: 'middle' });
+  return s;
+}
+const DIM = { w_: [1280, 800], p_: [700, 1515], a: [540, 1200] };
+function dims(name) { return name.startsWith('w_') ? DIM.w_ : name.startsWith('p_') ? DIM.p_ : DIM.a; }
+function img(s, name, x, y, w, h, caption) {
+  const [iw, ih] = dims(name);
+  const r = Math.min(w / iw, h / ih); const dw = iw * r, dh = ih * r;
+  const dx = x + (w - dw) / 2, dy = y + (h - dh) / 2;
+  s.addImage({ path: IMG + name + '.jpg', x: dx, y: dy, w: dw, h: dh, altText: caption || name });
+  s.addShape(pres.shapes.RECTANGLE, { x: dx, y: dy, w: dw, h: dh, fill: { type: 'none' }, line: { color: PALE, width: 0.75 } });
+  if (caption) T(s, caption, { x: x - 0.1, y: dy + dh + 0.06, w: w + 0.2, h: 0.26, fontSize: 11, color: MUTED, align: 'center' });
+}
+function box(s, x, y, w, h, text, o = {}) {
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.08, fill: { color: o.fill || ICE }, line: { color: o.line || o.fill || ICE, width: 1 } });
+  T(s, text, { x: x + 0.08, y, w: w - 0.16, h, fontSize: o.size || 13, bold: o.bold, color: o.color || INK, align: o.align || 'center', valign: 'middle' });
+}
+function arrow(s, x1, y1, x2, y2, color = MUTED) {
+  s.addShape(pres.shapes.LINE, { x: Math.min(x1, x2), y: Math.min(y1, y2), w: Math.abs(x2 - x1) || 0.001, h: Math.abs(y2 - y1) || 0.001, flipH: x2 < x1, flipV: y2 < y1, line: { color, width: 1.5, endArrowType: 'triangle' } });
+}
+
+// ---------- ① 한 줄 소개 ----------
+{
+  const s = pres.addSlide({ masterName: 'DARK' });
+  T(s, '외국인 여행자를 위한 제주 안내 · 웹 · 앱', { x: 0.6, y: 0.6, w: 5.6, h: 0.32, fontSize: 13, bold: true, color: SKY });
+  T(s, '몬딱 제주', { x: 0.6, y: 1.0, w: 5.6, h: 0.95, fontSize: 48, bold: true, color: WHITE });
+  T(s, '한글을 몰라도, 길을 몰라도\n휴대폰 하나로 제주를 몬딱(모두)', { x: 0.6, y: 2.0, w: 5.6, h: 0.95, fontSize: 20, bold: true, color: CORAL });
+  T(s, '영어 · 中文 简体 · 繁體 · 日本語', { x: 0.6, y: 3.05, w: 5.6, h: 0.35, fontSize: 14, color: 'DCE6F2' });
+  s.addImage({ path: path.join(ROOT, 'portfolio', 'qr_web.png'), x: 0.6, y: 3.65, w: 1.25, h: 1.25, altText: '웹으로 가는 QR 코드' });
+  T(s, `휴대폰으로 찍어 바로 열어 보세요\n${WEB}\n\n김재현`, { x: 2.0, y: 3.7, w: 4.0, h: 1.2, fontSize: 12, color: WHITE });
+  img(s, 'p_zh_hero', 6.3, 0.6, 1.85, 4.4);
+  img(s, 'a1', 8.35, 0.85, 1.5, 3.9);
+}
+
+// ---------- ② 풀려는 문제 ----------
+{
+  const s = content('2', '한글 간판 · 메뉴 · 길, 외국인 여행자는 막힙니다');
+  s.addChart(pres.charts.BAR, [{ name: '비율(%)', labels: ['중국', '대만', '일본', '그 밖'], values: [70.2, 10.4, 3.7, 15.7] }], {
+    x: 0.4, y: 1.15, w: 4.3, h: 3.5, barDir: 'bar', chartColors: [CORAL, SKY, SKY, PALE], showValue: true, dataLabelPosition: 'outEnd', dataLabelFormatCode: '0.0"%"',
+    dataLabelFontFace: FONT, dataLabelFontSize: 12, dataLabelColor: INK, catAxisLabelFontFace: FONT, catAxisLabelFontSize: 13, catAxisLabelColor: INK,
+    valAxisHidden: true, valGridLine: { style: 'none' }, catGridLine: { style: 'none' }, showLegend: false, varyColors: true, catAxisOrientation: 'maxMin',
+    showTitle: true, title: '2025 제주 외국인 관광객 비율', titleFontFace: FONT, titleFontSize: 13, titleColor: NAVY,
+  });
+  T(s, '제주도관광협회 집계를 인용한 보도', { x: 0.5, y: 4.7, w: 4.1, h: 0.3, fontSize: 10, color: MUTED });
+  [['한글 간판 · 메뉴를 못 읽는다', '택시 기사님께 목적지를 말할 수 없다'],
+    ['길 · 거리가 낯설다', '어디가 가깝고 무엇을 먼저 볼지 모른다'],
+    ['기계 번역이 엉뚱하다', '몸국 → "body soup"'],
+  ].forEach(([a, b], i) => {
+    const y = 1.2 + i * 1.18;
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 5.0, y, w: 4.5, h: 1.0, rectRadius: 0.08, fill: { color: ICE }, line: { color: ICE } });
+    s.addShape(pres.shapes.RECTANGLE, { x: 5.0, y, w: 0.09, h: 1.0, fill: { color: CORAL }, line: { color: CORAL } });
+    T(s, a, { x: 5.3, y: y + 0.14, w: 4.1, h: 0.38, fontSize: 16, bold: true, color: NAVY });
+    T(s, b, { x: 5.3, y: y + 0.56, w: 4.1, h: 0.34, fontSize: 13, color: MUTED });
+  });
+}
+
+// ---------- ③ 시연 화면 ----------
+{
+  const s = content('3', '휴대폰을 기사님께 내밀기만 하면 됩니다');
+  img(s, 'w_en_demo', 0.5, 1.15, 5.6, 3.5, '보여 주기 카드 — 한국어 목적지 · 소리 · 지도');
+  img(s, 'w_en_chat', 6.4, 1.15, 3.1, 1.95, '몬딱 물어봅서 — 이름의 뜻 · 보여 줄 한 문장');
+  box(s, 6.4, 3.5, 3.1, 1.15, `▶ 지금 시연\n${WEB}`, { fill: NAVY, color: WHITE, bold: true, size: 13 });
+  T(s, '안 열리면 portfolio/jeju_intro.mp4 (2분 53초)', { x: 6.3, y: 4.72, w: 3.3, h: 0.28, fontSize: 10, color: MUTED, align: 'center' });
+}
+
+// ---------- ④ 구조 ----------
+{
+  const s = content('4', '웹과 앱은 같은 서버 하나만 부릅니다');
+  box(s, 0.6, 1.35, 2.0, 0.95, '웹\nNext.js', { bold: true, size: 15 });
+  box(s, 0.6, 3.0, 2.0, 0.95, '앱\nFlutter', { bold: true, size: 15 });
+  box(s, 3.6, 2.0, 2.3, 1.3, '서버\nFastAPI', { fill: NAVY, color: WHITE, bold: true, size: 17 });
+  box(s, 6.9, 1.35, 2.6, 0.95, 'DB · 로그인\nSupabase', { size: 14 });
+  box(s, 6.9, 3.0, 2.6, 0.95, 'AI 챗봇\nGoogle Gemini', { size: 14 });
+  arrow(s, 2.6, 1.82, 3.6, 2.4); arrow(s, 2.6, 3.47, 3.6, 2.9);
+  arrow(s, 5.9, 2.4, 6.9, 1.82); arrow(s, 5.9, 2.9, 6.9, 3.47);
+  T(s, 'Vercel 배포', { x: 3.6, y: 3.4, w: 2.3, h: 0.3, fontSize: 11, color: MUTED, align: 'center' });
+  box(s, 0.6, 4.3, 8.9, 0.6, '비밀 키는 서버에만 · 기능은 서버에 한 번 만들면 웹과 앱이 함께 씀 · 서버가 꺼져도 화면은 안 죽음', { fill: 'FFF1EC', line: CORAL, size: 12.5 });
+}
+
+// ---------- ⑤ 내가 한 일 ----------
+{
+  const s = content('5', '무엇을 만들지 정하고, 직접 확인했습니다');
+  const col = (x, title, fill, color, items) => {
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 1.15, w: 4.35, h: 3.75, rectRadius: 0.08, fill: { color: fill }, line: { color: fill } });
+    T(s, title, { x: x + 0.25, y: 1.3, w: 3.9, h: 0.42, fontSize: 17, bold: true, color });
+    s.addText(items.map((t, i) => ({ text: t, options: { bullet: { indent: 14 }, breakLine: i < items.length - 1 } })),
+      { isTextBox: true, x: x + 0.25, y: 1.85, w: 3.9, h: 2.9, fontFace: FONT, fontSize: 13.5, color: INK, paraSpaceAfter: 8, valign: 'top', margin: 0 });
+  };
+  col(0.5, '내가 정하고 확인한 것', 'FFF1EC', CORAL, [
+    '주제 — 관광객 비율로 네 언어 · 순서',
+    '화면 · 문구 — 여권 홈 · 카드 · 챗봇',
+    '지킬 규칙 — 화면은 서버만, 키는 서버에만',
+    '확인 — 테스트 → 실행 → 배포 화면',
+    '기록 — 체크리스트 ✅, 못 본 것은 ⏳',
+  ]);
+  col(5.15, 'AI 코딩 도구와 함께 만든 것', ICE, NAVY, [
+    '코드 초안 — 웹 · 앱 · 서버 (Claude Code)',
+    '번역 초안 — 다섯 언어 문구 · 음식 설명',
+    '챗봇 답 — Gemini (없는 장소는 버림)',
+    '→ 그대로 쓰지 않고 실행해 보고 고침',
+  ]);
+}
+
+// ---------- ⑥ 막힌 것과 해결 ----------
+{
+  const s = content('6', '막힌 것과 해결 — 원인을 찾아 한 곳만 고쳤습니다');
+  const row = (y, problem, cause, fix) => {
+    box(s, 0.5, y, 2.85, 1.55, problem, { fill: 'FFF1EC', line: CORAL, size: 13.5, bold: true });
+    arrow(s, 3.35, y + 0.78, 3.65, y + 0.78);
+    box(s, 3.65, y, 2.85, 1.55, cause, { size: 12.5 });
+    arrow(s, 6.5, y + 0.78, 6.8, y + 0.78);
+    box(s, 6.8, y, 2.7, 1.55, fix, { fill: NAVY, color: WHITE, size: 12.5 });
+  };
+  T(s, '문제', { x: 0.5, y: 1.0, w: 2.85, h: 0.3, fontSize: 12, bold: true, color: CORAL, align: 'center' });
+  T(s, '원인', { x: 3.65, y: 1.0, w: 2.85, h: 0.3, fontSize: 12, bold: true, color: MUTED, align: 'center' });
+  T(s, '해결', { x: 6.8, y: 1.0, w: 2.7, h: 0.3, fontSize: 12, bold: true, color: NAVY, align: 'center' });
+  row(1.35, '이미 동의했는데\n챗봇 동의 창이 또 뜸', '정지된 계정도 "동의 없음"과\n같은 403 오류를 받음', '정지는 423 으로 나눔\n→ 화면이 둘을 구분');
+  row(3.15, '일본어 · 중국어 문장이\n폰 화면 밖으로 나감', '한국어용 줄바꿈 설정이\n띄어쓰기 없는 문장을 한 덩어리로', '두 언어에서만 설정을 풀고\n폭 375px 화면 넘침 0 확인');
+}
+
+// ---------- ⑦ 다음 계획 ----------
+{
+  const s = pres.addSlide({ masterName: 'DARK' });
+  T(s, '다음 계획', { x: 0.6, y: 0.55, w: 8.8, h: 0.7, fontSize: 32, bold: true, color: WHITE });
+  [['원어민 검토', '음식 이름 · 번역 문장을 여행자가 믿고 보여 줄 수 있게'],
+    ['실제 요금 · 운영 시간', 'TourAPI 데이터로 샘플 값 없이'],
+    ['앱 배포 · 실제 폰', 'APK 로 여행자 손에서 바로'],
+    ['오프라인 저장', '데이터가 약한 섬 · 산에서도'],
+  ].forEach(([a, b], i) => {
+    const y = 1.45 + i * 0.72;
+    T(s, String(i + 1), { x: 0.6, y, w: 0.45, h: 0.5, fontSize: 22, bold: true, color: CORAL });
+    T(s, a, { x: 1.15, y: y + 0.03, w: 3.0, h: 0.45, fontSize: 18, bold: true, color: WHITE });
+    T(s, b, { x: 4.2, y: y + 0.07, w: 5.3, h: 0.4, fontSize: 14, color: 'DCE6F2' });
+  });
+  T(s, `감사합니다 · ${WEB} · github.com/zeratule777/jeju-hanbakwi`, { x: 0.6, y: 4.65, w: 8.8, h: 0.4, fontSize: 13, color: SKY });
+}
+
+(async () => {
+  await pres.writeFile({ fileName: OUT });
+  await applyTheme(OUT, THEME);
+  console.log('written', OUT, pres.slides.length);
+})();
