@@ -1,6 +1,6 @@
 // 「몬딱 제주」 발표용 짧은 판 — 8장. 제출용 50장(build.js)은 그대로 두고, 발표 때 띄우는 것만 따로 만듭니다.
 // 교안 순서(5~7장)에 핵심 한 장을 더함: ① 한 줄 소개 ② 풀려는 문제 ③ 네 나라 여행자 모두(핵심) ④ 시연 화면 ⑤ 구조 ⑥ 내가 한 일 ⑦ 막힌 것과 해결 ⑧ 다음 계획
-// 원칙: 한 장에 한 가지, 글보다 화면. 색 · 글꼴은 build.js 와 같은 값(밤바다 네이비 + 해녀 주홍)
+// 원칙: 한 장에 한 가지, 글보다 화면. 색은 발표용 시안 B(현무암 먹색 + 감귤 + 제주 바다 청록, 미색 바탕) — 제출용 build.js(밤바다 네이비)와 다름
 // 저장소 맨 위 폴더에서: cd tools/deck && npm install && node build_short.js
 //   결과: portfolio/jeju_presentation.pptx
 const path = require('path');
@@ -11,9 +11,9 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const IMG = path.join(__dirname, 'img') + path.sep;
 const OUT = process.argv[2] || path.join(ROOT, 'portfolio', 'jeju_presentation.pptx');
 const FONT = 'Malgun Gothic';
-const NAVY = '0B2545', NAVY2 = '13315C', CORAL = 'E8572A', SKY = '8DB8E0', ICE = 'EEF3F9', INK = '1B2A3A', MUTED = '5B6B7D', WHITE = 'FFFFFF', PALE = 'C9D8EA';
+const NAVY = '24292E', NAVY2 = '3A4048', CORAL = 'F28C28', SKY = '6CC1B5', ICE = 'F2EADC', INK = '24292E', MUTED = '6E655B', WHITE = 'FFFFFF', PALE = 'DCD2C2', CREAM = 'FBF7F0', TEAL = '2A9D8F';
 const THEME = {
-  name: 'Jeju Night Sea', headFontFace: FONT, bodyFontFace: FONT,
+  name: 'Jeju Tangerine Basalt', headFontFace: FONT, bodyFontFace: FONT,
   colors: { dk1: INK, lt1: WHITE, dk2: NAVY, lt2: ICE, accent1: CORAL, accent2: SKY, accent3: NAVY2, accent4: '3F7CAC', accent5: MUTED, accent6: 'F2A541', hlink: '3F7CAC', folHlink: MUTED },
 };
 const WEB = 'jeju-hanbakwi-bay.vercel.app';
@@ -24,9 +24,9 @@ pres.theme = { headFontFace: FONT, bodyFontFace: FONT };
 pres.author = '김재현';
 pres.title = '몬딱 제주 — 발표';
 
-pres.defineSlideMaster({ title: 'DARK', background: { color: NAVY } });
+pres.defineSlideMaster({ title: 'DARK', background: { color: NAVY }, objects: [{ rect: { x: 0, y: 5.5, w: 10, h: 0.125, fill: { color: TEAL } } }, { rect: { x: 0, y: 5.5, w: 3.2, h: 0.125, fill: { color: CORAL } } }] });
 pres.defineSlideMaster({
-  title: 'CONTENT', background: { color: WHITE },
+  title: 'CONTENT', background: { color: CREAM },
   objects: [{ text: { text: '몬딱 제주 · 외국인 여행자 안내', options: { x: 0.5, y: 5.24, w: 6, h: 0.25, fontSize: 9, color: MUTED, fontFace: FONT, margin: 0 } } }],
   slideNumber: { x: 9.0, y: 5.2, w: 0.5, h: 0.3, fontSize: 9, color: MUTED, fontFace: FONT, align: 'right' },
 });
@@ -36,9 +36,9 @@ const T = (s, text, o) => s.addText(text, { isTextBox: true, fontFace: FONT, mar
 // 장마다 '이 장에서 말할 한 가지'를 제목 한 줄로 크게
 function content(num, title) {
   const s = pres.addSlide({ masterName: 'CONTENT' });
-  s.addShape(pres.shapes.OVAL, { x: 0.5, y: 0.34, w: 0.5, h: 0.5, fill: { color: CORAL }, line: { color: CORAL } });
-  T(s, num, { x: 0.5, y: 0.34, w: 0.5, h: 0.5, fontSize: 14, bold: true, color: WHITE, align: 'center', valign: 'middle' });
-  T(s, title, { x: 1.15, y: 0.3, w: 8.4, h: 0.6, fontSize: 24, bold: true, color: NAVY, valign: 'middle' });
+  T(s, num.padStart(2, '0') + '  /  08', { x: 0.5, y: 0.22, w: 2, h: 0.24, fontSize: 10, bold: true, color: TEAL, charSpacing: 2 });
+  T(s, title, { x: 0.5, y: 0.44, w: 9.0, h: 0.5, fontSize: 22, bold: true, color: NAVY, valign: 'middle' });
+  s.addShape(pres.shapes.RECTANGLE, { x: 0.5, y: 0.98, w: 0.7, h: 0.05, fill: { color: CORAL }, line: { type: 'none' } });
   return s;
 }
 const DIM = { w_: [1280, 800], p_: [700, 1515], a: [540, 1200] };
@@ -63,9 +63,9 @@ function arrow(s, x1, y1, x2, y2, color = MUTED) {
 {
   const s = pres.addSlide({ masterName: 'DARK' });
   T(s, '외국인 여행자를 위한 제주 안내 · 웹 · 앱', { x: 0.6, y: 0.6, w: 5.6, h: 0.32, fontSize: 13, bold: true, color: SKY });
-  T(s, '몬딱 제주', { x: 0.6, y: 1.0, w: 5.6, h: 0.95, fontSize: 48, bold: true, color: WHITE });
-  T(s, '한글을 몰라도, 길을 몰라도\n휴대폰 하나로 제주를 몬딱(모두)', { x: 0.6, y: 2.0, w: 5.6, h: 0.95, fontSize: 20, bold: true, color: CORAL });
-  T(s, '영어 · 中文 简体 · 繁體 · 日本語', { x: 0.6, y: 3.05, w: 5.6, h: 0.35, fontSize: 14, color: 'DCE6F2' });
+  T(s, '몬딱 제주', { x: 0.6, y: 1.0, w: 5.6, h: 0.95, fontSize: 48, bold: true, color: CORAL });
+  T(s, '한글을 몰라도, 길을 몰라도\n휴대폰 하나로 제주를 몬딱(모두)', { x: 0.6, y: 2.0, w: 5.6, h: 0.95, fontSize: 20, bold: true, color: WHITE });
+  T(s, '영어 · 中文 简体 · 繁體 · 日本語', { x: 0.6, y: 3.05, w: 5.6, h: 0.35, fontSize: 14, color: 'E6DFD4' });
   s.addImage({ path: path.join(ROOT, 'portfolio', 'qr_web.png'), x: 0.6, y: 3.65, w: 1.25, h: 1.25, altText: '웹으로 가는 QR 코드' });
   T(s, `휴대폰으로 찍어 바로 열어 보세요\n${WEB}\n\n김재현`, { x: 2.0, y: 3.7, w: 4.0, h: 1.2, fontSize: 12, color: WHITE });
   img(s, 'p_zh_hero', 6.3, 0.6, 1.85, 4.4);
@@ -146,7 +146,7 @@ function arrow(s, x1, y1, x2, y2, color = MUTED) {
   arrow(s, 2.6, 1.82, 3.6, 2.4); arrow(s, 2.6, 3.47, 3.6, 2.9);
   arrow(s, 5.9, 2.4, 6.9, 1.82); arrow(s, 5.9, 2.9, 6.9, 3.47);
   T(s, 'Vercel 배포', { x: 3.6, y: 3.4, w: 2.3, h: 0.3, fontSize: 11, color: MUTED, align: 'center' });
-  box(s, 0.6, 4.3, 8.9, 0.6, '비밀 키는 서버에만 · 기능은 서버에 한 번 만들면 웹과 앱이 함께 씀 · 서버가 꺼져도 화면은 안 죽음', { fill: 'FFF1EC', line: CORAL, size: 12.5 });
+  box(s, 0.6, 4.3, 8.9, 0.6, '비밀 키는 서버에만 · 기능은 서버에 한 번 만들면 웹과 앱이 함께 씀 · 서버가 꺼져도 화면은 안 죽음', { fill: 'FDE9D2', line: CORAL, size: 12.5 });
 }
 
 // ---------- ⑥ 내가 한 일 ----------
@@ -158,7 +158,7 @@ function arrow(s, x1, y1, x2, y2, color = MUTED) {
     s.addText(items.map((t, i) => ({ text: t, options: { bullet: { indent: 14 }, breakLine: i < items.length - 1 } })),
       { isTextBox: true, x: x + 0.25, y: 1.85, w: 3.9, h: 2.9, fontFace: FONT, fontSize: 13.5, color: INK, paraSpaceAfter: 8, valign: 'top', margin: 0 });
   };
-  col(0.5, '내가 정하고 확인한 것', 'FFF1EC', CORAL, [
+  col(0.5, '내가 정하고 확인한 것', 'FDE9D2', CORAL, [
     '주제 — 관광객 비율로 네 언어 · 순서',
     '화면 · 문구 — 여권 홈 · 카드 · 챗봇',
     '지킬 규칙 — 화면은 서버만, 키는 서버에만',
@@ -177,7 +177,7 @@ function arrow(s, x1, y1, x2, y2, color = MUTED) {
 {
   const s = content('7', '막힌 것과 해결 — 원인을 찾아 한 곳만 고쳤습니다');
   const row = (y, problem, cause, fix) => {
-    box(s, 0.5, y, 2.85, 1.55, problem, { fill: 'FFF1EC', line: CORAL, size: 13.5, bold: true });
+    box(s, 0.5, y, 2.85, 1.55, problem, { fill: 'FDE9D2', line: CORAL, size: 13.5, bold: true });
     arrow(s, 3.35, y + 0.78, 3.65, y + 0.78);
     box(s, 3.65, y, 2.85, 1.55, cause, { size: 12.5 });
     arrow(s, 6.5, y + 0.78, 6.8, y + 0.78);
@@ -201,7 +201,7 @@ function arrow(s, x1, y1, x2, y2, color = MUTED) {
     const y = 1.6 + i * 0.85;
     T(s, String(i + 1), { x: 0.6, y, w: 0.45, h: 0.5, fontSize: 22, bold: true, color: CORAL });
     T(s, a, { x: 1.15, y: y + 0.03, w: 3.0, h: 0.45, fontSize: 18, bold: true, color: WHITE });
-    T(s, b, { x: 4.2, y: y + 0.07, w: 5.3, h: 0.4, fontSize: 14, color: 'DCE6F2' });
+    T(s, b, { x: 4.2, y: y + 0.07, w: 5.3, h: 0.4, fontSize: 14, color: 'E6DFD4' });
   });
   T(s, `감사합니다 · ${WEB} · github.com/zeratule777/jeju-hanbakwi`, { x: 0.6, y: 4.65, w: 8.8, h: 0.4, fontSize: 13, color: SKY });
 }
