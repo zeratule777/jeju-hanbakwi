@@ -587,9 +587,9 @@ feature('13', "주요 기능 ⑬ 커서로 '더 보기' · 상단 관리자 칸"
   img(s, 'w_en_chat_daily', 5.75, 1.0, 3.75, 3.75, '영어 화면 · 로그인 뒤 도우미 창');
 }
 
-// ---------- 시연 영상 (12-07 새 이름 · 여권 홈으로 다시 녹화) ----------
+// ---------- 시연 영상 (12-08 최종 화면으로 다시 녹화) ----------
 {
-  const s = content('13', '시연 영상 — 배포 사이트를 그대로 녹화 (2분 53초)', '주요 기능');
+  const s = content('13', '시연 영상 — 배포 사이트를 그대로 녹화 (2분 55초)', '주요 기능');
   T(s, '장면 순서', { x: 0.5, y: 1.05, w: 3.1, h: 0.3, fontSize: 12, bold: true, color: CORAL });
   bullets(s, ['여권 표지 · 입국 도장으로 언어 고르기', '영어 화면 → 인기 · 보여 주기 카드 · 낮밤', '네 권역 · 성산일출봉 → 향토 음식 · 사진', '몬딱 물어봅서(하루 30번) → 일본어 → 처리방침', "탐색 '더 보기' → 관리자 화면 → AI 도우미 → 사용자 검색"], { x: 0.5, y: 1.42, w: 3.1, h: 2.8, fontSize: 11 });
   T(s, '해설 음성 · 자막 포함, 관리자 장면은 이메일을 가리고 [버리기]만 누름. PDF 에서는 첫 장면만 보이니 portfolio/jeju_intro.mp4 를 여세요.', { x: 0.5, y: 4.3, w: 3.1, h: 0.75, fontSize: 10, italic: true, color: MUTED });
@@ -669,7 +669,7 @@ feature('13', "주요 기능 ⑬ 커서로 '더 보기' · 상단 관리자 칸"
   const s = newSlide('END', '마무리');
   T(s, '감사합니다', { x: 0.6, y: 1.35, w: 8.8, h: 0.9, fontSize: 40, bold: true, color: WHITE });
   T(s, '외국인 여행자를 위한 제주 안내, 몬딱 제주', { x: 0.6, y: 2.25, w: 8.8, h: 0.45, fontSize: 18, color: CORAL, bold: true });
-  const rows = [['웹', 'jeju-hanbakwi-bay.vercel.app'], ['영상', 'portfolio/jeju_intro.mp4 (2분 53초)'], ['저장소', 'github.com/zeratule777/jeju-hanbakwi'], ['문서', 'docs/architecture.md · api.md · CHECKLIST.md · privacy.md · photo-credits.md']];
+  const rows = [['웹', 'jeju-hanbakwi-bay.vercel.app'], ['영상', 'portfolio/jeju_intro.mp4 (2분 55초)'], ['저장소', 'github.com/zeratule777/jeju-hanbakwi'], ['문서', 'docs/architecture.md · api.md · CHECKLIST.md · privacy.md · photo-credits.md']];
   rows.forEach(([k, v], i) => { T(s, k, { x: 0.6, y: 3.1 + i * 0.38, w: 1.0, h: 0.3, fontSize: 11.5, color: SKY }); T(s, v, { x: 1.6, y: 3.1 + i * 0.38, w: 7.8, h: 0.3, fontSize: 11.5, color: WHITE }); });
   T(s, '화면 캡처는 배포 사이트 · 에뮬레이터 실제 실행 결과입니다. 사진은 공개 라이선스(공공누리 · CC) 자료이며 저작자는 각 화면과 docs/photo-credits.md 에 있습니다.',
     { x: 0.6, y: 4.68, w: 8.8, h: 0.5, fontSize: 9.5, color: 'B8C7DA' });
